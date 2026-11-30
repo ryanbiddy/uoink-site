@@ -32,6 +32,11 @@ const faq = [
       "Yes. In Sources, choose Save a whole show and paste the podcast's RSS feed. You see up to 5,000 episodes, how many are new, and the time and disk space before you start. Episodes are transcribed on your computer one at a time, behind your own saves, and keep their audio by default. Settings shows how much disk the audio uses and can clean up audio for episodes that have a finished transcript.",
   },
   {
+    question: "Can I paste an Apple Podcasts link?",
+    answer:
+      "Yes. Paste a show link to follow its feed, or an episode link to save just that episode. Uoink sends the show ID to Apple to find the publisher's feed. Episodes sort by release date even when a show changes its date format, and same-titled episodes keep their own audio.",
+  },
+  {
     question: "Are podcast feeds uploaded to Uoink?",
     answer:
       "Feed polling, audio download, transcription, and corpus writing run from your machine.",

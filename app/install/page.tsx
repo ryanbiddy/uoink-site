@@ -287,7 +287,7 @@ uoink mcp`}</pre>
                 <img src="/assets/brand-logos/cursor.svg" width={24} height={24} alt="" />
                 <h3>Claude Code, Cursor, Codex and more</h3>
               </header>
-              <p className="ip-card-meta">Print a setup recipe for your client.</p>
+              <p className="ip-card-meta">Print a setup recipe for your client, or add <code>--write</code> to save it.</p>
               <pre className="code-block ip-cmd" tabIndex={0}>uoink connect &lt;client&gt;</pre>
               <div className="ip-card-actions">
                 <Link className="btn ghost small" href="/developers">Agent setup</Link>

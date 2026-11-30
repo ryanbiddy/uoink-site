@@ -275,7 +275,33 @@ get_evidence_card({ video_id })`}</pre>
                 Saves now keep the original publish date apart from the day you saved them. Pass <code>published_from</code> and <code>published_to</code> to <code>/memory/search</code> to search by publish date. Library rows include <code>published_at</code>. No MCP tools were added, and corpus read v1 is unchanged.
               </p>
               <p>
-                New terminal commands: <code>uoink backfill status|start|pause|resume</code> for saves with no words, <code>uoink shelves tidy|apply|move|undo</code> and <code>uoink capture --shelf NAME</code> for shelves, <code>uoink models list|download|delete|use</code> for transcription models, and <code>uoink --text get &lt;id&gt;</code> to print a save, its shelf and any transcript. See <a href={`${GITHUB_URL}/blob/v3.18.0/docs/integrations/timed-cues.md`}>the timed cues guide</a>.
+                New terminal commands: <code>uoink backfill status|start|pause|resume</code> for saves with no words, <code>uoink shelves tidy|apply|move|undo</code> and <code>uoink capture --shelf NAME</code> for shelves, <code>uoink models list|download|delete|use</code> for transcription models, and <code>uoink --text get &lt;id&gt;</code> to print a save, its shelf and any transcript. See <a href={`${GITHUB_URL}/blob/v3.18.1/docs/integrations/timed-cues.md`}>the timed cues guide</a>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <DocRule />
+
+      <section className="section" data-screen-label="developers / connect and transcripts" id="connect-write">
+        <div className="container">
+          <div className="doc">
+            <div className="doc-head">
+              <span className="eyebrow">since 3.18.1</span>
+              <h2 className="display-l">
+                Connect in one step. <em>Review held lines.</em>
+              </h2>
+              <p className="body-l">
+                <code>uoink connect claude-code --write</code> adds Uoink through the Claude CLI. For Claude Desktop, Cursor, Cline and other clients with a known JSON file, <code>--write</code> previews the edit and backs up existing settings before saving. Use <code>--yes</code> in scripts, or leave out <code>--write</code> to print the recipe.
+              </p>
+            </div>
+            <div className="docs-main">
+              <p>
+                Uoink holds likely Whisper inventions and non-speech labels back from search, citations and transcript exports. <code>get_transcript</code> takes <code>include_held</code> to show them for review. <code>uoink tidy-transcripts --dry-run</code> checks older saves, <code>--apply</code> updates them and <code>--restore ITEM LINE</code> puts a line back. <code>uoink repair-captions VIDEO_ID --dry-run</code> checks an older YouTube auto-caption save and <code>--apply</code> rewrites it, keeping the original in the save folder.
+              </p>
+              <p>
+                Transcript links in search, research reports and copied quotes open two seconds before the cited line. <code>uoink --text get &lt;id&gt;</code> also shows the original publish date and the save&apos;s folder. <code>/health</code> adds <code>whisper_model_downloaded</code>, which says whether the selected transcription model is on this computer. Agents can list the 20 newest unfinished captures and ask whether Finish can reuse the local video.
               </p>
             </div>
           </div>

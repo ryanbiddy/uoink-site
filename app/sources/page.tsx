@@ -56,7 +56,7 @@ const sources: {
   {
     title: "Podcasts",
     status: "shipped",
-    capture: "Add an RSS feed or episode URL and transcribe with local Whisper, or save a show's back catalog.",
+    capture: "Add an RSS feed, an episode URL or an Apple Podcasts link and transcribe with local Whisper, or save a show's back catalog.",
     corpus: "Speaker labels, transcript, episode metadata, show context, entities.",
     output: "Interview notes, claim trails, guest research, agent search.",
     logos: ["apple-podcasts", "spotify"],
@@ -69,6 +69,15 @@ const sources: {
     corpus: "Post body, nested comments, authors, score context, outbound links.",
     output: "Audience language, objection mining, product research.",
     logos: ["reddit"],
+  },
+  {
+    title: "Hacker News discussions",
+    status: "shipped",
+    capture: "Paste or Uoink a thread. A comment link puts that reply first, and Save linked story captures the article or video.",
+    corpus: "Story, nested replies with a link to each, outbound links.",
+    output: "Launch feedback, developer opinion, product research.",
+    logos: ["web"],
+    href: "/features/hacker-news",
   },
   {
     title: "Web Articles & Pages",

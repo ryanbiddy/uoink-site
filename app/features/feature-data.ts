@@ -310,6 +310,66 @@ export const features: Feature[] = [
     screenshot: { title: "Transcription models", alt: "Capture settings list each transcription model with its size, languages and speed estimate." }
   },
   {
+    slug: "moment-pins",
+    title: "Pin the moment",
+    category: "Library",
+    status: "shipped",
+    summary: "Save a YouTube video partway through and Uoink pins the moment you were watching.",
+    keywords: ["youtube timestamp pin", "save youtube moment", "quote with timestamp link", "video moment bookmark"],
+    whatItDoes: "Save a YouTube video partway through and Uoink pins the moment you were watching. Open the item later to copy that quote with a link that lands two seconds before that moment, so you hear it in context. A timestamped link can pin an earlier moment too. Each save keeps up to 20 pins, and you can remove one.",
+    gettingStarted: [
+      "Watch a YouTube video and save it partway through.",
+      "Open the item in the dashboard to see the pinned time.",
+      "Choose Copy this moment to copy the quote with its link.",
+      "Remove a pin you don't need. Each save keeps up to 20."
+    ],
+    behindScenes: "The extension shows the pinned time with first-save help, session details and queue updates. Claude and uoink get can read the pins. When a passage overlaps the 45 seconds on either side of a pin, forgiving keyword search gives it a small boost. Moment pins come from YouTube saves; other sources save without a pin.",
+    mcpTools: [],
+    related: ["in-page-button", "memory-search", "get-transcript"],
+    cta: "Save a video partway through and open it to copy the moment.",
+    screenshot: { title: "Pinned moment", alt: "A saved video with its pinned moment and a Copy this moment button." }
+  },
+  {
+    slug: "hacker-news",
+    title: "Hacker News discussions",
+    category: "Capture",
+    status: "shipped",
+    summary: "Save a Hacker News thread with its nested replies, each with its own link.",
+    keywords: ["save hacker news thread", "hacker news comments markdown", "hn discussion archive", "hacker news to ai"],
+    whatItDoes: "Paste or Uoink a Hacker News thread to keep its nested replies, each with its own link. Saving a comment link puts that reply first. Open the saved discussion and choose Save linked story to capture the article or video the thread is about.",
+    gettingStarted: [
+      "Copy a Hacker News thread or comment link.",
+      "Paste it in the dashboard or click Uoink on the page.",
+      "Open the saved discussion to read the replies.",
+      "Choose Save linked story to save the article or video too."
+    ],
+    behindScenes: "Uoink sends the item ID to Algolia's public Hacker News API at hn.algolia.com. For a comment link it also requests the parent story by ID. The linked article or video is a separate save. Stories keep their own shelves when you save another reply.",
+    mcpTools: ["uoink_page", "uoink_url"],
+    related: ["reddit-threads", "universal-page-uoink", "import-saves"],
+    cta: "Save a thread you keep coming back to.",
+    screenshot: { title: "Hacker News discussion", alt: "A saved Hacker News thread with nested replies and a Save linked story button." }
+  },
+  {
+    slug: "cleaner-transcripts",
+    title: "Cleaner transcripts",
+    category: "Capture",
+    status: "shipped",
+    summary: "Hold back lines Whisper invented, and read YouTube auto-captions as sentences.",
+    keywords: ["whisper hallucination", "thanks for watching whisper", "clean youtube auto captions", "transcript cleanup"],
+    whatItDoes: "Whisper sometimes invents a \u201cThanks for watching!\u201d over silence. Uoink holds likely inventions and non-speech labels back from search, citations and transcript exports, and Show them puts them in view. YouTube auto-captions read as sentences instead of repeating rolling lines.",
+    gettingStarted: [
+      "Open a saved transcript and choose Show them to read held lines.",
+      "Run uoink tidy-transcripts --dry-run to check older saves.",
+      "Run it with --apply to update them, or --restore ITEM LINE to put a line back.",
+      "Run uoink repair-captions VIDEO_ID --apply to fix an older auto-caption save."
+    ],
+    behindScenes: "Transcript review judges Whisper lines by their speech scores. Older saves stored without speech scores are only checked for labels such as [Music] and for closing phrases. Lyrics between musical notes and confidently spoken repetitions stay in the transcript. repair-captions keeps the original in the save folder.",
+    mcpTools: ["get_transcript"],
+    related: ["transcription-models", "finish-old-saves", "get-transcript"],
+    cta: "Run uoink tidy-transcripts --dry-run to see what it would hold back.",
+    screenshot: { title: "Held transcript lines", alt: "A transcript with held lines hidden and a Show them button." }
+  },
+  {
     slug: "headless-linux",
     title: "Headless Linux for agents",
     category: "Distribution",
@@ -591,7 +651,7 @@ export const features: Feature[] = [
       "episodes",
       "locally"
     ],
-    "whatItDoes": "Follow a podcast RSS or Atom feed. With per-feed auto-ingest enabled, new episodes download as local MP3s and transcribe with WhisperX before entering the library.",
+    "whatItDoes": "Follow a podcast RSS or Atom feed, or paste an Apple Podcasts show link to follow its feed. An Apple Podcasts episode link saves just that episode. With per-feed auto-ingest enabled, new episodes download as local MP3s and transcribe with WhisperX before entering the library.",
     "gettingStarted": [
       "Add a podcast feed.",
       "Enable Auto-ingest if you want new episodes captured.",
