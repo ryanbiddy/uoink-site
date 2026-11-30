@@ -41,6 +41,11 @@ const faq: FaqItem[] = [
       "Yes. Open Settings > Library and export > Transcribe saves that have no words. Uoink shows which videos it can use from disk, which it can download again and which sources are gone, then transcribes them on your computer, longest or newest first. New captures go first, you can pause, and the repair picks up after a restart. A video that's gone from YouTube can be transcribed only if its media is still on disk.",
   },
   {
+    question: "Can I save the moment I was watching?",
+    answer:
+      "Yes. Save a video partway through and Uoink pins the moment you were watching. Open the item later to copy that quote with a link that lands two seconds before that moment. Each save keeps up to 20 pins.",
+  },
+  {
     question: "Can Uoink capture private or age-gated videos?",
     answer:
       "No. Uoink never signs in to YouTube and never uses browser cookies, so it can only capture videos YouTube shows to anyone. When YouTube's bot check blocks captions, the capture still finishes with local Whisper, and the Library note and Activity row say so. After three bot checks in 15 minutes, Uoink stops asking YouTube for captions for 30 minutes and transcribes locally.",

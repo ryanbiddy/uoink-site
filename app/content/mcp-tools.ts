@@ -1,5 +1,5 @@
-// Generated for Uoink 3.18.0 from ryanbiddy/uoink v3.18.0 on 2026-11-22.
-// Source commit: e9b942b9e5f902748221a4993890aa279044076b
+// Generated for Uoink 3.18.1 from ryanbiddy/uoink v3.18.1 on 2026-11-29.
+// Source commit: aef1edb2513b8c2df0656b074578a590ec47ce48
 // HTTP: TOOL_REGISTRY; stdio: registry inventory (3.9.2+) or @mcp.tool decorators.
 // Regenerate with: python scripts/sync-mcp-from-release.py <product-checkout> [--ref <git-ref>]
 
@@ -233,7 +233,7 @@ export const mcpTools = [
   ],
   [
     "add_podcast_feed",
-    "Register a podcast RSS feed for ongoing metadata monitoring."
+    "Follow an RSS or Atom feed or an Apple Podcasts show for new episode metadata."
   ],
   [
     "list_podcast_feeds",
@@ -389,7 +389,7 @@ export const mcpTools = [
   ],
   [
     "add_style_anchor",
-    "Save a named writing-style reference from pasted text or a URL."
+    "Save a named writing-style reference from pasted text or an allowed webpage."
   ],
   [
     "list_style_anchors",
@@ -401,7 +401,7 @@ export const mcpTools = [
   ],
   [
     "uoink_url",
-    "Capture a supported video URL through platform routing, with metadata/transcript fallback for other yt-dlp sites."
+    "Capture a supported video or Hacker News item."
   ],
   [
     "uoink_note",
@@ -417,7 +417,7 @@ export const mcpTools = [
   ],
   [
     "uoink_page",
-    "Fetch an allowed webpage as Markdown and save it as a local corpus item."
+    "Save an allowed webpage or a Hacker News discussion as local Markdown."
   ],
   [
     "uoink_reddit_thread",
@@ -433,7 +433,7 @@ export const mcpTools = [
   ],
   [
     "add_allowed_site",
-    "Add a hostname pattern to the webpage-capture allowlist."
+    "Return dashboard instructions for approving a site for webpage capture."
   ],
   [
     "remove_allowed_site",
