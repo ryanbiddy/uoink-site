@@ -1,8 +1,8 @@
 {
   "pending": false,
   "ranOn": "2026-12-01",
-  "totalCost": 4.8306,
-  "paidCalls": 102,
+  "totalCost": 5.2856,
+  "paidCalls": 112,
   "videoJobs": 2,
   "costByRecipe": {
     "01": 0.0065,
@@ -13,7 +13,7 @@
     "06": 3.5167,
     "07": 0.0716,
     "08": 0.0046,
-    "kit": 0.6
+    "kit": 1.055
   },
   "claim": {
     "quote": "the world's number one image editing model at a fifth of the cost of the competition",
@@ -1004,7 +1004,7 @@
     "name": "Microsoft AI: MAI-Image-2.7",
     "listed": "2026-11-17",
     "ranOn": "2026-12-01",
-    "daysAfterListing": 15,
+    "daysAfterListing": 14,
     "cost": 0.071616,
     "calls": [
       {
@@ -1089,7 +1089,7 @@
       "cost": 0.006026,
       "audioMinutes": 30
     },
-    "finding": "The cloud model fixed names the local model got wrong (Vavilov, terraced walls) and left out about 30 words where people talked over each other."
+    "finding": "The cloud model fixed names the local model got wrong (Reid Wiseman, Koch, Vavilov) and left out about 30 words where people talked over each other."
   },
   "recap": {
     "chatModel": "google/gemini-4-hydrogen",

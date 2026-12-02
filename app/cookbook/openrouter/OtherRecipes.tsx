@@ -33,11 +33,11 @@ function Recap() {
   return (
     <section id="cited-recap" className="ck-recipe">
       <h3>Can you trace a spoken recap to the source?</h3>
-      <p>{chatModel} wrote these lines from Uoink’s transcript of {demo.source}. The script checked the timestamps, then sent the lines to {ttsModel} to read aloud. Each timestamp opens the original demo.</p>
+      <p>{chatModel} wrote these lines from Uoink’s transcript of {demo.source}. The script checked the timestamps, then sent the lines to {ttsModel} to read aloud.</p>
       <Audio src={demo.audio} label={`Spoken recap of ${demo.source}`} />
       <ol className="ck-recap">
         {demo.lines.map(line => (
-          <li key={line.href}><a href={line.href} aria-label={`Play the source at ${line.label}`}>{line.label}</a><span>{line.text}</span></li>
+          <li key={line.href}><a href={line.href} aria-label={`Hear the line cited at ${line.label}`}>{line.label}</a><span>{line.text}</span></li>
         ))}
       </ol>
       <Receipt rows={[

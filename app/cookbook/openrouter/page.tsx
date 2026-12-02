@@ -64,6 +64,14 @@ const sections = [
 ];
 
 function CostChart() {
+  const { kit, ...recipes } = R.costByRecipe;
+  const recipeSubtotal = Object.values(recipes).reduce((sum, cost) => sum + cost, 0);
+  const roundingDifference = Number((R.totalCost - recipeSubtotal - kit).toFixed(4));
+  const runCosts: [string, string][] = [
+    ["Recipe subtotals (rounded)", receiptUsd(recipeSubtotal)],
+    ["Notebook test runs", receiptUsd(kit)],
+  ];
+  if (roundingDifference) runCosts.push(["Rounding difference", receiptUsd(roundingDifference)]);
   return (
     <figure className="ck-chart">
       <h2>How much does an image edit cost on OpenRouter?</h2>
@@ -71,15 +79,20 @@ function CostChart() {
         <caption>Mean cost per image in USD. Mean time covers all edits that returned an image.</caption>
         <thead><tr><th scope="col">Model</th><th scope="col">Featured {featured.length}</th><th scope="col">All {edits.tasks.length}</th><th scope="col">Mean time</th></tr></thead>
         <tbody>
-          {edits.models.map(row => (
-            <tr key={row.model}>
-              <th scope="row">{row.model}{row.calls < row.attempts && <small>{row.calls} of {row.attempts} images</small>}</th>
-              <td>{usd(row.shownMean)}</td><td>{usd(row.mean)}</td><td>{secs(row.meanSeconds)}</td>
-            </tr>
-          ))}
+          {edits.models.map(row => {
+            const featuredImages = featured.filter(task => task.results.some(result => result.model === row.model && result.image)).length;
+            return (
+              <tr key={row.model}>
+                <th scope="row">{row.model}</th>
+                <td>{usd(row.shownMean)}{featuredImages < featured.length && <small> {featuredImages} of {featured.length} images</small>}</td>
+                <td>{usd(row.mean)}{row.calls < row.attempts && <small> {row.calls} of {row.attempts} images</small>}</td>
+                <td>{secs(row.meanSeconds)}</td>
+              </tr>
+            );
+          })}
         </tbody>
       </table>
-      <Receipt rows={[]} totalLabel="Whole cookbook run" total={receiptUsd(R.totalCost)} />
+      <Receipt rows={runCosts} totalLabel="Whole cookbook run" total={receiptUsd(R.totalCost)} />
     </figure>
   );
 }
@@ -114,8 +127,9 @@ function Uoink() {
       <ol className="ck-steps">
         <li><strong>The claim to test.</strong> The line “{R.claim.quote}” comes from the keynote captions at {R.claim.keynote.label}.</li>
         {source && <li><strong>The quote on the card.</strong> The card uses the clause “Where it really stands out is for image editing.” The full line Uoink saved was <a href={source.href}>“{source.cue}”</a></li>}
-        <li><strong>The spoken recap.</strong> A chat model wrote {R.recap.demo.lines.length} sentences from the transcript. Each one ends in a timestamp, and a sentence with a made-up timestamp is dropped before it is read aloud.</li>
+        <li><strong>The spoken recap.</strong> A chat model wrote {R.recap.demo.lines.length} sentences from the transcript. Each line starts with its timestamp. The script drops lines with unknown timestamps before reading them aloud.</li>
       </ol>
+      <p>Recap and pin links start up to two seconds early so you hear the whole line.</p>
       <Audio src={R.recap.demo.audio} label="Cited recap of the demo, read by a speech model" />
     </Section>
   );
@@ -123,15 +137,11 @@ function Uoink() {
 
 function EditTask({ task }: { task: (typeof edits.tasks)[number] }) {
   const titleId = `prompt-${task.id}`;
-  const instruction = task.instruction
-    .replace("No other text.", "Include only those words.")
-    .replace("85 KILOMETERS WIDE. 108 MILLION YEARS OLD. NO ATMOSPHERE, NO CROWDS.",
-      "“85 KILOMETERS WIDE.” followed by “108 MILLION YEARS OLD.” and “NO ATMOSPHERE, NO CROWDS.”");
   const finding = task.saw.replace("The quote is a line Uoink captured from the demo video, with its timestamp. ", "");
   return (
     <section className="ck-task" aria-labelledby={titleId}>
       <h3 id={titleId}>{task.title}</h3>
-      <p className="ck-instruction"><span>Requested edit</span> {instruction}</p>
+      <p className="ck-instruction"><span>Requested edit</span> {task.instruction}</p>
       {task.aspectRatio && task.aspectSentTo && (
         <p className="ck-param">We sent <code>{`aspect_ratio="${task.aspectRatio}"`}</code> to {new Intl.ListFormat("en").format(task.aspectSentTo)}.
           {task.aspectSentTo.length < task.results.length && " The other models followed the prompt alone."}</p>
@@ -170,8 +180,9 @@ function Edits() {
       <h3 id="edit-receipt">Edit receipt</h3>
       <Receipt rows={[
         [`Benchmark subtotal (rounded) · ${edits.calls} calls, ${edits.images} images`, receiptUsd(edits.cost)],
-        [`${edits.retries.calls} extra calls. ${edits.retries.why}`, receiptUsd(edits.retries.cost)],
+        [`${edits.retries.calls} calls excluded from the means (the prompt-only MAI thumbnails and quote cards, plus the last set of quote cards before the timestamp fix)`, receiptUsd(edits.retries.cost)],
       ]} totalLabel="Total from these subtotals" total={receiptUsd(edits.cost + edits.retries.cost)} />
+      <details><summary>Why we ran the edits again</summary><p>{edits.retries.why}</p></details>
     </Section>
   );
 }
@@ -285,7 +296,7 @@ export default function Page() {
         </Section>
         <Section id="method" title="Method and limits">
           <p>The keynote didn’t name a competitor or price tier for “the competition.” We compared {modelName} with OpenAI’s <code>{openai.model}</code> at the prices OpenRouter charged on {R.claim.testedOn}.</p>
-          <p>Each model got the same photos and instructions. We ran both MAI models again on the thumbnail and quote card to set the shape. Their second results count toward the means. Gemini’s mean covers {gemini.calls} images because its labeled diagram call failed.</p>
+          <p>Each model got the same photos and instructions. The means use only the images shown in the galleries. These include the MAI thumbnails with the shape set and the quote cards with the corrected timestamp. Gemini’s mean covers {gemini.calls} images because its labeled diagram call failed.</p>
           <p>When we left the size open, the models chose different output sizes. Models that bill by output tokens charge more for bigger images. Size accounts for part of the price gap.</p>
           <p>Every portrait edit started from the author’s own photos. We never made a face from text alone or edited anyone else’s likeness. The space photos are public-domain NASA images. We judged the results by eye.</p>
           <a href={fileUrl("README.md#costs-and-video-limits")}>How to read a runs.jsonl receipt</a>

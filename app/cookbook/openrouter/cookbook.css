@@ -72,7 +72,7 @@
 .ck .ck-numbers :is(td, th):not(:first-child), .ck .ck-chart td, .ck .ck-chart thead th:not(:first-child) { text-align: right; }
 .ck .ck-chart td { white-space: nowrap; font-size: 14px; }
 .ck .ck-chart tbody th { font-size: 14px; font-weight: 600; line-height: 1.3; }
-.ck .ck-chart small { display: block; margin-top: 3px; font-size: 13px; font-weight: 400; color: var(--text-2); }
+.ck .ck-chart small { display: block; margin-top: 3px; font-size: 13px; font-weight: 400; color: var(--text-2); white-space: normal; }
 .ck .ck-chart .ck-receipt { margin-top: 10px; }
 .ck .ck-toc { margin-top: 32px; border-block: 1px solid var(--line-strong); }
 .ck .ck-toc ul { margin: 0; padding: 4px 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 24px; }

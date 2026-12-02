@@ -13,7 +13,9 @@ const dollars = new Intl.NumberFormat("en-US", {
 });
 export const usd = (value: number) => (value >= 0.01 ? `$${value.toFixed(3)}` : dollars.format(value));
 export const receiptUsd = (value: number) => dollars.format(value);
-export const secs = (value: number) => `${value < 10 ? value.toFixed(1) : Math.round(value)} s`;
+const tenths = new Intl.NumberFormat("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+// At 9.95 the rounded time reaches 10 and uses whole seconds.
+export const secs = (value: number) => `${value < 9.95 ? tenths.format(value) : Math.round(value)} s`;
 
 export const SETUP = `git clone https://github.com/ryanbiddy/uoink
 cd uoink/cookbook/openrouter
@@ -89,7 +91,8 @@ out = orkit.OUT / "04" / "job.json"
 with video.submission_slot(args.yes_more_video):
     first, _, _ = orkit.api("POST", "/videos", body, model=args.model, recipe="04", output=out)`,
     curlFile: "curl/04_teaser_clip.sh",
-    curl: `call --fail-with-body "$API/videos/$job/content?index=0" -o "$out/teaser.curl.mp4"`,
+    curl: String.raw`call --fail-with-body "$API/videos" \
+  -H "Content-Type: application/json" --data-binary "@$out/video.request.json" -o "$out/submit.curl.json"`,
   },
   three: {
     file: "05_three_models.py",
