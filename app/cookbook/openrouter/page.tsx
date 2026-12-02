@@ -3,7 +3,7 @@ import Link from "next/link";
 import { PageShell } from "../../components/PageShell";
 import { CODE, COOKBOOK as R, COOKBOOK_URL, SETUP, fileUrl, secs, usd } from "../../content/cookbook-openrouter";
 import { CANONICAL_URL, type SitePage } from "../../content/pages";
-import { Code, Film, Picture, Pre, Receipt, Section } from "./Evidence";
+import { Code, Film, Picture, Audio, Pre, Receipt, Section } from "./Evidence";
 import { OtherRecipes } from "./OtherRecipes";
 import { SourceVideo } from "./SourceVideo";
 import "./cookbook.css";
@@ -40,7 +40,7 @@ const article = {
 };
 
 const sections = [
-  ["edits", "The edits, hardest first"], ["claim", "Where the claim comes from"], ["setup", "Run it yourself"],
+  ["uoink", "What Uoink does here"], ["edits", "The marketing jobs"], ["claim", "Where the claim comes from"], ["setup", "Run it yourself"],
   ["new-model", "Test a new model"], ["explainer", "One video from the pieces"], ["other-recipes", "The other recipes"],
   ["agent", "Hand it to an agent"], ["rough-edges", "Rough edges we hit"], ["method", "Method and limits"],
 ];
@@ -81,10 +81,10 @@ function Hero() {
       <div className="ck-hero-grid">
         <div className="ck-intro">
           <h1>Does <span className="ck-model-name">{modelName}</span> cost a fifth as much per edit?</h1>
-          <p className="ck-lede">Microsoft called it “{R.claim.quote}”. We gave {R.edits.models.length} models the same {R.edits.tasks.length} photo edits on OpenRouter and kept the receipts.</p>
+          <p className="ck-lede">Microsoft called it “{R.claim.quote}”. We saved the launch demo with Uoink, then gave {R.edits.models.length} image models the same marketing jobs on OpenRouter and kept the receipts.</p>
         </div>
         <CostChart />
-        <p className="ck-finding">On price, {modelName} cost about <strong>{priceShare}</strong> of the OpenAI model per edit, not a fifth. MAI flash cost about <strong>1/{flashDenominator}</strong>. On quality, {modelName} was the only one of the five to get both the two-photo composite and the labeled diagram right.</p>
+        <p className="ck-finding">Across {R.edits.calls / R.edits.models.length} edits, {modelName} cost about <strong>{priceShare}</strong> of the OpenAI model, not a fifth. MAI flash cost about <strong>1/{flashDenominator}</strong>. No model won every job. MAI made the best headshot, GPT Image and FLUX 3 followed instructions most closely, and Gemini changed the face twice.</p>
         <p className="ck-dates">Listed on OpenRouter <time>{R.claim.listedOnOpenRouter}</time> · Tested <time>{R.claim.testedOn}</time></p>
         <div className="ctas"><a className="btn primary" href={COOKBOOK_URL}>Cookbook on GitHub</a><a className="btn ghost" href="#setup">Run it yourself</a></div>
       </div>
@@ -96,21 +96,38 @@ function Hero() {
   );
 }
 
+function Uoink() {
+  const quote = R.edits.tasks.find(task => task.source)!;
+  return (
+    <Section id="uoink" title="What does Uoink do here?">
+      <p>An image model cannot watch a video. Uoink saved the launch demo on this computer and gave the recipes three things: every spoken line with its timestamp, real frames, and a link back to each moment.</p>
+      <ol className="ck-steps">
+        <li><strong>The claim to test.</strong> The line “{R.claim.quote}” comes from the keynote captions at {R.claim.keynote.label}.</li>
+        <li><strong>The quote on the card.</strong> “{quote.source!.cue}” is the saved line at <a href={quote.source!.href}>{quote.source!.label}</a>. The recipe passes it to the image model word for word.</li>
+        <li><strong>The spoken recap.</strong> A chat model wrote {R.recap.demo.lines.length} sentences from the transcript. Each one ends in a timestamp, and a sentence with a made-up timestamp is dropped before it is read aloud.</li>
+      </ol>
+      <Audio src={R.recap.demo.audio} label="Cited recap of the demo, read by a speech model" />
+    </Section>
+  );
+}
+
 function Edits() {
   const count = R.edits.tasks.length;
   return (
-    <Section id="edits" title={`The ${count} edits, hardest first`} wide>
-      <p>We judged quality by eye. The table measures cost and time. The first three edits are where the models differ. Open any photo at full size to see what changed.<span className="ck-swipe-hint"> Swipe across each set to see the other models.</span></p>
+    <Section id="edits" title={`${count} jobs, five models each`} wide>
+      <p>We judged quality by eye. The table measures cost and time. The cost table at the top covers all {R.edits.calls / R.edits.models.length} edits we ran, including five easier ones left off this page. Open any photo at full size to see what changed.<span className="ck-swipe-hint"> Swipe across each set to see the other models.</span></p>
       {R.edits.tasks.map(task => (
         <section className="ck-task" key={task.id} aria-labelledby={`prompt-${task.id}`}>
           <h3 id={`prompt-${task.id}`}>{task.title}</h3>
           <p className="ck-instruction"><span>Instruction</span> {task.instruction}</p>
+          {task.aspectRatio && <p className="ck-param">Sent with <code>{`aspect_ratio: "${task.aspectRatio}"`}</code> where the model lists it.</p>}
+          {task.source && <p className="ck-param">Quote from <a href={task.source.href}>{task.source.label}</a>, saved with Uoink.</p>}
           <p className="ck-saw"><strong>What we saw.</strong> {task.saw}</p>
           <div className="ck-gallery" role="group" aria-labelledby={`prompt-${task.id}`}>
             {task.originals.map((original, index) => (
               <Picture key={original.photo.src} photo={original.photo} detail={original.credit}
                 label={task.originals.length > 1 ? `Original photo ${index + 1}` : "Original photo"}
-                alt={`Original NASA photo ${index + 1} for the instruction: ${task.instruction}`} />
+                alt={`Original photo ${index + 1} for the instruction: ${task.instruction}`} />
             ))}
             {task.results.map(row => row.image ? (
               <Picture key={row.model} photo={row.image} label={row.model}
@@ -181,6 +198,7 @@ export default function Page() {
             <Film {...(typeof walkthrough === "string" ? { video: walkthrough } : walkthrough)} label="Cookbook walkthrough" />
           </Section>
         )}
+        <Uoink />
         <Edits />
         <Section id="claim" title="Where does the claim come from?">
           <p>Hear the price claim in the keynote, then watch {R.claim.demo.by} change the metal on a helmet in the editing demo.</p>
@@ -207,10 +225,10 @@ export default function Page() {
           </div>
         </Section>
         <Section id="rough-edges" title="Rough edges we hit">
-          <ul className="ck-edges">{R.roughEdges.map(edge => <li key={edge.title}><h3>{edge.title}</h3><p>{edge.detail}</p></li>)}</ul>
+          <ul className="ck-edges">{R.roughEdges.map(edge => <li key={edge.title}><h3>{edge.title}</h3><p>{edge.detail}</p>{edge.image && <Picture photo={edge.image} label="Prompt only" detail="Asked for 16:9, returned portrait" alt="A portrait image returned by microsoft/mai-image-2.7 when a 16:9 thumbnail was requested in the prompt only." />}</li>)}</ul>
         </Section>
         <Section id="method" title="Method and limits">
-          <p>Each model got the same {R.edits.tasks.length} public-domain NASA photos, with one run per model and instruction. The prices are what OpenRouter charged on {R.claim.testedOn}.</p>
+          <p>Each model got the same photos and instructions, with one run per model and job. The portraits are the author’s own photos and the rover and crater photos are public-domain NASA images. The prices are what OpenRouter charged on {R.claim.testedOn}.</p>
           <p>We judged the edits by eye. The results cover these scenes and prompts only. We generated no people’s faces.</p>
           <a href={fileUrl("README.md#costs-and-video-limits")}>How to read a runs.jsonl receipt</a>
         </Section>

@@ -172,3 +172,9 @@
 }
 .ck .ck-instruction { border-left: 3px solid var(--acid); color: var(--ink); font-size: 16px; line-height: 1.55; margin: 12px 0 0; max-width: 68ch; padding-left: 14px; }
 .ck .ck-instruction span { color: var(--text-2); display: block; font-size: 13px; font-weight: 600; }
+.ck .ck-param { color: var(--text-2); font-size: 14px; margin: 10px 0 0; }
+.ck .ck-steps { display: grid; gap: 12px; margin: 20px 0 24px; max-width: 68ch; padding-left: 22px; }
+.ck .ck-edges .ck-picture { margin-top: 14px; max-width: 280px; }
+/* Results come back in different shapes. Uniform tiles keep the rows aligned and crop nothing. */
+@media (min-width: 900px) { .ck .ck-task .ck-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.ck .ck-task .ck-gallery img { aspect-ratio: 4 / 3; background: var(--sunk); height: auto; object-fit: contain; width: 100%; }
