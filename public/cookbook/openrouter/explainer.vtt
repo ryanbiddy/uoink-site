@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:06.000 --> 00:00:10.096
+Today we're looking at Microsoft's new MAI Image 2.7 model.
+
+00:00:10.096 --> 00:00:15.234
+It ranks fourth in text-to-image, but really stands out for image editing.
+
+00:00:15.234 --> 00:00:22.455
+To test it, I generated a story about a man commuting through a flooded San Francisco in a scuba helmet.
+
+00:00:22.455 --> 00:00:28.913
+The model is fast and affordable, though it is certainly prone to hallucinations with humans.
+
+00:00:28.913 --> 00:00:34.536
+In editing tests, it successfully changed a brass helmet ring to stainless steel.
+
+00:00:34.536 --> 00:00:40.508
+It also swapped a humpback whale for an orca while keeping most of the framing intact.
+
+00:00:40.508 --> 00:00:46.409
+The flagship test cost only four dollars total, averaging about 44 seconds per image.
+
+00:00:46.409 --> 00:00:51.894
+The flash version is even more affordable and runs faster at around 25 seconds.
+
+00:00:51.894 --> 00:00:58.699
+While the flagship model captures more fine detail, the flash version is a great option for speed.
+
+00:00:58.699 --> 00:01:04.670
+Overall, MAI Image 2.7 is a solid, fast, and affordable model available today on Fall.
+

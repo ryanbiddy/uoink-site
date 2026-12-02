@@ -103,10 +103,21 @@ function toolLastmod(files) {
   return dates.sort().at(-1);
 }
 const evidence = [];
+const cookbook = require('../content/cookbook-openrouter.json');
+const xmlText = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+const cookbookVideo = `
+    <video:video xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+      <video:thumbnail_loc>${xmlText(new URL(cookbook.explainer.poster, 'https://uoink.app').href)}</video:thumbnail_loc>
+      <video:title>One video from the pieces</video:title>
+      <video:description>The generated lunar clip, edited images and spoken recap from the OpenRouter cookbook run on ${xmlText(cookbook.ranOn)}.</video:description>
+      <video:content_loc>${xmlText(new URL(cookbook.explainer.video, 'https://uoink.app').href)}</video:content_loc>
+    </video:video>
+  `;
 const sitemap = template.replace(/<url>([\s\S]*?)<\/url>/g, (block, body) => {
   const route = new URL(body.match(/<loc>(.*?)<\/loc>/)[1]).pathname;
   const files = sourceFiles(route), date = route.startsWith('/mcp/tools/') ? toolLastmod(files) : seoRoutes.has(route) ? seoLastmod(files) : lastmod(files);
   evidence.push({ route, lastmod: date, files });
+  if (route === '/cookbook/openrouter') block = block.replace('</url>', cookbookVideo + '</url>');
   return block.replace(/<lastmod>.*?<\/lastmod>/, `<lastmod>${date}</lastmod>`);
 });
 fs.writeFileSync(path.join(root, 'public/sitemap.xml'), sitemap);

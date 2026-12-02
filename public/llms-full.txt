@@ -121,6 +121,7 @@ Install from the v3.18.1 checkout with `sh uoink/scripts/linux/install.sh`, then
 Clipboard paste with transcript and frames works with ChatGPT and claude.ai. Uoink does not connect to the ChatGPT app over MCP. Local MCP exposes 99 tools over stdio and 99 in the HTTP registry, counted from the release source. Previously tested MCP clients include Claude Desktop and Cursor. The testing notes below separate 3.13.0 receipt 32, 3.12.1 receipt 31, 3.12.0 receipt 30 and 3.11.1 receipt 27 from earlier Claude Code, Codex CLI, skill and plugin results. OpenAPI 3.1 bridges local agents that do not speak MCP.
 
 - [Developers](https://uoink.app/developers): MCP clients, portable skill, plugin marketplace, CLI, and testing notes.
+- [OpenRouter image editing cookbook](https://uoink.app/cookbook/openrouter) compares seven NASA photo edits across five image models on 2026-12-01, with receipts. MAI-Image-2.7 averaged $0.044 per edit and openai/gpt-image-2.6-flare averaged $0.085, so about half the price and not a fifth. MAI-Image-2.7 was the only model to get both the two-photo composite and the labeled diagram right. The page shows each edit, its receipt, the audio and video recipes, and the API issues from the run. [Python and curl scripts](https://github.com/ryanbiddy/uoink/tree/main/cookbook/openrouter).
 - [MCP](https://uoink.app/mcp): transport details and tools.
 - [MCP manifest](https://uoink.app/mcp/manifest.json): all 99 tools, schemas and stdio availability.
 - [Feature manifest](https://uoink.app/api/features-manifest): feature URLs and summaries.
