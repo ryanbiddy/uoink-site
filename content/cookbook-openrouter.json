@@ -1,8 +1,8 @@
 {
   "pending": false,
   "ranOn": "2026-12-01",
-  "totalCost": 3.9882,
-  "paidCalls": 81,
+  "totalCost": 4.8306,
+  "paidCalls": 102,
   "videoJobs": 2,
   "costByRecipe": {
     "01": 0.0065,
@@ -10,8 +10,10 @@
     "03": 0.0678,
     "04": 0.36,
     "05": 0.1288,
-    "06": 3.279,
-    "07": 0.0716
+    "06": 3.5167,
+    "07": 0.0716,
+    "08": 0.0046,
+    "kit": 0.6
   },
   "claim": {
     "quote": "the world's number one image editing model at a fifth of the cost of the competition",
@@ -39,7 +41,8 @@
         "total": 0.675151,
         "mean": 0.056263,
         "ratio": 1.0,
-        "meanSeconds": 19.75
+        "meanSeconds": 19.94,
+        "shownMean": 0.064393
       },
       {
         "model": "microsoft/mai-image-2.7-flash",
@@ -48,7 +51,8 @@
         "total": 0.201229,
         "mean": 0.016769,
         "ratio": 0.3,
-        "meanSeconds": 12.33
+        "meanSeconds": 12.37,
+        "shownMean": 0.019224
       },
       {
         "model": "black-forest-labs/flux-3-image",
@@ -57,25 +61,28 @@
         "total": 0.576,
         "mean": 0.048,
         "ratio": 0.85,
-        "meanSeconds": 33.33
+        "meanSeconds": 33.02,
+        "shownMean": 0.048
       },
       {
         "model": "openai/gpt-image-2.6-flare",
         "calls": 12,
         "attempts": 12,
-        "total": 0.873794,
-        "mean": 0.072816,
-        "ratio": 1.29,
-        "meanSeconds": 11.0
+        "total": 0.855494,
+        "mean": 0.071291,
+        "ratio": 1.27,
+        "meanSeconds": 10.89,
+        "shownMean": 0.059551
       },
       {
         "model": "google/gemini-3.1-flash-image",
         "calls": 11,
         "attempts": 12,
-        "total": 0.74629,
-        "mean": 0.067845,
+        "total": 0.746383,
+        "mean": 0.067853,
         "ratio": 1.21,
-        "meanSeconds": 9.46
+        "meanSeconds": 9.49,
+        "shownMean": 0.067909
       }
     ],
     "tasks": [
@@ -93,7 +100,7 @@
             "credit": "Photo: Ryan Biddy"
           }
         ],
-        "saw": "FLUX 3, GPT Image and Gemini made a 16:9 thumbnail from the prompt alone. Gemini ran the headline into the face. The two MAI models needed the aspect_ratio parameter. With it, both made clean thumbnails, and MAI flash made its for about a third of the GPT Image price.",
+        "saw": "FLUX 3, GPT Image and Gemini made a 16:9 thumbnail from the prompt alone. Gemini ran the headline into the face. The two MAI models needed the aspect_ratio parameter. With it, both made clean thumbnails. MAI flash cost $0.015 and MAI-Image-2.7 cost $0.051, against $0.042 for GPT Image.",
         "results": [
           {
             "model": "microsoft/mai-image-2.7",
@@ -103,7 +110,8 @@
               "src": "/cookbook/openrouter/edit-thumb-mai-image-2-7.jpg",
               "width": 1365,
               "height": 768
-            }
+            },
+            "size": "1365 x 768"
           },
           {
             "model": "microsoft/mai-image-2.7-flash",
@@ -113,7 +121,8 @@
               "src": "/cookbook/openrouter/edit-thumb-mai-image-2-7-flash.jpg",
               "width": 1365,
               "height": 768
-            }
+            },
+            "size": "1365 x 768"
           },
           {
             "model": "black-forest-labs/flux-3-image",
@@ -123,7 +132,8 @@
               "src": "/cookbook/openrouter/edit-thumb-flux-3-image.jpg",
               "width": 1360,
               "height": 768
-            }
+            },
+            "size": "1360 x 768"
           },
           {
             "model": "openai/gpt-image-2.6-flare",
@@ -133,7 +143,8 @@
               "src": "/cookbook/openrouter/edit-thumb-gpt-image-2-6-flare.jpg",
               "width": 1400,
               "height": 788
-            }
+            },
+            "size": "1672 x 941"
           },
           {
             "model": "google/gemini-3.1-flash-image",
@@ -143,15 +154,20 @@
               "src": "/cookbook/openrouter/edit-thumb-gemini-3-1-flash-image.jpg",
               "width": 1376,
               "height": 768
-            }
+            },
+            "size": "1376 x 768"
           }
         ],
-        "aspectRatio": "16:9"
+        "aspectRatio": "16:9",
+        "aspectSentTo": [
+          "microsoft/mai-image-2.7",
+          "microsoft/mai-image-2.7-flash"
+        ]
       },
       {
         "id": "quote",
         "title": "A quote card from a saved video",
-        "instruction": "Make a square 1:1 social quote card from this photo. Keep the man's face, glasses and beard exactly the same and place him in the lower right. Use a dark charcoal background. At the top left, in large white type, put this exact quote in quotation marks: \"Where it really stands out is for image editing.\" Under it in small yellow type: fal demo of MAI-Image-2.7, 0:14. At the bottom left in small white capital letters: SO I TESTED IT. No other text.",
+        "instruction": "Make a square 1:1 social quote card from this photo. Keep the man's face, glasses and beard exactly the same and place him in the lower right. Use a dark charcoal background. At the top left, in large white type, put this exact quote in quotation marks: \"Where it really stands out is for image editing.\" Under it in small yellow type: fal demo of MAI-Image-2.7, 0:19. At the bottom left in small white capital letters: SO I TESTED IT. No other text.",
         "originals": [
           {
             "photo": {
@@ -162,63 +178,75 @@
             "credit": "Photo: Ryan Biddy"
           }
         ],
-        "saw": "The quote is a line Uoink captured from the demo video, with its timestamp. All five spelled it correctly and kept the face. The two MAI models again needed the aspect_ratio parameter to make a square.",
+        "saw": "The quote is a line Uoink captured from the demo video, with its timestamp. All five spelled the quote and the timestamp correctly, kept the face and returned a square. On a first attempt with the shape only in the prompt, the two MAI models returned a portrait.",
         "results": [
           {
             "model": "microsoft/mai-image-2.7",
             "cost": 0.050691,
-            "seconds": 20.89,
+            "seconds": 23.13,
             "image": {
               "src": "/cookbook/openrouter/edit-quote-mai-image-2-7.jpg",
               "width": 1024,
               "height": 1024
-            }
+            },
+            "size": "1024 x 1024"
           },
           {
             "model": "microsoft/mai-image-2.7-flash",
             "cost": 0.01523375,
-            "seconds": 11.52,
+            "seconds": 11.97,
             "image": {
               "src": "/cookbook/openrouter/edit-quote-mai-image-2-7-flash.jpg",
               "width": 1024,
               "height": 1024
-            }
+            },
+            "size": "1024 x 1024"
           },
           {
             "model": "black-forest-labs/flux-3-image",
             "cost": 0.048,
-            "seconds": 25.03,
+            "seconds": 21.33,
             "image": {
               "src": "/cookbook/openrouter/edit-quote-flux-3-image.jpg",
               "width": 1024,
               "height": 1024
-            }
+            },
+            "size": "1024 x 1024"
           },
           {
             "model": "openai/gpt-image-2.6-flare",
-            "cost": 0.074111,
-            "seconds": 9.06,
+            "cost": 0.055811,
+            "seconds": 7.8,
             "image": {
               "src": "/cookbook/openrouter/edit-quote-gpt-image-2-6-flare.jpg",
-              "width": 1254,
-              "height": 1254
-            }
+              "width": 1024,
+              "height": 1024
+            },
+            "size": "1024 x 1024"
           },
           {
             "model": "google/gemini-3.1-flash-image",
-            "cost": 0.067826,
-            "seconds": 7.95,
+            "cost": 0.067919,
+            "seconds": 8.32,
             "image": {
               "src": "/cookbook/openrouter/edit-quote-gemini-3-1-flash-image.jpg",
               "width": 1024,
               "height": 1024
-            }
+            },
+            "size": "1024 x 1024"
           }
         ],
         "aspectRatio": "1:1",
+        "aspectSentTo": [
+          "microsoft/mai-image-2.7",
+          "microsoft/mai-image-2.7-flash",
+          "black-forest-labs/flux-3-image",
+          "openai/gpt-image-2.6-flare",
+          "google/gemini-3.1-flash-image"
+        ],
         "source": {
-          "label": "fal demo of MAI-Image-2.7, 0:14",
-          "href": "https://www.youtube.com/watch?v=9jvT3wsWvZI&t=14s",
+          "label": "fal demo of MAI-Image-2.7, 0:19",
+          "href": "https://www.youtube.com/watch?v=9jvT3wsWvZI&t=19s",
           "cue": "But where it really stands out is for image editing, which we'll be taking a look at."
         }
       },
@@ -246,7 +274,8 @@
               "src": "/cookbook/openrouter/edit-headshot-mai-image-2-7.jpg",
               "width": 1050,
               "height": 1400
-            }
+            },
+            "size": "1200 x 1600"
           },
           {
             "model": "microsoft/mai-image-2.7-flash",
@@ -256,7 +285,8 @@
               "src": "/cookbook/openrouter/edit-headshot-mai-image-2-7-flash.jpg",
               "width": 1050,
               "height": 1400
-            }
+            },
+            "size": "1200 x 1600"
           },
           {
             "model": "black-forest-labs/flux-3-image",
@@ -266,7 +296,8 @@
               "src": "/cookbook/openrouter/edit-headshot-flux-3-image.jpg",
               "width": 876,
               "height": 1168
-            }
+            },
+            "size": "876 x 1168"
           },
           {
             "model": "openai/gpt-image-2.6-flare",
@@ -276,7 +307,8 @@
               "src": "/cookbook/openrouter/edit-headshot-gpt-image-2-6-flare.jpg",
               "width": 1050,
               "height": 1400
-            }
+            },
+            "size": "1086 x 1448"
           },
           {
             "model": "google/gemini-3.1-flash-image",
@@ -286,7 +318,8 @@
               "src": "/cookbook/openrouter/edit-headshot-gemini-3-1-flash-image.jpg",
               "width": 896,
               "height": 1195
-            }
+            },
+            "size": "896 x 1195"
           }
         ]
       },
@@ -314,7 +347,8 @@
               "src": "/cookbook/openrouter/edit-stage-mai-image-2-7.jpg",
               "width": 1400,
               "height": 1050
-            }
+            },
+            "size": "1600 x 1200"
           },
           {
             "model": "microsoft/mai-image-2.7-flash",
@@ -324,7 +358,8 @@
               "src": "/cookbook/openrouter/edit-stage-mai-image-2-7-flash.jpg",
               "width": 1400,
               "height": 1050
-            }
+            },
+            "size": "1600 x 1200"
           },
           {
             "model": "black-forest-labs/flux-3-image",
@@ -334,7 +369,8 @@
               "src": "/cookbook/openrouter/edit-stage-flux-3-image.jpg",
               "width": 1168,
               "height": 876
-            }
+            },
+            "size": "1168 x 876"
           },
           {
             "model": "openai/gpt-image-2.6-flare",
@@ -344,7 +380,8 @@
               "src": "/cookbook/openrouter/edit-stage-gpt-image-2-6-flare.jpg",
               "width": 1400,
               "height": 1050
-            }
+            },
+            "size": "1448 x 1086"
           },
           {
             "model": "google/gemini-3.1-flash-image",
@@ -354,7 +391,8 @@
               "src": "/cookbook/openrouter/edit-stage-gemini-3-1-flash-image.jpg",
               "width": 1195,
               "height": 896
-            }
+            },
+            "size": "1195 x 896"
           }
         ]
       },
@@ -382,7 +420,8 @@
               "src": "/cookbook/openrouter/edit-merch-mai-image-2-7.jpg",
               "width": 1400,
               "height": 1400
-            }
+            },
+            "size": "1600 x 1600"
           },
           {
             "model": "microsoft/mai-image-2.7-flash",
@@ -392,7 +431,8 @@
               "src": "/cookbook/openrouter/edit-merch-mai-image-2-7-flash.jpg",
               "width": 1400,
               "height": 1400
-            }
+            },
+            "size": "1600 x 1600"
           },
           {
             "model": "black-forest-labs/flux-3-image",
@@ -402,7 +442,8 @@
               "src": "/cookbook/openrouter/edit-merch-flux-3-image.jpg",
               "width": 1024,
               "height": 1024
-            }
+            },
+            "size": "1024 x 1024"
           },
           {
             "model": "openai/gpt-image-2.6-flare",
@@ -412,7 +453,8 @@
               "src": "/cookbook/openrouter/edit-merch-gpt-image-2-6-flare.jpg",
               "width": 1254,
               "height": 1254
-            }
+            },
+            "size": "1254 x 1254"
           },
           {
             "model": "google/gemini-3.1-flash-image",
@@ -422,7 +464,8 @@
               "src": "/cookbook/openrouter/edit-merch-gemini-3-1-flash-image.jpg",
               "width": 1024,
               "height": 1024
-            }
+            },
+            "size": "1024 x 1024"
           }
         ]
       },
@@ -458,7 +501,8 @@
               "src": "/cookbook/openrouter/edit-composite-mai-image-2-7.jpg",
               "width": 1360,
               "height": 768
-            }
+            },
+            "size": "1360 x 768"
           },
           {
             "model": "microsoft/mai-image-2.7-flash",
@@ -468,7 +512,8 @@
               "src": "/cookbook/openrouter/edit-composite-mai-image-2-7-flash.jpg",
               "width": 1360,
               "height": 768
-            }
+            },
+            "size": "1360 x 768"
           },
           {
             "model": "black-forest-labs/flux-3-image",
@@ -478,7 +523,8 @@
               "src": "/cookbook/openrouter/edit-composite-flux-3-image.jpg",
               "width": 1360,
               "height": 765
-            }
+            },
+            "size": "1360 x 765"
           },
           {
             "model": "openai/gpt-image-2.6-flare",
@@ -488,7 +534,8 @@
               "src": "/cookbook/openrouter/edit-composite-gpt-image-2-6-flare.jpg",
               "width": 1400,
               "height": 788
-            }
+            },
+            "size": "1672 x 941"
           },
           {
             "model": "google/gemini-3.1-flash-image",
@@ -498,7 +545,8 @@
               "src": "/cookbook/openrouter/edit-composite-gemini-3-1-flash-image.jpg",
               "width": 1365,
               "height": 768
-            }
+            },
+            "size": "1365 x 768"
           }
         ]
       },
@@ -526,7 +574,8 @@
               "src": "/cookbook/openrouter/edit-labels-mai-image-2-7.jpg",
               "width": 1400,
               "height": 732
-            }
+            },
+            "size": "1408 x 736"
           },
           {
             "model": "microsoft/mai-image-2.7-flash",
@@ -536,7 +585,8 @@
               "src": "/cookbook/openrouter/edit-labels-mai-image-2-7-flash.jpg",
               "width": 1400,
               "height": 732
-            }
+            },
+            "size": "1408 x 736"
           },
           {
             "model": "black-forest-labs/flux-3-image",
@@ -546,7 +596,8 @@
               "src": "/cookbook/openrouter/edit-labels-flux-3-image.jpg",
               "width": 1400,
               "height": 733
-            }
+            },
+            "size": "1406 x 736"
           },
           {
             "model": "openai/gpt-image-2.6-flare",
@@ -556,7 +607,8 @@
               "src": "/cookbook/openrouter/edit-labels-gpt-image-2-6-flare.jpg",
               "width": 1400,
               "height": 733
-            }
+            },
+            "size": "1733 x 907"
           },
           {
             "model": "google/gemini-3.1-flash-image",
@@ -565,11 +617,387 @@
             "error": "HTTP 400: Gemini could not generate an image (STOP)"
           }
         ]
+      },
+      {
+        "id": "poster",
+        "title": "A poster with exact text",
+        "instruction": "Turn this into a travel poster. Add exactly this text and no other text: at the top in large capitals VISIT TYCHO CRATER, and at the bottom in smaller capitals 85 KILOMETERS WIDE. 108 MILLION YEARS OLD. NO ATMOSPHERE, NO CROWDS. Keep the crater photo recognizable.",
+        "originals": [
+          {
+            "photo": {
+              "src": "/cookbook/openrouter/edit-original-crater.jpg",
+              "width": 640,
+              "height": 360
+            },
+            "credit": "NASA Scientific Visualization Studio"
+          }
+        ],
+        "saw": "All five spelled the text correctly. FLUX 3 changed the picture to portrait. MAI-Image-2.7 added a planet and a sun that were not asked for.",
+        "results": [
+          {
+            "model": "microsoft/mai-image-2.7",
+            "cost": 0.037035,
+            "seconds": 18.62,
+            "image": {
+              "src": "/cookbook/openrouter/edit-poster-mai-image-2-7.jpg",
+              "width": 1360,
+              "height": 768
+            },
+            "size": "1360 x 768"
+          },
+          {
+            "model": "microsoft/mai-image-2.7-flash",
+            "cost": 0.01095675,
+            "seconds": 12.59,
+            "image": {
+              "src": "/cookbook/openrouter/edit-poster-mai-image-2-7-flash.jpg",
+              "width": 1360,
+              "height": 768
+            },
+            "size": "1360 x 768"
+          },
+          {
+            "model": "black-forest-labs/flux-3-image",
+            "cost": 0.048,
+            "seconds": 42.59,
+            "image": {
+              "src": "/cookbook/openrouter/edit-poster-flux-3-image.jpg",
+              "width": 880,
+              "height": 1184
+            },
+            "size": "880 x 1184"
+          },
+          {
+            "model": "openai/gpt-image-2.6-flare",
+            "cost": 0.034938,
+            "seconds": 9.95,
+            "image": {
+              "src": "/cookbook/openrouter/edit-poster-gpt-image-2-6-flare.jpg",
+              "width": 1400,
+              "height": 788
+            },
+            "size": "1672 x 941"
+          },
+          {
+            "model": "google/gemini-3.1-flash-image",
+            "cost": 0.0678035,
+            "seconds": 9.2,
+            "image": {
+              "src": "/cookbook/openrouter/edit-poster-gemini-3-1-flash-image.jpg",
+              "width": 1365,
+              "height": 768
+            },
+            "size": "1365 x 768"
+          }
+        ],
+        "more": true
+      },
+      {
+        "id": "rovers",
+        "title": "Repaint one object",
+        "instruction": "Repaint the white body panels of the large rover on the right in bright red. Keep the two smaller rovers, the ground and the lighting the same.",
+        "originals": [
+          {
+            "photo": {
+              "src": "/cookbook/openrouter/edit-original-rovers.jpg",
+              "width": 1280,
+              "height": 670
+            },
+            "credit": "NASA/JPL-Caltech, PIA15278"
+          }
+        ],
+        "saw": "All five repainted the body. MAI-Image-2.7 and FLUX 3 also painted the white arm red. Gemini turned the arm dark.",
+        "results": [
+          {
+            "model": "microsoft/mai-image-2.7",
+            "cost": 0.041404,
+            "seconds": 19.81,
+            "image": {
+              "src": "/cookbook/openrouter/edit-rovers-mai-image-2-7.jpg",
+              "width": 1400,
+              "height": 732
+            },
+            "size": "1408 x 736"
+          },
+          {
+            "model": "microsoft/mai-image-2.7-flash",
+            "cost": 0.0123175,
+            "seconds": 11.55,
+            "image": {
+              "src": "/cookbook/openrouter/edit-rovers-mai-image-2-7-flash.jpg",
+              "width": 1400,
+              "height": 732
+            },
+            "size": "1408 x 736"
+          },
+          {
+            "model": "black-forest-labs/flux-3-image",
+            "cost": 0.048,
+            "seconds": 22.66,
+            "image": {
+              "src": "/cookbook/openrouter/edit-rovers-flux-3-image.jpg",
+              "width": 1400,
+              "height": 733
+            },
+            "size": "1406 x 736"
+          },
+          {
+            "model": "openai/gpt-image-2.6-flare",
+            "cost": 0.113185,
+            "seconds": 14.6,
+            "image": {
+              "src": "/cookbook/openrouter/edit-rovers-gpt-image-2-6-flare.jpg",
+              "width": 1400,
+              "height": 733
+            },
+            "size": "1733 x 907"
+          },
+          {
+            "model": "google/gemini-3.1-flash-image",
+            "cost": 0.0677845,
+            "seconds": 11.27,
+            "image": {
+              "src": "/cookbook/openrouter/edit-rovers-gemini-3-1-flash-image.jpg",
+              "width": 1400,
+              "height": 732
+            },
+            "size": "1424 x 745"
+          }
+        ],
+        "more": true
+      },
+      {
+        "id": "wheel",
+        "title": "Swap a material",
+        "instruction": "Change the wire mesh wheel into a black rubber off-road tire. Keep the fender, the vehicle and the ground the same.",
+        "originals": [
+          {
+            "photo": {
+              "src": "/cookbook/openrouter/edit-original-wheel.jpg",
+              "width": 1280,
+              "height": 1280
+            },
+            "credit": "NASA, Apollo 17, AS17-137-20979"
+          }
+        ],
+        "saw": "All five made the tire. Gemini replaced the hub as well.",
+        "results": [
+          {
+            "model": "microsoft/mai-image-2.7",
+            "cost": 0.06779,
+            "seconds": 22.31,
+            "image": {
+              "src": "/cookbook/openrouter/edit-wheel-mai-image-2-7.jpg",
+              "width": 1280,
+              "height": 1280
+            },
+            "size": "1280 x 1280"
+          },
+          {
+            "model": "microsoft/mai-image-2.7-flash",
+            "cost": 0.0202065,
+            "seconds": 14.35,
+            "image": {
+              "src": "/cookbook/openrouter/edit-wheel-mai-image-2-7-flash.jpg",
+              "width": 1280,
+              "height": 1280
+            },
+            "size": "1280 x 1280"
+          },
+          {
+            "model": "black-forest-labs/flux-3-image",
+            "cost": 0.048,
+            "seconds": 28.78,
+            "image": {
+              "src": "/cookbook/openrouter/edit-wheel-flux-3-image.jpg",
+              "width": 1024,
+              "height": 1024
+            },
+            "size": "1024 x 1024"
+          },
+          {
+            "model": "openai/gpt-image-2.6-flare",
+            "cost": 0.216223,
+            "seconds": 18.13,
+            "image": {
+              "src": "/cookbook/openrouter/edit-wheel-gpt-image-2-6-flare.jpg",
+              "width": 1254,
+              "height": 1254
+            },
+            "size": "1254 x 1254"
+          },
+          {
+            "model": "google/gemini-3.1-flash-image",
+            "cost": 0.0677815,
+            "seconds": 9.95,
+            "image": {
+              "src": "/cookbook/openrouter/edit-wheel-gemini-3-1-flash-image.jpg",
+              "width": 1024,
+              "height": 1024
+            },
+            "size": "1024 x 1024"
+          }
+        ],
+        "more": true
+      },
+      {
+        "id": "crater",
+        "title": "Add a small caption",
+        "instruction": "Add the caption TYCHO CRATER in small white capital letters in the bottom left corner.",
+        "originals": [
+          {
+            "photo": {
+              "src": "/cookbook/openrouter/edit-original-crater.jpg",
+              "width": 640,
+              "height": 360
+            },
+            "credit": "NASA Scientific Visualization Studio"
+          }
+        ],
+        "saw": "All five spelled the caption correctly. Size and position varied.",
+        "results": [
+          {
+            "model": "microsoft/mai-image-2.7",
+            "cost": 0.03678,
+            "seconds": 14.1,
+            "image": {
+              "src": "/cookbook/openrouter/edit-crater-mai-image-2-7.jpg",
+              "width": 1360,
+              "height": 768
+            },
+            "size": "1360 x 768"
+          },
+          {
+            "model": "microsoft/mai-image-2.7-flash",
+            "cost": 0.0108675,
+            "seconds": 9.72,
+            "image": {
+              "src": "/cookbook/openrouter/edit-crater-mai-image-2-7-flash.jpg",
+              "width": 1360,
+              "height": 768
+            },
+            "size": "1360 x 768"
+          },
+          {
+            "model": "black-forest-labs/flux-3-image",
+            "cost": 0.048,
+            "seconds": 16.59,
+            "image": {
+              "src": "/cookbook/openrouter/edit-crater-flux-3-image.jpg",
+              "width": 1360,
+              "height": 765
+            },
+            "size": "1360 x 765"
+          },
+          {
+            "model": "openai/gpt-image-2.6-flare",
+            "cost": 0.039633,
+            "seconds": 10.37,
+            "image": {
+              "src": "/cookbook/openrouter/edit-crater-gpt-image-2-6-flare.jpg",
+              "width": 1400,
+              "height": 788
+            },
+            "size": "1672 x 941"
+          },
+          {
+            "model": "google/gemini-3.1-flash-image",
+            "cost": 0.0677775,
+            "seconds": 9.0,
+            "image": {
+              "src": "/cookbook/openrouter/edit-crater-gemini-3-1-flash-image.jpg",
+              "width": 1365,
+              "height": 768
+            },
+            "size": "1365 x 768"
+          }
+        ],
+        "more": true
+      },
+      {
+        "id": "remove",
+        "title": "Remove two objects",
+        "instruction": "Remove the two smaller rovers on the left and fill in the ground where they stood. Keep the large rover and everything else exactly the same.",
+        "originals": [
+          {
+            "photo": {
+              "src": "/cookbook/openrouter/edit-original-rovers.jpg",
+              "width": 1280,
+              "height": 670
+            },
+            "credit": "NASA/JPL-Caltech, PIA15278"
+          }
+        ],
+        "saw": "All five removed both rovers and filled the ground cleanly.",
+        "results": [
+          {
+            "model": "microsoft/mai-image-2.7",
+            "cost": 0.041389,
+            "seconds": 17.34,
+            "image": {
+              "src": "/cookbook/openrouter/edit-remove-mai-image-2-7.jpg",
+              "width": 1400,
+              "height": 732
+            },
+            "size": "1408 x 736"
+          },
+          {
+            "model": "microsoft/mai-image-2.7-flash",
+            "cost": 0.01231225,
+            "seconds": 10.77,
+            "image": {
+              "src": "/cookbook/openrouter/edit-remove-mai-image-2-7-flash.jpg",
+              "width": 1400,
+              "height": 732
+            },
+            "size": "1408 x 736"
+          },
+          {
+            "model": "black-forest-labs/flux-3-image",
+            "cost": 0.048,
+            "seconds": 32.27,
+            "image": {
+              "src": "/cookbook/openrouter/edit-remove-flux-3-image.jpg",
+              "width": 1400,
+              "height": 733
+            },
+            "size": "1406 x 736"
+          },
+          {
+            "model": "openai/gpt-image-2.6-flare",
+            "cost": 0.03466,
+            "seconds": 9.44,
+            "image": {
+              "src": "/cookbook/openrouter/edit-remove-gpt-image-2-6-flare.jpg",
+              "width": 1400,
+              "height": 733
+            },
+            "size": "1733 x 907"
+          },
+          {
+            "model": "google/gemini-3.1-flash-image",
+            "cost": 0.067783,
+            "seconds": 8.44,
+            "image": {
+              "src": "/cookbook/openrouter/edit-remove-gemini-3-1-flash-image.jpg",
+              "width": 1400,
+              "height": 732
+            },
+            "size": "1424 x 745"
+          }
+        ],
+        "more": true
       }
     ],
     "calls": 60,
     "images": 59,
-    "cost": 3.279
+    "cost": 3.0543,
+    "shown": 7,
+    "retries": {
+      "calls": 9,
+      "cost": 0.462404,
+      "why": "Earlier attempts that are not in the means. The two MAI models were run again on the thumbnail and the quote card with aspect_ratio set, after their prompt-only attempts came back portrait. All five quote cards were then remade with aspect_ratio set and a corrected timestamp."
+    }
   },
   "launch": {
     "model": "microsoft/mai-image-2.7",
@@ -661,7 +1089,7 @@
       "cost": 0.006026,
       "audioMinutes": 30
     },
-    "finding": "The cloud model fixed names the local model got wrong (Vavilov, terraced walls) and silently left out about 30 words where people talked over each other."
+    "finding": "The cloud model fixed names the local model got wrong (Vavilov, terraced walls) and left out about 30 words where people talked over each other."
   },
   "recap": {
     "chatModel": "google/gemini-4-hydrogen",
@@ -942,13 +1370,13 @@
     "video": "/cookbook/openrouter/explainer.mp4",
     "captions": "/cookbook/openrouter/explainer.vtt",
     "poster": "/cookbook/openrouter/explainer-poster.jpg",
-    "seconds": 64.7,
+    "seconds": 69.0,
     "apiCalls": 0
   },
   "roughEdges": [
     {
       "title": "Some models only follow a shape sent as a parameter",
-      "detail": "Asked in the prompt for a 16:9 thumbnail, both MAI models returned a 1200 by 1600 portrait. With aspect_ratio set to 16:9 they returned 1365 by 768, and the charge for MAI-Image-2.7 fell from $0.079 to $0.050. The other three models followed the prompt alone.",
+      "detail": "Asked in the prompt for a 16:9 thumbnail, both MAI models returned a 1200 by 1600 portrait. With aspect_ratio set to 16:9 they returned 1365 by 768, and the charge for MAI-Image-2.7 fell from $0.079 to $0.051. The other three models followed the prompt alone.",
       "image": {
         "src": "/cookbook/openrouter/edge-prompt-only.jpg",
         "width": 675,

@@ -22,13 +22,15 @@
 .ck p { color: var(--text-2); }
 .ck a:not(.btn) {
   color: var(--rust);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+.ck :is(.ck-kicker, .ck-toc li, .ck-recap li, .ck-links, .ck-section, .ck-code, .ck-curl, noscript) > a:not(.btn) {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   min-width: 44px;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  overflow-wrap: anywhere;
 }
 .ck a:hover:not(.btn) { color: var(--rust-deep); }
 .ck :is(a, button, summary, pre, audio, video, iframe):focus-visible {
@@ -69,9 +71,8 @@
 .ck tr > :last-child { padding-right: 0; }
 .ck .ck-numbers :is(td, th):not(:first-child), .ck .ck-chart td, .ck .ck-chart thead th:not(:first-child) { text-align: right; }
 .ck .ck-chart td { white-space: nowrap; font-size: 14px; }
-.ck .ck-chart tbody th { width: 60%; font-size: 14px; font-weight: 600; line-height: 1.3; }
-.ck .ck-track { margin-top: 7px; display: block; height: 5px; background: var(--sunk); }
-.ck .ck-track > span { display: block; height: 100%; background: var(--ink); }
+.ck .ck-chart tbody th { font-size: 14px; font-weight: 600; line-height: 1.3; }
+.ck .ck-chart small { display: block; margin-top: 3px; font-size: 13px; font-weight: 400; color: var(--text-2); }
 .ck .ck-chart .ck-receipt { margin-top: 10px; }
 .ck .ck-toc { margin-top: 32px; border-block: 1px solid var(--line-strong); }
 .ck .ck-toc ul { margin: 0; padding: 4px 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 24px; }
@@ -89,7 +90,7 @@
 }
 .ck .ck-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .ck .ck-picture, .ck .ck-voices figure { margin: 0; }
-.ck .ck-picture > a { display: block; border-radius: var(--r-sm); }
+.ck .ck-picture > a { display: block; min-height: 44px; min-width: 44px; border-radius: var(--r-sm); }
 .ck .ck-picture img { display: block; width: 100%; height: auto; border-radius: inherit; }
 .ck figcaption { overflow-wrap: anywhere; font-size: 15px; line-height: 1.45; }
 .ck .ck-picture figcaption { margin-top: 8px; }
@@ -128,10 +129,10 @@
 .ck .ck-recipe { margin-top: 32px; }
 .ck .ck-recipe + .ck-recipe { padding-top: 34px; border-top: 1px solid var(--line); }
 .ck .ck-recap, .ck .ck-log, .ck .ck-edges { padding: 0; list-style: none; margin: 16px 0 0; }
-.ck .ck-recap li { display: grid; grid-template-columns: 6ch minmax(0, 1fr); gap: 12px; align-items: baseline; border-top: 1px solid var(--line); padding: 10px 0; }
+.ck .ck-recap li { display: grid; grid-template-columns: 6ch minmax(0, 1fr); gap: 12px; align-items: baseline; border-top: 1px solid var(--line); padding: 14px 0; }
 .ck .ck-recap a, .ck .ck-log { font: 13px/1.6 var(--mono); }
 .ck .ck-voices { margin-top: 22px; display: grid; gap: 18px; }
-.ck .ck-log li { display: grid; grid-template-columns: 6ch 12ch 1fr; gap: 6px; overflow-wrap: anywhere; border-top: 1px solid var(--line); padding-block: 9px; }
+.ck .ck-log li { display: grid; grid-template-columns: 6ch 12ch minmax(0, 1fr); gap: 6px; overflow-wrap: anywhere; border-top: 1px solid var(--line); padding: 14px 0; }
 .ck .ck-links { display: flex; flex-wrap: wrap; gap: 0 18px; }
 .ck .ck-edges li { padding: 18px 0; border-top: 1px solid var(--line); }
 .ck .ck-edges h3 { font-size: 20px; text-wrap: pretty; }
@@ -142,7 +143,7 @@
 
 @media (max-width: 850px) {
   .ck .ck-hero-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "intro" "finding" "chart" "dates" "actions";
   }
   .ck .ck-hero { max-width: calc(var(--ck-col) + 2 * var(--gutter)); }
@@ -150,7 +151,7 @@
 @media (max-width: 640px) {
   .ck .ck-swipe-hint { display: inline; }
   .ck .ck-toc ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
-  .ck .ck-pair, .ck .ck-three { grid-template-columns: 1fr; }
+  .ck .ck-pair, .ck .ck-three { grid-template-columns: minmax(0, 1fr); }
   .ck .ck-gallery {
     grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 89%; gap: 12px;
     overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
@@ -159,7 +160,6 @@
   .ck .ck-gallery figure { scroll-snap-align: start; }
   .ck .ck-numbers :is(th, td) { font-size: 13px; }
   .ck .ck-chart :is(th, td) { padding-inline: 3px; }
-  .ck .ck-chart tbody th { width: auto; }
   .ck .ck-chart .ck-receipt-total dd { max-width: 78%; }
   .ck .code-block { font-size: 12px; }
 }
@@ -167,14 +167,21 @@
 /* Per-edit verdict and a model that returned no image */
 .ck .ck-saw { color: var(--ink); max-width: 68ch; }
 .ck .ck-failed p {
-  align-items: center; aspect-ratio: 16 / 9; border: 1px dashed var(--line-strong); border-radius: var(--r-sm);
+  align-items: center; aspect-ratio: 4 / 3; border: 1px dashed var(--line-strong); border-radius: var(--r-sm);
   color: var(--text-2); display: flex; font-size: 14px; justify-content: center; margin: 0; padding: 16px; text-align: center;
 }
-.ck .ck-instruction { border-left: 3px solid var(--acid); color: var(--ink); font-size: 16px; line-height: 1.55; margin: 12px 0 0; max-width: 68ch; padding-left: 14px; }
+.ck .ck-instruction { color: var(--ink); font-size: 16px; line-height: 1.55; margin: 12px 0 0; max-width: 68ch; }
 .ck .ck-instruction span { color: var(--text-2); display: block; font-size: 13px; font-weight: 600; }
 .ck .ck-param { color: var(--text-2); font-size: 14px; margin: 10px 0 0; }
 .ck .ck-steps { display: grid; gap: 12px; margin: 20px 0 24px; max-width: 68ch; padding-left: 22px; }
 .ck .ck-edges .ck-picture { margin-top: 14px; max-width: 280px; }
+.ck .ck-notebook { margin-top: 18px; }
+.ck .ck-more { margin-block: 36px; border-block: 1px solid var(--line-strong); }
+.ck .ck-more > summary { padding-block: 10px; font-size: 20px; }
+.ck .ck-more .ck-task { margin: 0; padding-block: 20px; border-top: 1px solid var(--line); }
+.ck .ck-more .ck-task h3 { font-size: 20px; }
+.ck .ck-more .ck-gallery { gap: 12px; }
 /* Results come back in different shapes. Uniform tiles keep the rows aligned and crop nothing. */
 @media (min-width: 900px) { .ck .ck-task .ck-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .ck .ck-more .ck-gallery { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 .ck .ck-task .ck-gallery img { aspect-ratio: 4 / 3; background: var(--sunk); height: auto; object-fit: contain; width: 100%; }

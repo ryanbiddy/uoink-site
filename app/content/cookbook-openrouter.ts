@@ -12,6 +12,7 @@ const dollars = new Intl.NumberFormat("en-US", {
   style: "currency", currency: "USD", maximumFractionDigits: 10,
 });
 export const usd = (value: number) => (value >= 0.01 ? `$${value.toFixed(3)}` : dollars.format(value));
+export const receiptUsd = (value: number) => dollars.format(value);
 export const secs = (value: number) => `${value < 10 ? value.toFixed(1) : Math.round(value)} s`;
 
 export const SETUP = `git clone https://github.com/ryanbiddy/uoink
@@ -28,14 +29,15 @@ export const CODE = {
           "and keep everything else the same. ")
 payload = {
     "model": model, "prompt": PREFIX + task["instruction"],
-    "input_references": [orkit.image_ref(image)],
+    "input_references": [orkit.image_ref(i) for i in image],
     "response_format": "b64_json", **(extra or {}),
 }
 body, _, seconds = orkit.api("POST", "/images", payload, recipe="06",
-                             output=path, response_path=response)
+                             output=path.parents[1] / "results.json", response_path=response)
 row["cost"] = (body.get("usage") or {}).get("cost")`,
     curlFile: "curl/06_edit_bench.sh",
-    curl: `if [[ $force == 1 || ! -s $reply ]]; then
+    curl: `if [[ $force == 1 || ! -s $reply ]]
+then
   call --fail "$API/images" -H "Content-Type: application/json" \\
     --data-binary "@$out/edit.request.json" -o "$reply.tmp"
   mv "$reply.tmp" "$reply"

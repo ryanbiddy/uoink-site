@@ -43,7 +43,7 @@ export function Picture({ photo, alt, label, detail }: {
 }) {
   return (
     <figure className="ck-picture">
-      <a href={photo.src} aria-label={`Open full-size image: ${alt}`}>
+      <a href={photo.src}>
         {/* Static export serves the sized run artifacts directly, without an image client component. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img {...photo} alt={alt} loading="lazy" decoding="async" />
@@ -61,7 +61,7 @@ export function Film({ video, poster, captions, label }: {
   video: string; poster?: string; captions?: string; label: string;
 }) {
   return (
-    <video className="ck-film" controls playsInline preload="none" {...{ loading: "lazy" }} poster={poster} aria-label={label}>
+    <video className="ck-film" controls playsInline preload={poster ? "none" : "metadata"} poster={poster} aria-label={label}>
       <source src={video} type="video/mp4" />
       {captions && <track kind="captions" srcLang="en" label="English" src={captions} default />}
     </video>

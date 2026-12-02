@@ -109,7 +109,7 @@ function ThreeModels() {
             detail={`${usd(row.cost)} · ${secs(row.seconds)}`} />
         ))}
       </div>
-      <p>For the speech comparison, each model read the same words from the pin. The receipt lists the format each model returned.</p>
+      <p>Each speech model read the same words from the pin. The caption above each player lists the audio format the model returned.</p>
       <div className="ck-voices">
         {R.three.map(row => row.audio && (
           <figure key={row.model}>
