@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.850
+Microsoft says MAI Image 2.7 edits photos at a fifth of the cost of the competition. We ran the same marketing jobs through five image models on OpenRouter to check.
+
+00:00:09.850 --> 00:00:18.745
+Asked for a wide thumbnail in the prompt, the two Microsoft models returned a tall image. With the aspect ratio sent as a setting, they got it right.
+
+00:00:18.745 --> 00:00:27.223
+The quote on this card is a line Uoink saved from the launch demo, with its timestamp. All five models spelled it correctly and kept the face.
+
+00:00:27.223 --> 00:00:35.401
+For a speaker headshot, the two Microsoft models did best. They moved the camera up to eye level and kept the same person in the picture.
+
+00:00:35.401 --> 00:00:43.520
+Gemini changed the most. On the headshot it returned a different man, and on the hoodie job it changed the face again and added a chain.
+
+00:00:43.520 --> 00:00:51.878
+On the conference stage, FLUX 3 and GPT Image did exactly what was asked. MAI Image 2.7 added a tagline on the screen that nobody requested.
+
+00:00:51.878 --> 00:00:59.520
+Every model got the yellow hoodie and the word right. The small Microsoft model, MAI flash, made this one for about three cents.
+
+00:00:59.520 --> 00:01:08.952
+Across twelve edits, MAI Image 2.7 cost about three quarters of the OpenAI price, not a fifth. The flash version cost about a quarter. No model won every job.
+
