@@ -127,7 +127,7 @@ const agentsFaq: FaqItem[] = [
   {
     question: "Does the agent need the clipboard flow?",
     answer:
-      "No. Claude Desktop, Claude Code, and Cursor can capture, search, and read your library over MCP. ChatGPT uses the clipboard path.",
+      "No. Claude Desktop, Claude Code, and Cursor can capture, search, and read your library over MCP. Setup connects ChatGPT desktop. ChatGPT Classic and browser chats use the clipboard.",
   },
   {
     question: "Is HTTP transport supported?",
@@ -310,7 +310,7 @@ export const pages: Record<PageId, SitePage> = {
         <li><span class="num">02</span><h3>Build the library.</h3><p>Every capture lands on your workstation as standard markdown and gets indexed in a local SQLite database. Search transcripts and comments instantly, even offline.</p></li>
         <li><span class="num">03</span><h3>Assemble workspaces.</h3><p>Group your captures around the thing you're making: transcripts, self-channel performance metrics, and research themes in one workspace. That workspace becomes clean grounding data for your model.</p></li>
         <li><span class="num">04</span><h3>Iterate on drafts.</h3><p>Draft in the local Writing Studio. The helper feeds grounding context to your AI client, checks each draft against your style anchors and formatting rules, and appends creator credit automatically.</p></li>
-        <li><span class="num">05</span><h3>Distribute with agents.</h3><p>Claude Desktop, Claude Code, and Cursor can search and cite your library over MCP. For ChatGPT, paste the transcript and frames from the clipboard.</p></li>
+        <li><span class="num">05</span><h3>Distribute with agents.</h3><p>Claude Desktop, Claude Code, and Cursor can search and cite your library over MCP. Connect ChatGPT desktop in setup, or paste the transcript and frames into a browser chat.</p></li>
       </ol>
     </div>
   </div>
@@ -387,7 +387,7 @@ ${DOC_RULE}
 <!-- GitHub logo source: https://github.com/logos; license/usage confirmation: official GitHub mark, unmodified integration callout under GitHub logo guidelines. -->
 <span class="logo-chip brand-mark-pill logo-mark" aria-label="GitHub"><img src="/assets/brand-logos/github.svg" alt="GitHub" width="30" height="30" loading="lazy" decoding="async" /></span>
 </div></div></div></section>
-<section class="section" data-screen-label="agents / configs" id="configs"><div class="container"><div class="doc"><div class="doc-head"><span class="eyebrow">install in your client</span><h2 class="display-l">Connect your <em>library.</em></h2><p class="lede">Tested with Claude Desktop, Claude Code, and Cursor. Open the <a href="${RELEASE_URL}">.mcpb bundle from the latest release</a> for one-click Claude Desktop setup, or use the README config:</p></div><div class="docs-main"><pre class="code-block">${escapeHtml(MCP_STDIO_CONFIG)}</pre><p>Claude Desktop does not expand <code>%LOCALAPPDATA%</code>. Use absolute paths in both fields, or copy the generated config from the extension’s Settings page. Restart the client after saving. Cline and Continue were not individually smoke-tested. ChatGPT uses the clipboard path.</p></div></div></div></section>
+<section class="section" data-screen-label="agents / configs" id="configs"><div class="container"><div class="doc"><div class="doc-head"><span class="eyebrow">install in your client</span><h2 class="display-l">Connect your <em>library.</em></h2><p class="lede">Tested with Claude Desktop, Claude Code, and Cursor. Open the <a href="${RELEASE_URL}">.mcpb bundle from the latest release</a> for one-click Claude Desktop setup, or use the README config:</p></div><div class="docs-main"><pre class="code-block">${escapeHtml(MCP_STDIO_CONFIG)}</pre><p>Claude Desktop does not expand <code>%LOCALAPPDATA%</code>. Use absolute paths in both fields, or copy the generated config from the extension’s Settings page. Restart the client after saving. Cline and Continue were not individually smoke-tested. Setup connects ChatGPT desktop. ChatGPT Classic and browser chats use the clipboard.</p></div></div></div></section>
 ${DOC_RULE}
 <section class="section" data-screen-label="agents / tools"><div class="container"><div class="doc"><div class="doc-head"><span class="eyebrow">tools your agent can call</span><h2 class="display-l">Real names, real <em>tools.</em></h2><p class="lede">Use the <code>uoink_*</code> names for new configs. Migration aliases may exist in older installs, but the public docs should point agents at Uoink.</p></div><div class="docs-main">${toolRows()}</div><div class="ctas"><a class="btn primary" href="/mcp">Open machine-readable MCP page -></a></div></div></div></section>
 ${DOC_RULE}
@@ -438,7 +438,7 @@ install:
 platform: ${PRODUCT_STATUS.mac.visible}</pre>
       ${AGENT_SETUP_HTML}
       <h2>Stdio setup</h2>
-      <p>For Claude Desktop on Windows, download and open <a href="${WINDOWS_MCPB_GET_URL}">uoink-${VERSION_NUMBER}.mcpb</a> for one-click Claude Desktop setup. Enter your full Uoink folder path when asked. After updating, reinstall the bundle and restart Desktop.</p>
+      <p>For Claude Desktop on Windows, download and open <a href="${WINDOWS_MCPB_GET_URL}">uoink-${VERSION_NUMBER}.mcpb</a> for one-click Claude Desktop setup. Enter your full Uoink folder path when asked. The Claude Desktop bundle starts with the 36 core tools. Restart Claude Desktop after installing it. After a Uoink update, reopen the apps listed in the dashboard.</p>
       <p>Stdio works without the Uoink helper running. Start Uoink from the Start menu for the dashboard, browser button, and monitored-playlist polling.</p>
       <h3>Claude Code</h3>
       <p>Run this in PowerShell to use absolute paths. Verified with Claude Code 2.1.302:</p>
@@ -449,7 +449,7 @@ platform: ${PRODUCT_STATUS.mac.visible}</pre>
       <h3>Other stdio clients and manual Claude Desktop config</h3>
       <pre class="code-block">${escapeHtml(MCP_STDIO_CONFIG)}</pre>
       <p>Replace <code>%LOCALAPPDATA%</code> in both paths with your full local app-data directory. Claude Desktop does not expand it. You can also copy the generated config from the extension's Settings page. Restart your client after saving. Cline and Continue were not individually smoke-tested.</p>
-      <p>ChatGPT and claude.ai use copy and paste. Uoink does not connect to the ChatGPT app over MCP.</p>
+      <p>Choose Connect beside ChatGPT desktop in setup. ChatGPT Classic and browser chats use copy and paste.</p>
       <p>HTTP uses <code>X-Uoink-Token</code> from <code>%LOCALAPPDATA%\\Uoink\\token.txt</code>. The OpenAPI 3.1 bridge is for local agents that do not speak MCP.</p>
       <p>HTTP MCP uses the same flattened tool schemas as stdio, so HTTP clients no longer drop Uoink's tools because of their schema shape. The server still checks the exact schema for every call.</p>
       <h2 id="tools">Tools</h2>
@@ -549,8 +549,17 @@ ${DOC_RULE}
       `Read Uoink release notes from 3.4 through ${VERSION_NUMBER}, including Living Library and research playbooks.`,
     keywords: ["uoink changelog", "uoink release notes", "uoink updates", "universal video uoink changelog"],
     html: `
-<section class="section" data-screen-label="changelog / main"><div class="container"><article class="article"><div class="meta"><span>changelog</span><span>newest first</span></div><h1>Uoink <em>release notes.</em></h1><p class="standfirst">${VERSION_NUMBER} pins the moment you were watching, saves Hacker News discussions, holds back lines Whisper invented and follows Apple Podcasts links. Earlier releases are listed below, with dates from the product changelog.</p>
-<h2>${VERSION}: Pin the moment, save Hacker News and cleaner transcripts</h2><p class="meta"><time datetime="2026-11-27">2026-11-27</time></p>
+<section class="section" data-screen-label="changelog / main"><div class="container"><article class="article"><div class="meta"><span>changelog</span><span>newest first</span></div><h1>Uoink <em>release notes.</em></h1><p class="standfirst">See what changed in each Uoink release.</p>
+<h2>${VERSION}: The first five minutes</h2><p class="meta"><time datetime="2026-12-05">2026-12-05</time></p>
+<p>Setup now checks three things as you go. It sees your browser button connect, shows the title of your first save, and tells you when your AI reaches Uoink. Then you can copy a question about the video you just saved and ask it in your own chat.</p>
+<p><strong>Pick up where you left off.</strong> Choose <strong>Skip for now</strong> on any step and come back on the next launch. In the library, you can paste your first link or open <strong>Connect your AI</strong> in Settings.</p>
+<p><strong>Connect a desktop app.</strong> One click adds Uoink to the settings for Claude Desktop or ChatGPT desktop. If you already use the Uoink extension for Claude Desktop, setup recognizes it. After an update, the dashboard and the Uoink menu show which apps need to reopen.</p>
+<p><strong>Use Uoink in Terminal on a Mac.</strong> Choose <strong>Install the uoink command</strong> in the menu bar. If another command already has that name, you can copy the full command to list your AI clients.</p>
+<p><strong>See which saves will retry.</strong> Run <code>uoink queue</code> to see why a save is waiting and when Uoink will try again. If you save a link that’s already waiting, it keeps its original retry time. To include finished, failed and cancelled saves, add <code>--all</code>.</p>
+<p><strong>Keep the video in an X post.</strong> Paste the link in Library or Sources to capture the video along with the text. If the video fails, you can retry it from Activity.</p>
+<p>The MCP server still exposes 99 tools by default, 36 with <code>UOINK_MCP_TOOLSET=core</code>, 9 with <code>search</code> and 7 with <code>research</code>. The Claude Desktop bundle starts with the 36 core tools.</p>
+<p>After updating, reload the browser extension and reopen any AI app listed in the dashboard. See the <a href="https://github.com/ryanbiddy/uoink/releases/tag/v3.19.0">full release notes</a>.</p>
+<h2>v3.18.1: Pin the moment, save Hacker News and cleaner transcripts</h2><p class="meta"><time datetime="2026-11-27">2026-11-27</time></p>
 <p><strong>Pin the moment.</strong> Save a YouTube video partway through and Uoink now pins the moment you were watching. Open the item later to copy that quote with a link that lands two seconds before that moment, so you hear it in context. A timestamped link can pin an earlier moment too. Each save keeps up to 20 pins, and Claude and <code>uoink get</code> can read them. Transcript links in search, research reports and copied quotes also open two seconds before the cited line.</p>
 <p><strong>Save Hacker News discussions.</strong> Paste or Uoink a thread to keep its nested replies, each with its own link. Saving a comment link puts that reply first. Open the saved discussion and choose <strong>Save linked story</strong> to capture the article or video the thread is about.</p>
 <p><strong>Cleaner transcripts.</strong> Whisper sometimes invents a “Thanks for watching!” over silence. Uoink now holds likely inventions and non-speech labels back from search, citations and transcript exports, and <strong>Show them</strong> puts them in view. Run <code>uoink tidy-transcripts --dry-run</code> to check older saves and <code>--apply</code> to update them. YouTube auto-captions read as sentences instead of repeating rolling lines, and <code>uoink repair-captions VIDEO_ID --apply</code> fixes an older save while keeping the original in its folder.</p>
@@ -948,7 +957,7 @@ claude plugin install uoink@uoink</pre>
     <h2 class="display-l" style="margin-bottom:24px">Standard stdio & HTTP <em>transports.</em></h2>
     <p class="body-l" style="margin-bottom:32px">The helper exposes ${MCP_STDIO_TOOL_COUNT} tools over stdio and ${MCP_TOOL_COUNT} over local HTTP. Capture fetches the source; optional AI calls use your own Anthropic key.</p>
 
-      <p>For Claude Desktop on Windows, download and open <a href="${WINDOWS_MCPB_GET_URL}">uoink-${VERSION_NUMBER}.mcpb</a> for one-click Claude Desktop setup. Enter your full Uoink folder path when asked. After updating, reinstall the bundle and restart Desktop.</p>
+      <p>For Claude Desktop on Windows, download and open <a href="${WINDOWS_MCPB_GET_URL}">uoink-${VERSION_NUMBER}.mcpb</a> for one-click Claude Desktop setup. Enter your full Uoink folder path when asked. The Claude Desktop bundle starts with the 36 core tools. Restart Claude Desktop after installing it. After a Uoink update, reopen the apps listed in the dashboard.</p>
       <p>Stdio works without the Uoink helper running. Start Uoink from the Start menu for the dashboard, browser button, and monitored-playlist polling.</p>
       <h3>Claude Code</h3>
       <p>Run this in PowerShell to use absolute paths. Verified with Claude Code 2.1.302:</p>
@@ -959,7 +968,7 @@ claude plugin install uoink@uoink</pre>
       <h3>Other stdio clients and manual Claude Desktop config</h3>
       <pre class="code-block">${escapeHtml(MCP_STDIO_CONFIG)}</pre>
       <p>Replace <code>%LOCALAPPDATA%</code> in both paths with your full local app-data directory. Claude Desktop does not expand it. You can also copy the generated config from the extension's Settings page. Restart your client after saving. Cline and Continue were not individually smoke-tested.</p>
-      <p>ChatGPT and claude.ai use copy and paste. Uoink does not connect to the ChatGPT app over MCP.</p>
+      <p>Choose Connect beside ChatGPT desktop in setup. ChatGPT Classic and browser chats use copy and paste.</p>
 
     <h3>2. HTTP (SSE) Transport Details</h3>
     <div class="docs-main" style="margin-bottom:32px;padding:20px;background:rgba(255,255,255,0.02);border-radius:6px;border:1px solid var(--ink-dim)">

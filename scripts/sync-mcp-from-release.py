@@ -117,9 +117,13 @@ if not stdio:
     stdio = core + [tool["name"] for tool in tools if tool["name"] not in core]
 assert len(stdio) == len(set(stdio)) > 0
 assert set(stdio) <= {tool["name"] for tool in tools}
-bundle_tools = json.loads(source(".mcpb/manifest.json"))["tools"]
-assert len(bundle_tools) == len(stdio)
-assert {tool["name"] for tool in bundle_tools} == set(stdio)
+bundle = json.loads(source(".mcpb/manifest.json"))
+bundle_mode = bundle["server"]["mcp_config"].get("env", {}).get("UOINK_MCP_TOOLSET", "full")
+bundle_names = [tool["name"] for tool in bundle["tools"]]
+if bundle_mode == "core":
+    assert bundle_names == list(constants["CORE_STDIO_TOOLS"])
+else:
+    assert bundle_mode == "full" and sorted(bundle_names) == sorted(stdio)
 
 release["stdioToolCount"] = len(stdio)
 release["httpToolCount"] = len(tools)

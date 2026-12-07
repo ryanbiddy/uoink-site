@@ -40,7 +40,7 @@ These are different kinds of tools, and you could use both. Snipd is where you l
 | Transcripts | Saved as files and added to the searchable library | "Read along and search full episode transcripts with speaker identification." [1] |
 | Highlights | Not a feature | Snips by tapping your headphones, each with audio, transcript and summary [1] |
 | Other sources | YouTube, X posts and video, web articles, Reddit threads | Your own audio files and YouTube videos, on Premium [2][3] |
-| AI assistant access | Local MCP server with 99 tools over stdio, a CLI and an OpenAPI bridge. ChatGPT is copy and paste only. | Chat inside the app ("Chat with episode," Premium) [2] |
+| AI assistant access | Local MCP server with 99 tools over stdio, a CLI and an OpenAPI bridge. ChatGPT desktop connects with the 36 core tools. | Chat inside the app ("Chat with episode," Premium) [2] |
 | Export | The files are already on your disk; cited range export with speaker labels and chapters | Snips to Readwise, Notion, Obsidian, Glasp and more, or Markdown files for Obsidian, Bear and Logseq [2][3] |
 | Price | Free, open source (MIT) | Free plan; Premium listed at $6.99 a month with a one-week free trial [2] |
 
@@ -62,7 +62,7 @@ These are different kinds of tools, and you could use both. Snipd is where you l
 - **Podcasts come in through feeds.** You add a show by its RSS or Atom feed. Episode audio stays off until you turn on auto-ingest for that feed.
 - **Transcription takes your computer's time.** Episodes are transcribed locally instead of on a server, so a long backlog takes a while.
 - **Rougher install.** The Windows installer is unsigned and about 578 MB, so Windows SmartScreen may warn you (choose More info, then Run anyway). The browser button is sideloaded through Chrome's Developer mode because the Chrome Web Store listing is pending.
-- **Agents must run on the same computer.** An agent has to be able to run Uoink on the computer that holds the library. The ChatGPT app does not connect over MCP; use copy and paste.
+- **Agents must run on the same computer.** An agent has to be able to run Uoink on the computer that holds the library. Choose Connect beside ChatGPT desktop in setup. ChatGPT Classic and browser chats use copy and paste.
 - **A side project.** Uoink is a personal side project by one maker, Ryan Biddy.
 
 ## Sources
@@ -78,5 +78,5 @@ Competitor pages were opened and read on 2026-11-03.
 
 Uoink facts:
 
-- U1. Uoink 3.18.1 summary (updated 2026-11-27): https://uoink.app/llms.txt
-- U2. Uoink 3.18.1 full disclosures (updated 2026-11-27): https://uoink.app/llms-full.txt
+- U1. Uoink 3.19.0 summary (updated 2026-12-05): https://uoink.app/llms.txt
+- U2. Uoink 3.19.0 full disclosures (updated 2026-12-05): https://uoink.app/llms-full.txt

@@ -181,7 +181,7 @@ ${line(`${label("drafts.job")} ${label("drafts.learn")}`, [["lesson", "job"], ["
 <div class="container hm-connect-row">
 <h2 id="connect-title">Connect your AI</h2>
 <ul class="hm-clients" aria-label="AI clients that connect over MCP"><li>Claude Desktop</li><li>Claude Code</li><li>Cursor</li><li>Codex</li></ul>
-<p>Over MCP, with ${o.toolCount} tools. ChatGPT works by copy and paste.</p>
+<p>The MCP server has ${o.toolCount} tools. ChatGPT desktop connects with the 36 core tools. Browser chats use copy and paste.</p>
 <p><a class="hm-link" href="/features/get-transcript"><code>get_transcript</code></a> tries your saved copy, then captions, then local Whisper. Every result says where the words came from. Agents can also run Uoink <a class="hm-link" href="/install#linux">headless on Linux</a> in Docker, Codespaces and sandboxes.</p>
 <a class="hm-link" href="/developers">Set up your AI -&gt;</a>
 </div>

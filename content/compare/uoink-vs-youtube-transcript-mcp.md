@@ -58,10 +58,10 @@ Add it to Claude Code with `claude mcp add uoink-lite -- uvx --from git+https://
 
 ## Uoink's honest limits
 
-- **Windows 10 and 11, plus a Mac preview for Apple Silicon (macOS 15 or later).** Intel Macs and Linux are not supported. The transcript servers run wherever their runtime does.
+- **Windows 10 and 11, plus a Mac preview for Apple Silicon (macOS 15 or later).** Linux runs headless through the CLI or MCP. Intel Macs are unsupported. The transcript servers run wherever their runtime does.
 - **A heavier install.** The Windows installer is unsigned and about 578 MB, so Windows SmartScreen may warn you (choose More info, then Run anyway). A transcript server is one line of config.
 - **More than you may need.** If you ask about one video and move on, a transcript server or uoink-lite does that with less to set up.
-- **Agents must run on the same computer.** An agent has to be able to run Uoink on the computer that holds the library. The ChatGPT app does not connect over MCP; use copy and paste.
+- **Agents must run on the same computer.** An agent has to be able to run Uoink on the computer that holds the library. Choose Connect beside ChatGPT desktop in setup. ChatGPT Classic and browser chats use copy and paste.
 - **Reshelving waits for you.** Uoink picks a shelf for each new save, and Tidy Uncategorized suggests moves you approve. The Librarian only proposes changes, and applying them is off by default because its quality gate has not passed.
 - **A side project.** Uoink is a personal side project by one maker, Ryan Biddy.
 
@@ -75,6 +75,6 @@ Competitor pages were opened and read on 2026-11-03.
 
 Uoink facts:
 
-- U1. Uoink 3.18.1 summary (updated 2026-11-27): https://uoink.app/llms.txt
-- U2. Uoink 3.18.1 full disclosures (updated 2026-11-27): https://uoink.app/llms-full.txt
+- U1. Uoink 3.19.0 summary (updated 2026-12-05): https://uoink.app/llms.txt
+- U2. Uoink 3.19.0 full disclosures (updated 2026-12-05): https://uoink.app/llms-full.txt
 - U3. uoink-lite README: https://github.com/ryanbiddy/uoink-lite

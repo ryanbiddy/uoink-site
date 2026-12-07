@@ -71,4 +71,4 @@ ${PRODUCT_STATUS.mac.agentSetup}
 <p>Codex CLI was not re-tested in receipt 27. Earlier 3.11.0 testing: Claude Code 2.1.308 over MCP: all 91 tools listed; a tool called. Codex CLI 0.153.4 over MCP: two tools called.</p>
 <p>From 3.10.0 testing: Claude Code with the Uoink skill and the <code>uoink</code> command only, with no MCP server, loaded the skill and ran <code>uoink note</code> and <code>uoink recent</code>. The Claude Code plugin loads its skill and starts its MCP server; its tool calls were not run end to end because the test install is isolated from a normal one.</p>
 <p>Not yet tested: Gemini CLI and pi (no sign-in on the test machine) and every other recipe in <code>uoink connect</code>. Claude Desktop and Cursor retain their earlier MCP testing status; that does not verify the new recipes.</p>
-<p>ChatGPT and claude.ai use copy and paste only. Uoink does not connect to the ChatGPT app over MCP.</p>`;
+<p>Choose Connect beside ChatGPT desktop in setup. ChatGPT Classic and browser chats use copy and paste.</p>`;

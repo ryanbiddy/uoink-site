@@ -26,13 +26,15 @@ The site uses `output: "export"` for static deployment.
 `content/release.json` supplies the product version and verified MCP counts to the site and both release-content scripts. Static discovery cards and crawler text must match it; `check-launch-content.cjs` checks those copies.
 
 ```bash
-python scripts/sync-mcp-from-release.py <product-checkout> --ref v3.18.1
+python scripts/sync-mcp-from-release.py <product-checkout> --ref v3.19.0
 node scripts/check-launch-content.cjs
 ```
 
 The sync script reads committed files with `git show`, parses Python ASTs without importing product code, and checks stdio names against `.mcpb/manifest.json`. It defaults to the product ref in `content/release.json`; `--ref <git-ref>` selects another ref. It updates the counts in content/release.json and writes the site's tool catalog and manifest.
 
-For 3.18.1, the catalog was generated with `--ref v3.18.1` (commit aef1edb2513b8c2df0656b074578a590ec47ce48, the tagged commit). The source and MCP bundle agree on 99 tools over stdio and 99 in the HTTP registry. Core mode has 36 tools, search mode 9 and research mode 7. Both transports advertise flattened tool schemas; the server still checks the exact schema. Historical changelog entries and acceptance receipts keep their original versions and counts.
+For 3.19.0, the catalog was generated with `--ref v3.19.0` (commit 1b6554c337c9f2a35f5e4420c8bc458c86845f37, the tagged commit). The default server exposes 99 tools over stdio and 99 in the HTTP registry. The Claude Desktop bundle advertises the 36 core tools. Core mode has 36 tools, search mode 9 and research mode 7. Both transports advertise flattened tool schemas; the server still checks the exact schema. Historical changelog entries and acceptance receipts keep their original versions and counts.
+
+3.19.0: Setup checks that your browser button connects, shows the title of your first save and confirms when your AI reaches Uoink. You can connect Claude Desktop or ChatGPT desktop in setup, install the Mac terminal command from the menu bar, see when a queued save will retry and save an X video alongside its text. See the [release notes](https://github.com/ryanbiddy/uoink/releases/tag/v3.19.0).
 
 3.18.1 pins the moment you were watching when you save a YouTube video partway through (up to 20 pins per save; the copied link lands two seconds before the moment), saves Hacker News discussions with nested replies and **Save linked story**, holds back likely Whisper inventions and non-speech labels from search, citations and exports (**Show them**, `uoink tidy-transcripts`), turns rolling YouTube auto-captions into sentences (`uoink repair-captions`), follows Apple Podcasts show links and saves Apple episode links, and adds `uoink connect <client> --write` (the Claude CLI for Claude Code; a preview and a backup for clients with a known JSON file). On Windows, reopening Uoink brings the existing dashboard forward. It fixes podcast episodes in the reader and **Transcribe again**, and includes a full security review. It adds two database migrations (0040 and 0041) and no tools. The Windows installer is about 578 MB. The signed and notarized Mac preview DMG is about 543 MB. See the [release notes](https://github.com/ryanbiddy/uoink/releases/tag/v3.18.1).
 
@@ -62,13 +64,13 @@ For 3.18.1, the catalog was generated with `--ref v3.18.1` (commit aef1edb2513b8
 
 3.12.0 shipped Whisper's base model (OpenAI Whisper, MIT, in SYSTRAN's faster-whisper conversion) in the Windows installer and the Mac preview DMG, pinned and hash-checked at build, so a video without captions is transcribed locally from the first capture with no model download. A model the user downloaded still takes precedence; other sizes download only when the user asks, and Uoink never downloads a model during a capture. The installer grows from about 390 MB to about 519 MB and the DMG from about 580 MB to about 709 MB. The release also names the problem on needs-attention badges, stops flagging pages, text posts and images for sections they can't have, and adds an Appearance setting. Semantic search's EmbeddingGemma model is still never bundled.
 
-The Mac build is still a preview for Apple Silicon on macOS 15 or later: [Uoink-3.18.1-macos-arm64.dmg](https://github.com/ryanbiddy/uoink/releases/download/v3.18.1/Uoink-3.18.1-macos-arm64.dmg), signed with a Developer ID and notarized by Apple, plus a separate Claude Desktop bundle, [uoink-3.18.1-macos.mcpb](https://github.com/ryanbiddy/uoink/releases/download/v3.18.1/uoink-3.18.1-macos.mcpb). Intel Macs are not supported. `app/content/product-status.ts` holds every Mac string the site renders. The Windows installer is still unsigned, and the Chrome Web Store listing is not live.
+The Mac build is still a preview for Apple Silicon on macOS 15 or later: [Uoink-3.19.0-macos-arm64.dmg](https://github.com/ryanbiddy/uoink/releases/download/v3.19.0/Uoink-3.19.0-macos-arm64.dmg), signed with a Developer ID and notarized by Apple, plus a separate Claude Desktop bundle, [uoink-3.19.0-macos.mcpb](https://github.com/ryanbiddy/uoink/releases/download/v3.19.0/uoink-3.19.0-macos.mcpb). Intel Macs are not supported. `app/content/product-status.ts` holds every Mac string the site renders. The Windows installer is still unsigned, and the Chrome Web Store listing is not live.
 
-The tool inventory line in `public/llms-full.txt` names release commit `aef1edb2513b8c2df0656b074578a590ec47ce48`. `check-launch-content.cjs` checks it against the generated manifest's source commit. The Windows installer is 577,852,339 bytes; the release checksums are in `public/llms-full.txt`. Until the release numbers replace the placeholders here and in `public/llms-full.txt`, and `installerSizeBytes` in `content/release.json` is set, `check-launch-content.cjs` runs every other check and then fails, listing each placeholder.
+The tool inventory line in `public/llms-full.txt` names release commit `1b6554c337c9f2a35f5e4420c8bc458c86845f37`. `check-launch-content.cjs` checks it against the generated manifest's source commit. The Windows installer is 577,894,945 bytes; the release checksums are in `public/llms-full.txt`.
 
 ## Connect a local Uoink install
 
-For 3.18.1, use the `deep-research` prompt and six `research_*` tools, or start with `uoink research "How do teams test agents?"`. Enable network sources in Settings before discovery. File imports are tested; the extension saves collectors have not yet been tried in a real browser. On headless Linux, install with `scripts/linux/install.sh`, then run `uoink mcp`; ffmpeg and ffprobe are required for media capture. YouTube may block cloud IPs even with local transcription available.
+Use the `deep-research` prompt and six `research_*` tools, or start with `uoink research "How do teams test agents?"`. Enable network sources in Settings before discovery. File imports are tested; the extension saves collectors have not yet been tried in a real browser. On headless Linux, install with `scripts/linux/install.sh`, then run `uoink mcp`; ffmpeg and ffprobe are required for media capture. YouTube may block cloud IPs even with local transcription available.
 
 For 3.13.0, agent Install 32 tested the installed 3.13.0 build in an isolated profile: 26/26 PASS. Stdio listed 92 full / 35 core / 92 modern tools, and Claude Code 2.1.316 (haiku) connected with 92 tools and called get_schema_version. `uoink import-list --preview` previewed a HackerTube list, paged it with `--offset`, refused a single-video link cleanly and left the library unchanged. The silent restart was checked step by step against the isolated install: a quiet start with no window, splash or toast, and a real Quit that stayed quit. The full silent installer over a running copy was not run, because an isolated install skips that step by design. Receipt 31's checks, including an in-place upgrade over 3.12.1, passed again. Codex CLI was not re-tested, and the Mac build was not part of this receipt.
 
@@ -80,9 +82,9 @@ For 3.11.1, Agent Install 27 passed 11/11 isolated-install checks, including std
 
 Earlier 3.11.0 testing: Claude Code 2.1.308 listed all 91 tools and called one, and Codex CLI 0.153.4 called two tools. In 3.10.0 testing, Claude Code also ran with the skill and CLI only, and the plugin loaded its skill and started MCP, but its tool calls were not run end to end. Claude Desktop and Cursor retain their earlier MCP testing status. Gemini CLI, pi, and the remaining connection recipes are not yet tested. Stdio works without the Uoink helper running. Start Uoink from the Start menu for the dashboard, browser button, and monitored-playlist polling.
 
-For Claude Desktop on Windows, download and open [uoink-3.18.1.mcpb](https://github.com/ryanbiddy/uoink/releases/download/v3.18.1/uoink-3.18.1.mcpb). Enter the full path to your Uoink folder when asked; Desktop does not expand `%LOCALAPPDATA%`. Reinstall the bundle and restart Desktop after updating.
+For Claude Desktop on Windows, download and open [uoink-3.19.0.mcpb](https://github.com/ryanbiddy/uoink/releases/download/v3.19.0/uoink-3.19.0.mcpb). Enter the full path to your Uoink folder when asked; Desktop does not expand `%LOCALAPPDATA%`. The Claude Desktop bundle starts with the 36 core tools. Restart Claude Desktop after installing it. After a Uoink update, reopen the apps listed in the dashboard.
 
-On the Mac preview, open [uoink-3.18.1-macos.mcpb](https://github.com/ryanbiddy/uoink/releases/download/v3.18.1/uoink-3.18.1-macos.mcpb) instead and select the installed Uoink.app. For other clients, link `/Applications/Uoink.app/Contents/Helpers/uoink` into a folder on your PATH and run `uoink connect <client>`, which prints a config with the installed app's paths. On a Mac, Claude Code passed MCP acceptance (3.11.2); other clients are untested there.
+On the Mac preview, open [uoink-3.19.0-macos.mcpb](https://github.com/ryanbiddy/uoink/releases/download/v3.19.0/uoink-3.19.0-macos.mcpb) instead and select the installed Uoink.app. For other clients, choose **Install the uoink command** in the menu bar and run `uoink connect <client>`, which prints a config with the installed app's paths. The 3.11.2 Mac acceptance check covered Claude Code.
 
 For Claude Code, run this in PowerShell. The expanded paths are absolute:
 
@@ -111,7 +113,7 @@ For Cursor and other stdio clients, add this server config. Replace `%LOCALAPPDA
 
 Cursor is reported to send only the first 40 tools to its agent. Add `"UOINK_MCP_TOOLSET": "core"` to the server `env` to keep the 36-tool core set and stay under that cap. Omit it for every tool. Consent gates are unchanged.
 
-ChatGPT and claude.ai use copy and paste only. Uoink does not connect to the ChatGPT app over MCP.
+Choose Connect beside ChatGPT desktop in setup. ChatGPT Classic and browser chats use copy and paste.
 
 ## Deploy
 
