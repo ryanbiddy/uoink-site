@@ -438,7 +438,7 @@ install:
 platform: ${PRODUCT_STATUS.mac.visible}</pre>
       ${AGENT_SETUP_HTML}
       <h2>Stdio setup</h2>
-      <p>For Claude Desktop on Windows, download and open <a href="${WINDOWS_MCPB_GET_URL}">uoink-${VERSION_NUMBER}.mcpb</a> for one-click Claude Desktop setup. Enter your full Uoink folder path when asked. After updating, reinstall the bundle and restart Desktop.</p>
+      <p>For Claude Desktop on Windows, download and open <a href="${WINDOWS_MCPB_GET_URL}">uoink-${VERSION_NUMBER}.mcpb</a> for one-click Claude Desktop setup. Enter your full Uoink folder path when asked. The Claude Desktop bundle starts with the 36 core tools. Restart Claude Desktop after installing it. After a Uoink update, reopen the apps listed in the dashboard.</p>
       <p>Stdio works without the Uoink helper running. Start Uoink from the Start menu for the dashboard, browser button, and monitored-playlist polling.</p>
       <h3>Claude Code</h3>
       <p>Run this in PowerShell to use absolute paths. Verified with Claude Code 2.1.302:</p>
@@ -957,7 +957,7 @@ claude plugin install uoink@uoink</pre>
     <h2 class="display-l" style="margin-bottom:24px">Standard stdio & HTTP <em>transports.</em></h2>
     <p class="body-l" style="margin-bottom:32px">The helper exposes ${MCP_STDIO_TOOL_COUNT} tools over stdio and ${MCP_TOOL_COUNT} over local HTTP. Capture fetches the source; optional AI calls use your own Anthropic key.</p>
 
-      <p>For Claude Desktop on Windows, download and open <a href="${WINDOWS_MCPB_GET_URL}">uoink-${VERSION_NUMBER}.mcpb</a> for one-click Claude Desktop setup. Enter your full Uoink folder path when asked. After updating, reinstall the bundle and restart Desktop.</p>
+      <p>For Claude Desktop on Windows, download and open <a href="${WINDOWS_MCPB_GET_URL}">uoink-${VERSION_NUMBER}.mcpb</a> for one-click Claude Desktop setup. Enter your full Uoink folder path when asked. The Claude Desktop bundle starts with the 36 core tools. Restart Claude Desktop after installing it. After a Uoink update, reopen the apps listed in the dashboard.</p>
       <p>Stdio works without the Uoink helper running. Start Uoink from the Start menu for the dashboard, browser button, and monitored-playlist polling.</p>
       <h3>Claude Code</h3>
       <p>Run this in PowerShell to use absolute paths. Verified with Claude Code 2.1.302:</p>

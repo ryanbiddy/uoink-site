@@ -58,7 +58,7 @@ Add it to Claude Code with `claude mcp add uoink-lite -- uvx --from git+https://
 
 ## Uoink's honest limits
 
-- **Windows 10 and 11, plus a Mac preview for Apple Silicon (macOS 15 or later).** Intel Macs and Linux are not supported. The transcript servers run wherever their runtime does.
+- **Windows 10 and 11, plus a Mac preview for Apple Silicon (macOS 15 or later).** Linux runs headless through the CLI or MCP. Intel Macs are unsupported. The transcript servers run wherever their runtime does.
 - **A heavier install.** The Windows installer is unsigned and about 578 MB, so Windows SmartScreen may warn you (choose More info, then Run anyway). A transcript server is one line of config.
 - **More than you may need.** If you ask about one video and move on, a transcript server or uoink-lite does that with less to set up.
 - **Agents must run on the same computer.** An agent has to be able to run Uoink on the computer that holds the library. Choose Connect beside ChatGPT desktop in setup. ChatGPT Classic and browser chats use copy and paste.

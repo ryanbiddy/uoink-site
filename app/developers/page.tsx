@@ -152,7 +152,7 @@ export default function Page() {
             </div>
             <div className="docs-main">
               <h3>One-click Claude Desktop setup</h3>
-              <p>Download and open <a href={WINDOWS_MCPB_GET_URL}>uoink-{VERSION_NUMBER}.mcpb</a>. Claude Desktop installs it as an extension and asks for the Uoink folder. Enter the full path to <code>%LOCALAPPDATA%\Uoink</code>; Desktop does not expand that variable. After updating, reinstall the bundle and restart Desktop.</p>
+              <p>Download and open <a href={WINDOWS_MCPB_GET_URL}>uoink-{VERSION_NUMBER}.mcpb</a>. Claude Desktop installs it as an extension and asks for the Uoink folder. Enter the full path to <code>%LOCALAPPDATA%\Uoink</code>; Desktop does not expand that variable. The Claude Desktop bundle starts with the 36 core tools. Restart Claude Desktop after installing it. After a Uoink update, reopen the apps listed in the dashboard.</p>
               <h3>Claude Code</h3>
               <p>Run this in PowerShell. It expands the paths to your local install. Verified with Claude Code 2.1.302, including tool listing, saving a note, and reading recent captures.</p>
               <pre className="code-block">{CLAUDE_CODE_COMMAND}</pre>
@@ -275,7 +275,7 @@ get_evidence_card({ video_id })`}</pre>
                 Saves now keep the original publish date apart from the day you saved them. Pass <code>published_from</code> and <code>published_to</code> to <code>/memory/search</code> to search by publish date. Library rows include <code>published_at</code>. No MCP tools were added, and corpus read v1 is unchanged.
               </p>
               <p>
-                New terminal commands: <code>uoink backfill status|start|pause|resume</code> for saves with no words, <code>uoink shelves tidy|apply|move|undo</code> and <code>uoink capture --shelf NAME</code> for shelves, <code>uoink models list|download|delete|use</code> for transcription models, and <code>uoink --text get &lt;id&gt;</code> to print a save, its shelf and any transcript. See <a href={`${GITHUB_URL}/blob/v3.18.1/docs/integrations/timed-cues.md`}>the timed cues guide</a>.
+                New terminal commands: <code>uoink backfill status|start|pause|resume</code> for saves with no words, <code>uoink shelves tidy|apply|move|undo</code> and <code>uoink capture --shelf NAME</code> for shelves, <code>uoink models list|download|delete|use</code> for transcription models, and <code>uoink --text get &lt;id&gt;</code> to print a save, its shelf and any transcript. See <a href={`${GITHUB_URL}/blob/v3.19.0/docs/integrations/timed-cues.md`}>the timed cues guide</a>.
               </p>
             </div>
           </div>
