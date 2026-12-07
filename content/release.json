@@ -1,8 +1,8 @@
 {
-  "version": "3.18.1",
-  "mcpSourceRef": "v3.18.1",
-  "installerSizeBytes": 577852339,
-  "macDmgSizeBytes": 542872413,
+  "version": "3.19.0",
+  "mcpSourceRef": "v3.19.0",
+  "installerSizeBytes": 577894945,
+  "macDmgSizeBytes": 542904435,
   "stdioToolCount": 99,
   "httpToolCount": 99
 }

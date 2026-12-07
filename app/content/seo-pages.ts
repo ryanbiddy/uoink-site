@@ -91,7 +91,7 @@ export function parseFacts(source: string) {
   const privacy = take(/^- (Local-first: [^\r\n]+)$/m, "local data and network disclosure");
   // The llmstxt.org summary blockquote under the title.
   const summary = take(/^> ([^\r\n]+)$/m, "summary");
-  const chatApps = take(/^- (ChatGPT and claude\.ai: [^\r\n]+)$/m, "chat apps without MCP");
+  const chatApps = take(/^- (Choose Connect beside ChatGPT desktop in setup\. [^\r\n]+)$/m, "desktop and browser chat setup");
   return { version, summary, platform, mac, price, license, storage, registry, supported, privacy, chatApps };
 }
 

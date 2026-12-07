@@ -14,7 +14,7 @@ const facts = {
   podcasts: extract(/^- (Save X posts[^\n]+)$/m),
   storage: extract(/^- (Keep everything on your disk[^\n]+)$/m),
   search: extract(/^- Search modes: ([^\n]+)$/m),
-  browser: extract(/^- (ChatGPT and claude\.ai:[^\n]+)$/m),
+  browser: extract(/^- (Choose Connect beside ChatGPT desktop in setup\.[^\n]+)$/m),
   // The platform line: Windows support and the Mac preview status.
   platform: extract(/^(Windows [^.]+\.)/m),
 };

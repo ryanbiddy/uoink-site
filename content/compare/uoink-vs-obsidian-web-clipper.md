@@ -66,7 +66,7 @@ Both tools are free, open source under the MIT license, and save Markdown to you
 - **Not a note-taking tool.** Highlighting is not among its features. If you live in Obsidian, Web Clipper fits that habit better.
 - **Less control over page formatting.** Web Clipper's templates, variables and site rules give finer control over how a web page is saved.
 - **Reshelving waits for you.** Uoink picks a shelf for each new save, and Tidy Uncategorized suggests moves you approve. The Librarian only proposes changes, and applying them is off by default because its quality gate has not passed.
-- **Agents must run on the same computer.** An agent has to be able to run Uoink on the computer that holds the library. The ChatGPT app does not connect over MCP; use copy and paste.
+- **Agents must run on the same computer.** An agent has to be able to run Uoink on the computer that holds the library. Choose Connect beside ChatGPT desktop in setup. ChatGPT Classic and browser chats use copy and paste.
 - **A side project.** Uoink is a personal side project by one maker, Ryan Biddy.
 
 ## Sources
@@ -88,5 +88,5 @@ Competitor pages were opened and read on 2026-10-24.
 
 Uoink facts:
 
-- U1. Uoink 3.18.1 summary (updated 2026-11-27): https://uoink.app/llms.txt
-- U2. Uoink 3.18.1 full disclosures (updated 2026-11-27): https://uoink.app/llms-full.txt
+- U1. Uoink 3.19.0 summary (updated 2026-12-05): https://uoink.app/llms.txt
+- U2. Uoink 3.19.0 full disclosures (updated 2026-12-05): https://uoink.app/llms-full.txt

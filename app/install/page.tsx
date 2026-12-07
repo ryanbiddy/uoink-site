@@ -259,7 +259,7 @@ uoink mcp`}</pre>
               <div className="ip-details-body">
                 <p>You don&apos;t need a terminal to install or use Uoink. This check is for AI agents and troubleshooting. On Windows, the installer&apos;s <strong>Add the uoink command to PATH for AI agents</strong> option is checked by default. Leave it on, then open a new terminal and run:</p>
                 <pre className="code-block" tabIndex={0}>uoink status</pre>
-                <p>On a Mac, the command ships inside the app, and <Link href="/developers">agent setup</Link> shows how to link it. Agents can follow the <a href={AGENT_INSTALL_URL}>agent installation steps</a>.</p>
+                <p>On a Mac, choose <strong>Install the uoink command</strong> in the menu bar. Agents can follow the <a href={AGENT_INSTALL_URL}>agent installation steps</a>.</p>
               </div>
             </details>
           </div>
@@ -268,7 +268,7 @@ uoink mcp`}</pre>
         {/* 4. Connect your AI */}
         <section className="ip-section" id="connect" data-screen-label="install / connect" aria-labelledby="ip-connect-title">
           <h2 id="ip-connect-title" className="ip-h2">Connect your AI</h2>
-          <p className="ip-sub">Your AI can search and cite your library over MCP. It reads the library on your computer.</p>
+          <p className="ip-sub">Your AI can search and cite your library over MCP. In setup, choose <strong>Connect</strong> beside Claude Desktop or ChatGPT desktop. After setup shows your first save and confirms the connection, choose <strong>Copy question</strong> and paste it into your chat.</p>
           <div className="ip-cards ip-cards-two">
             <article className="ip-card desktop-only">
               <header className="ip-card-head">
