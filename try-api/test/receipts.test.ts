@@ -70,3 +70,8 @@ test("drops fabricated, cross-chunk, partial-word, empty and overlong quotes", (
   ], [...chunks, { number: 5, start: 125, text: "long ".repeat(26) }]);
   assert.deepEqual(results, []);
 });
+
+test("quotes under three words are dropped because they prove nothing", () => {
+  const chunks = [{ number: 1, start: 0, text: "Neural networks learn from data." }];
+  assert.deepEqual(verifyCitations([{ chunk: 1, point: "Too short", quote: "neural networks" }], chunks), []);
+});

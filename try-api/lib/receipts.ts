@@ -18,7 +18,7 @@ export function chunkTranscript(segments: Segment[]): Chunk[] {
 }
 
 // A byte budget is conservative even for captions that do not use spaces between words.
-const PROMPT_BYTE_BUDGET = 48_000;
+const PROMPT_BYTE_BUDGET = 240_000;
 
 export function preparePrompt(chunks: Chunk[], budget = PROMPT_BYTE_BUDGET) {
   const lines: string[] = [];
@@ -52,7 +52,8 @@ export function verifyCitations(points: DraftPoint[], chunks: Chunk[]): Verified
 
   for (const point of points) {
     const phrase = words(point.quote);
-    if (phrase.length === 0 || phrase.length > 25) continue;
+    // Under 3 words a quote can match almost anywhere, so it proves nothing.
+    if (phrase.length < 3 || phrase.length > 25) continue;
     const candidates = [
       indexed[point.chunk - 1], indexed[point.chunk - 2], indexed[point.chunk],
       ...indexed.filter(({ chunk }) => Math.abs(chunk.number - point.chunk) > 1),

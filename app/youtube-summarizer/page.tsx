@@ -35,7 +35,7 @@ export default function Page() {
         <section className="yt-desktop" aria-labelledby="yt-desktop-title">
           <div>
             <h2 id="yt-desktop-title">Keep a library of what you watch</h2>
-            <p>Uoink saves each video you summarize to a searchable library on your computer. Connect Claude or ChatGPT through MCP to ask across your library and get answers that cite the original moment.</p>
+            <p>The Uoink app does this for every video you save and keeps them all in a searchable library on your computer. Connect Claude or ChatGPT through MCP to ask across your library and get answers that cite the original moment.</p>
           </div>
           <Link className="btn primary" href="/install">Get Uoink</Link>
         </section>

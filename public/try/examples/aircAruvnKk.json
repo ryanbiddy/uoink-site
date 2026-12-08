@@ -1,0 +1,67 @@
+{
+  "videoId": "aircAruvnKk",
+  "title": "But what is a neural network? | Deep learning chapter 1",
+  "channel": "3Blue1Brown",
+  "durationSec": 1120,
+  "tldr": "This video introduces what a neural network is, using the task of recognizing handwritten digits as the example, and treats it as plain math rather than a buzzword. The network is built from neurons that each hold a number between 0 and 1, arranged in layers, with weights and biases that set how activations pass from one layer to the next. The speaker says the learning process will be covered in the following video.",
+  "keyPoints": [
+    {
+      "point": "Recognizing a handwritten digit is effortless for a brain but very hard to write as a program.",
+      "quote": "the task goes from comically trivial to dauntingly difficult",
+      "start": 37.52,
+      "verified": true
+    },
+    {
+      "point": "The video aims to explain the structure of a neural network as math, assuming no background.",
+      "quote": "what I want to do here is show you what a neural network actually is",
+      "start": 70.857,
+      "verified": true
+    },
+    {
+      "point": "A neuron is a thing that holds a number between 0 and 1.",
+      "quote": "Right now when I say neuron all I want you to think about is a thing that holds a number",
+      "start": 163.38,
+      "verified": true
+    },
+    {
+      "point": "The input layer has one neuron per pixel, holding the grayscale value of that pixel.",
+      "quote": "Each one of these holds a number that represents the grayscale value of the corresponding pixel",
+      "start": 194.7,
+      "verified": true
+    },
+    {
+      "point": "A sigmoid function squishes a weighted sum into the range between 0 and 1.",
+      "quote": "a common function that does this is called the sigmoid function, also known as a logistic curve",
+      "start": 614.26,
+      "verified": true
+    },
+    {
+      "point": "The example network has about 13,000 weights and biases, which are the values that get tuned.",
+      "quote": "All said and done, this network has almost exactly 13,000 total weights and biases",
+      "start": 711.6,
+      "verified": true
+    },
+    {
+      "point": "The next video will cover how the network learns its weights and biases from data.",
+      "quote": "Well that's what I'll show in the next video",
+      "start": 963.4,
+      "verified": true
+    },
+    {
+      "point": "Modern networks mostly moved away from sigmoid, because sigmoids made training hard.",
+      "quote": "Using sigmoids didn't help training or it was very difficult to",
+      "start": 1062.68,
+      "verified": true
+    }
+  ],
+  "topics": [
+    "Handwritten digit recognition",
+    "Neurons and activations",
+    "Weights and biases",
+    "Layered network structure",
+    "Sigmoid and ReLU"
+  ],
+  "transcriptSource": "youtube",
+  "model": "anthropic/claude-haiku-5.5",
+  "generatedAt": "2026-12-08T17:21:49.400Z"
+}
