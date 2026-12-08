@@ -1172,6 +1172,8 @@ a.doc-row:hover .arr-link { color: var(--rust-deep); text-decoration: underline;
 .article-body a { color: var(--rust); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .article-body a:hover { color: var(--rust-deep); }
 .article-body .code-block { margin: 24px 0; }
+.article-body .table-wrap { margin: 24px 0; }
+.article-body .data-table th { min-width: 8rem; }
 .article-body ol { font-size: 17px; line-height: 1.7; padding-left: 22px; }
 .article-body li { margin-bottom: 8px; }
 .blog-article-section { padding-top: 0; }
