@@ -28,7 +28,8 @@ export type PageId =
   | "dashboard"
   | "installed"
   | "sources"
-  | "developers";
+  | "developers"
+  | "youtubeSummarizer";
 
 export type FaqItem = { question: string; answer: string };
 
@@ -229,6 +230,21 @@ get_evidence_card(video_id)</pre>
 };
 
 export const pages: Record<PageId, SitePage> = {
+  youtubeSummarizer: {
+    id: "youtubeSummarizer",
+    route: "/youtube-summarizer",
+    mode: "mode-light",
+    title: "Free YouTube Video Summarizer with Timestamps",
+    description: "Summarize a YouTube video for free. Get the main points, jump to the right moment, and read the transcript quote behind each point.",
+    keywords: ["YouTube video summarizer", "YouTube summary with timestamps"],
+    html: "",
+    faq: [
+      { question: "Is it free?", answer: "Yes. The web summarizer is free and needs no account. Live summaries have an hourly limit per connection and a shared daily limit." },
+      { question: "Do you store my video?", answer: "We fetch public captions and cache the summary by video ID. The video itself plays from YouTube." },
+      { question: "Which videos work?", answer: "Public YouTube videos with captions and a runtime of up to three hours. English captions come first when available. YouTube sometimes blocks caption requests from web servers." },
+      { question: "How are timestamps checked?", answer: "We look for the quoted words in the transcript and link to the start of the passage where they appear. A key point is only shown when its quote can be found." },
+    ],
+  },
   home: {
     id: "home",
     route: "/",

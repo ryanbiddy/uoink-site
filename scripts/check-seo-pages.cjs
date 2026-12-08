@@ -11,7 +11,7 @@ const root = path.resolve(__dirname, '..');
 const out = path.join(root, 'out');
 const shots = path.join(root, '_scratch/shots-seo');
 fs.mkdirSync(shots, { recursive: true });
-const routes = ['/changelog', '/facts', ...releases.map(release => release.route)];
+const routes = ['/changelog', '/facts', '/youtube-summarizer', ...releases.map(release => release.route)];
 const origin = 'https://uoink.app';
 const decode = text => text.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 const walk = dir => fs.readdirSync(dir, { withFileTypes: true }).flatMap(item => item.isDirectory() ? walk(path.join(dir, item.name)) : [path.join(dir, item.name)]);
@@ -67,7 +67,14 @@ for (const route of routes) {
     if (release.date) assert(main.includes(`<time dateTime="${release.date}">${release.date}</time>`), `${route}: release date`);
     else assert(main.includes('Release date not recorded in the changelog.') && !/<time\b/.test(main), `${route}: do not invent a date`);
   }
-  const parent = release ? '/changelog' : '/';
+  if (route === '/youtube-summarizer') {
+    assert(decode(title).length <= 60, `${route}: title length`);
+    assert(decode(description).length >= 70 && decode(description).length <= 160, `${route}: description length`);
+    const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
+    assert.equal(schema.find(entry => entry['@type'] === 'FAQPage')?.mainEntity.length, 4, `${route}: four FAQ entries`);
+    assert(html.includes('property="og:url" content="' + origin + route + '"'), `${route}: Open Graph URL`);
+  }
+  const parent = release ? '/changelog' : route === '/youtube-summarizer' ? '/install' : '/';
   assert(main.includes(`href="${parent}"`), `${route}: parent link`);
   let internalLinks = 0;
   for (const [, encoded] of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
@@ -94,8 +101,8 @@ for (const value of [factsTitle, factsDescription, facts.version, facts.platform
 const evidence = JSON.parse(fs.readFileSync(path.join(shots, 'sitemap-dates.json'), 'utf8'));
 assert(evidence.find(item => item.route === '/facts').files.includes('public/llms.txt'), 'Facts lastmod must include llms.txt');
 for (const release of releases) assert(evidence.find(item => item.route === release.route).files.includes('app/content/pages.ts'), `${release.route}: release source date evidence`);
-fs.writeFileSync(path.join(shots, 'checks.json'), JSON.stringify({ status: 'PASS', newRoutes: releases.length + 1, checkedRoutes: results, sourceVersions, undatedReleases: releases.filter(item => !item.date).map(item => item.version) }, null, 2));
-console.log(`PASS: ${releases.length + 1} new routes plus /changelog; exported and prerendered, sitemap with source dates, one h1, unique titles/descriptions, canonicals, parent links, source parity, and ${results.reduce((sum, item) => sum + item.internalLinks, 0)} resolving internal links including fragments.`);
+fs.writeFileSync(path.join(shots, 'checks.json'), JSON.stringify({ status: 'PASS', newRoutes: routes.length - 1, checkedRoutes: results, sourceVersions, undatedReleases: releases.filter(item => !item.date).map(item => item.version) }, null, 2));
+console.log(`PASS: ${routes.length - 1} routes plus /changelog; exported and prerendered, sitemap with source dates, one h1, unique titles/descriptions, canonicals, parent links, source parity, and ${results.reduce((sum, item) => sum + item.internalLinks, 0)} resolving internal links including fragments.`);
 
 async function screenshots() {
   let chromium;
