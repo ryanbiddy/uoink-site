@@ -9,7 +9,7 @@ date: 2026-11-04
 
 Pick a YouTube transcript MCP server if you want your AI to read one video's captions right now, set up with a single config entry and nothing heavier than Node.js, uv or yt-dlp. Pick Uoink if you are on Windows or an Apple Silicon Mac (preview) and want every video you study kept in a library on your disk, transcribed with Whisper when there are no captions, and searchable and citable by your AI weeks later.
 
-Servers such as mcp-server-youtube-transcript, mcp-youtube and mcp-youtube-transcript are free, MIT-licensed and quick to add. Their READMEs describe tools that fetch the transcript of the video you name; none of them describes keeping a library of what it fetched. Uoink is a desktop app with a capture pipeline and a local library behind its MCP server. If you want the small version of that idea, uoink-lite, from the same project, is a one-line MCP server that fetches YouTube captions and keeps every transcript on your computer for later searches. [U3]
+Servers such as mcp-server-youtube-transcript, mcp-youtube and mcp-youtube-transcript are free, MIT-licensed and quick to add. Their READMEs describe tools that fetch the transcript of the video you name; none of them describes keeping a library of what it fetched. Uoink is a desktop app with a capture pipeline and a local library behind its MCP server. If you want the small version of that idea, uoink-lite, from the same project, is a one-line MCP server that fetches YouTube captions and keeps every transcript on your computer for later searches. [U3] For a wider list that includes hosted servers and YouTube Data API servers, see https://uoink.app/blog/best-youtube-mcp-servers
 
 ## Pick a transcript MCP server if
 

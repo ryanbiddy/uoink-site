@@ -1,0 +1,82 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Best YouTube MCP servers, compared",
+  "description": "Ten YouTube MCP servers sorted by the job you need done: one transcript now, hosted, YouTube search, downloads, or a library your AI can search later.",
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "url": "https://uoink.app/blog/best-youtube-mcp-servers",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://uoink.app/blog/best-youtube-mcp-servers"
+  },
+  "image": "https://uoink.app/og-image.png",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Ryan Biddy",
+    "url": "https://ryanbiddy.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Uoink",
+    "url": "https://uoink.app"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "Uoink Field Notes",
+    "url": "https://uoink.app/blog"
+  },
+  "mentions": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "mcp-youtube-transcript",
+      "url": "https://github.com/jkawamoto/mcp-youtube-transcript"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "mcp-server-youtube-transcript",
+      "url": "https://github.com/kimtaeyoon83/mcp-server-youtube-transcript"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "mcp-youtube",
+      "url": "https://github.com/anaisbetts/mcp-youtube"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "yt-dlp-mcp",
+      "url": "https://github.com/kevinwatt/yt-dlp-mcp"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "youtube-mcp-server",
+      "url": "https://github.com/ZubeidHendricks/youtube-mcp-server"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "kirbah/mcp-youtube",
+      "url": "https://github.com/kirbah/mcp-youtube"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "TranscriptAPI",
+      "url": "https://transcriptapi.com"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "youtube-transcript.ai",
+      "url": "https://youtube-transcript.ai/mcp"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "TubeAlfred",
+      "url": "https://github.com/tubealfred/youtube-mcp"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Uoink",
+      "url": "https://uoink.app"
+    }
+  ]
+}

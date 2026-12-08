@@ -26,6 +26,10 @@ function slugify(value: string) {
     .replace(/^-+|-+$/g, "");
 }
 
+function tableCells(line: string) {
+  return line.trim().replace(/^\||\|$/g, "").split(/(?<!\\)\|/).map(cell => cell.trim().replace(/\\\|/g, "|"));
+}
+
 export function markdownToHtml(markdown: string) {
   const lines = markdown.replace(/\r\n/g, "\n").split("\n");
   const html: string[] = [];
@@ -34,6 +38,7 @@ export function markdownToHtml(markdown: string) {
   let inCode = false;
   let codeLines: string[] = [];
   let skippedH1 = false;
+  let tableLabel = "Article table";
 
   const flushParagraph = () => {
     if (!paragraph.length) return;
@@ -47,7 +52,8 @@ export function markdownToHtml(markdown: string) {
     list = undefined;
   };
 
-  for (const rawLine of lines) {
+  for (let index = 0; index < lines.length; index++) {
+    const rawLine = lines[index];
     const line = rawLine.trimEnd();
 
     if (line.startsWith("```")) {
@@ -75,6 +81,7 @@ export function markdownToHtml(markdown: string) {
     }
 
     if (line.startsWith("# ")) {
+      tableLabel = line.slice(2).trim();
       if (!skippedH1) {
         skippedH1 = true;
         continue;
@@ -92,8 +99,33 @@ export function markdownToHtml(markdown: string) {
       flushList();
       const level = heading[1].length;
       const text = heading[2];
+      tableLabel = text;
       html.push(`<h${level} id="${slugify(text)}">${inlineMarkdown(text)}</h${level}>`);
       continue;
+    }
+
+    const separator = lines[index + 1]?.trim();
+    if (line.includes("|") && separator?.includes("|")) {
+      const headers = tableCells(line);
+      const dividers = tableCells(separator);
+      if (headers.length === dividers.length && dividers.every(cell => /^:?-{3,}:?$/.test(cell))) {
+        flushParagraph();
+        flushList();
+        const columns = headers.map(cell => `<th scope="col">${inlineMarkdown(cell)}</th>`).join("");
+        const rows: string[] = [];
+        index++;
+        while (lines[index + 1]?.includes("|")) {
+          const cells = tableCells(lines[++index]);
+          const row = headers.map((_, column) => {
+            const cell = inlineMarkdown(cells[column] ?? "");
+            return column === 0 ? `<th scope="row">${cell}</th>` : `<td>${cell}</td>`;
+          });
+          rows.push(`<tr>${row.join("")}</tr>`);
+        }
+        const label = inlineMarkdown(tableLabel).replace(/<[^>]+>/g, "");
+        html.push(`<div class="table-wrap" role="region" aria-label="${label}" tabindex="0"><table class="data-table"><thead><tr>${columns}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`);
+        continue;
+      }
     }
 
     if (line.startsWith("> ")) {
