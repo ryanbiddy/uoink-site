@@ -7,7 +7,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 require('./register-typescript.cjs');
 const { releases } = require('../app/content/seo-pages.ts');
-const seoRoutes = new Set(['/facts', '/changelog', ...releases.map(release => release.route)]);
+const seoRoutes = new Set(['/facts', '/changelog', '/youtube-summarizer', ...releases.map(release => release.route)]);
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const buildDate = new Date().toISOString().slice(0, 10);

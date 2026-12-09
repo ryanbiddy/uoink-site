@@ -7,6 +7,7 @@ import { FamilyWordmark } from "./FamilyWordmark";
 // when it grows past 3, it gets the same menu and button.
 const links: [string, string][] = [
   ["/install", "Install"],
+  ["/youtube-summarizer", "Try it"],
   ["/how-it-works", "How it works"],
   ["/sources", "Sources"],
   ["/creators", "Creators"],
@@ -50,7 +51,7 @@ export function TopNav({ active }: { active: string }) {
         </div>
         <div className="family-nav-row">
           <nav className="family-nav" aria-label="Primary">
-            {links.filter(([href]) => ["/install", "/how-it-works", "/features"].includes(href)).map(([href, label]) => (
+            {links.filter(([href]) => ["/youtube-summarizer", "/how-it-works", "/features"].includes(href)).map(([href, label]) => (
               <NavLink key={href} href={href} label={label} active={active} />
             ))}
           </nav>

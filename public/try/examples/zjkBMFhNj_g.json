@@ -1,0 +1,67 @@
+{
+  "videoId": "zjkBMFhNj_g",
+  "title": "[1hr Talk] Intro to Large Language Models",
+  "channel": "Andrej Karpathy",
+  "durationSec": 3588,
+  "tldr": "The speaker re-records a 30-minute intro talk on large language models, explaining that an open-weights model such as Llama 2 70B is just a parameters file plus the code that runs it. Training compresses a large chunk of internet text into those parameters in a costly pre-training stage, then a cheaper fine-tuning stage turns the document generator into an assistant. He closes by covering scaling, tool use, multimodality, future directions and security attacks on these models.",
+  "keyPoints": [
+    {
+      "point": "An open-weights LLM is just two files: a parameters file and the code that runs it.",
+      "quote": "a large language model is just two files right",
+      "start": 0.16,
+      "verified": true
+    },
+    {
+      "point": "The parameters are stored at 2 bytes each, which makes the parameters file for a 70B model about 140 GB.",
+      "quote": "every one of those parameters is stored as 2 bytes",
+      "start": 92.399,
+      "verified": true
+    },
+    {
+      "point": "Training is described as lossy compression of internet text into the parameters, like a zip file of the internet.",
+      "quote": "best kind of thought of as like a zip file of the internet",
+      "start": 309.919,
+      "verified": true
+    },
+    {
+      "point": "At its core the neural network is trained to predict the next word in a sequence.",
+      "quote": "this neural network basically is just trying to predict the next word in a sequence",
+      "start": 404.96,
+      "verified": true
+    },
+    {
+      "point": "Fine-tuning swaps the internet data for a smaller, high-quality set of human-written conversations, where quality matters more than volume.",
+      "quote": "we prefer quality over quantity",
+      "start": 969.68,
+      "verified": true
+    },
+    {
+      "point": "Scaling laws make next-word prediction accuracy a smooth, predictable function of parameters and training text.",
+      "quote": "a remarkably smooth well behaved and predictable function of only two variables",
+      "start": 1533.24,
+      "verified": true
+    },
+    {
+      "point": "The speaker argues current LLMs only have fast, instinctive thinking, which he compares to System 1, with no deliberate System 2 reasoning.",
+      "quote": "large language models currently only have a system one",
+      "start": 2183.68,
+      "verified": true
+    },
+    {
+      "point": "Prompt injection hijacks a model by hiding instructions in content it retrieves, such as a web page.",
+      "quote": "one of the web pages that Bing was uh accessing contains a prompt injection attack",
+      "start": 3174.52,
+      "verified": true
+    }
+  ],
+  "topics": [
+    "What an LLM is: two files",
+    "Pre-training vs fine-tuning",
+    "Scaling and tool use",
+    "Future directions: System 2 and self-improvement",
+    "Security: jailbreaks, prompt injection, data poisoning"
+  ],
+  "transcriptSource": "youtube",
+  "model": "anthropic/claude-haiku-5.5",
+  "generatedAt": "2026-12-08T17:21:49.765Z"
+}

@@ -1,0 +1,67 @@
+{
+  "videoId": "xBIVlM435Zg",
+  "title": "How to get your ideas to spread | Seth Godin",
+  "channel": "TED",
+  "durationSec": 1138,
+  "tldr": "The speaker argues that ideas win by spreading, and that interrupting people with TV-style ads no longer works. He says the way to spread an idea is to be remarkable and to find a group of obsessed people who care, then let them tell their friends. He warns that being safe or merely very good is the riskiest move.",
+  "keyPoints": [
+    {
+      "point": "Sliced bread sold poorly for years because nobody knew about it until someone worked out how to spread the idea.",
+      "quote": "no one bought it; no one knew about it",
+      "start": 58.084,
+      "verified": true
+    },
+    {
+      "point": "The success of an idea depends on whether it can spread, not only on the patent or the factory.",
+      "quote": "it's about can you get your idea to spread, or not",
+      "start": 88.5,
+      "verified": true
+    },
+    {
+      "point": "Ordinary things get ignored, so the speaker uses the purple cow to show what gets noticed.",
+      "quote": "Cows are invisible. Cows are boring",
+      "start": 377.192,
+      "verified": true
+    },
+    {
+      "point": "The deciding question for what gets talked about, bought or built is whether it is remarkable.",
+      "quote": "The thing that's going to decide what gets talked about",
+      "start": 408.168,
+      "verified": true
+    },
+    {
+      "point": "Market to the people who care, not to the average customer, because they will listen and spread the word.",
+      "quote": "market to these people because they care",
+      "start": 598.191,
+      "verified": true
+    },
+    {
+      "point": "A product needs a group that is obsessed with it, since a group that cares is what makes an idea spread.",
+      "quote": "There's a hot sauce otaku, but there's no mustard otaku",
+      "start": 630.043,
+      "verified": true
+    },
+    {
+      "point": "Design stops being a cost once you reach scale, and playing it safe is the riskiest option.",
+      "quote": "Design is free when you get to scale",
+      "start": 847.603,
+      "verified": true
+    },
+    {
+      "point": "Being very good is not enough, because very good is boring and average, so no one notices it.",
+      "quote": "Very good is boring. Very good is average",
+      "start": 878.399,
+      "verified": true
+    }
+  ],
+  "topics": [
+    "Idea diffusion",
+    "The decline of TV-style interruption ads",
+    "Being remarkable",
+    "Finding the obsessed core audience",
+    "Why playing it safe is risky"
+  ],
+  "transcriptSource": "youtube",
+  "model": "anthropic/claude-haiku-5.5",
+  "generatedAt": "2026-12-08T17:21:50.009Z"
+}

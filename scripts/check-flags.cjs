@@ -16,7 +16,8 @@ const fail = (m) => failures.push(m);
 const chrome = flags.addToChrome || {};
 const npx = flags.npx || {};
 const inbox = flags.phoneInbox || {};
-for (const [name, f] of Object.entries({ addToChrome: chrome, npx, phoneInbox: inbox })) {
+const tryApi = flags.tryApi || {};
+for (const [name, f] of Object.entries({ addToChrome: chrome, npx, phoneInbox: inbox, tryApi })) {
   if (typeof f.enabled !== "boolean") fail(`${name}.enabled must be true or false`);
 }
 
@@ -25,10 +26,24 @@ if (chrome.enabled && !storeOk) fail("addToChrome is on but url is not a Chrome 
 if (!chrome.enabled && chrome.url) fail("addToChrome is off but url is set; turn it on or clear the url");
 if (npx.enabled && npx.command !== "npx uoink") fail('npx is on but command is not "npx uoink"');
 
+if (typeof tryApi.url !== "string") fail("tryApi.url must be a string");
+if (tryApi.url) {
+  try {
+    const url = new URL(tryApi.url);
+    const secure = url.protocol === "https:" || (url.protocol === "http:" && ["localhost", "127.0.0.1"].includes(url.hostname));
+    if (!secure || url.username || url.password || url.pathname !== "/" || url.search || url.hash) {
+      fail("tryApi.url must be an HTTPS origin or a local HTTP origin");
+    }
+  } catch {
+    fail("tryApi.url must be a valid origin");
+  }
+}
+
 if (args.has("--expect-off")) {
   if (chrome.enabled) fail("--expect-off: addToChrome is on");
   if (npx.enabled) fail("--expect-off: npx is on");
   if (inbox.enabled) fail("--expect-off: phoneInbox is on");
+  if (tryApi.enabled) fail("--expect-off: tryApi is on");
 }
 
 if (args.has("--static")) {
@@ -49,6 +64,11 @@ if (args.has("--static")) {
       if (npxShown !== !!npx.enabled) fail(`${name}: npx row is ${npxShown ? "shown" : "hidden"} but the flag is ${npx.enabled ? "on" : "off"}`);
     }
   }
+  const summarizer = read("youtube-summarizer.html") || "";
+  const mode = tryApi.enabled && typeof tryApi.url === "string" && tryApi.url.trim() ? "on" : "off";
+  if (!summarizer.includes('data-try-api="' + mode + '"')) fail("youtube-summarizer: live API mode does not match the flag and URL");
+  if ((mode === "off") !== summarizer.includes("Live summaries are coming soon.")) fail("youtube-summarizer: live API notice does not match its mode");
+
   const install = read("install.html") || "";
   const inboxShown = install.includes('id="phone-inbox"');
   if (inboxShown !== !!inbox.enabled) fail(`install: phone inbox section is ${inboxShown ? "shown" : "hidden"} but the flag is ${inbox.enabled ? "on" : "off"}`);
@@ -67,4 +87,4 @@ if (failures.length) {
   console.error("FAIL check-flags:\n- " + failures.join("\n- "));
   process.exit(1);
 }
-console.log(`PASS check-flags: addToChrome=${chrome.enabled ? "on" : "off"}, npx=${npx.enabled ? "on" : "off"}, phoneInbox=${inbox.enabled ? "on" : "off"}${args.has("--static") ? "; static pages match" : ""}`);
+console.log(`PASS check-flags: addToChrome=${chrome.enabled ? "on" : "off"}, npx=${npx.enabled ? "on" : "off"}, phoneInbox=${inbox.enabled ? "on" : "off"}, tryApi=${tryApi.enabled ? "on" : "off"}${args.has("--static") ? "; static pages match" : ""}`);

@@ -1,0 +1,60 @@
+{
+  "videoId": "f2O6mQkFiiw",
+  "title": "How to practice effectively...for just about anything - Annie Bosler and Don Greene",
+  "channel": "TED-Ed",
+  "durationSec": 289,
+  "tldr": "Practice builds physical skill by reinforcing the myelin sheath around nerve fibers, which helps signals travel faster and more efficiently from the brain to the muscles. The speaker argues that effective practice, meaning focused and consistent work at the edge of one's ability, matters more than the raw number of hours. Practical tips include cutting distractions, starting slowly, splitting practice into short daily sessions, and mental rehearsal, which in one basketball study improved free throws nearly as much as physical practice.",
+  "keyPoints": [
+    {
+      "point": "Practice is defined as repeating an action to improve at it.",
+      "quote": "Practice is the repetition of an action with the goal of improvement",
+      "start": 7.99,
+      "verified": true
+    },
+    {
+      "point": "Myelin insulation keeps electrical signals in the brain from losing energy as they travel.",
+      "quote": "It prevents energy loss from electrical signals that the brain uses",
+      "start": 74.721,
+      "verified": true
+    },
+    {
+      "point": "Mastery depends on the quality of practice as well as the number of hours.",
+      "quote": "mastery isn't simply about the amount of hours of practice",
+      "start": 106.163,
+      "verified": true
+    },
+    {
+      "point": "Effective practice is consistent, intensely focused, and aimed at weaknesses.",
+      "quote": "Effective practice is consistent, intensely focused, and targets content or weaknesses",
+      "start": 140.368,
+      "verified": true
+    },
+    {
+      "point": "Reducing distractions is a key tip, since students in one study stayed on task only about six minutes at a time.",
+      "quote": "Minimize potential distractions by turning off the computer or TV",
+      "start": 140.368,
+      "verified": true
+    },
+    {
+      "point": "Elite performers often split their practice into several shorter daily sessions.",
+      "quote": "Many divide their time used for effective practice into multiple daily practice sessions",
+      "start": 206.186,
+      "verified": true
+    },
+    {
+      "point": "In one study, mental practice improved free-throw players nearly as much as physical practice.",
+      "quote": "the intermediate and experienced players in both groups had improved by nearly the same amount",
+      "start": 239.917,
+      "verified": true
+    }
+  ],
+  "topics": [
+    "How practice changes the brain",
+    "Myelin and neural pathways",
+    "Effective practice versus hours",
+    "Practice tips and mental rehearsal"
+  ],
+  "transcriptSource": "youtube",
+  "model": "anthropic/claude-haiku-5.5",
+  "generatedAt": "2026-12-08T17:21:48.972Z"
+}

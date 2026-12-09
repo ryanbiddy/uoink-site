@@ -21,10 +21,15 @@ const expected = Object.keys(JSON.parse(read(path.join(root, '.next/prerender-ma
   .filter(route => !route.startsWith('/_') && !route.startsWith('/api/') && !redirected.has(route)).sort();
 const actual = [...read(path.join(out, 'sitemap.xml')).matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => new URL(url).pathname).sort();
 assert.equal(actual.length, new Set(actual).size, 'Duplicate sitemap route');
+assert(actual.includes('/youtube-summarizer'), 'YouTube summarizer must be an exported canonical route');
 assert.deepEqual(actual, expected, 'Sitemap must match every exported canonical page and RSS route');
 for (const route of actual) assert(resolve(route), `Sitemap target missing: ${route}`);
 const issues = [];
 const home = read(path.join(out, 'index.html'));
+const sampleMain = read(resolve('/sample')).match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
+for (const page of [home, sampleMain]) {
+  assert(page.includes('href="/youtube-summarizer"'), 'YouTube summarizer must be linked from the site navigation and sample library');
+}
 const homeTitle = 'Uoink | Save YouTube and podcast transcripts for your AI';
 const homeDescription = 'Save YouTube videos, podcasts and articles to your own disk. Your AI searches the library and cites the timestamp. Free and open source, for Windows and Mac.';
 assert(home.includes(`<title>${homeTitle}</title>`), 'Homepage must preserve the #48 search title');

@@ -55,6 +55,7 @@ export default function Page() {
           </p>
           <div className="sl-cta">
             <Link className="btn primary large" href="/install">Get Uoink to build your own</Link>
+            <Link className="btn ghost large" href="/youtube-summarizer">Try the YouTube summarizer</Link>
           </div>
           <p className="sl-import">
             <b>{IMPORT_LINE.label}</b> {IMPORT_LINE.text}{" "}
