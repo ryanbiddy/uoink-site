@@ -131,6 +131,11 @@ async function captureYellow(page, file, fullPage = false) {
               gap: (() => {const marks=[...document.querySelectorAll('.family-wordmarks svg')].map(el=>el.getBoundingClientRect()); return (marks[1].left-marks[0].right)/marks[0].height;})(),
               dot: getComputedStyle(document.querySelector('.family-dot')).color,
               header: document.querySelector(".family-header").getBoundingClientRect().height,
+              makerLink: parseFloat(getComputedStyle(document.querySelector(".maker-credit a")).fontSize),
+              headerCenters: [...document.querySelectorAll(".site-header-top > *, .family-nav-row .nav-burger")].filter(visible).map(el => {
+                const rect = el.getBoundingClientRect();
+                return rect.y + rect.height / 2;
+              }),
               cap: document.querySelector(".brand-link .letter-body-path").getBoundingClientRect().height,
               overflow: Math.max(0, document.documentElement.scrollWidth - innerWidth),
               footer: document.querySelectorAll(".family-footer").length,
@@ -140,7 +145,16 @@ async function captureYellow(page, file, fullPage = false) {
               cards: document.querySelectorAll(".saved-source").length,
               // Receipt passage jumps are inline citation controls in WEB-4. The /sample
               // library cards and filter chips are content controls, not family action buttons.
-              buttons: [...document.querySelectorAll("button:not(.receipt-jump):not(.sl-card):not(.sl-chip), .btn, .nav-cta, .button")].filter(visible).map(el => {
+              // A click-to-play poster occupies the full video, including before the iframe loads.
+              posters: [...document.querySelectorAll(".ck-source-video button")].filter(visible).map(el => {
+                const {width, height} = el.getBoundingClientRect();
+                return {width, height, label: el.getAttribute("aria-label")};
+              }),
+              // A selectable example holds a title and a byline, sometimes across three lines.
+              examples: [...document.querySelectorAll("button.yt-example")].filter(visible).map(el => ({
+                pressed: el.getAttribute("aria-pressed"), height: el.clientHeight, overflow: el.scrollHeight - el.clientHeight,
+              })),
+              buttons: [...document.querySelectorAll("button:not(.receipt-jump):not(.sl-card):not(.sl-chip):not(.ck-source-video button):not(.yt-example), .btn, .nav-cta, .button")].filter(visible).map(el => {
                 const s = getComputedStyle(el);
                 return { text: el.textContent.trim(), height: el.getBoundingClientRect().height, radius: s.borderRadius, padding: s.padding, size: s.fontSize, weight: s.fontWeight, line: s.lineHeight };
               }),
@@ -159,15 +173,26 @@ async function captureYellow(page, file, fullPage = false) {
           }
           assert(Math.abs(m.gap-.8)<.001, `${stem} ${route}: family gap`);
           assert.equal(m.dot,"rgb(92, 74, 64)");
-          assert.equal(m.header, width > 1000 ? 120 : 72, `${stem} ${route}: header`);
+          assert.equal(m.header, 72, `${stem} ${route}: header`);
+          assert.equal(m.headerCenters.length, 3, `${stem} ${route}: brand, nav or menu, action`);
+          assert(Math.max(...m.headerCenters) - Math.min(...m.headerCenters) <= 1, `${stem} ${route}: links on one row`);
           assert(Math.abs(m.cap - 24) < .01, `${stem} ${route}: cap ${m.cap}`);
           assert.equal(m.overflow, 0, `${stem} ${route}: overflow`);
           // The family saved-source card is not mounted on any page; the home hero
           // shows the product's own Library row instead (checked in check-home-review).
+          assert(m.makerLink >= 12, `${stem} ${route}: maker link is ${m.makerLink}px`);
           assert.equal(m.footer, 1); assert.equal(m.cards, 0, `${stem} ${route}: no saved-source card`);
           assert.equal(m.footerWordmarks, 1, `${stem} ${route}: exactly one UOINK wordmark in footer area`);
           assert.equal(m.stripWordmarks, 1, `${stem} ${route}: footer wordmark belongs to family strip`);
           assert.equal(m.closingLine, "Take the video. Make it usable.");
+          if (route === "/cookbook/openrouter") assert(m.posters.length > 0);
+          for (const poster of m.posters) {
+            assert(poster.label && poster.height >= 44 && Math.abs(poster.height - poster.width * 9 / 16) < 1, `${stem} ${route}: accessible 16:9 video poster`);
+          }
+          if (route === "/youtube-summarizer") assert(m.examples.length > 0);
+          for (const example of m.examples) {
+            assert(["true", "false"].includes(example.pressed) && example.height >= 44 && example.overflow <= 1, `${stem} ${route}: readable selectable example`);
+          }
           for (const b of m.buttons) {
             assert.equal(b.height, 48, `${stem} ${route}: ${b.text} height`);
             assert.equal(b.radius, "10px", `${stem} ${route}: ${b.text} radius`);
@@ -289,7 +314,7 @@ async function captureYellow(page, file, fullPage = false) {
         await page.goto(`${origin}/__family-marks`, { waitUntil: "networkidle" });
         await captureYellow(page, `marks-${stem}.png`, true);
         results.push({ width, colorScheme, routes: measurements.length, buttons: measurements.reduce((n, m) => n + m.buttons.length, 0), movement, tap: "pass", drag: "pass", keyboard: "pass", reducedMotion: "pass", measurements });
-        console.log(`PASS ${stem}: ${measurements.length} routes, header ${width > 1000 ? 120 : 72}, cap 24, buttons 48/10, tap ${movement.toFixed(2)}px; drag, keyboard, reduced motion.`);
+        console.log(`PASS ${stem}: ${measurements.length} routes, header 72, cap 24, buttons 48/10, tap ${movement.toFixed(2)}px; drag, keyboard, reduced motion.`);
       } finally { await context.close(); }
     }
     assert.deepEqual(errors, []);

@@ -1,3 +1,4 @@
+import { OG_IMAGE } from "./lib/structured-data";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import Script from "next/script";
@@ -38,13 +39,13 @@ export const metadata: Metadata = {
     title: "Uoink | Save YouTube and podcast transcripts for your AI",
     description: "Save YouTube videos, podcasts and articles to your own disk. Your AI searches the library and cites the timestamp. Free and open source, for Windows and Mac.",
     url: CANONICAL_URL,
-    images: [{ url: "/og-cover.png", width: 1200, height: 630, alt: "Uoink: Save what you watch. Your AI writes from it, with receipts." }],
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "Uoink | Save YouTube and podcast transcripts for your AI",
     description: "Save YouTube videos, podcasts and articles to your own disk. Your AI searches the library and cites the timestamp. Free and open source, for Windows and Mac.",
-    images: [{ url: "/og-cover.png", width: 1200, height: 630, alt: "Uoink: Save what you watch. Your AI writes from it, with receipts." }],
+    images: [OG_IMAGE],
   },
 };
 

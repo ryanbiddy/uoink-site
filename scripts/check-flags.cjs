@@ -54,7 +54,7 @@ if (args.has("--static")) {
     const html = read(file);
     if (html === null) { fail(`out/${file} missing`); continue; }
     if (!html.includes("data-phone-block")) fail(`${name}: phone block missing from the static HTML`);
-    if (!html.includes("data-phone-share")) fail(`${name}: Send me the link button missing`);
+    if (!html.includes("data-phone-share")) fail(`${name}: Install link button missing`);
     if (!/href="mailto:\?subject=/.test(html)) fail(`${name}: mailto link missing or prefilled with an address`);
     if (!html.includes("is-phone")) fail(`${name}: is-phone class script missing`);
     const chromeShown = html.includes("data-flag-chrome");

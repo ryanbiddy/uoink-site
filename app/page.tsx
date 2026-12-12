@@ -1,3 +1,4 @@
+import { OG_IMAGE } from "./lib/structured-data";
 import type { Metadata } from "next";
 import { PageShell } from "./components/PageShell";
 import { pages } from "./content/pages";
@@ -9,8 +10,8 @@ export const metadata: Metadata = {
   title: page.title,
   description: page.description,
   alternates: { canonical: page.route },
-  openGraph: { title: page.title, description: page.description, url: page.route, images: [{ url: "/og-cover.png", width: 1200, height: 630, alt: "Uoink: Save what you watch. Your AI writes from it, with receipts." }] },
-  twitter: { title: page.title, description: page.description, images: [{ url: "/og-cover.png", width: 1200, height: 630, alt: "Uoink: Save what you watch. Your AI writes from it, with receipts." }] },
+  openGraph: { title: page.title, description: page.description, url: page.route, images: [OG_IMAGE] },
+  twitter: { title: page.title, description: page.description, images: [OG_IMAGE] },
 };
 
 export default function Page() {

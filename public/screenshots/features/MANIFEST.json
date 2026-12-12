@@ -1,18 +1,13 @@
 ﻿[
     {
         "slug":  "youtube-video-capture",
-        "image":  "screenshots/features/youtube-video-capture.png",
-        "alt":  "Uoink button under a YouTube video with the helper online."
+        "image":  "product/button-on-youtube.webp",
+        "alt":  "The Uoink button below a lecture on the origin of the Moon."
     },
     {
         "slug":  "playlist-mode",
         "image":  "screenshots/features/playlist-mode.png",
         "alt":  "Uoink Activity tab showing playlist queue status and phase chips."
-    },
-    {
-        "slug":  "smart-screenshot-picker",
-        "image":  "screenshots/features/smart-screenshot-picker.png",
-        "alt":  "Uoink dashboard library cards with screenshot-backed video context."
     },
     {
         "slug":  "mcp-server",

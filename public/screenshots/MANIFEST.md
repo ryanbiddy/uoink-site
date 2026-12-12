@@ -1,7 +1,7 @@
 # v3.2 Product Screenshot Manifest
 
 Generated: 2026-05-30
-Total PNG screenshots: 73
+The archive contains 69 PNG screenshots. For current examples, see the [product tour](/how-it-works#inside-uoink).
 
 | Feature slug | Step | File path | Alt text | Caption |
 |---|---|---|---|---|
@@ -30,9 +30,6 @@ Total PNG screenshots: 73
 | features | mcp server | `uoink-handoff/screenshots/features/mcp-server.png` | Uoink v3.2 features surface: mcp server. | Empirical product screenshot captured on Ryan's Windows install for features. |
 | features | memory page | `uoink-handoff/screenshots/features/memory-page.png` | Uoink v3.2 features surface: memory page. | Empirical product screenshot captured on Ryan's Windows install for features. |
 | features | playlist mode | `uoink-handoff/screenshots/features/playlist-mode.png` | Uoink v3.2 features surface: playlist mode. | Empirical product screenshot captured on Ryan's Windows install for features. |
-| features | smart screenshot picker | `uoink-handoff/screenshots/features/smart-screenshot-picker.png` | Uoink v3.2 features surface: smart screenshot picker. | Empirical product screenshot captured on Ryan's Windows install for features. |
-| features | youtube video capture | `uoink-handoff/screenshots/features/youtube-video-capture.png` | Uoink v3.2 features surface: youtube video capture. | Empirical product screenshot captured on Ryan's Windows install for features. |
-| features | youtube video capture clean | `uoink-handoff/screenshots/features/youtube-video-capture-clean.png` | Uoink v3.2 features surface: youtube video capture clean. | Empirical product screenshot captured on Ryan's Windows install for features. |
 | features-index | features tab groups | `uoink-handoff/screenshots/features-index/features-tab-groups.png` | Uoink v3.2 features-index surface: features tab groups. | Empirical product screenshot captured on Ryan's Windows install for features-index. |
 | in-page-button | hero 1280x800 | `uoink-handoff/screenshots/in-page-button/hero-1280x800.png` | Uoink v3.2 in-page-button surface: hero 1280x800. | Empirical product screenshot captured on Ryan's Windows install for in-page-button. |
 | in-page-button | hero 1920x1080 | `uoink-handoff/screenshots/in-page-button/hero-1920x1080.png` | Uoink v3.2 in-page-button surface: hero 1920x1080. | Empirical product screenshot captured on Ryan's Windows install for in-page-button. |
@@ -42,8 +39,6 @@ Total PNG screenshots: 73
 | mcp-server | hero 1920x1080 | `uoink-handoff/screenshots/mcp-server/hero-1920x1080.png` | Uoink v3.2 mcp-server surface: hero 1920x1080. | Empirical product screenshot captured on Ryan's Windows install for mcp-server. |
 | memory-search | hero 1280x800 | `uoink-handoff/screenshots/memory-search/hero-1280x800.png` | Uoink v3.2 memory-search surface: hero 1280x800. | Empirical product screenshot captured on Ryan's Windows install for memory-search. |
 | memory-search | hero 1920x1080 | `uoink-handoff/screenshots/memory-search/hero-1920x1080.png` | Uoink v3.2 memory-search surface: hero 1920x1080. | Empirical product screenshot captured on Ryan's Windows install for memory-search. |
-| memory-search | library linkbacks | `uoink-handoff/screenshots/memory-search/library-linkbacks.png` | Uoink v3.2 memory-search surface: library linkbacks. | Empirical product screenshot captured on Ryan's Windows install for memory-search. |
-| memory-search | library populated computer use | `uoink-handoff/screenshots/memory-search/library-populated-computer-use.png` | Uoink v3.2 memory-search surface: library populated computer use. | Empirical product screenshot captured on Ryan's Windows install for memory-search. |
 | mobile-playlist-bridge | activity mobile label empty state | `uoink-handoff/screenshots/mobile-playlist-bridge/activity-mobile-label-empty-state.png` | Uoink v3.2 mobile-playlist-bridge surface: activity mobile label empty state. | Empirical product screenshot captured on Ryan's Windows install for mobile-playlist-bridge. |
 | mobile-playlist-bridge | activity mobile label visible | `uoink-handoff/screenshots/mobile-playlist-bridge/activity-mobile-label-visible.png` | Uoink v3.2 mobile-playlist-bridge surface: activity mobile label visible. | Empirical product screenshot captured on Ryan's Windows install for mobile-playlist-bridge. |
 | mobile-playlist-bridge | hero 1280x800 | `uoink-handoff/screenshots/mobile-playlist-bridge/hero-1280x800.png` | Uoink v3.2 mobile-playlist-bridge surface: hero 1280x800. | Empirical product screenshot captured on Ryan's Windows install for mobile-playlist-bridge. |

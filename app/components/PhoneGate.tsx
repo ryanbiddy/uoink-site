@@ -7,7 +7,7 @@ import { PHONE_SHARE_URL } from "../content/phone";
 // Phone and tablet handling that needs JavaScript. The CSS in app/phone.css already
 // hides installer links and shows the phone block on touch devices; this adds:
 //  - the is-phone class (also set before paint by PHONE_CLASS_SCRIPT in the layout head),
-//  - the Send me the link button (native share sheet, copy-link fallback),
+//  - the install link button (native share sheet, copy-link fallback),
 //  - removal of the href from installer links, so nothing is tappable even if the
 //    CSS media query didn't match (a desktop browser pretending to be a phone).
 // No tracking: nothing is sent anywhere.
@@ -60,10 +60,10 @@ function onClick(event: Event) {
   const nav = navigator as Navigator & { share?: (data: ShareData) => Promise<void> };
   const fallback = () =>
     copyText(PHONE_SHARE_URL).then((ok) => say(button, ok ? "Link copied. Open it on your computer." : `Open ${PHONE_SHARE_URL} on your computer.`));
-  if (nav.share) {
+  if (typeof nav.share === "function") {
     nav
       .share({ title: "Uoink", text: "Install Uoink on your computer", url: PHONE_SHARE_URL })
-      .then(() => say(button, "Sent. Open it on your computer."))
+      .then(() => say(button, "Open the link on your computer."))
       .catch((error: unknown) => {
         if (error && (error as { name?: string }).name === "AbortError") return;
         return fallback();
@@ -79,6 +79,7 @@ export function PhoneGate() {
   useEffect(() => {
     if (isPhone()) document.documentElement.classList.add("is-phone");
     document.querySelectorAll<HTMLElement>("[data-phone-share]").forEach((el) => {
+      el.textContent = typeof navigator.share === "function" ? "Share install link" : "Copy install link";
       el.hidden = false;
     });
     if (!isPhone()) return;

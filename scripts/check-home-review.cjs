@@ -62,7 +62,7 @@ async function checkStructure(page) {
       steps: [...flow.children].map(step => ({tag: step.tagName, number: text(step.querySelector('.hm-cap .hm-num')), caption: [...step.querySelector('.hm-cap').childNodes].filter(node => !node.matches?.('.hm-num')).map(node => node.textContent).join('').trim()})),
       flowTop: box(flow).top,
       video: !!flow.querySelector('.hm-step-watch .hm-video img[src="/media/hero/source-lesson.jpg"]') && /^Uoink$/.test(text(flow.querySelector('.hm-step-watch .hm-pill'))),
-      savedRow: !!flow.querySelector('.hm-step-save .hm-lib-row .hm-row-title') && /^Done/.test(text(flow.querySelector('.hm-step-save .hm-row-state'))),
+      savedRow: !!flow.querySelector('.hm-step-save .hm-lib-row .hm-row-title') && /^Ready\b/.test(text(flow.querySelector('.hm-step-save .hm-row-state'))),
       minutes: ['.hm-step-watch .hm-video-time b', '.hm-step-save .hm-reader-time', '.hm-step-ask .hm-receipt b'].map(selector => text(flow.querySelector(selector))),
       receiptHrefs: [...flow.querySelectorAll('.hm-step-save .hm-reader-time, .hm-step-ask .hm-receipt')].map(a => a.getAttribute('href')),
       sectionTitles: [...document.querySelectorAll('[data-home-part="save"] h2, [data-home-part="find"] h2, [data-home-part="write"] h2')].map(text),
@@ -92,7 +92,7 @@ async function checkStructure(page) {
   }
   // Hero visual: the real flow, in order, starting above the fold.
   assert.deepEqual(structure.steps.map(s => s.tag), ['LI', 'LI', 'LI'], 'Three flow steps');
-  assert.deepEqual(structure.steps.map(s => [s.number, s.caption]), [['1', 'Click Uoink while you watch'], ['2', 'Saved to your library, transcript included'], ['3', 'Your AI quotes it, with the minute']]);
+  assert.deepEqual(structure.steps.map(s => [s.number, s.caption]), [['1', 'Click Uoink while you watch'], ['2', 'Open this talk’s transcript'], ['3', 'Your AI quotes it, with the minute']]);
   assert(structure.flowTop < structure.viewport.height, 'The product flow starts above the fold');
   assert(structure.video, 'Step 1: the saved video with the Uoink button');
   assert(structure.savedRow, 'Step 2: a saved Library row');

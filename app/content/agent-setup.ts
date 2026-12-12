@@ -42,7 +42,7 @@ uoink note "A useful thought" --title "Research note"</pre>
 <h3>Search options</h3>
 <p>Search matches the useful words in a query; it no longer needs every word. <code>search_library</code>, <code>search_uoinks</code>, and <code>search_clips</code> take optional <code>match</code> and <code>mode</code> parameters, and <code>find_mentions</code> takes <code>match</code>:</p>
 <ul>
-<li><code>match</code>: <code>forgiving</code> (default) or <code>strict</code>, which requires every word, like <strong>Exact words</strong> in the dashboard.</li>
+<li><code>match</code>: <code>forgiving</code> (default) or <code>strict</code>, which requires every word, like <strong>All words</strong> in the Library.</li>
 <li><code>mode</code>: <code>auto</code> (default), <code>keyword</code>, <code>semantic</code>, or <code>hybrid</code>. Auto uses hybrid when semantic search is ready and keyword search otherwise. Each response says which mode ran.</li>
 </ul>
 <p>Semantic search is optional. A person turns it on in Uoink Settings under <strong>Semantic search</strong> and accepts Google's Gemma terms. Uoink then downloads the EmbeddingGemma model once (about 330 MB) and indexes saved sources on this computer. Until it is ready, use <code>keyword</code> or <code>auto</code>. Quote <code>passage.text</code> only when <code>passage_verified</code> is true; otherwise <code>citation_reason</code> explains why no passage was returned. The tool list is unchanged.</p>

@@ -1,3 +1,4 @@
+import { OG_IMAGE } from "../lib/structured-data";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageShell } from "../components/PageShell";
@@ -31,8 +32,8 @@ export const metadata: Metadata = {
   title: page.title,
   description: page.description,
   alternates: { canonical: page.route },
-  openGraph: { title: page.title, description: page.description, url: page.route, images: [{ url: "/og-cover.png", width: 1200, height: 630, alt: "The Uoink dashboard: a populated local corpus of saved videos ready to hand to your AI." }] },
-  twitter: { title: page.title, description: page.description, images: ["/og-cover.png"] },
+  openGraph: { title: page.title, description: page.description, url: page.route, images: [OG_IMAGE] },
+  twitter: { title: page.title, description: page.description, images: [OG_IMAGE] },
 };
 
 const WINDOWS_MCPB_NAME = `uoink-${VERSION_NUMBER}.mcpb`;
@@ -117,16 +118,19 @@ export default function Page() {
             <div className="ip-window">
               <div className="ip-titlebar" aria-hidden="true">
                 <span className="ip-dots"><i /><i /><i /></span>
-                <span className="ip-wintitle">Uoink</span>
+                <span className="ip-wintitle">Library in the 3.20 preview</span>
                 <span className="ip-dots-spacer" />
               </div>
-              <img
-                src="/product/app-library-dark.webp"
-                width={1440}
-                height={900}
-                decoding="async"
-                alt="The Uoink app in dark mode: a library of saved videos, podcasts and posts on your computer, with search and filters."
-              />
+              <picture>
+                <source media="(max-width: 700px)" srcSet="/product/tour/library-narrow.webp" width={780} height={1424} />
+                <img
+                  src="/product/tour/library-wide.webp"
+                  width={2560}
+                  height={1232}
+                  decoding="async"
+                  alt="Uoink 3.20 preview. The Building with agents shelf has two saved videos with searchable transcripts."
+                />
+              </picture>
             </div>
           </figure>
         </section>

@@ -85,14 +85,12 @@ export default async function FeaturePage({ params }: Props) {
           <div className="container feature-detail-grid">
             <div className="feature-copy">
               <section id="what-it-does" data-screen-label={`feature / ${feature.slug} / what it does`}>
-                <span className="eyebrow">what it does</span>
-                <h2 className="display-m">The user-facing part.</h2>
+                <h2 className="display-m">What you can do</h2>
                 <p>{feature.whatItDoes}</p>
               </section>
 
               <section id="getting-started" data-screen-label={`feature / ${feature.slug} / getting started`}>
-                <span className="eyebrow">getting started</span>
-                <h2 className="display-m">Run the loop.</h2>
+                <h2 className="display-m">Get started</h2>
                 <ol className="feature-steps">
                   {feature.gettingStarted.map((step) => (
                     <li key={step}>{step}</li>
@@ -101,14 +99,12 @@ export default async function FeaturePage({ params }: Props) {
               </section>
 
               <section id="behind-scenes" data-screen-label={`feature / ${feature.slug} / behind scenes`}>
-                <span className="eyebrow">behind the scenes</span>
-                <h2 className="display-m">How Uoink handles it.</h2>
+                <h2 className="display-m">How it works</h2>
                 <p>{feature.behindScenes}</p>
               </section>
 
               <section id="mcp-reference" data-screen-label={`feature / ${feature.slug} / mcp`}>
-                <span className="eyebrow">mcp reference</span>
-                <h2 className="display-m">Agent-readable surface.</h2>
+                <h2 className="display-m">MCP tools</h2>
                 {feature.mcpTools.length ? (
                   <div className="feature-tool-list">
                     {feature.mcpTools.map((tool) => (
@@ -124,14 +120,13 @@ export default async function FeaturePage({ params }: Props) {
                   </pre>
                 ) : null}
                 <p>
-                  Full server metadata lives at <Link href="/mcp">/mcp</Link> and{" "}
-                  <a href="/mcp/manifest.json">/mcp/manifest.json</a>.
+                  See the <Link href="/mcp">connection guide</Link> or the{" "}
+                  <a href="/mcp/manifest.json">MCP manifest</a>.
                 </p>
               </section>
 
               <section id="try-it-now" data-screen-label={`feature / ${feature.slug} / try it`}>
-                <span className="eyebrow">try it now</span>
-                <h2 className="display-m">Run it on your next source.</h2>
+                <h2 className="display-m">Try it in Uoink</h2>
                 <p>{feature.cta}</p>
                 <div className="ctas">
                   <a className="btn primary large" href={installUrl}>
@@ -142,12 +137,16 @@ export default async function FeaturePage({ params }: Props) {
             </div>
 
             <aside className="feature-side">
-              {feature.screenshot.src ? <div className="side-block">
-                <span className="eyebrow">product shot</span>
-                <h3>{feature.screenshot.title}</h3>
-                <p>{feature.screenshot.alt}</p>
-                <p>Dashboard embed ready</p>
-              </div> : null}
+              <nav className="side-block feature-contents" aria-label="On this page">
+                <span className="eyebrow">on this page</span>
+                <div className="related-list">
+                  <a href="#what-it-does">What you can do</a>
+                  <a href="#getting-started">Get started</a>
+                  <a href="#behind-scenes">How it works</a>
+                  <a href="#mcp-reference">MCP tools</a>
+                  <a href="#try-it-now">Try it in Uoink</a>
+                </div>
+              </nav>
               <div className="side-block">
                 <span className="eyebrow">related</span>
                 <div className="related-list">
@@ -161,7 +160,7 @@ export default async function FeaturePage({ params }: Props) {
               <div className="side-block">
                 <span className="eyebrow">source</span>
                 <a className="arr-link" href={GITHUB_URL}>
-                  Audit the code -&gt;
+                  Read the source on GitHub →
                 </a>
               </div>
             </aside>
@@ -183,16 +182,39 @@ function FeatureVisual({ feature }: { feature: Feature }) {
       <div className="figure-label">
         <span>{feature.category}</span>
         <PlatformLogoStrip logos={getFeatureLogoKeys(feature)} compact />
-        <span>{feature.status}</span>
+        <span>{["deep-research", "writing-studio", "memory-search", "youtube-shorts"].includes(feature.slug) ? "3.20 preview" : feature.status}</span>
       </div>
-      <Image
-        src={feature.screenshot.src}
-        alt={feature.screenshot.alt}
-        width={feature.screenshot.width ?? 1280}
-        height={feature.screenshot.height ?? 800}
-        priority
-      />
-      <figcaption>{feature.screenshot.title}</figcaption>
+      <div className={feature.slug === "in-page-button" ? "button-screenshot" : undefined}>
+        <picture>
+          {feature.screenshot.narrow && <source media="(max-width: 700px)" srcSet={feature.screenshot.narrow.src}
+            width={feature.screenshot.narrow.width} height={feature.screenshot.narrow.height} />}
+          <Image
+            src={feature.screenshot.src}
+            alt={feature.screenshot.alt}
+            width={feature.screenshot.width ?? 1280}
+            height={feature.screenshot.height ?? 800}
+            priority
+          />
+        </picture>
+        {feature.slug === "in-page-button" && (
+          <span className="button-detail" aria-hidden="true">
+            <Image src={feature.screenshot.src} alt="" width={1280} height={800} />
+          </span>
+        )}
+      </div>
+      <figcaption>
+        {feature.screenshot.title}{" "}
+        {feature.slug === "in-page-button" && (
+          <> Shown with <a href="https://www.youtube.com/watch?v=V9w3Fhh9BkM">The Origin of the Moon</a> and a thumbnail for <a href="https://www.youtube.com/watch?v=Gg7QsqdoZbg">Mercury</a>, OpenStax lectures by Introduction to Astronomy (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY</a>). Impact illustration by NASA/JPL-Caltech.</>
+        )}
+        {feature.slug === "deep-research" && (
+          <> Compare the <a href="https://www.youtube.com/watch?v=noGJmYSxWd0&amp;t=44s">collision at 0:44</a> with the <a href="https://www.youtube.com/watch?v=noGJmYSxWd0&amp;t=161s">alternative at 2:41</a> in Astronomy with Mr Guerin’s <em>The Moon</em>.</>
+        )}
+        {feature.slug === "youtube-shorts" && (
+          <> Uoink 3.20 preview with a link to <a href="https://www.youtube.com/shorts/bTC5IUiFNNM">Fernando Braga’s lunar eclipse Short</a>.</>
+        )}
+        <a href={feature.screenshot.src} className="feature-full">View full size</a>
+      </figcaption>
     </figure>
   );
 }

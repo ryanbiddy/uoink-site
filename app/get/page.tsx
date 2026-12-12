@@ -1,3 +1,4 @@
+import { OG_IMAGE } from "../lib/structured-data";
 import type { Metadata } from "next";
 import Link from "next/link";
 import labels from "../../public/media/hero/labels.json";
@@ -24,8 +25,8 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/get" },
-  openGraph: { title, description, url: "/get", images: [{ url: "/og-cover.png", width: 1200, height: 630, alt: "Uoink: Save what you watch. Your AI writes from it, with receipts." }] },
-  twitter: { title, description, images: ["/og-cover.png"] },
+  openGraph: { title, description, url: "/get", images: [OG_IMAGE] },
+  twitter: { title, description, images: [OG_IMAGE] },
 };
 
 // Tap and cask verified in github.com/ryanbiddy/homebrew-uoink (Casks/uoink.rb).

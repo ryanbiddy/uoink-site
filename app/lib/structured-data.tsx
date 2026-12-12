@@ -17,7 +17,7 @@ export const MCP_REGISTRY_URL = "https://registry.modelcontextprotocol.io/v0/ser
 
 // Pages that set their own openGraph/twitter metadata replace the layout's, so
 // they pass these to keep the share image.
-export const OG_IMAGE = { url: "/og-cover.png", width: 1200, height: 630, alt: "Uoink: Save what you watch. Your AI writes from it, with receipts." };
+export const OG_IMAGE = { url: "/og-cover.png", width: 1200, height: 630, alt: "Uoink finds “verify the output” at 22:43 in a saved talk. A Copy quote button sits below the highlighted passage." };
 export const socialImages = {
   openGraph: { siteName: "Uoink", images: [OG_IMAGE] },
   twitter: { card: "summary_large_image" as const, images: [OG_IMAGE] },

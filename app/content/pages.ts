@@ -147,7 +147,7 @@ export const HOME_MOVED_CONTENT: Record<string, string> = {
         <h2 class="display-l">Find the moment. <em>Cite the source.</em></h2>
       </div>
       <ul class="doc-list">${docItems([
-        ["Smarter search", "Search no longer needs every word to match, so plain questions find the right source. Choose Exact words when you need every word. Optional semantic search finds similar meaning and runs on your computer after you turn it on in Settings."],
+        ["Smarter search", "Search no longer needs every word to match, so plain questions find the right source. Choose All words to require every search term. Optional semantic search finds similar meaning and runs on your computer after you turn it on in Settings."],
         ["Clip search + evidence cards", "Search inside videos for timestamped, deep-linked excerpts your AI can quote and cite. Now on everyday stdio MCP."],
         ["Standing capture", "Follow a YouTube channel, YouTube playlist, or podcast RSS feed. With capture enabled, new uploads and episodes land in your library."],
         ["Library reach over MCP", "Search the library, read items, and use resource templates and prompts from your MCP client."],
@@ -168,14 +168,14 @@ export const HOME_MOVED_CONTENT: Record<string, string> = {
   <div class="container">
     <div class="doc">
       <div class="doc-head">
-        <span class="eyebrow">what you get per uoink</span>
-        <h2 class="display-l">Why paste a transcript when you can feed the <em>entire corpus?</em></h2>
-        <p class="lede">Transcript-only tools flatten video into text. Uoink keeps the parts that make video useful: the words, the frames, the audience reaction, the channel context, and the source metadata.</p>
+        <span class="eyebrow">inside a save</span>
+        <h2 class="display-l">What stays on <em>your computer?</em></h2>
+        <p class="lede">Open the folder for a saved talk. You can read its Markdown file in a text editor, even with Uoink closed.</p>
       </div>
       <ol class="doc-list numbered">
-        <li><span class="num">01</span><h3>Capture the <em>source.</em></h3><p>Transcript with timestamps, screenshots, description, title, thumbnail, channel context, and comments in one markdown file.</p><a class="arr-link" href="/how-it-works">See the workflow -></a></li>
-        <li><span class="num">02</span><h3>Keep the <em>asset.</em></h3><p>Every capture writes to disk and into a local SQLite index. Search it later, cite it later, move it into your own vault.</p><a class="arr-link" href="/features">Browse features -></a></li>
-        <li><span class="num">03</span><h3>Hand it to <em>AI.</em></h3><p>Paste transcript and frames into Claude or ChatGPT, or let an MCP agent search and cite your library.</p><a class="arr-link" href="/developers">Open developer docs -></a></li>
+        <li><span class="num">01</span><h3>Find the <em>words.</em></h3><p>When a video has a transcript, you can see when each line was spoken. For a post or article, look for the text and the original link.</p><a class="arr-link" href="/sources">See what each source supports</a></li>
+        <li><span class="num">02</span><h3>Check the <em>details.</em></h3><p>A video can also include screenshots and comments. What you get depends on your settings and what the site makes available.</p><a class="arr-link" href="/features">Browse features</a></li>
+        <li><span class="num">03</span><h3>Use the <em>files.</em></h3><p>Copy a passage into a draft or ask a connected AI to search your saved talks for the same idea.</p><a class="arr-link" href="/developers">Connect your AI</a></li>
       </ol>
     </div>
   </div>
@@ -728,7 +728,7 @@ ${/* TODO(receipt 28): add "What was tested for 3.11.2" here when the 3.11.2 rec
 <h2>v3.11.0: Smarter search and MCP SDK 2.3.0</h2><p class="meta"><time datetime="2026-10-22">2026-10-22</time></p>
 <p>Search no longer requires every word. It skips common words, matches the words that remain, and ranks sources with every word and exact titles first. In a test of 30 questions over 693 saved sources, keyword search now puts the right source in the top 5 for 24 questions; the old search found it for 10.</p>
 <p>Optional semantic search finds passages with similar meaning even when the words differ. Turn it on in Settings under <strong>Semantic search</strong>. After you accept Google's Gemma terms, Uoink downloads the EmbeddingGemma model once (about 330 MB) and builds its index in the background. It runs on your computer, works offline after setup, and is never bundled with Uoink. In the same test, semantic search found the right source for 27 of 30 questions, and hybrid search, which combines both, found 28. Removing semantic search deletes the model and its index; keyword search keeps working.</p>
-<p>Strict matching is still there: choose <strong>Exact words</strong> in the dashboard, or pass <code>match: "strict"</code> to a search tool. A result includes a quotable passage only when that passage really contains the match. Otherwise <code>passage_verified</code> is false and the result says why.</p>
+<p>Uoink 3.11 called strict matching <strong>Exact words</strong>. In the current Library, choose <strong>All words</strong>. A search tool can use <code>match: "strict"</code>. A result includes a quotable passage only when that passage really contains the match. Otherwise <code>passage_verified</code> is false and the result says why.</p>
 <p>For agents, <code>search_library</code>, <code>search_uoinks</code>, and <code>search_clips</code> take optional <code>match</code> (<code>forgiving</code> or <code>strict</code>) and <code>mode</code> (<code>auto</code>, <code>keyword</code>, <code>semantic</code>, or <code>hybrid</code>) parameters; <code>find_mentions</code> takes <code>match</code>. Auto uses hybrid when semantic search is ready and keyword search otherwise, and each response says which mode ran. The MCP server still exposes 91 tools, or 35 with <code>UOINK_MCP_TOOLSET=core</code>. Updating rebuilds the local keyword search index once.</p>
 <p>The MCP server now runs on the official MCP Python SDK 2.3.0. Claude Desktop, Claude Code, Cursor, and Codex keep connecting as before, and apps that speak the newer 2026-07-28 MCP protocol can connect too. No action is needed. The local HTTP endpoint keeps its existing behavior.</p>
 <p><code>uoink connect</code> recipes and the client tables in <a href="${GITHUB_URL}/blob/main/docs/connect-your-agent.md">Connect your agent</a> now list a Linux location where the client has a Linux setup. Clients without a Linux build say so instead of printing another system's path. Continue is set up by hand; the dashboard now shows it as connected once its config launches this Uoink install. Claude Desktop, Cursor, and Cline also count as connected only when an entry launches this install, so an entry that points at an old or moved install shows Connect, which rewrites it and keeps a backup.</p>
