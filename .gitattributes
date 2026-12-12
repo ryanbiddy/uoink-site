@@ -1,0 +1,2 @@
+# Keep reviewed caption bytes identical in checkouts and source archives.
+/public/product/tour/*.vtt text eol=lf
