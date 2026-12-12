@@ -1,3 +1,4 @@
+import { OG_IMAGE } from "../lib/structured-data";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageShell } from "../components/PageShell";
@@ -17,9 +18,9 @@ export const metadata: Metadata = {
     ...social,
     type: "website",
     url: page.route,
-    images: [{ url: "/og-cover.png", width: 1200, height: 630, alt: "Uoink’s searchable library of saved videos" }],
+    images: [OG_IMAGE],
   },
-  twitter: { ...social, images: ["/og-cover.png"] },
+  twitter: { ...social, images: [OG_IMAGE] },
 };
 
 export default function Page() {

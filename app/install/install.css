@@ -73,7 +73,7 @@
 }
 .ip-other a:hover { color: var(--rust-deep); }
 
-/* Framed product shot: a light title bar around the dark app window */
+/* Use the Library at its own viewport width. */
 .ip-shot { margin: clamp(40px, 6vw, 64px) auto 0; max-width: var(--ip-wide); }
 .ip-window {
   background: var(--ip-window-bar);
@@ -94,11 +94,12 @@
 .ip-dots i { background: var(--line-strong); border-radius: 50%; display: block; height: 11px; width: 11px; }
 .ip-wintitle { color: var(--text-2); font-size: 13px; font-weight: 600; }
 .ip-window img {
-  aspect-ratio: 16 / 10;
-  background: var(--ink);
+  display: block;
   height: auto;
-  object-fit: cover;
   width: 100%;
+}
+@media (max-width: 700px) {
+  .ip-shot { max-width: 414px; margin-top: 26px; }
 }
 
 /* SECTIONS */

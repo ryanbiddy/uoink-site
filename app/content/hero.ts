@@ -4,7 +4,7 @@ import { phoneBlockHtml } from "./phone";
 // The homepage, product first: a hero that shows the real flow in one glance
 // (click Uoink on a video, the save lands in your library with its transcript,
 // your AI quotes it with the minute), then three short sections: Save it,
-// Find it, Write with receipts. The mocks mirror the light 3.11.2 UI: the
+// Find it, Write with receipts. The examples follow the light UI: the
 // YouTube Uoink button, the dashboard Library row and the Reader time gutter.
 //
 // Every source fact, quote, minute and link comes from
@@ -48,9 +48,9 @@ const cover = (slot: "source-lesson" | "source-x-video", alt: string, width: num
 const lessonCover = (eager = false) => cover("source-lesson", "", 640, 360, eager);
 
 // A dashboard Library row: thumbnail, title, source · platform, then the saved
-// state line ("Done · YouTube captions"), as savedStateLine() renders it.
+// state line ("Ready · YouTube captions"), as savedStateLine() renders it.
 function libraryRow(thumb: string, title: string, source: string, detail: string) {
-  return `<li class="hm-lib-row"><span class="hm-thumb">${thumb}</span><span class="hm-row-body"><span class="hm-row-title">${title}</span><span class="hm-row-source">${source}</span><span class="hm-row-state"><span class="hm-done"><i aria-hidden="true"></i>Done</span><span>· ${detail}</span></span></span></li>`;
+  return `<li class="hm-lib-row"><span class="hm-thumb">${thumb}</span><span class="hm-row-body"><span class="hm-row-title">${title}</span><span class="hm-row-source">${source}</span><span class="hm-row-state"><span class="hm-done"><i aria-hidden="true"></i>Ready</span><span>· ${detail}</span></span></span></li>`;
 }
 
 const winBar = (title: string, meta = '<span class="hm-tag">Example</span>') =>
@@ -71,14 +71,18 @@ export function homeHtml(o: HomeLinks): string {
 <div class="container hm-hero-grid">
 <div class="hm-hero-copy">
 <h1 id="u-headline">Uoink that shit.</h1>
-<p class="hm-hero-line">Save YouTube videos, podcasts and X posts with their transcripts, on your own computer. Your AI searches them and cites the minute.</p>
+<p class="hm-hero-line">Save YouTube videos, podcasts and X posts on your computer. You and your AI can search for a line and find the exact minute.</p>
 <div class="hm-downloads desktop-only">
 <a class="btn primary with-logo" data-download="windows" href="${o.windowsUrl}">${o.windowsMark}Download for Windows</a>
 <a class="btn ghost with-logo" data-download="mac" href="${o.macUrl}">${o.macMark}Download for Mac (preview)</a>
 </div>
+<blockquote class="hm-proof">
+<p>“${quote("lesson", "verify")}”</p>
+<cite>${receipt("lesson", "verify")} Boris Cherny</cite>
+</blockquote>
 ${phoneBlockHtml()}
-<p class="hm-hero-note">Free and open source (MIT). ${o.platforms}</p>
-<p class="hm-hero-note"><a class="hm-link" href="/install">Install steps and the Chrome button -&gt;</a></p>
+<p class="hm-hero-note">Free and open source (MIT). Windows 10/11 and Apple Silicon Macs running macOS 15 or later.</p>
+<p class="hm-hero-note"><a class="hm-link" href="/install">Install Uoink and the Chrome button →</a></p>
 </div>
 <ol class="hm-flow" id="u-flow" aria-label="How Uoink works, in three steps">
 <li class="hm-step hm-step-watch">
@@ -93,7 +97,7 @@ ${phoneBlockHtml()}
 </div>
 </li>
 <li class="hm-step hm-step-save">
-<p class="hm-cap"><span class="hm-num" aria-hidden="true">2</span>Saved to your library, transcript included</p>
+<p class="hm-cap"><span class="hm-num" aria-hidden="true">2</span>Open this talk’s transcript</p>
 <div class="hm-win hm-library">
 ${winBar("Library", '<span class="hm-local"><i aria-hidden="true"></i>On this computer</span>')}
 <ul class="hm-lib-list">${libraryRow(lessonCover(), lessonTitle, "Y Combinator · YouTube", "YouTube captions")}</ul>
@@ -104,7 +108,7 @@ ${readerRow("lesson", "verify")}
 <p class="hm-cap"><span class="hm-num" aria-hidden="true">3</span>Your AI quotes it, with the minute</p>
 <div class="hm-win hm-chat">
 <p class="hm-ask">Where did I hear that an agent should check its own work?</p>
-<div class="hm-answer"><p>Boris Cherny, in his YC talk: “${quote("lesson", "verify")}”</p>${receipt("lesson", "verify")}</div>
+<div class="hm-answer"><p><span class="hm-example-label">Example answer</span> Boris Cherny said “${quote("lesson", "verify")}” in his YC talk.</p>${receipt("lesson", "verify")}</div>
 </div>
 </li>
 </ol>
@@ -115,8 +119,8 @@ ${readerRow("lesson", "verify")}
 <div class="container hm-sec-grid">
 <div class="hm-sec-copy">
 <h2 id="save-title">Save it.</h2>
-<p class="hm-lead">One click while you watch. Uoink saves the video, podcast or X post into a library on your computer, with its transcript when there is one.</p>
-<ul class="hm-facts"><li>YouTube, podcasts, X posts and videos, Reddit threads and web articles</li><li>Captions saved with timestamps; local Whisper can transcribe the rest</li><li>Markdown and JSON on your disk. No account, no Uoink cloud.</li></ul>
+<p class="hm-lead">Uoink saves the text of a post or article. For videos and podcasts, it saves a timed transcript when available.</p>
+<ul class="hm-facts"><li>YouTube, podcasts, X posts and videos, Reddit threads and web articles</li><li>Whisper can transcribe audio on your computer</li><li>Markdown and JSON files. No account required.</li></ul>
 <p>Bring in your <a class="hm-link" href="/features/import-saves">YouTube Watch Later, X bookmarks and Reddit saves</a>. Weekly checks flag sources that are <a class="hm-link" href="/features/source-availability">Gone from the web</a>. Your saved copy stays.</p>
 <p class="hm-links"><a class="hm-link" href="/sources">Everything Uoink can save -&gt;</a><a class="hm-link" href="/sample">Browse a sample library -&gt;</a></p>
 </div>
@@ -138,8 +142,8 @@ ${libraryRow(cover("source-x-video", "", 720, 720), label("sources.x.title"), `$
 <div class="container hm-sec-grid">
 <div class="hm-sec-copy">
 <h2 id="find-title">Find it.</h2>
-<p class="hm-lead">Ask your AI “Where did I hear that?” It searches your library and answers with the source and the minute, so you can check it.</p>
-<p><a class="hm-link" href="/features/deep-research">Deep research</a> starts with a question. Pick the sources; your agent writes the report. Uoink checks every quote and timestamp against the saved transcripts before saving it.</p>
+<p class="hm-lead">Ask your AI “Where did I hear that?” Open the timestamp to check the answer.</p>
+<p><a class="hm-link" href="/features/deep-research">Deep research</a> lets you pick the sources. Your agent writes the report. Uoink checks quotes and timestamps against the saved transcripts.</p>
 <a class="hm-link" href="/features/evidence-panel">How evidence cards work -&gt;</a>
 </div>
 <div class="hm-win hm-chat hm-chat-full">
@@ -161,7 +165,7 @@ ${winBar("Your AI")}
 <div class="container hm-sec-grid">
 <div class="hm-sec-copy">
 <h2 id="write-title">Write with receipts.</h2>
-<p class="hm-lead">Writing Studio drafts a tweet, a thread or a blog post from what you saved, and cites the sources it drew on so you can check them.</p>
+<p class="hm-lead">Ask a connected agent to turn a saved talk into a thread. In the 3.20 preview, you can bring your own draft to Writing Studio. Check the quotes and add the credit before you post.</p>
 <p class="hm-links"><a class="hm-link" href="/features/writing-studio">Writing Studio -&gt;</a><a class="hm-link" data-home-link="field-notes" href="/blog/loop-engineering">Loop engineering field notes -&gt;</a></p>
 </div>
 <div class="hm-win hm-studio">
@@ -181,8 +185,9 @@ ${line(`${label("drafts.job")} ${label("drafts.learn")}`, [["lesson", "job"], ["
 <div class="container hm-connect-row">
 <h2 id="connect-title">Connect your AI</h2>
 <ul class="hm-clients" aria-label="AI clients that connect over MCP"><li>Claude Desktop</li><li>Claude Code</li><li>Cursor</li><li>Codex</li></ul>
-<p>The MCP server has ${o.toolCount} tools. ChatGPT desktop connects with the 36 core tools. Browser chats use copy and paste.</p>
-<p><a class="hm-link" href="/features/get-transcript"><code>get_transcript</code></a> tries your saved copy, then captions, then local Whisper. Every result says where the words came from. Agents can also run Uoink <a class="hm-link" href="/install#linux">headless on Linux</a> in Docker, Codespaces and sandboxes.</p>
+<p>Connect to ${o.toolCount} MCP tools, or 36 core tools in ChatGPT desktop. In a browser chat, paste what you need.</p>
+<p>${o.platforms}</p>
+<p><a class="hm-link" href="/features/get-transcript"><code>get_transcript</code></a> tries your saved copy, then captions, then local Whisper. See the <a class="hm-link" href="/install#linux">Linux setup</a> for Docker and Codespaces.</p>
 <a class="hm-link" href="/developers">Set up your AI -&gt;</a>
 </div>
 </section>`;

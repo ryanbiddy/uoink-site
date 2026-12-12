@@ -127,7 +127,8 @@ for (const page of [pages.mcp, pages.developers]) {
   assert(page.html.includes(AGENT_SETUP_HTML), `${page.id}: shared agent setup`);
 }
 for (const fact of ["official MCP Python SDK 2.3.0", "Claude Desktop, Claude Code, Cursor, and Codex", "2026-07-28 MCP protocol", "No action is needed", "Linux location where the client has a Linux setup", "Continue is set up by hand"]) assert(AGENT_SETUP_HTML.includes(fact), `Agent setup 3.11: ${fact}`);
-for (const fact of ["no longer needs every word", "<code>match</code>", "<code>mode</code>", "<code>strict</code>", "<code>hybrid</code>", "Exact words", "A person turns it on in Uoink Settings", "Gemma terms", "about 330 MB", "passage_verified", "The tool list is unchanged"]) assert(AGENT_SETUP_HTML.includes(fact), `Agent setup smarter-search: ${fact}`);
+for (const fact of ["no longer needs every word", "<code>match</code>", "<code>mode</code>", "<code>strict</code>", "<code>hybrid</code>", "All words", "A person turns it on in Uoink Settings", "Gemma terms", "about 330 MB", "passage_verified", "The tool list is unchanged"]) assert(AGENT_SETUP_HTML.includes(fact), `Agent setup smarter-search: ${fact}`);
+assert(!AGENT_SETUP_HTML.includes("Exact words"), "agent setup uses the shipped Library labels");
 // The Mac preview: facts from the product's docs/mac/INSTALL.md, skills/uoink/SKILL.md and CHANGELOG.md.
 assert(AGENT_SETUP_HTML.includes(PRODUCT_STATUS.mac.agentSetup), "Agent setup: Mac section");
 for (const fact of ["<h3>On a Mac</h3>", "Apple Silicon with macOS 15 or later", "Uoink.app/Contents/Helpers/uoink", "does not change your shell or PATH", 'ln -s /Applications/Uoink.app/Contents/Helpers/uoink "$HOME/.local/bin/uoink"', "uoink connect &lt;client&gt;", "uoink connect claude-code", "does not edit client files unless you add <code>--write</code>", "Claude Code gets Uoink through the Claude CLI", "~/Library/Application Support/Claude/claude_desktop_config.json", "~/.cursor/mcp.json", "~/.codex/config.toml", `href="${MAC_MCPB_GET_URL}"`, "not the Windows <code>.mcpb</code>", "plugin's MCP entry is still for Windows", "Library mirroring is unavailable on Mac", "99 tools, or 36 in core mode, 9 in search mode and 7 in research mode", "The 3.11.2 Mac acceptance check covered Claude Code"]) assert(AGENT_SETUP_HTML.includes(fact), `Agent setup Mac: ${fact}`);
@@ -290,10 +291,23 @@ assert(fs.readFileSync("public/llms.txt", "utf8").trimEnd().split(/\r?\n/).lengt
 const telemetryText = [...Object.values(pages).map(page => [page.html, page.description, ...page.keywords].join("\n")), JSON.stringify(features), ...["public/llms.txt", "public/llms-full.txt", "app/compare/notebooklm/page.tsx", "app/developers/page.tsx"].map(file => fs.readFileSync(file, "utf8"))];
 for (const text of telemetryText) assert(!/\bno[- ]telemetry\b|none in the app/i.test(text), `"no telemetry" without the opt-in exception: ${text.slice(0, 80)}`);
 assert(features.find(feature => feature.slug === "no-cloud").whatItDoes.includes("Anonymous usage counts are off by default"), "no-cloud: opt-in usage counts");
-assert(features.find(feature => feature.slug === "memory-search").whatItDoes.includes("Search no longer needs every word"), "memory-search: smarter search");
+const searchGuide = features.find(feature => feature.slug === "memory-search").whatItDoes;
+for (const label of ["All words", "Any words", "semantic search", "runs on your computer"]) {
+  assert(searchGuide.includes(label), "memory-search: " + label);
+}
+assert(!searchGuide.includes("Exact words"), "memory-search: obsolete menu label");
 assert(HOME_MOVED_CONTENT['/changelog'].includes("Smarter search"), "changelog: relocated smarter search");
 assert(pages.privacy.faq.some(item => item.question === "Does semantic search send my library anywhere?"), "privacy: semantic search FAQ");
 const llmsFull = fs.readFileSync("public/llms-full.txt", "utf8");
+// 3.11 shipped "Exact words". A current instruction must name the control a user sees now.
+assert(HOME_MOVED_CONTENT['/changelog'].includes("Choose All words"), "current search directions on the changelog");
+assert(entries["3.11.0"].includes("<strong>All words</strong>"), "old release note points to today's Library setting");
+assert(llmsFull.includes("All words in the Library") && !llmsFull.includes("Exact words in the dashboard"), "agent reference uses current control names");
+const heroSource = fs.readFileSync("app/content/hero.ts", "utf8");
+assert(heroSource.includes("Open this talk’s transcript") && !heroSource.includes("transcript included"),
+  "show the saved example without guaranteeing a transcript for every save");
+assert(heroSource.includes("when available") && heroSource.includes("Whisper can transcribe audio on your computer"),
+  "the save section distinguishes availability from local transcription");
 const [llmsFullUpdated, llmsFullTitle] = llmsFull.split(/\r?\n/);
 assert(llmsFullUpdated === `<!-- updated: 2026-12-05 / uoink ${VERSION} -->` && llmsFullTitle.startsWith(`# Uoink ${VERSION_NUMBER}: `) && llmsFull.includes(`## What's new in ${VERSION_NUMBER}`), "llms-full.txt: header and what's new");
 for (const text of ["captures (including `_yoink-trash`) are in `~/Desktop/Uoink/`", "`~/Library/Logs/Uoink/`", "uninstall.sh /Applications/Uoink.app --remove", "macOS still credits Uoink's alerts to Script Editor"]) assert(llmsFull.includes(text), `llms-full.txt Mac: ${text}`);

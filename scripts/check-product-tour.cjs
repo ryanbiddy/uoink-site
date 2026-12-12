@@ -1,0 +1,197 @@
+// Run on the static export. The tour must work without JS or external embeds.
+const fs = require("node:fs");
+const path = require("node:path");
+const assert = require("node:assert/strict");
+const { test } = require("node:test");
+const { createHash } = require("node:crypto");
+const out = path.resolve(__dirname, "../out");
+const read = file => fs.readFileSync(path.join(out, file), "utf8").replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
+const home = read("index.html");
+const how = read("how-it-works.html");
+const approved = require("../app/content/family-media.json").approvedAssets;
+const verify = require("../public/media/hero/labels.json").sources.lesson.receipts.verify;
+test("feature guides show reader instructions and give small screens a full-size view", () => {
+  const dir = path.join(out, "features");
+  const pages = fs.readdirSync(dir).filter(f => f.endsWith(".html"));
+  assert(pages.length > 0);
+  for (const page of pages) {
+    const html = read("features/" + page);
+    assert.doesNotMatch(html, /Dashboard embed ready|The user-facing part|Run the loop\.|Agent-readable surface\./, page);
+    for (const id of ["what-it-does", "getting-started", "behind-scenes", "mcp-reference", "try-it-now"]) {
+      assert(html.includes('id="' + id + '"'), page + " #" + id);
+    }
+    const image = html.match(/<figure[^>]*>[\s\S]*?<img[^>]*?src="(\/(?:screenshots|product)\/[^"]+)"/);
+    if (image) assert(html.includes('href="' + image[1] + '"') && html.includes("View full size"), page);
+  }
+});
+test("no launch page or archived screenshot still needs a replacement", () => {
+  const media = require("../app/content/family-media.json");
+  assert.equal(media.legacyAssets.length, 0);
+  assert.equal(media.pendingReshootSha256.length, 0);
+  for (const asset of media.approvedAssets) assert(!media.blockedMediaSha256.includes(asset.sha256), asset.path);
+});
+test("phone visitors can distinguish sharing from composing an email", () => {
+  for (const file of ["index.html", "install.html", "get.html"]) {
+    const html = read(file);
+    const block = html.match(/<div class="phone-block"[\s\S]*?phone-block-status/)?.[0] || "";
+    assert(/data-phone-share[^>]*hidden[^>]*>Share install link/.test(block), file + " share");
+    assert(/data-phone-mail[^>]*>Email install link/.test(block), file + " email");
+    assert(block.includes("https%3A%2F%2Fuoink.app%2Finstall") && block.includes("mailto:?subject="));
+    assert(!block.includes("your AI reads it there"));
+  }
+});
+test("the example uses the current library word for a finished save", () => {
+  const row = home.match(/class="hm-step[^"]*hm-step-save[^]*?class="hm-row-state"[^]*?<\/li>/)?.[0];
+  assert(row && row.includes(">Ready</span>") && row.includes("YouTube captions"));
+});
+test("visitor pages use reviewed product images and describe the action shown", () => {
+  const sources = {
+    "creators": ["hooks-explainer.webp", "writing-studio.webp"],
+    "install": ["tour/library-wide.webp"],
+    "features/deep-research": ["report.webp"],
+    "features/writing-studio": ["writing-studio.webp"],
+    "features/memory-search": ["tour/find-wide.webp"],
+    "features/in-page-button": ["button-on-youtube.webp"],
+    "features/youtube-shorts": ["paste-a-link.webp"],
+  };
+  for (const [route, files] of Object.entries(sources)) {
+    const html = read(route + ".html");
+    for (const file of files) {
+      const src = "/product/" + file;
+      const img = (html.match(/<img [^>]+>/g) || []).find(tag => tag.includes(src));
+      assert(img && /alt="[^"]{24,}"/.test(img), route + " needs its own image and text alternative");
+      const record = approved.find(asset => asset.path === "public" + src);
+      assert(record, "Unreviewed " + src);
+      assert.equal(createHash("sha256").update(fs.readFileSync(path.join(out, src))).digest("hex"), record.sha256, src);
+    }
+    assert(!html.includes("youtube-video-capture-clean.png"));
+  }
+  assert(!read("features/writing-studio.html").includes("Every draft includes a citation"));
+  assert(!read("features/memory-search.html").includes("Click any card to open the markdown file"));
+  assert.match(read("creators.html"), /manual draft|draft by hand|wrote this draft/i);
+  assert.match(read("features/in-page-button.html"), /Introduction to Astronomy/);
+});
+test("small screens use native Library and report takes, and the extension button has a close-up", () => {
+  for (const [page, url, width] of [["install", "tour/library", 780], ["features/deep-research", "report", 1188]]) {
+    const html = read(page + ".html");
+    const narrow = "/product/" + url + "-narrow.webp";
+    const tag = (html.match(/<source [^>]+>/g) || []).find(t => t.includes(narrow));
+    assert(tag && tag.includes("max-width: 700px") && tag.includes('width="' + width + '"'), page);
+    assert(approved.some(asset => asset.path === "public" + narrow), narrow);
+  }
+  const article = read("features/deep-research.html");
+  assert.match(article, /Read at 00:44/);
+  assert.match(article, /3\.20 preview/);
+  assert.match(article, /noGJmYSxWd0/);
+  const screen = read("features/in-page-button.html");
+  assert.match(screen, /class="button-detail"/);
+  assert.match(screen, /next to Share/i);
+});
+const area = (html, start, end) => {
+  const i = html.indexOf(start);
+  const j = html.indexOf(end, i + start.length);
+  assert(i >= 0 && j > i, "Missing section starting with " + start);
+  return html.slice(i, j);
+};
+test("the header goes from brand to navigation to the live product tour link in reading order", () => {
+  const header = area(home, 'class="site-header-top"', 'class="family-nav-row"');
+  assert.match(header, /class="brand-link"[^]*<nav class="family-nav"[^]*href="\/how-it-works#inside-uoink"/);
+  assert.match(area(how, 'class="site-header-top"', 'class="family-nav-row"'), /href="\/install"/);
+});
+test("small screens have a cited line before phone setup and the example has a label", () => {
+  const first = area(home, 'id="u-opening"', 'id="u-flow"');
+  const proof = area(first, 'class="hm-proof"', 'data-phone-block');
+  assert(proof.includes(verify.quote) && proof.includes(verify.time));
+  assert(proof.includes(verify.link.replaceAll("&", "&amp;")) || proof.includes(verify.link));
+  assert.doesNotMatch(first, /headless Linux/);
+  assert.match(home, /Example answer/);
+});
+test("the tour is static, keyboard-operated and describes the preview honestly", () => {
+  const tour = area(how, 'id="inside-uoink"', "</fieldset>");
+  assert.match(tour, /<legend[^>]*>[^<]+<\/legend>/);
+  assert.match(tour, /3\.20 preview/i);
+  assert.doesNotMatch(tour, /<(?:iframe|video|audio)|onclick|autoplay/i);
+  assert.equal((tour.match(/type="radio"/g) || []).length, 3);
+  assert.equal((tour.match(/\bchecked\b/g) || []).length, 1);
+  for (const step of ["library", "find", "quote"]) {
+    const radio = (tour.match(/<input\b[^>]*>/g) || []).find(tag => tag.includes('id="tour-' + step + '"'));
+    assert(radio?.includes('name="tour"') && radio.includes('type="radio"'));
+    assert(radio.includes('aria-controls="screen-' + step + '"'));
+    assert(radio.includes('aria-describedby="caption-' + step + '"'));
+    assert(tour.includes('id="caption-' + step + '"'));
+    assert(tour.includes('for="tour-' + step + '"'));
+    assert(tour.includes('id="screen-' + step + '"'));
+  }
+  assert(!how.includes("all on your machine") && !how.includes("appends creator credit automatically"));
+  assert.match(how, /connected|send|share/i);
+});
+test("each tour view serves an approved wide and narrow screenshot with text alternatives", () => {
+  const tour = area(how, 'id="inside-uoink"', "</fieldset>");
+  assert.equal((tour.match(/<img [^>]*alt="[^"]{20,}"/g) || []).length, 3);
+  for (const step of ["library", "find", "quote"]) {
+    for (const size of ["wide", "narrow"]) {
+      const src = "/product/tour/" + step + "-" + size + ".webp";
+      assert(tour.includes(src), src);
+      const file = fs.readFileSync(path.join(out, src));
+      const record = approved.find(asset => asset.path === "public" + src);
+      assert.equal(createHash("sha256").update(file).digest("hex"), record?.sha256, src);
+      assert(file.length < 750000, src + " must fit the page budget");
+    }
+  }
+});
+test("shared previews describe the quoted passage and match the reviewed files", () => {
+  for (const file of ["index", "how-it-works", "creators", "mcp", "install", "sources/youtube", "compare/notebooklm"]) {
+    const html = read(file + ".html");
+    for (const tag of ["og:image:alt", "twitter:image:alt"]) {
+      assert(html.includes(`${tag}" content="Uoink finds “verify the output” at 22:43`), file + " " + tag);
+    }
+  }
+  for (const file of ["og-cover.png", "og-image.png", "assets/og-image.png", "assets/github-social-preview.png"]) {
+    const data = fs.readFileSync(path.join(out, file));
+    const github = file.includes("github");
+    assert.deepEqual([data.readUInt32BE(16), data.readUInt32BE(20)], github ? [1280, 640] : [1200, 630]);
+    const approvedArt = approved.find(entry => entry.path === "public/" + file);
+    assert.equal(createHash("sha256").update(data).digest("hex"), approvedArt?.sha256, file);
+  }
+});
+test("the short walkthrough plays on request with local captions and source credit", () => {
+  const video = how.match(/<video\b[^>]*>[\s\S]*?<\/video>/)?.[0];
+  assert(video, "Offer the short demonstration after the keyboard tour");
+  assert(/ controls(?:=""|\s|>)/.test(video) && /playsinline/i.test(video));
+  assert(!/autoplay/i.test(video) && /preload="none"/.test(video));
+  assert(video.includes('poster="/product/tour/three-words.webp"'));
+  assert(video.includes('src="/product/tour/three-words.mp4"'));
+  assert(video.includes('src="/product/tour/three-words.vtt"') && video.includes('kind="captions"'));
+  assert(how.includes('watch?v=V9w3Fhh9BkM') && how.includes('Introduction to Astronomy'));
+  for (const suffix of ["mp4", "webp", "vtt"]) {
+    const file = "product/tour/three-words." + suffix;
+    const data = fs.readFileSync(path.join(out, file));
+    const hash = createHash("sha256").update(data).digest("hex");
+    assert.equal(hash, approved.find(entry => entry.path === "public/" + file)?.sha256);
+    if (suffix === "vtt") assert(data.toString("utf8").startsWith("WEBVTT"));
+    if (suffix === "mp4") assert(data.length < 3000000);
+  }
+});
+test("the local preview serves caption files as WebVTT", () => {
+  const server = fs.readFileSync(path.join(__dirname, "preview.cjs"), "utf8");
+  assert.match(server, /['"]\.vtt['"]:\s*['"]text\/vtt/);
+});
+
+test("Save it distinguishes transcribed media from text saves", () => {
+  const save = home.split('id="save"')[1].split("</section>")[0];
+  assert(save.includes("when available"), "the lead qualifies transcripts");
+  assert(save.includes("text of a post or article"));
+});
+test("home distinguishes writing by hand from asking a connected agent", () => {
+  const write = home.split('id="write"')[1].split("</section>")[0];
+  assert(write.includes("your own draft") && write.includes("connected agent"));
+  assert(!write.includes("and cites the sources it drew on"));
+});
+test("the local files guide explains which extras are optional", () => {
+  const guide = how.split('id="corpus"')[1].split("</section>")[0];
+  assert(guide.includes("settings") && guide.includes("comments") && guide.includes("screenshots"));
+  assert(!guide.includes("comments in one markdown file"));
+});
+test("the install image announces the preview even without its title bar", () => {
+  assert(/alt="[^"]*3\.20 preview[^"]*Building with agents/.test(read("install.html")));
+});
