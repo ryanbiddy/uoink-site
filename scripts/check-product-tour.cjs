@@ -81,7 +81,8 @@ test("small screens use native Library and report takes, and the extension butto
   }
   const article = read("features/deep-research.html");
   assert.match(article, /Read at 00:44/);
-  assert.match(article, /3\.20 preview/);
+  assert.match(article, /3\.20\b/);
+  assert.doesNotMatch(article, /3\.20 preview/i);
   assert.match(article, /noGJmYSxWd0/);
   const screen = read("features/in-page-button.html");
   assert.match(screen, /class="button-detail"/);
@@ -106,10 +107,11 @@ test("small screens have a cited line before phone setup and the example has a l
   assert.doesNotMatch(first, /headless Linux/);
   assert.match(home, /Example answer/);
 });
-test("the tour is static, keyboard-operated and describes the preview honestly", () => {
+test("the tour is static, keyboard-operated and identifies the recorded release", () => {
   const tour = area(how, 'id="inside-uoink"', "</fieldset>");
   assert.match(tour, /<legend[^>]*>[^<]+<\/legend>/);
-  assert.match(tour, /3\.20 preview/i);
+  assert.match(tour, /3\.20 on Windows/i);
+  assert.doesNotMatch(tour, /3\.20 preview/i);
   assert.doesNotMatch(tour, /<(?:iframe|video|audio)|onclick|autoplay/i);
   assert.equal((tour.match(/type="radio"/g) || []).length, 3);
   assert.equal((tour.match(/\bchecked\b/g) || []).length, 1);
@@ -192,6 +194,87 @@ test("the local files guide explains which extras are optional", () => {
   assert(guide.includes("settings") && guide.includes("comments") && guide.includes("screenshots"));
   assert(!guide.includes("comments in one markdown file"));
 });
-test("the install image announces the preview even without its title bar", () => {
-  assert(/alt="[^"]*3\.20 preview[^"]*Building with agents/.test(read("install.html")));
+test("the install image announces the app version even without its title bar", () => {
+  assert(/alt="[^"]*3\.20\b[^"]*Building with agents/.test(read("install.html")));
+  assert.doesNotMatch(read("install.html"), /3\.20 preview/i);
+});
+
+test("a blocked download counter still leaves a GitHub path for every desktop", () => {
+  const { version } = require("../content/release.json");
+  const releases = "https://github.com/ryanbiddy/uoink/releases/";
+  const tag = releases + "tag/v" + version;
+  for (const page of ["index", "install"]) {
+    const html = read(page + ".html");
+    assert(html.includes('href="' + tag + '">GitHub downloads</a>'), page);
+  }
+  const get = read("get.html");
+  const install = read("install.html");
+  for (const os of ["windows", "mac"]) {
+    const panel = area(get, 'id="' + os + '" role="tabpanel"', os === "mac" ? "</section>" : 'id="mac" role="tabpanel"');
+    const steps = area(install, 'id="' + os + '-steps"', '</details>');
+    const primary = 'href="https://usage.uoink.app/get/' + os + '?v=' + version + '"';
+    const backup = 'href="' + tag + '"';
+    if (os === "mac") {
+      assert(panel.indexOf(backup) < panel.indexOf('<details class="gp-brew"'),
+        "offer the current GitHub disk image before the Homebrew command");
+    }
+    for (const part of [panel, steps]) {
+      assert(part.includes(primary), os + " primary download");
+      assert(part.includes(backup), os + " GitHub release");
+      assert(!part.includes(releases + "download/"), os + " direct file link would lose attribution");
+    }
+  }
+  assert.doesNotMatch(get, /web pages with their transcripts/i);
+});
+
+test("Mac visitors see which download is current before copying the Homebrew command", () => {
+  const { version } = require("../content/release.json");
+  const get = read("get.html");
+  const brew = area(get, '<details class="gp-brew"', '</details>');
+  assert.match(brew, /<summary>Install with Homebrew<\/summary>/);
+  assert.match(brew, /Homebrew updates separately[\s\S]+brew install --cask ryanbiddy\/uoink\/uoink/);
+  assert(brew.includes("v" + version), "the alternative names the current disk image version");
+});
+
+test("the Chrome link follows the verified version and the bundled button remains available", () => {
+  const store = require("../content/flags.json").addToChrome;
+  const { version } = require("../content/release.json");
+  assert.match(store.verifiedVersion, /^\d+\.\d+\.\d+$/);
+  if (store.enabled) assert.equal(store.verifiedVersion, version, "the store setup links must request the current desktop version");
+  const listing = "https://chromewebstore.google.com/detail/uoink/jfboebelijdejhffkiklkfpikonmkfhi";
+  assert.equal(store.url, store.enabled ? listing : "");
+  for (const page of ["get", "install"]) {
+    const html = read(page + ".html");
+    assert.equal(html.includes('href="' + listing + '">Add to Chrome</a>'), store.enabled, page);
+    if (store.enabled) assert.match(html, /[Oo]nly one copy|[Uu]se one copy/, page);
+  }
+  const install = fs.readFileSync(path.join(out, "install.html"), "utf8");
+  const stale = /Chrome Web Store (?:approval|listing) (?:is )?pending|because the Chrome Web Store listing|button is sideloaded in Chrome/i;
+  assert.doesNotMatch(install, stale, "including structured install steps");
+  assert.doesNotMatch(read("llms-full.txt"), stale);
+  for (const file of fs.readdirSync(path.join(out, "compare")).filter(f => f.endsWith(".html"))) {
+    assert.doesNotMatch(read("compare/" + file), stale, file);
+  }
+  if (store.enabled) {
+    assert.match(install, /[Ss]tore version/);
+    assert.match(install, /[Bb]undled (?:copy|version)/);
+  } else {
+    const get = read("get.html");
+    for (const page of [get, install, read("llms.txt"), read("llms-full.txt")]) {
+      assert(!page.includes("chromewebstore.google.com/detail/"), "no link to an older installer");
+      assert.match(page, /bundled (?:button|extension|version)/i);
+      assert.match(page, /[Uu]se one copy/i);
+    }
+    assert.match(get, /href="\/install#setup"/);
+    const help = area(read("install.html"), 'id="extension"', '</details>');
+    assert.match(help, /older installer/i);
+    // React separates text and the interpolated version with empty comments.
+    assert(help.replaceAll("<!-- -->", "").includes('<a href="#ip-title">get Uoink ' + version + ' from this page</a>'),
+      "direct existing store users to the current desktop version");
+    const steps = [...install.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .flatMap(match => JSON.parse(match[1])).find(data => data["@type"] === "HowTo");
+    assert(steps, "HowTo is present");
+    assert.match(steps.step[1].text, /bundled extension/);
+    assert.doesNotMatch(steps.step[1].text, /from the Chrome Web Store/);
+  }
 });

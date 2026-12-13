@@ -8,15 +8,15 @@ import {
   WINDOWS_GET_URL,
   WINDOWS_MCPB_GET_URL,
   GITHUB_URL,
-  INSTALLER_SIZE,
+  INSTALLER_SIZE_NOTE,
   MAC_MARK,
-  RELEASE_URL,
+  VERSION_RELEASE_URL,
   VERSION,
   VERSION_NUMBER,
   WINDOWS_MARK,
   pages,
 } from "../content/pages";
-import { MAC_DMG_NAME, MAC_DMG_SIZE, MAC_DMG_GET_URL, MAC_EXTENSION_PATH, MAC_MCPB_GET_URL, PRODUCT_STATUS } from "../content/product-status";
+import { MAC_DMG_NAME, MAC_DMG_SIZE_NOTE, MAC_DMG_GET_URL, MAC_EXTENSION_PATH, MAC_MCPB_GET_URL, PRODUCT_STATUS } from "../content/product-status";
 import { InstallHero, type HeroOption } from "./InstallHero";
 import "./install.css";
 
@@ -36,7 +36,6 @@ export const metadata: Metadata = {
   twitter: { title: page.title, description: page.description, images: [OG_IMAGE] },
 };
 
-const WINDOWS_MCPB_NAME = `uoink-${VERSION_NUMBER}.mcpb`;
 const LINUX_DOCS_URL = `${GITHUB_URL}/blob/${VERSION}/docs/linux.md`;
 const AGENT_INSTALL_URL = `${GITHUB_URL}/blob/main/llms-install.md`;
 
@@ -45,13 +44,13 @@ const heroOptions: Record<"windows" | "mac" | "linux", HeroOption> = {
     label: "Download for Windows",
     href: WINDOWS_GET_URL,
     markHtml: WINDOWS_MARK,
-    meta: [VERSION, PRODUCT_STATUS.mac.windowsLabel, `about ${INSTALLER_SIZE}`, "No admin rights"],
+    meta: [VERSION, PRODUCT_STATUS.mac.windowsLabel, INSTALLER_SIZE_NOTE, "No admin rights"],
   },
   mac: {
     label: "Download for Mac",
     href: MAC_DMG_GET_URL,
     markHtml: MAC_MARK,
-    meta: [VERSION, "Apple Silicon", "macOS 15 or later", `about ${MAC_DMG_SIZE}`, "Signed and notarized", "Preview"],
+    meta: [VERSION, "Apple Silicon", "macOS 15 or later", MAC_DMG_SIZE_NOTE, "Signed and notarized", "Preview"],
   },
   linux: {
     label: "Set up on Linux",
@@ -98,15 +97,8 @@ export default function Page() {
           <p className="ip-other desktop-only">
             <a href="#platforms">Other platforms</a>
             <span aria-hidden="true">·</span>
-            <a href={RELEASE_URL}>GitHub release</a>
+            <a href={VERSION_RELEASE_URL}>GitHub downloads</a>
           </p>
-          {/* Hidden by content/flags.json until the owner turns them on. */}
-          {CHROME_STORE_URL ? (
-            <p className="flag-row desktop-only" data-flag-chrome>
-              <a className="btn ghost" href={CHROME_STORE_URL}>Add to Chrome</a>
-              <span>Edge, Brave, Arc, Opera and Vivaldi install from the Chrome Web Store too.</span>
-            </p>
-          ) : null}
           {NPX_COMMAND ? (
             <p className="flag-row desktop-only" data-flag-npx>
               <span>Install from your terminal:</span>
@@ -118,7 +110,7 @@ export default function Page() {
             <div className="ip-window">
               <div className="ip-titlebar" aria-hidden="true">
                 <span className="ip-dots"><i /><i /><i /></span>
-                <span className="ip-wintitle">Library in the 3.20 preview</span>
+                <span className="ip-wintitle">Library in Uoink 3.20</span>
                 <span className="ip-dots-spacer" />
               </div>
               <picture>
@@ -128,7 +120,7 @@ export default function Page() {
                   width={2560}
                   height={1232}
                   decoding="async"
-                  alt="Uoink 3.20 preview. The Building with agents shelf has two saved videos with searchable transcripts."
+                  alt="Uoink 3.20. The Building with agents shelf has two saved videos with searchable transcripts."
                 />
               </picture>
             </div>
@@ -145,11 +137,11 @@ export default function Page() {
                 <Mark html={WINDOWS_MARK} />
                 <h3>Windows</h3>
               </header>
-              <p className="ip-card-meta">{`${PRODUCT_STATUS.mac.windowsLabel} · about ${INSTALLER_SIZE}`}</p>
+              <p className="ip-card-meta">{`${PRODUCT_STATUS.mac.windowsLabel} · ${INSTALLER_SIZE_NOTE}`}</p>
               <p className="ip-card-status">Unsigned installer. SmartScreen asks first.</p>
               <div className="ip-card-actions">
                 <a className="btn primary with-logo" href={WINDOWS_GET_URL}>{DOWNLOAD_ICON}Download for Windows</a>
-                <a className="ip-sha" href={RELEASE_URL}>SHA-256</a>
+                <a className="ip-sha" href={VERSION_RELEASE_URL}>SHA-256</a>
               </div>
             </article>
 
@@ -160,10 +152,10 @@ export default function Page() {
                 <span className="ip-badge">Preview</span>
               </header>
               <p className="ip-card-meta">Apple Silicon · macOS 15 or later</p>
-              <p className="ip-card-status">{`Signed and notarized disk image, about ${MAC_DMG_SIZE}. Intel Macs are not supported.`}</p>
+              <p className="ip-card-status">{`Signed and notarized disk image, ${MAC_DMG_SIZE_NOTE}. Intel Macs are not supported.`}</p>
               <div className="ip-card-actions">
                 <a className="btn primary with-logo" href={MAC_DMG_GET_URL}>{DOWNLOAD_ICON}Download for Mac</a>
-                <a className="ip-sha" href={RELEASE_URL}>SHA-256</a>
+                <a className="ip-sha" href={VERSION_RELEASE_URL}>SHA-256</a>
               </div>
             </article>
 
@@ -207,7 +199,16 @@ uoink mcp`}</pre>
                 <span className="ip-art-toolbar"><i /><i /><b><UMark size={13} /></b></span>
               </div>
               <h3>Add the Chrome button</h3>
-              <p>Load the extension once, then pin Uoink so its button stays visible. The details are just below.</p>
+              {CHROME_STORE_URL ? (
+                <>
+                  <p>Use one copy. Install the store version or follow the steps below for the bundled version.</p>
+                  <p className="desktop-only" data-flag-chrome>
+                    <a className="btn ghost small" href={CHROME_STORE_URL}>Add to Chrome</a>
+                  </p>
+                </>
+              ) : (
+                <p>Use one copy. If you already have the Chrome button, pin it in the toolbar. Otherwise, follow the steps below to load the bundled extension from Uoink {VERSION_NUMBER}.</p>
+              )}
             </li>
             <li className="ip-step">
               <div className="ip-art" aria-hidden="true">
@@ -222,13 +223,13 @@ uoink mcp`}</pre>
           <div className="ip-disclosures">
             <details className="ip-details desktop-only" id="windows-steps">
               <summary><Mark html={WINDOWS_MARK} />Windows steps</summary>
-              <div className="ip-details-body">
+              <div className="ip-details-body" id="windows-instructions">
                 <p>The helper installs to <code>%LOCALAPPDATA%\Uoink</code> and runs in user space. No admin rights needed. Along with Python, yt-dlp and ffmpeg, it includes SQLite, the local MCP server and the uoink command.</p>
                 <ol>
-                  <li>Download <a href={WINDOWS_GET_URL}>Uoink-Setup-{VERSION_NUMBER}.exe</a>. The <a href={RELEASE_URL}>release page</a> lists its SHA-256.</li>
+                  <li>Download <a href={WINDOWS_GET_URL}>Uoink-Setup-{VERSION_NUMBER}.exe</a>. You can also find the installer and its SHA-256 on the <a href={VERSION_RELEASE_URL}>GitHub release page</a>.</li>
                   <li>Run it. The installer is unsigned. Windows SmartScreen will show a warning. Choose <strong>More info → Run anyway</strong>.</li>
                   <li>Setup opens on one screen. Press <strong>Install</strong>. To pick the install folder, the desktop shortcut or the PATH option for AI agents, tick <strong>Choose the install folder and shortcuts</strong> first.</li>
-                  <li>Load the extension. In Chrome, open <code>chrome://extensions</code>, turn on <strong>Developer mode</strong> and click <strong>Load unpacked</strong>. Select the <code>%LOCALAPPDATA%\Uoink\extension</code> folder.</li>
+                  <li>If you already use the store version, skip this step. Otherwise, load the bundled extension. In Chrome, open <code>chrome://extensions</code>, turn on <strong>Developer mode</strong> and click <strong>Load unpacked</strong>. Select the <code>%LOCALAPPDATA%\Uoink\extension</code> folder.</li>
                   <li>Click the puzzle-piece Extensions icon in the toolbar and pin Uoink so the Uoink button stays visible.</li>
                 </ol>
               </div>
@@ -236,13 +237,13 @@ uoink mcp`}</pre>
 
             <details className="ip-details desktop-only" id="mac-steps">
               <summary><Mark html={MAC_MARK} />Mac steps</summary>
-              <div className="ip-details-body">
+              <div className="ip-details-body" id="mac-instructions">
                 <p>The Mac build runs on Apple Silicon Macs with macOS 15 or later. Intel Macs are not supported. The app and the DMG are signed with a Developer ID, notarized by Apple and stapled, so macOS asks only its standard question about apps downloaded from the internet. No security override is needed.</p>
                 <ol>
-                  <li>Download <a href={MAC_DMG_GET_URL}>{MAC_DMG_NAME}</a>. The release page lists its SHA-256.</li>
+                  <li>Download <a href={MAC_DMG_GET_URL}>{MAC_DMG_NAME}</a>. You can also find the disk image and its SHA-256 on the <a href={VERSION_RELEASE_URL}>GitHub release page</a>.</li>
                   <li>Open the DMG. A window shows Uoink, an arrow and Applications. Drag Uoink onto Applications.</li>
                   <li>Eject the disk, then open Uoink from Applications and confirm the &quot;downloaded from the internet&quot; prompt.</li>
-                  <li>Load the extension. Open Uoink once so it creates the extension folder. In Chrome, open <code>chrome://extensions</code>, turn on <strong>Developer mode</strong> and click <strong>Load unpacked</strong>. The picker hides <code>~/Library</code>, so press ⌘⇧G, paste the path that the dashboard&apos;s <strong>Get the extension</strong> card copies (<code>{MAC_EXTENSION_PATH}</code>) and press Return.</li>
+                  <li>If you already use the store version, skip this step. Otherwise, load the bundled extension. Open Uoink once so it creates the extension folder. In Chrome, open <code>chrome://extensions</code>, turn on <strong>Developer mode</strong> and click <strong>Load unpacked</strong>. The picker hides <code>~/Library</code>, so press ⌘⇧G, paste the path that the dashboard&apos;s <strong>Get the extension</strong> card copies (<code>{MAC_EXTENSION_PATH}</code>) and press Return.</li>
                   <li>Click the puzzle-piece Extensions icon in the toolbar and pin Uoink so the Uoink button stays visible.</li>
                 </ol>
                 <p>If macOS reports an unidentified developer, a damaged app or malware instead, don&apos;t open it. Report it with the DMG&apos;s SHA-256.</p>
@@ -250,11 +251,11 @@ uoink mcp`}</pre>
               </div>
             </details>
 
-            <details className="ip-details" id="extension">
+            <details className="ip-details">
               <summary>About the Chrome button</summary>
-              <div className="ip-details-body">
-                <p>Chrome is tested. Other Chromium browsers such as Edge and Brave may work but are not tested. The extension adds capture buttons directly to supported web pages. It communicates locally with the helper and skips broad history permissions. Chrome Web Store approval is pending, so for now you load it from the helper&apos;s folder, as in the steps above.</p>
-                <p>After updating the helper, reload the extension once from your browser&apos;s extensions page. If its ID changes to the pinned <code>bkcapfidedhfcjpmjabeopfbcjcbmdmi</code>, reapply your extension preferences. Your saved captures are unaffected.</p>
+              <div className="ip-details-body" id="extension">
+                <p>Chrome is tested. Other Chromium browsers such as Edge and Brave may work but are not tested. The extension adds capture buttons directly to supported web pages. It communicates locally with the helper and skips broad history permissions. The bundled version matches your desktop app. The Chrome Web Store updates separately. If it offers an older installer, <a href="#ip-title">get Uoink {VERSION_NUMBER} from this page</a>.</p>
+                <p>If you use the bundled version, reload the extension once from your browser&apos;s extensions page after updating Uoink. If its ID changes to the pinned <code>bkcapfidedhfcjpmjabeopfbcjcbmdmi</code>, reapply your extension preferences. Your saved captures are unaffected.</p>
               </div>
             </details>
 
@@ -285,6 +286,7 @@ uoink mcp`}</pre>
                 <a className="btn ghost small with-logo" href={MAC_MCPB_GET_URL}><Mark html={MAC_MARK} />Mac bundle</a>
               </div>
               <p className="ip-card-status">On a Mac, use the Mac bundle, not the Windows bundle, and select the installed Uoink.app in its Uoink app setting.</p>
+              <p className="ip-card-status"><a href={VERSION_RELEASE_URL}>Get either bundle from GitHub</a></p>
             </article>
             <article className="ip-card">
               <header className="ip-card-head">

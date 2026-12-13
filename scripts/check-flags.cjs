@@ -23,6 +23,13 @@ for (const [name, f] of Object.entries({ addToChrome: chrome, npx, phoneInbox: i
 
 const storeOk = /^https:\/\/(chromewebstore\.google\.com|chrome\.google\.com\/webstore)\//.test(chrome.url || "");
 if (chrome.enabled && !storeOk) fail("addToChrome is on but url is not a Chrome Web Store link");
+// The extension setup tab links to the release it shipped with.
+if (chrome.enabled && chrome.verifiedVersion !== require("../content/release.json").version) {
+  fail("addToChrome points to a different installer. Keep it off until the Store version matches the app.");
+}
+if (chrome.enabled && chrome.url !== "https://chromewebstore.google.com/detail/uoink/jfboebelijdejhffkiklkfpikonmkfhi") {
+  fail("addToChrome needs Uoink's verified Chrome Web Store URL");
+}
 if (!chrome.enabled && chrome.url) fail("addToChrome is off but url is set; turn it on or clear the url");
 if (npx.enabled && npx.command !== "npx uoink") fail('npx is on but command is not "npx uoink"');
 

@@ -100,7 +100,7 @@ export default function Page() {
             <h1 id="tour-title">Which video was that line in?</h1>
           </header>
           <fieldset className="tour-steps">
-            <legend>Uoink 3.20 preview on Windows</legend>
+            <legend>Uoink 3.20 on Windows</legend>
             {tour.map((step, i) => (
               <Fragment key={step.key}>
                 <input type="radio" name="tour" id={`tour-${step.key}`} aria-controls={`screen-${step.key}`}
@@ -151,7 +151,7 @@ export default function Page() {
               </video>
               <figcaption id="film-caption">
                 <strong>Watch the search in 24 seconds</strong>
-                <span>Uoink 3.20 preview · Music only</span>
+                <span>Uoink 3.20 · Music only</span>
                 <details>
                   <summary>What happens in the video</summary>
                   <p>

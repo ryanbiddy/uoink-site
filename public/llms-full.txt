@@ -1,25 +1,24 @@
-<!-- updated: 2026-12-05 / uoink v3.19.0 -->
-# Uoink 3.19.0: The first five minutes
+<!-- updated: 2026-12-13 / uoink v3.20.0 -->
+# Uoink 3.20.0: Check what you saved
 
 > Uoink is a free, open-source local library of the YouTube videos, podcasts, X posts and articles you study, saved on your own computer (Windows, plus a Mac preview), that your AI can search and cite with timestamps.
 
 Free, MIT-licensed. No account or Uoink-hosted corpus. Model dependencies can send telemetry. Made by Ryan Biddy (@replayryan), a personal side project.
 
-## What's new in 3.19.0
+## What's new in 3.20.0
 
-Setup now checks three things as you go. It sees your browser button connect, shows the title of your first save, and tells you when your AI reaches Uoink. Then you can copy a question about the video you just saved and ask it in your own chat.
+Use `uoink_has` to check a link before saving it. `uoink research "camera tests" --sources library` uses saved sources. Export large shelves with `uoink pack --batches --cues --shelf Research --output evidence`. Compare the timed items with `uoink audit --shelf Research --videos-only --covered-by evidence/cue-coverage.jsonl`. Exit 3 means a gap or an empty selection.
 
-- **Pick up where you left off.** Choose **Skip for now** on any step and come back on the next launch. In the library, you can paste your first link or open **Connect your AI** in Settings.
-- **Connect a desktop app.** One click adds Uoink to the settings for Claude Desktop or ChatGPT desktop. If you already use the Uoink extension for Claude Desktop, setup recognizes it. After an update, the dashboard and the Uoink menu show which apps need to reopen.
-- **Use Uoink in Terminal on a Mac.** Choose **Install the uoink command** in the menu bar. If another command already has that name, you can copy the full command to list your AI clients.
-- **See which saves will retry.** Run `uoink queue` to see why a save is waiting and when Uoink will try again. If you save a link that’s already waiting, it keeps its original retry time. To include finished, failed and cancelled saves, add `--all`.
-- **Keep the video in an X post.** Paste the link in Library or Sources to capture the video along with the text. If the video fails, you can retry it from Activity.
-
-The MCP server still exposes 99 tools by default, 36 with `UOINK_MCP_TOOLSET=core`, 9 with `search` and 7 with `research`. The Claude Desktop bundle starts with the 36 core tools.
+- To queue a list, run `uoink queue add --file links.txt --shelf Research --light`. Light saves keep a transcript and up to 20 top comments when available. The queue remembers waiting work across restarts. Run `uoink status --check-output` before leaving a batch unattended.
+- For research, `--under-subscribers` and `--min-views-per-subscriber` filter before shortlisting. If a count is missing, the result is unknown. The outlier score still uses a floor of 1,000 subscribers. The ratio filter uses the reported count.
+- On `research_capture`, set `saved_only` to true to forbid downloads. For a mixed batch, include the saved subset of `keys` in `saved_keys`. If one of those transcripts is gone, Uoink skips that item.
+- A link can belong to several shelves. Inspect `shelves` for every membership. Review `completeness` and `missing` before using a saved item as evidence. `partial: true` means the text saved but its video failed.
+- When YouTube asks for a pause, follow the retry time. A queued capture already has a worker waiting to handle it. Check `uoink queue --all` before submitting the link again.
+- The full server advertises 100 tools. The Claude Desktop bundle starts with the 36 core tools. Search has 9 and research has 7.
 
 Known limits: Moment pins come from YouTube saves; other sources save without a pin. Transcript review judges Whisper lines by their speech scores, and older saves stored without speech scores are only checked for labels such as [Music] and for closing phrases. A missing source can't be transcribed unless its media is still on disk. YouTube can delay a whole-show run, and local transcription needs an audio track it can download. Two transcription jobs at once can hold two models in memory. The English models are optional downloads and need internet access. YouTube can block cloud IPs; Whisper helps only if the audio download works. Make a Short with Zing needs Zing installed. Research does not yet capture newly discovered podcast episodes or search Reddit. Saved podcast transcripts still count as evidence. Linux podcast transcription uses CPU faster-whisper without speaker labels unless the optional WhisperX requirements are installed. Matching a quote does not prove a claim is true. The phone page's Android share target and iPhone Home Screen behavior were tested in a desktop browser, not yet on real phones. Podcast suggestions come from words in saved titles, so a small or very mixed library gets broader picks.
 
-Guides: [Research](https://github.com/ryanbiddy/uoink/blob/v3.19.0/docs/research.md), [Linux](https://github.com/ryanbiddy/uoink/blob/v3.19.0/docs/linux.md), [Phone inbox](https://github.com/ryanbiddy/uoink/blob/v3.19.0/docs/relay.md) and [Timed cues](https://github.com/ryanbiddy/uoink/blob/v3.19.0/docs/integrations/timed-cues.md).
+Guides: [Research](https://github.com/ryanbiddy/uoink/blob/v3.20.0/docs/research.md), [Linux](https://github.com/ryanbiddy/uoink/blob/v3.20.0/docs/linux.md), [Phone inbox](https://github.com/ryanbiddy/uoink/blob/v3.20.0/docs/relay.md) and [Timed cues](https://github.com/ryanbiddy/uoink/blob/v3.20.0/docs/integrations/timed-cues.md).
 
 ## Earlier releases
 
@@ -59,32 +58,32 @@ Uoink 3.10.0 added the uoink command for local agents, a portable Uoink skill, a
 
 Uoink is listed in the official MCP registry as io.github.ryanbiddy/uoink. Both MCP transports advertise flattened tool schemas; the server still checks the exact schema for every call.
 
-The full Uoink server exposes 99 tools over stdio and 99 in the HTTP registry. Agents can capture pages, X posts, Reddit threads, notes, and images; use writing, script, and workspace tools; and work with sources and the Library queue. UOINK_MCP_TOOLSET=core keeps the 36-tool core set for clients that cap tool counts. Full mode keeps those tools first. Set `UOINK_MCP_TOOLSET=search` for 9 tools or `UOINK_MCP_TOOLSET=research` for the six research tools plus `uoink_url` (7 total). `uoink connect <client> --toolset search` prints a search-mode recipe. Consent gates are unchanged. Installing over the previous release keeps your library and saved captures.
+The full Uoink server exposes 100 tools over stdio and 100 in the HTTP registry. Agents can capture pages, X posts, Reddit threads, notes, and images; use writing, script, and workspace tools; and work with sources and the Library queue. UOINK_MCP_TOOLSET=core keeps the 36-tool core set for clients that cap tool counts. Full mode keeps those tools first. Set `UOINK_MCP_TOOLSET=search` for 9 tools or `UOINK_MCP_TOOLSET=research` for the six research tools plus `uoink_url` (7 total). `uoink connect <client> --toolset search` prints a search-mode recipe. Consent gates are unchanged. Installing over the previous release keeps your library and saved captures.
 
 ## Install
 
-Windows 10/11, a Mac preview for Apple Silicon (macOS 15 or later), and headless Linux for agents. Unsigned Windows installer, about 578 MB; no admin rights needed. If Windows SmartScreen shows a warning, choose More info, then Run anyway. Installs to %LOCALAPPDATA%\Uoink. Sideload the browser extension from the install; Chrome Web Store listing pending. Chrome (tested); other Chromium browsers such as Edge and Brave may work but are not tested. Open chrome://extensions, enable Developer mode, click Load unpacked, and select %LOCALAPPDATA%\Uoink\extension. Click the puzzle-piece Extensions icon in the toolbar and pin Uoink so the Uoink button stays visible.
+Windows 10/11, a Mac preview for Apple Silicon (macOS 15 or later), and headless Linux for agents. Unsigned Windows installer, about 578 MB; no admin rights needed. If Windows SmartScreen shows a warning, choose More info, then Run anyway. Installs to %LOCALAPPDATA%\Uoink. Use one copy of the button. The bundled extension matches your desktop app. If the Chrome Web Store version offers an older installer, use https://uoink.app/install for the current desktop app. Chrome (tested); other Chromium browsers such as Edge and Brave may work but are not tested. For the bundled Windows version, open chrome://extensions, enable Developer mode, click Load unpacked, and select %LOCALAPPDATA%\Uoink\extension. Click the puzzle-piece Extensions icon in the toolbar and pin Uoink so the Uoink button stays visible.
 
-After updating, reload the extension once. If its ID changes to the pinned bkcapfidedhfcjpmjabeopfbcjcbmdmi, reapply extension preferences. Saved captures are unaffected.
+For the bundled version, reload the extension once after updating Uoink. If its ID changes to the pinned bkcapfidedhfcjpmjabeopfbcjcbmdmi, reapply extension preferences. Saved captures are unaffected.
 
 - [Install](https://uoink.app/install): helper and extension instructions.
 - [Latest release](https://github.com/ryanbiddy/uoink/releases/latest): installers and Claude Desktop .mcpb bundles.
-- [Windows installer](https://github.com/ryanbiddy/uoink/releases/download/v3.19.0/Uoink-Setup-3.19.0.exe): Uoink 3.19.0.
-- [Mac preview DMG](https://github.com/ryanbiddy/uoink/releases/download/v3.19.0/Uoink-3.19.0-macos-arm64.dmg): Uoink 3.19.0 for Apple Silicon, macOS 15 or later.
-- [3.19.0 release notes](https://github.com/ryanbiddy/uoink/releases/tag/v3.19.0): guided setup, desktop connections, Mac terminal setup, queue retries and X video saves.
+- [Windows installer](https://github.com/ryanbiddy/uoink/releases/download/v3.20.0/Uoink-Setup-3.20.0.exe): Uoink 3.20.0.
+- [Mac preview DMG](https://github.com/ryanbiddy/uoink/releases/download/v3.20.0/Uoink-3.20.0-macos-arm64.dmg): Uoink 3.20.0 for Apple Silicon, macOS 15 or later.
+- [3.20.0 release notes](https://github.com/ryanbiddy/uoink/releases/tag/v3.20.0): queues, shelf exports, research filters and saved citations.
 - [Changelog](https://uoink.app/changelog): dated release summaries.
 
 ## Mac preview
 
 Mac preview: Apple Silicon, macOS 15 or later; Intel Macs are not supported. The app and the DMG are signed with a Developer ID, notarized by Apple and stapled. Uoink opens after macOS's standard "downloaded from the internet" prompt; no security override is needed. If macOS reports an unidentified developer, a damaged app or malware instead, don't open it; report it with the DMG's SHA-256.
 
-1. Download [Uoink-3.19.0-macos-arm64.dmg](https://github.com/ryanbiddy/uoink/releases/download/v3.19.0/Uoink-3.19.0-macos-arm64.dmg) and check it against the SHA-256 listed on the release page.
+1. Download [Uoink-3.20.0-macos-arm64.dmg](https://github.com/ryanbiddy/uoink/releases/download/v3.20.0/Uoink-3.20.0-macos-arm64.dmg) and check it against the SHA-256 listed on the release page.
 2. Open the DMG. A window shows Uoink, an arrow and Applications. Then drag Uoink onto Applications, eject the disk, and open Uoink from Applications.
-3. Browser button: open Uoink once so it creates `~/Library/Application Support/Uoink/extension`. In Chrome, open chrome://extensions, enable Developer mode and click Load unpacked. The picker hides `~/Library`, so press ⌘⇧G, paste the path (the dashboard's Get the extension card copies it) and press Return.
+3. For the bundled Mac button, open Uoink once so it creates `~/Library/Application Support/Uoink/extension`. In Chrome, open chrome://extensions, enable Developer mode and click Load unpacked. The picker hides `~/Library`, so press ⌘⇧G, paste the path (the dashboard's Get the extension card copies it) and press Return.
 4. The uoink command is `/Applications/Uoink.app/Contents/Helpers/uoink`. The app does not change your shell or PATH. For a user-local command, run `mkdir -p "$HOME/.local/bin"`, `ln -s /Applications/Uoink.app/Contents/Helpers/uoink "$HOME/.local/bin/uoink"` and `export PATH="$HOME/.local/bin:$PATH"`, then `uoink status`.
-5. Connect an AI client with `uoink connect claude-desktop`, `uoink connect cursor`, `uoink connect codex`, `uoink connect claude-code` or `uoink connect vscode --deeplink`. The recipe uses the app's current location and does not edit client files unless you add `--write`, which adds Uoink through the Claude CLI for Claude Code and previews and backs up a known JSON settings file before saving for other clients. To do it by hand, back up the client's configuration and merge the printed entry. Claude Desktop's extension flow uses [uoink-3.19.0-macos.mcpb](https://github.com/ryanbiddy/uoink/releases/download/v3.19.0/uoink-3.19.0-macos.mcpb), not the Windows bundle; select the installed Uoink.app in its Uoink app setting. Use the standalone skill and `uoink connect claude-code`; the Claude Code plugin's MCP entry is still for Windows. The 3.11.2 Mac acceptance check covered Claude Code.
+5. Connect an AI client with `uoink connect claude-desktop`, `uoink connect cursor`, `uoink connect codex`, `uoink connect claude-code` or `uoink connect vscode --deeplink`. The recipe uses the app's current location and does not edit client files unless you add `--write`, which adds Uoink through the Claude CLI for Claude Code and previews and backs up a known JSON settings file before saving for other clients. To do it by hand, back up the client's configuration and merge the printed entry. Claude Desktop's extension flow uses [uoink-3.20.0-macos.mcpb](https://github.com/ryanbiddy/uoink/releases/download/v3.20.0/uoink-3.20.0-macos.mcpb), not the Windows bundle; select the installed Uoink.app in its Uoink app setting. Use the standalone skill and `uoink connect claude-code`; the Claude Code plugin's MCP entry is still for Windows. The 3.11.2 Mac acceptance check covered Claude Code.
 
-Not on the Mac yet: Update with **Download update** in Settings (it checks the DMG against SHA256SUMS.txt and opens it); quit Uoink and close MCP clients before replacing the app. Library mirroring is unavailable. macOS still credits Uoink's alerts to Script Editor. The full and core MCP inventories are 99 and 36, as on Windows.
+Not on the Mac yet: Update with **Download update** in Settings (it checks the DMG against SHA256SUMS.txt and opens it); quit Uoink and close MCP clients before replacing the app. Library mirroring is unavailable. macOS still credits Uoink's alerts to Script Editor. The full and core MCP inventories are 100 and 36, as on Windows.
 
 On a Mac, captures (including `_yoink-trash`) are in `~/Desktop/Uoink/`; the library index, settings, helper state, discovery runs, optional usage counts and the extension copy are in `~/Library/Application Support/Uoink/`; the Anthropic and ScrapeCreators keys are in the macOS Keychain; login-startup logs are in `~/Library/Logs/Uoink/`. To uninstall, close AI clients that use Uoink and run `bash /Applications/Uoink.app/Contents/Resources/scripts/mac/uninstall.sh /Applications/Uoink.app --remove`. It removes the app and its login item and keeps your data. To remove the data too, delete `~/Library/Application Support/Uoink/` and `~/Desktop/Uoink/`, and the Uoink entries in Keychain Access.
 
@@ -104,7 +103,7 @@ New saves land on a shelf picked on the computer, and Tidy Uncategorized suggest
 
 The Library has a Rediscover shelf (up to four saves a day, from about a week ago, about a month ago, this day in an earlier year, or never opened) and up to three Idea starters built from saves that share a topic. Both run on the computer with no network or AI calls, and one Settings switch turns both off.
 
-Search matches the useful words in a query instead of requiring every word, and ranks sources with every word and exact titles first. search_library, search_uoinks, and search_clips take optional `match` ("forgiving" by default, or "strict" to require every word, like All words in the Library) and `mode` ("auto" by default, "keyword", "semantic", or "hybrid"); find_mentions takes `match`. Auto uses hybrid when semantic search is ready and keyword search otherwise, and each response says which mode ran. A result carries a quotable passage only when that passage contains the match; otherwise passage_verified is false and citation_reason explains why. Quote passage.text, not the snippet. The search tools are unchanged; the full list is 99 tools, or 36 with UOINK_MCP_TOOLSET=core.
+Search matches the useful words in a query instead of requiring every word, and ranks sources with every word and exact titles first. search_library, search_uoinks, and search_clips take optional `match` ("forgiving" by default, or "strict" to require every word, like All words in the Library) and `mode` ("auto" by default, "keyword", "semantic", or "hybrid"); find_mentions takes `match`. Auto uses hybrid when semantic search is ready and keyword search otherwise, and each response says which mode ran. A result carries a quotable passage only when that passage contains the match; otherwise passage_verified is false and citation_reason explains why. Quote passage.text, not the snippet. The search tools are unchanged; the full list is 100 tools, or 36 with UOINK_MCP_TOOLSET=core.
 
 Semantic search is optional and off by default. A person must turn it on in Uoink Settings under Semantic search and accept Google's Gemma terms, so an agent should not assume it is ready. Uoink then downloads the EmbeddingGemma model once (about 330 MB) from Hugging Face, builds a vector index in the background on this computer, and keeps it current as captures change. It works offline after setup and is never bundled with Uoink. Removing it in Settings deletes the model and its index; keyword search keeps working.
 
@@ -113,24 +112,24 @@ Semantic search is optional and off by default. A person must turn it on in Uoin
 - [How it works](https://uoink.app/how-it-works): capture to cited corpus.
 
 ## Linux (headless)
-Install from the v3.19.0 checkout with `sh uoink/scripts/linux/install.sh`, then run `uoink mcp`. The installer stages the pinned Whisper base model and the shelf model unless you pass `--no-model`. A host install needs Git, Python 3.11 or newer, venv support, ffmpeg and ffprobe. `docker/capture.Dockerfile` builds the capture image. See [Linux setup](https://github.com/ryanbiddy/uoink/blob/v3.19.0/docs/linux.md).
+Install from the v3.20.0 checkout with `sh uoink/scripts/linux/install.sh`, then run `uoink mcp`. The installer stages the pinned Whisper base model and the shelf model unless you pass `--no-model`. A host install needs Git, Python 3.11 or newer, venv support, ffmpeg and ffprobe. `docker/capture.Dockerfile` builds the capture image. See [Linux setup](https://github.com/ryanbiddy/uoink/blob/v3.20.0/docs/linux.md).
 
 ## AI access
 
-Clipboard paste with transcript and frames works with ChatGPT and claude.ai. Choose Connect beside ChatGPT desktop in setup. ChatGPT Classic and browser chats use copy and paste. Local MCP exposes 99 tools over stdio and 99 in the HTTP registry, counted from the release source. Previously tested MCP clients include Claude Desktop and Cursor. The testing notes below separate 3.13.0 receipt 32, 3.12.1 receipt 31, 3.12.0 receipt 30 and 3.11.1 receipt 27 from earlier Claude Code, Codex CLI, skill and plugin results. OpenAPI 3.1 bridges local agents that do not speak MCP.
+Clipboard paste with transcript and frames works with ChatGPT and claude.ai. Choose Connect beside ChatGPT desktop in setup. ChatGPT Classic and browser chats use copy and paste. Local MCP exposes 100 tools over stdio and 100 in the HTTP registry, counted from the release source. Previously tested MCP clients include Claude Desktop and Cursor. The testing notes below separate 3.13.0 receipt 32, 3.12.1 receipt 31, 3.12.0 receipt 30 and 3.11.1 receipt 27 from earlier Claude Code, Codex CLI, skill and plugin results. OpenAPI 3.1 bridges local agents that do not speak MCP.
 
 - [Developers](https://uoink.app/developers): MCP clients, portable skill, plugin marketplace, CLI, and testing notes.
 - The OpenRouter cookbook tested five image models on 2026-12-01. Across 12 edits, MAI-Image-2.7 averaged $0.056 per image, or 79% of the $0.071 mean for openai/gpt-image-2.6-flare. On the 7 featured edits, MAI averaged $0.064 and OpenAI averaged $0.060. FLUX 3 averaged $0.048 in both sets. The page shows all 12 edits and the charges for the extra calls. Both MAI models needed the aspect_ratio parameter for the thumbnail and quote card. The card uses a clause from a video transcript saved with Uoink. [OpenRouter image editing cookbook](https://uoink.app/cookbook/openrouter)
 - [MCP](https://uoink.app/mcp): transport details and tools.
-- [MCP manifest](https://uoink.app/mcp/manifest.json): all 99 tools, schemas and stdio availability.
+- [MCP manifest](https://uoink.app/mcp/manifest.json): all 100 tools, schemas and stdio availability.
 - [Feature manifest](https://uoink.app/api/features-manifest): feature URLs and summaries.
 - [Full text](https://uoink.app/llms-full.txt): setup details.
 
 ## Network calls and retention
 
-Capture contacts source sites. Saving a Hacker News thread sends the item ID to Algolia's public API at hn.algolia.com; for a comment link, Uoink also requests the parent story by ID, and the linked article or video is a separate save. With source checks enabled, Uoink sends a saved story's ID to hn.algolia.com to check whether it is still public. Pasting an Apple Podcasts link sends the show ID to itunes.apple.com to find the publisher's feed; for an episode link, Uoink also requests the show's latest 200 episode listings and matches the episode on the computer. Uoink contacts FxTwitter (api.fxtwitter.com) only after the person turns on Get full long posts and Articles through FxTwitter in Capture settings, which is off by default: then for a saved post that comes back cut off or links to an Article, and for Fix cut-off X posts after the person presses Start. FxTwitter sees the post's ID, the IP address and Uoink's user agent, never the library, notes or sign-ins. Enabled subscriptions poll with automatic capture off, and connected agents can register them. Turning automatic capture off stops new starts; already-started work may finish. Stop Uoink stops polling until restart; Autostart on login controls the next Windows login. The authenticated local API can archive subscriptions; legacy feed and monitored-playlist enable controls cover only sources with those records.
+Dashboard and extension saves accept public pages by default. In Capture settings, `Pages agents save` controls which sites AI tools, the CLI, the phone inbox and other apps can save. It defaults to `Listed sites only`. Set `Pages you save` to `Listed sites only` to restrict everyone to that list. Capture contacts source sites. Saving a Hacker News thread sends the item ID to Algolia's public API at hn.algolia.com; for a comment link, Uoink also requests the parent story by ID, and the linked article or video is a separate save. With source checks enabled, Uoink sends a saved story's ID to hn.algolia.com to check whether it is still public. Pasting an Apple Podcasts link sends the show ID to itunes.apple.com to find the publisher's feed; for an episode link, Uoink also requests the show's latest 200 episode listings and matches the episode on the computer. Uoink contacts FxTwitter (api.fxtwitter.com) only after the person turns on Get full long posts and Articles through FxTwitter in Capture settings, which is off by default: then for a saved post that comes back cut off or links to an Article, and for Fix cut-off X posts after the person presses Start. With long posts alone, FxTwitter sees an X post's ID, your IP address and Uoink's user agent when it fills a cut-off post, fetches an Article or repairs saved text. Get whole X threads through FxTwitter also starts off. With both switches on, every X post you save sends its ID to FxTwitter. Your library, notes and sign-ins stay private. Enabled subscriptions poll with automatic capture off, and connected agents can register them. Turning automatic capture off stops new starts; already-started work may finish. Stop Uoink stops polling until restart; Autostart on login controls the next Windows login. The authenticated local API can archive subscriptions; legacy feed and monitored-playlist enable controls cover only sources with those records.
 
-X text capture defaults to true. Setting x_text_capture_enabled to false in local settings stops both syndication and FxTwitter text requests. That setting has no dashboard or extension toggle, and POST /settings does not accept this field. The FxTwitter switch in Capture settings is separate. Video capture is separate.
+X text capture defaults to true. Setting x_text_capture_enabled to false in local settings stops both syndication and FxTwitter text requests. That setting has no dashboard or extension toggle, and POST /settings does not accept this field. Both FxTwitter switches are off by default. Video capture is separate.
 
 Removing the saved Anthropic key attempts to delete the current credential, but a legacy Yoink credential or older plaintext settings entry can remain, and deletion failures can go unreported. Check Windows Credential Manager and the active profile settings; local removal does not revoke the key at Anthropic. Disconnect agents in their clients to end access.
 
@@ -170,19 +169,19 @@ ScrapeCreators receives the typed handle, channel ID or query only after discove
 - [Field notes](https://uoink.app/blog): articles.
 
 ## Set it up with an agent (Windows 10/11)
-Windows 10/11, a Mac preview for Apple Silicon (macOS 15 or later), and headless Linux for agents. Uoink v3.19.0 is free and MIT-licensed; the unsigned Windows installer is about 578 MB. No admin rights needed. Mac setup is in the "Mac preview" section above.
+Windows 10/11, a Mac preview for Apple Silicon (macOS 15 or later), and headless Linux for agents. Uoink v3.20.0 is free and MIT-licensed; the unsigned Windows installer is about 578 MB. No admin rights needed. Mac setup is in the "Mac preview" section above.
 [Agent installation steps](https://github.com/ryanbiddy/uoink/blob/main/llms-install.md): download, verify SHA-256, install, and connect.
 ### An agent can run
-1. Download [Uoink-Setup-3.19.0.exe](https://github.com/ryanbiddy/uoink/releases/download/v3.19.0/Uoink-Setup-3.19.0.exe) to `$env:TEMP\Uoink-Setup-3.19.0.exe`.
-2. Before running it, compare `Get-FileHash -Algorithm SHA256 "$env:TEMP\Uoink-Setup-3.19.0.exe"` with the installer entry in [SHA256SUMS.txt](https://github.com/ryanbiddy/uoink/releases/download/v3.19.0/SHA256SUMS.txt).
-3. Install per user: `Start-Process -Wait -FilePath "$env:TEMP\Uoink-Setup-3.19.0.exe" -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART'`. It installs to `%LOCALAPPDATA%\Uoink` with Add the uoink command to PATH for AI agents checked by default. Installing over the previous release keeps the library and saved captures; upgrading from before 3.11.0 rebuilds the local keyword search index once.
+1. Download [Uoink-Setup-3.20.0.exe](https://github.com/ryanbiddy/uoink/releases/download/v3.20.0/Uoink-Setup-3.20.0.exe) to `$env:TEMP\Uoink-Setup-3.20.0.exe`.
+2. Before running it, compare `Get-FileHash -Algorithm SHA256 "$env:TEMP\Uoink-Setup-3.20.0.exe"` with the installer entry in [SHA256SUMS.txt](https://github.com/ryanbiddy/uoink/releases/download/v3.20.0/SHA256SUMS.txt).
+3. Install per user: `Start-Process -Wait -FilePath "$env:TEMP\Uoink-Setup-3.20.0.exe" -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART'`. It installs to `%LOCALAPPDATA%\Uoink` with Add the uoink command to PATH for AI agents checked by default. Installing over the previous release keeps the library and saved captures; upgrading from before 3.11.0 rebuilds the local keyword search index once.
 4. Open a new terminal, run `uoink status`, then connect a client below. A silent install starts Uoink in the background, and a silent upgrade restarts it only if it was running; MCP works without it running. If it is not running, for the dashboard, browser button, and monitored-playlist polling, start "Uoink" from the Start menu or run `& "$env:LOCALAPPDATA\Uoink\python\pythonw.exe" "$env:LOCALAPPDATA\Uoink\server.py"` in PowerShell.
 ### The person must do
 - Allow the unsigned installer if Windows asks. For SmartScreen, choose More info, then Run anyway. A double-clicked installer opens on one screen: press Install, or tick Choose the install folder and shortcuts first to pick a folder or shortcuts.
-- For the optional browser button: open chrome://extensions, enable Developer mode, click Load unpacked, and select %LOCALAPPDATA%\Uoink\extension. An agent can capture without the button.
+- To load the optional bundled extension, open chrome://extensions, enable Developer mode, click Load unpacked, and select %LOCALAPPDATA%\Uoink\extension. An agent can capture without the button.
 Chrome (tested); other Chromium browsers such as Edge and Brave may work but are not tested.
 Click the puzzle-piece Extensions icon in the toolbar and pin Uoink so the Uoink button stays visible.
-- After updating, reload the extension once. If its ID changes to bkcapfidedhfcjpmjabeopfbcjcbmdmi, reapply extension preferences; saved captures are unaffected.
+- For the bundled version, reload the extension once after updating Uoink. If its ID changes to bkcapfidedhfcjpmjabeopfbcjcbmdmi, reapply extension preferences; saved captures are unaffected.
 
 ## Connect your AI
 Official MCP registry: io.github.ryanbiddy/uoink
@@ -201,7 +200,7 @@ Agent Install 27 passed 11/11 checks with the installed 3.11.1 build in an isola
 
 Earlier testing with the installed 3.11.0 build in an isolated profile: Claude Code 2.1.308 over MCP (all 91 tools listed; a tool called) and Codex CLI 0.153.4 over MCP (two tools called). From 3.10.0 testing: Claude Code with the skill and CLI only (skill loaded; uoink note and uoink recent ran). The Claude Code plugin loads its skill and starts its MCP server; its tool calls were not run end to end because the test install is isolated from a normal one. Not yet tested: Gemini CLI and pi (no sign-in on the test machine) and every other uoink connect recipe. Claude Desktop and Cursor retain their earlier MCP testing status.
 
-Claude Desktop on Windows: download and open [uoink-3.19.0.mcpb](https://github.com/ryanbiddy/uoink/releases/download/v3.19.0/uoink-3.19.0.mcpb). Desktop installs it as an extension and asks for your Uoink folder (%LOCALAPPDATA%\Uoink). Enter the full path; Desktop does not expand %LOCALAPPDATA%. The Claude Desktop bundle starts with the 36 core tools. Restart Claude Desktop after installing it. After a Uoink update, reopen the apps listed in the dashboard.
+Claude Desktop on Windows: download and open [uoink-3.20.0.mcpb](https://github.com/ryanbiddy/uoink/releases/download/v3.20.0/uoink-3.20.0.mcpb). Desktop installs it as an extension and asks for your Uoink folder (%LOCALAPPDATA%\Uoink). Enter the full path; Desktop does not expand %LOCALAPPDATA%. The Claude Desktop bundle starts with the 36 core tools. Restart Claude Desktop after installing it. After a Uoink update, reopen the apps listed in the dashboard.
 
 Claude Code (verified on Uoink 3.10.0 with 2.1.302, including all tools listed, a note saved, and recent captures read): run this in PowerShell with absolute paths:
 
@@ -243,10 +242,10 @@ The copy includes references. An existing copy needs `--force` to overwrite. Res
 
 ## Release checksums
 
-- Uoink-Setup-3.19.0.exe: 577,894,945 bytes (about 578 MB). SHA-256: `df7cd542d8839ab770050a4047c879e74facf60ff66925e4eeeaf589d9203adc`.
-- uoink-3.19.0.mcpb: 116,265 bytes. SHA-256: `be1d96d91d5726ce573ff925b1a6231aa0b5adbfbb380ee89e99f603c1011920`.
-- Uoink-3.19.0-macos-arm64.dmg (Mac preview): 542,904,435 bytes. SHA-256: `dc36c96f088b0c5fc3c48f62d7cafd061c6ccc4d0ef9c866ee5c28e441355600`.
-- uoink-3.19.0-macos.mcpb: 114,182 bytes. SHA-256: `ec2d56fa8a35c05c9aae8bd97e2237b96f5a40513167d3dd2d032826e5f04030`.
+- Uoink-Setup-3.20.0.exe: 577,916,351 bytes (about 578 MB). SHA-256: `d0c4b6d8f12c66861f052e71daa291ea4dc00f7e679a3f868fa9a9d7ca466606`.
+- uoink-3.20.0.mcpb: 122,728 bytes. SHA-256: `36208dd52ae489f416383815ffc0525b6fa16f9ca822ed7d6adb5a773ef9e9a5`.
+- Uoink-3.20.0-macos-arm64.dmg (Mac preview): 543,236,497 bytes. SHA-256: `7cfae54b304dc840f996cc80fb0076010a84978864f0e356447aefbb157837be`.
+- uoink-3.20.0-macos.mcpb: 120,630 bytes. SHA-256: `05b77e47144631ef57641b1ed465d351c8f03e5cbc255bfa29e3463f1521c1d8`.
 
 ## Local HTTP and OpenAPI
 
@@ -265,6 +264,10 @@ Timed cues (`uoink.cues.read` v1, since 3.18): `GET /api/cues/v1/items/<id>` ret
 
 Watch RSS/Atom feeds. Per-feed auto-ingest is optional: when enabled, new episodes download as local MP3s and transcribe locally with WhisperX.
 
+## Check what a research run used
+
+Add `--audience-sample` to an export for up to 40 most liked and 20 newest saved comments per video. The sample excludes known uploader comments and counts overlaps once. Compare `index.json` with the shelf for text coverage and `cue-coverage.jsonl` for timed coverage on a batched export. Neither check establishes whether a claim is true.
+
 ## Tool inventory
 
-Source: v3.19.0, commit 1b6554c337c9f2a35f5e4420c8bc458c86845f37. The shared TOOL_REGISTRY and default stdio inventory expose 99 tools over stdio and 99 in the HTTP registry, with the 36 core tools checked against .mcpb/manifest.json. Tool names, descriptions, HTTP registry schemas, and transport labels are in https://uoink.app/mcp/manifest.json. Both HTTP and stdio advertise the same flattened top-level schema variants for client compatibility; handlers still validate the exact registry schema.
+Source: v3.20.0, commit 7e299e4136ea7850752f0618a8d6273459e6090f. The shared TOOL_REGISTRY and default stdio inventory expose 100 tools over stdio and 100 in the HTTP registry, with the 36 core tools checked against .mcpb/manifest.json. Tool names, descriptions, HTTP registry schemas, and transport labels are in https://uoink.app/mcp/manifest.json. Both HTTP and stdio advertise the same flattened top-level schema variants for client compatibility; handlers still validate the exact registry schema.

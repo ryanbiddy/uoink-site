@@ -182,7 +182,7 @@ function FeatureVisual({ feature }: { feature: Feature }) {
       <div className="figure-label">
         <span>{feature.category}</span>
         <PlatformLogoStrip logos={getFeatureLogoKeys(feature)} compact />
-        <span>{["deep-research", "writing-studio", "memory-search", "youtube-shorts"].includes(feature.slug) ? "3.20 preview" : feature.status}</span>
+        <span>{["deep-research", "writing-studio", "memory-search", "youtube-shorts"].includes(feature.slug) ? "3.20" : feature.status}</span>
       </div>
       <div className={feature.slug === "in-page-button" ? "button-screenshot" : undefined}>
         <picture>
@@ -211,7 +211,7 @@ function FeatureVisual({ feature }: { feature: Feature }) {
           <> Compare the <a href="https://www.youtube.com/watch?v=noGJmYSxWd0&amp;t=44s">collision at 0:44</a> with the <a href="https://www.youtube.com/watch?v=noGJmYSxWd0&amp;t=161s">alternative at 2:41</a> in Astronomy with Mr Guerin’s <em>The Moon</em>.</>
         )}
         {feature.slug === "youtube-shorts" && (
-          <> Uoink 3.20 preview with a link to <a href="https://www.youtube.com/shorts/bTC5IUiFNNM">Fernando Braga’s lunar eclipse Short</a>.</>
+          <> Uoink 3.20 with a link to <a href="https://www.youtube.com/shorts/bTC5IUiFNNM">Fernando Braga’s lunar eclipse Short</a>.</>
         )}
         <a href={feature.screenshot.src} className="feature-full">View full size</a>
       </figcaption>

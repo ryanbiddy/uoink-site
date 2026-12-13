@@ -1,8 +1,27 @@
 {
-  "version": "3.19.0",
-  "mcpSourceRef": "v3.19.0",
-  "installerSizeBytes": 577894945,
-  "macDmgSizeBytes": 542904435,
-  "stdioToolCount": 99,
-  "httpToolCount": 99
+  "version": "3.20.0",
+  "mcpSourceRef": "v3.20.0",
+  "installerSizeBytes": 577916351,
+  "macDmgSizeBytes": 543236497,
+  "stdioToolCount": 100,
+  "httpToolCount": 100,
+  "publishedOn": "2026-12-13",
+  "downloads": {
+    "exe": {
+      "bytes": 577916351,
+      "sha256": "d0c4b6d8f12c66861f052e71daa291ea4dc00f7e679a3f868fa9a9d7ca466606"
+    },
+    "mcpb": {
+      "bytes": 122728,
+      "sha256": "36208dd52ae489f416383815ffc0525b6fa16f9ca822ed7d6adb5a773ef9e9a5"
+    },
+    "dmg": {
+      "bytes": 543236497,
+      "sha256": "7cfae54b304dc840f996cc80fb0076010a84978864f0e356447aefbb157837be"
+    },
+    "macMcpb": {
+      "bytes": 120630,
+      "sha256": "05b77e47144631ef57641b1ed465d351c8f03e5cbc255bfa29e3463f1521c1d8"
+    }
+  }
 }

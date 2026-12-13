@@ -79,7 +79,7 @@ export const features: Feature[] = [
       "Enable the network sources you want. Library search is available without network consent.",
       "Pick sources and choose Capture selected.",
       "Copy the prompt to your agent, or start with the deep-research MCP prompt.",
-      "Check the quoted words against the source. In the 3.20 preview, Read at takes you to that line in your saved transcript. Go back to pick up where you left off.",
+      "Check the quoted words against the source. In 3.20, Read at takes you to that line in your saved transcript. Go back to pick up where you left off.",
       "Export the report as Markdown or HTML."
     ],
     behindScenes: "The six research tools keep the run, excerpts and reports on your disk. Your agent writes the claims. Uoink checks them against the saved excerpts and records accepted, flagged and dropped claims. You can use saved podcast transcripts as evidence. Research can’t yet capture newly discovered podcast episodes or search Reddit.",
@@ -87,7 +87,7 @@ export const features: Feature[] = [
     related: ["get-transcript", "evidence-panel", "headless-linux"],
     cta: "Start with one question in the Research tab.",
     screenshot: {
-      title: "In the 3.20 preview, Read at 00:44 opens the saved transcript at the first claim.",
+      title: "In 3.20, Read at 00:44 opens the saved transcript at the first claim.",
       alt: "The report cites two explanations of the Moon’s origin. Each has a Quote matched label and its own time in the lecture.",
       src: "/product/report.webp", width: 1524, height: 1208,
       narrow: { src: "/product/report-narrow.webp", width: 1188, height: 2166 }
@@ -463,7 +463,7 @@ export const features: Feature[] = [
       "Look for the tray icon notification confirming the job started.",
       "Open the library folder once the process completes."
     ],
-    "behindScenes": "The extension registers context menu items via the background script. When triggered, it extracts the URL from the target link and relays it to the local helper. The helper runs the extraction asynchronously, checking your allowlist settings before starting. The background worker communicates status updates to the system tray so you know when the file is ready.",
+    "behindScenes": "The extension registers context menu items via the background script. When triggered, it extracts the URL from the target link and relays it to the local helper. The helper runs the extraction asynchronously, checking your page permissions before starting. The background worker communicates status updates to the system tray so you know when the file is ready.",
     "mcpTools": [
       "uoink_video",
       "uoink_page",
@@ -581,7 +581,7 @@ export const features: Feature[] = [
       "Open an article or documentation page in your browser.",
       "Right-click the page background.",
       "Click Uoink this page to run the extraction.",
-      "Approve the allowlist prompt if this is a new domain.",
+      "If you chose Listed sites only under Pages you save, approve the site first.",
       "Check your library for the clean markdown document."
     ],
     "behindScenes": "The HTTP registry tool uoink_page captures an allowed page with Uoink's built-in article extractor, which reads the fetched HTML on your machine, keeps the article's structure and records which extractor was used. If you have installed Crawl4AI yourself, Uoink can use it as an optional second try for pages the built-in extractor cannot read; neither installer includes it. A basic static HTML read is the last fallback. When you click Uoink this page in the browser, the extension first reads your tab with Defuddle 0.19.6 (MIT), bundled with the extension, and sends the text, title, author and date to the local helper. It skips browser, store, extension, file and PDF tabs, and falls back to fetching the link if the page changes or can't be read.",
@@ -595,7 +595,7 @@ export const features: Feature[] = [
       "memory-search",
       "mcp-server"
     ],
-    "cta": "Add websites to your allowlist and capture articles as clean local markdown.",
+    "cta": "Save the article and its source link as a local Markdown file.",
     "screenshot": {
       "title": "Right-click menu on generic webpage showing Uoink action",
       "alt": "Right-click menu on generic webpage showing Uoink action",
@@ -618,7 +618,7 @@ export const features: Feature[] = [
       "creator",
       "citations"
     ],
-    "whatItDoes": "Extract text and metadata from videos posted on X. Right-click any tweet containing a video to send the media URL to your local helper. The helper downloads the audio stream, runs local transcription, and writes the structured markdown file. Every output includes a citation that links back to the original author and tweet so you can credit creators. Save a long post from its open tab and the extension expands “Show more”, keeping quoted posts and full links. Uoink this article saves an X Article with its headings, lists, quotes, links, code and images. For pasted links, Get full long posts and Articles through FxTwitter is an opt-in switch in Capture settings, off by default.",
+    "whatItDoes": "Extract text and metadata from videos posted on X. Right-click any tweet containing a video to send the media URL to your local helper. The helper downloads the audio stream, runs local transcription, and writes the structured markdown file. Every output includes a citation that links back to the original author and tweet so you can credit creators. Save a long post from its open tab and the extension expands “Show more”, keeping quoted posts and full links. Uoink this article saves an X Article with its headings, lists, quotes, links, code and images. For pasted links, both FxTwitter switches start off. Turn on Get full long posts and Articles through FxTwitter to fill in cut-off text. If you also turn on Get whole X threads through FxTwitter, each X post you save sends its ID to FxTwitter to look for other posts by the same author.",
     "gettingStarted": [
       "Find a tweet containing a video on X.",
       "Right-click the video player or the link.",
@@ -785,7 +785,7 @@ export const features: Feature[] = [
       "Open a Substack article in your browser.",
       "Right-click the page background.",
       "Select Uoink this article from the context menu.",
-      "Approve the domain allowlist prompt.",
+      "If Uoink asks, review the domain before adding it to your list.",
       "Check your library for the clean markdown document."
     ],
     "behindScenes": "The local helper uses a standard extraction path to parse the Substack HTML content. It isolates the article body, filters out marketing widgets, and converts elements to clean markdown syntax. The helper indexes the text in your local database, making it available for local search. Everything runs on your machine.",
@@ -867,7 +867,7 @@ export const features: Feature[] = [
       "Open Library and pick a shelf if you want to narrow the search.",
       "Type a phrase you remember from a talk.",
       "Open the matching item to read the transcript.",
-      "In the 3.20 preview, select the time beside the match to jump straight to the line."
+      "In 3.20, select the time beside the match to jump straight to the line."
     ],
     "behindScenes": [
       "The stdio tools search_library, get_library_item, search_clips, and get_evidence_card expose saved source material to MCP clients.",
@@ -886,7 +886,7 @@ export const features: Feature[] = [
     ],
     "cta": "Save two videos and look up a phrase you remember from one of them.",
     "screenshot": {
-      "title": "Searching for “verify the output” finds a line at 22:43 in the 3.20 preview.",
+      "title": "Searching for “verify the output” finds a line at 22:43 in Uoink 3.20.",
       "alt": "A Library search for verify the output shows the matching words and a timestamp from the YC talk.",
       "src": "/product/tour/find-wide.webp",
       "width": 2560,
@@ -1223,7 +1223,7 @@ export const features: Feature[] = [
       "threads",
       "grounded"
     ],
-    "whatItDoes": "Open a saved talk in Writing Studio and use it to write a post or a longer piece. In the 3.20 preview, you can paste a draft or start typing. If you prefer a generated draft, connect a writing agent.",
+    "whatItDoes": "Open a saved talk in Writing Studio and use it to write a post or a longer piece. In 3.20, you can paste a draft or start typing. If you prefer a generated draft, connect a writing agent.",
     "gettingStarted": [
       "Find a video in Library and choose Write from this.",
       "Pick a format in Generate. For a short post, choose Tweet.",
@@ -1242,7 +1242,7 @@ export const features: Feature[] = [
     ],
     "cta": "Start with one saved talk and a question your readers might ask.",
     "screenshot": {
-      "title": "A manual draft with a timestamped source link in the 3.20 preview.",
+      "title": "A manual draft with a timestamped source link in Uoink 3.20.",
       "alt": "Writing Studio shows a draft about checking a bug fix and the source at 22:43.",
       "src": "/product/writing-studio.webp",
       "width": 2880,

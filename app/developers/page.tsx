@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { DocRule } from "../components/Doc";
 import { PageShell } from "../components/PageShell";
-import { GITHUB_URL, VERSION, VERSION_NUMBER, WINDOWS_MCPB_GET_URL, SitePage } from "../content/pages";
+import { GITHUB_URL, VERSION_NUMBER, WINDOWS_MCPB_GET_URL, SitePage } from "../content/pages";
 import { CLAUDE_CODE_COMMAND, MCP_CURSOR_CONFIG, MCP_STDIO_CONFIG } from "../content/mcp-config";
 import { mcpStdioToolNames, mcpTools, MCP_TOOL_COUNT, MCP_STDIO_TOOL_COUNT } from "../content/mcp-tools";
 
@@ -276,7 +276,7 @@ get_evidence_card({ video_id })`}</pre>
                 Saves now keep the original publish date apart from the day you saved them. Pass <code>published_from</code> and <code>published_to</code> to <code>/memory/search</code> to search by publish date. Library rows include <code>published_at</code>. No MCP tools were added, and corpus read v1 is unchanged.
               </p>
               <p>
-                New terminal commands: <code>uoink backfill status|start|pause|resume</code> for saves with no words, <code>uoink shelves tidy|apply|move|undo</code> and <code>uoink capture --shelf NAME</code> for shelves, <code>uoink models list|download|delete|use</code> for transcription models, and <code>uoink --text get &lt;id&gt;</code> to print a save, its shelf and any transcript. See <a href={`${GITHUB_URL}/blob/v3.19.0/docs/integrations/timed-cues.md`}>the timed cues guide</a>.
+                New terminal commands: <code>uoink backfill status|start|pause|resume</code> for saves with no words, <code>uoink shelves tidy|apply|move|undo</code> and <code>uoink capture --shelf NAME</code> for shelves, <code>uoink models list|download|delete|use</code> for transcription models, and <code>uoink --text get &lt;id&gt;</code> to print a save, its shelf and any transcript. See <a href={`${GITHUB_URL}/blob/v3.20.0/docs/integrations/timed-cues.md`}>the timed cues guide</a>.
               </p>
             </div>
           </div>

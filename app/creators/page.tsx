@@ -139,7 +139,7 @@ export default function Page() {
                 alt="The Hooks guide in Uoink explains how questions, stories and other openings work."
               />
             </picture>
-            <figcaption>Uoink 3.20 preview. Open the Hooks guide to compare nine ways to start. This post opens with a question.</figcaption>
+            <figcaption>Uoink 3.20. Open the Hooks guide to compare nine ways to start. This post opens with a question.</figcaption>
           </figure>
         </div>
       </section>
@@ -201,7 +201,7 @@ export default function Page() {
                 alt="A manual draft about testing a bug fix, with the saved YC talk and a link to 22:43 in the preview."
               />
             </picture>
-            <figcaption>This manual draft includes a link to 22:43. In the 3.20 preview, Copy puts everything you see in the draft on your clipboard.</figcaption>
+            <figcaption>This manual draft includes a link to 22:43. In 3.20, Copy puts everything you see in the draft on your clipboard.</figcaption>
           </figure>
           <div className="doc">
             <div className="ctas">

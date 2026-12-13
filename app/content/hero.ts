@@ -58,6 +58,7 @@ const winBar = (title: string, meta = '<span class="hm-tag">Example</span>') =>
 
 export type HomeLinks = {
   windowsUrl: string;
+  releaseUrl: string;
   macUrl: string;
   windowsMark: string;
   macMark: string;
@@ -82,7 +83,7 @@ export function homeHtml(o: HomeLinks): string {
 </blockquote>
 ${phoneBlockHtml()}
 <p class="hm-hero-note">Free and open source (MIT). Windows 10/11 and Apple Silicon Macs running macOS 15 or later.</p>
-<p class="hm-hero-note"><a class="hm-link" href="/install">Install Uoink and the Chrome button →</a></p>
+<p class="hm-hero-note"><a class="hm-link" href="/install">Install guide →</a><span class="desktop-only"> · <a class="hm-link" href="${o.releaseUrl}">GitHub downloads</a></span></p>
 </div>
 <ol class="hm-flow" id="u-flow" aria-label="How Uoink works, in three steps">
 <li class="hm-step hm-step-watch">
@@ -165,7 +166,7 @@ ${winBar("Your AI")}
 <div class="container hm-sec-grid">
 <div class="hm-sec-copy">
 <h2 id="write-title">Write with receipts.</h2>
-<p class="hm-lead">Ask a connected agent to turn a saved talk into a thread. In the 3.20 preview, you can bring your own draft to Writing Studio. Check the quotes and add the credit before you post.</p>
+<p class="hm-lead">Ask a connected agent to turn a saved talk into a thread. In 3.20, you can bring your own draft to Writing Studio. Check the quotes and add the credit before you post.</p>
 <p class="hm-links"><a class="hm-link" href="/features/writing-studio">Writing Studio -&gt;</a><a class="hm-link" data-home-link="field-notes" href="/blog/loop-engineering">Loop engineering field notes -&gt;</a></p>
 </div>
 <div class="hm-win hm-studio">
