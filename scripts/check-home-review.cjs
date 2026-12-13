@@ -62,7 +62,7 @@ async function checkStructure(page) {
       steps: [...flow.children].map(step => ({tag: step.tagName, number: text(step.querySelector('.hm-cap .hm-num')), caption: [...step.querySelector('.hm-cap').childNodes].filter(node => !node.matches?.('.hm-num')).map(node => node.textContent).join('').trim()})),
       flowTop: box(flow).top,
       video: !!flow.querySelector('.hm-step-watch .hm-video img[src="/media/hero/source-lesson.jpg"]') && /^Uoink$/.test(text(flow.querySelector('.hm-step-watch .hm-pill'))),
-      savedRow: !!flow.querySelector('.hm-step-save .hm-lib-row .hm-row-title') && /^Done/.test(text(flow.querySelector('.hm-step-save .hm-row-state'))),
+      savedRow: !!flow.querySelector('.hm-step-save .hm-lib-row .hm-row-title') && /^Ready\b/.test(text(flow.querySelector('.hm-step-save .hm-row-state'))),
       minutes: ['.hm-step-watch .hm-video-time b', '.hm-step-save .hm-reader-time', '.hm-step-ask .hm-receipt b'].map(selector => text(flow.querySelector(selector))),
       receiptHrefs: [...flow.querySelectorAll('.hm-step-save .hm-reader-time, .hm-step-ask .hm-receipt')].map(a => a.getAttribute('href')),
       sectionTitles: [...document.querySelectorAll('[data-home-part="save"] h2, [data-home-part="find"] h2, [data-home-part="write"] h2')].map(text),
@@ -92,7 +92,7 @@ async function checkStructure(page) {
   }
   // Hero visual: the real flow, in order, starting above the fold.
   assert.deepEqual(structure.steps.map(s => s.tag), ['LI', 'LI', 'LI'], 'Three flow steps');
-  assert.deepEqual(structure.steps.map(s => [s.number, s.caption]), [['1', 'Click Uoink while you watch'], ['2', 'Saved to your library, transcript included'], ['3', 'Your AI quotes it, with the minute']]);
+  assert.deepEqual(structure.steps.map(s => [s.number, s.caption]), [['1', 'Click Uoink while you watch'], ['2', 'Open this talk’s transcript'], ['3', 'Your AI quotes it, with the minute']]);
   assert(structure.flowTop < structure.viewport.height, 'The product flow starts above the fold');
   assert(structure.video, 'Step 1: the saved video with the Uoink button');
   assert(structure.savedRow, 'Step 2: a saved Library row');
@@ -175,6 +175,56 @@ async function checkStill(page) {
   return state.animations.length;
 }
 
+async function checkGetAction(browser, origin, phone) {
+  const viewport = phone ? {width: 375, height: 667} : {width: 1366, height: 768};
+  const context = await browser.newContext({viewport, hasTouch: phone, isMobile: phone, serviceWorkers: 'block'});
+  try {
+    await context.route('**/*', route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
+    const page = await context.newPage();
+    await page.goto(origin + '/get');
+    const action = page.locator(phone ? '[data-phone-share]' : '.gp-dl:visible').first();
+    await action.waitFor({state: 'visible'});
+    // The OS tabs and web fonts can still change the card's position on first paint.
+    const box = await action.evaluate(async el => {
+      await document.fonts.ready;
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      const {x, top, bottom, width} = el.getBoundingClientRect();
+      return {top, bottom, scrollY, exposed: el.contains(document.elementFromPoint(x + width / 2, bottom - 4))};
+    });
+    assert(box.scrollY === 0 && box.exposed && box.top >= 0 && box.bottom <= viewport.height,
+      'Show the ' + (phone ? 'install link' : 'download') + ' without scrolling at ' + viewport.width + ' ' + JSON.stringify(box));
+    if (phone) assert.equal(await page.locator('.gp-dl:visible').count(), 0);
+  } finally { await context.close(); }
+}
+
+// A plain href check misses navigation when the router prefetches several
+// fragments of /install and reuses the first destination for all of them.
+async function checkGetLinks(page, origin) {
+  const destinations = [
+    ['#mac', 'mac-steps'],
+    ['#windows', 'windows-steps'],
+    ['.gp-next', 'extension'],
+  ];
+  if (!require('../content/flags.json').addToChrome.enabled) destinations.push(['.gp-next', 'setup']);
+  for (const [panel, id] of destinations) {
+    await page.goto(origin + '/get');
+    if (panel.startsWith('#')) {
+      const tab = page.locator('#gp-tab-' + panel.slice(1));
+      if (await tab.isVisible()) await tab.click();
+    }
+    const link = page.locator(panel + ' a[href^="/install#"]' +
+      (panel === '.gp-next' ? '[href$="#' + id + '"]' : ''));
+    const href = await link.getAttribute('href');
+    await link.click();
+    await page.waitForURL(origin + href, {timeout: 5000});
+    const section = page.locator('#' + id);
+    await section.waitFor({state: 'visible'});
+    if (id !== 'setup') {
+      assert(await section.evaluate(el => el.closest('details').open), href + ' opens its instructions');
+    }
+  }
+}
+
 module.exports={checkStructure,checkMoves,checkStill,checkFooterOrder};
 
 // Direct invocation checks every exported site route and refreshes mobile proof.
@@ -228,6 +278,14 @@ if (require.main === module) (async () => {
         }
       } finally { await context.close(); }
     }
-    console.log(`PASS: footer DOM and visual order on ${routes.length} routes at 390/1440 in light/dark; home parts ${HOME_PARTS.length}, two downloads above the fold, three-step product flow on one minute, three sections, Connect, Zing card, height ${JSON.stringify(heights)}; moved content; no looping motion; mobile screenshots refreshed.`);
+    for (const phone of [true, false]) await checkGetAction(browser, origin, phone);
+    for (const javaScriptEnabled of [true, false]) {
+      const context = await browser.newContext({javaScriptEnabled, reducedMotion: 'reduce', serviceWorkers:'block'});
+      try {
+        await context.route('**/*', route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
+        await checkGetLinks(await context.newPage(), origin);
+      } finally { await context.close(); }
+    }
+    console.log(`PASS: visible download and share actions, installation links with and without JavaScript, footer DOM and visual order on ${routes.length} routes at 390/1440 in light/dark; home parts ${HOME_PARTS.length}, two downloads above the fold, three-step product flow on one minute, three sections, Connect, Zing card, height ${JSON.stringify(heights)}; moved content; no looping motion; mobile screenshots refreshed.`);
   } finally { if (browser) await browser.close(); server.close(); }
 })().catch(error => {console.error(error); process.exitCode = 1;});

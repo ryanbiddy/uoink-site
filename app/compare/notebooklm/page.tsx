@@ -1,3 +1,4 @@
+import { OG_IMAGE } from "../../lib/structured-data";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DocRule, FaqList } from "../../components/Doc";
@@ -66,9 +67,9 @@ export const metadata: Metadata = {
     title: page.title,
     description: page.description,
     url: page.route,
-    images: [{ url: "/og-cover.png", width: 1200, height: 630, alt: "Uoink vs NotebookLM: a local, video-native, MCP-connected corpus you own." }],
+    images: [OG_IMAGE],
   },
-  twitter: { title: page.title, description: page.description, images: ["/og-cover.png"] },
+  twitter: { title: page.title, description: page.description, images: [OG_IMAGE] },
 };
 
 const rows: { feature: string; uoink: string; notebooklm: string }[] = [

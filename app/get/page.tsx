@@ -1,10 +1,11 @@
+import { OG_IMAGE } from "../lib/structured-data";
 import type { Metadata } from "next";
 import Link from "next/link";
 import labels from "../../public/media/hero/labels.json";
 import { FamilyWordmark } from "../components/FamilyWordmark";
 import { PhoneBlock } from "../components/PhoneBlock";
 import { CHROME_STORE_URL, NPX_COMMAND } from "../content/phone";
-import { GITHUB_URL, INSTALLER_SIZE, MAC_MARK, RELEASE_URL, VERSION, WINDOWS_GET_URL, WINDOWS_MARK } from "../content/pages";
+import { GITHUB_URL, INSTALLER_SIZE_NOTE, MAC_MARK, VERSION_RELEASE_URL, VERSION, WINDOWS_GET_URL, WINDOWS_MARK } from "../content/pages";
 import { MAC_DMG_GET_URL, MAC_MCPB_GET_URL, PRODUCT_STATUS } from "../content/product-status";
 import "./get.css";
 
@@ -18,14 +19,14 @@ import "./get.css";
 
 const title = "Get Uoink for Windows and Mac";
 const description =
-  "Download Uoink free for Windows or Mac. Save YouTube videos, podcasts, X posts and web pages with transcripts, then let Claude, Cursor or Codex cite them.";
+  "Download Uoink free for Windows or Mac. Save YouTube videos, podcasts, X posts and web pages. Search your library and cite a passage with Claude, Cursor or Codex.";
 
 export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/get" },
-  openGraph: { title, description, url: "/get", images: [{ url: "/og-cover.png", width: 1200, height: 630, alt: "Uoink: Save what you watch. Your AI writes from it, with receipts." }] },
-  twitter: { title, description, images: ["/og-cover.png"] },
+  openGraph: { title, description, url: "/get", images: [OG_IMAGE] },
+  twitter: { title, description, images: [OG_IMAGE] },
 };
 
 // Tap and cask verified in github.com/ryanbiddy/homebrew-uoink (Casks/uoink.rb).
@@ -99,6 +100,12 @@ export default function Page() {
       </header>
 
       <main className="gp-main">
+        <h1 className="gp-title">Save it. Ask it.</h1>
+        <p className="gp-line">
+          Search your saved videos, podcasts and posts. Ask your AI for a quote and a link to the source.
+        </p>
+        <PhoneBlock />
+
         <figure className="gp-demo">
           <div className="gp-frame">
             <video
@@ -132,14 +139,6 @@ export default function Page() {
           <p className="gp-hint" hidden>Click to play</p>
         </figure>
 
-        <h1 className="gp-title">Save it. Ask it.</h1>
-        <p className="gp-line">
-          A free, local library for what you watch and read. Save YouTube videos, podcasts, X posts, Reddit threads and web pages with
-          their transcripts, then search and cite them from Claude, Cursor or Codex over MCP.
-        </p>
-
-        <PhoneBlock />
-
         <section className="gp-install desktop-only" aria-label="Download Uoink">
           <div className="gp-tabs" role="tablist" aria-label="Choose your computer" hidden>
             <button type="button" role="tab" id="gp-tab-windows" data-os="windows" aria-controls="windows" aria-selected="true">
@@ -150,21 +149,25 @@ export default function Page() {
             </button>
           </div>
 
+          {/* Native links preserve each /install fragment when the router would reuse the first one. */}
           <div className="gp-panel" id="windows" role="tabpanel" aria-labelledby="gp-tab-windows">
             <h2 className="gp-os"><Mark html={WINDOWS_MARK} />Windows</h2>
             <div className="gp-rows">
               <div className="gp-row">
                 <span className="gp-label">Installer</span>
-                <span className="gp-meta">{PRODUCT_STATUS.mac.windowsLabel} · about {INSTALLER_SIZE} · {VERSION}</span>
+                <span className="gp-meta">{PRODUCT_STATUS.mac.windowsLabel} · <span className="gp-size">{INSTALLER_SIZE_NOTE}</span> · {VERSION}</span>
                 <a className="btn primary gp-dl" href={WINDOWS_GET_URL}>
                   <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
                   Download
                 </a>
               </div>
+              <p className="gp-links gp-note-links">
+                <a href={VERSION_RELEASE_URL}>GitHub downloads and checksums</a>
+                <a href="/install#windows-instructions">Step by step</a>
+              </p>
             </div>
             <p className="gp-note">
-              The installer is unsigned, so SmartScreen asks first: choose <b>More info</b>, then <b>Run anyway</b>. No admin rights needed.{" "}
-              <a href={RELEASE_URL}>SHA-256 and all files</a> · <Link href="/install#windows">Step by step</Link>
+              The installer is unsigned. If SmartScreen asks, choose <b>More info</b>, then <b>Run anyway</b>. No admin rights needed.
             </p>
           </div>
 
@@ -179,26 +182,35 @@ export default function Page() {
                   Download
                 </a>
               </div>
-              <div className="gp-row">
-                <span className="gp-label">Homebrew</span>
+              <p className="gp-links gp-note-links">
+                <a href={VERSION_RELEASE_URL}>GitHub downloads and checksums</a>
+                <a href={MAC_MCPB_GET_URL}>Claude Desktop bundle</a>
+                <a href="/install#mac-instructions">Step by step</a>
+              </p>
+              <details className="gp-brew">
+                <summary>Install with Homebrew</summary>
+                <p className="gp-meta">Homebrew updates separately and may install an older version. Use the disk image above for {VERSION}.</p>
                 <Command command={BREW_COMMAND} label="Homebrew command" />
-              </div>
+              </details>
             </div>
             <p className="gp-note">
-              Intel Macs are not supported. Signed and notarized by Apple.{" "}
-              <a href={MAC_MCPB_GET_URL}>Claude Desktop bundle</a> · <Link href="/install#mac">Step by step</Link>
+              Apple Silicon only. The disk image is signed with a Developer ID and notarized by Apple.
             </p>
           </div>
         </section>
 
         <div className="gp-next desktop-only">
-          {/* Hidden by content/flags.json until the owner turns them on. */}
           {CHROME_STORE_URL ? (
             <p className="gp-next-line" data-flag-chrome>
-              <span>Chrome, Edge, Brave, Arc, Opera or Vivaldi:</span>
+              <span>Use one copy of the Chrome button. Skip this step if you loaded it from the app.</span>
               <a className="btn ghost small" href={CHROME_STORE_URL}>Add to Chrome</a>
             </p>
-          ) : null}
+          ) : (
+            <p className="gp-next-line">
+              <a href="/install#setup">Set up the bundled extension in Chrome</a>
+              <span>Use one copy at a time.</span>
+            </p>
+          )}
           {NPX_COMMAND ? (
             <p className="gp-next-line" data-flag-npx>
               <span>Install from your terminal:</span>
@@ -206,13 +218,13 @@ export default function Page() {
             </p>
           ) : null}
           <p className="gp-next-line">
-            <span>Then connect your AI:</span>
+            <span>Connect Claude Code</span>
             <Command command={CONNECT_COMMAND} label="connect command" />
           </p>
           <p className="gp-links">
             <Link href="/developers">Cursor, Codex and more</Link>
             <a href={GITHUB_URL}>GitHub</a>
-            <Link href="/install#extension">Chrome extension</Link>
+            <a href="/install#extension">About the Chrome button</a>
           </p>
         </div>
         <p className="gp-live" aria-live="polite" />

@@ -1,6 +1,7 @@
 {
-  "_comment": "Switches the owner flips after publishing. All default to off. See scripts/check-flags.cjs for the rules.",
+  "_comment": "Enable each install option once it is available. See scripts/check-flags.cjs for the rules.",
   "addToChrome": {
+    "verifiedVersion": "3.18.1",
     "enabled": false,
     "url": ""
   },

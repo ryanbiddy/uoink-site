@@ -1,5 +1,5 @@
-// Generated for Uoink 3.19.0 from ryanbiddy/uoink v3.19.0 on 2026-12-07.
-// Source commit: 1b6554c337c9f2a35f5e4420c8bc458c86845f37
+// Generated for Uoink 3.20.0 from ryanbiddy/uoink v3.20.0 on 2026-12-12.
+// Source commit: 7e299e4136ea7850752f0618a8d6273459e6090f
 // HTTP: TOOL_REGISTRY; stdio: registry inventory (3.9.2+) or @mcp.tool decorators.
 // Regenerate with: python scripts/sync-mcp-from-release.py <product-checkout> [--ref <git-ref>]
 
@@ -107,7 +107,8 @@ export const mcpStdioToolNames = [
   "research_capture",
   "research_status",
   "research_evidence",
-  "research_publish"
+  "research_publish",
+  "uoink_has"
 ] as const;
 
 export const mcpTools = [
@@ -437,7 +438,7 @@ export const mcpTools = [
   ],
   [
     "remove_allowed_site",
-    "Remove a hostname pattern from the webpage-capture allowlist."
+    "Request removal of a webpage-capture hostname pattern."
   ],
   [
     "get_library_activity",
@@ -506,6 +507,10 @@ export const mcpTools = [
   [
     "research_publish",
     "Verify research claims against this run's stored excerpts and current transcript revisions, then write a local Markdown report, escaped HTML report and verification ledger."
+  ],
+  [
+    "uoink_has",
+    "Check whether links are already in the library before saving a batch."
   ]
 ] as const;
 

@@ -81,13 +81,13 @@ Pick one of these if the question is about YouTube itself, such as which videos 
 
 None of the servers above describes a library of your own transcripts that you can search later. yt-dlp-mcp saves the files it downloads, kirbah can cache repeat API calls, and youtube-transcript.ai searches its own index of other people's videos. That is fine until you want to ask "which of the forty videos I watched this month said that?"
 
-**Uoink** is a desktop app for Windows, with a Mac preview for Apple Silicon, and an MCP server with 99 tools behind it. Each video you save becomes a Markdown file and a JSON file in one library on your disk. Your AI searches that library and cites the exact timestamp. When a video has no captions, Uoink transcribes it on your computer with Whisper. It also saves podcasts, X posts, Reddit threads and web articles into the same library. There is no account and no Uoink cloud. It is free and MIT licensed.
+**Uoink** is a desktop app for Windows, with a Mac preview for Apple Silicon, and an MCP server with 100 tools in full mode. Each video you save becomes a Markdown file and a JSON file in one library on your disk. Your AI searches that library and cites the exact timestamp. For a full save, Uoink can use Whisper on your computer when captions are missing. It also saves podcasts, X posts, Reddit threads and web articles into the same library. There is no account and no Uoink cloud. It is free and MIT licensed.
 
 **uoink-lite** is the small version from the same project. It needs uv and nothing else, fetches YouTube captions and saves each transcript on your computer, so its `search_saved` tool can find a line from a video you looked at last week. Add it to Claude Code with `claude mcp add uoink-lite -- uvx --from git+https://github.com/ryanbiddy/uoink-lite uoink-lite`
 
 ## Where Uoink is the wrong choice
 
-- **You want one transcript once.** A transcript server does that with one line of config. Uoink's Windows installer is about 578 MB.
+- **You want one transcript once.** A transcript server does that with one line of config. Uoink requires a local installation.
 - **You are on Linux with a desktop, or an Intel Mac.** Uoink's app runs on Windows 10 and 11 and on Apple Silicon Macs with macOS 15 or later. Linux works headless for agents. Intel Macs are not supported.
 - **You want channel statistics, trending videos or YouTube search.** The YouTube Data API servers above are built for that.
 - **You cannot install software.** Use a hosted server.

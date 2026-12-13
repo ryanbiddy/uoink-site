@@ -38,7 +38,7 @@ Pocket kept your saves in an online account. When Mozilla closed it, users could
 | Videos without captions | Transcribed on your computer with the Whisper base model that ships with Uoink |
 | Podcasts | Follow RSS and Atom feeds; per-feed auto-ingest downloads new episodes and transcribes them locally |
 | Search | Local keyword search, with optional local semantic search |
-| AI access | Local MCP server with 99 tools over stdio, a CLI and an OpenAPI bridge. ChatGPT desktop connects with the 36 core tools. |
+| AI access | Local MCP server with 100 tools over stdio, a CLI and an OpenAPI bridge. ChatGPT desktop connects with the 36 core tools. |
 | Saving from your phone | No phone app. An optional phone inbox (Uoink Relay), off by default, takes links through a small relay you deploy to your own Render account. Setup ends with a QR code that opens a phone page on your relay, where you paste links, add Uoink to the Android share sheet or set up a one-time iPhone Shortcut. |
 | Platforms | Windows 10/11, a Mac preview for Apple Silicon (macOS 15 or later), and headless Linux for agents |
 | Price | Free, open source (MIT) |
@@ -60,7 +60,7 @@ Pocket kept your saves in an online account. When Mozilla closed it, users could
 - **Not a reading app.** Uoink has a Reader view in its dashboard, but highlighting, text-to-speech and an e-reader mode are not among its features.
 - **No Pocket importer.** Uoink does not list one. An agent connected to Uoink can capture URLs, so it can work through a list of links you kept.
 - **No sync.** There is no Uoink cloud, so there is no built-in sync between devices.
-- **Rougher install.** The Windows installer is unsigned and about 578 MB, so Windows SmartScreen may warn you (choose More info, then Run anyway). The browser button is sideloaded through Chrome's Developer mode because the Chrome Web Store listing is pending. Chrome is the tested browser.
+- **Rougher install.** The Windows installer is unsigned, so Windows SmartScreen may warn you (choose More info, then Run anyway). The matching Chrome button comes with the desktop app. You load it once in Developer mode. Chrome is the tested browser.
 - **Some pasted links fail.** A pasted link that lands on a sign-in, a paywall preview or a robot check isn't saved. The row says why and offers Open page, so you can sign in and save it from your tab.
 - **A side project.** Uoink is a personal side project by one maker, Ryan Biddy.
 
@@ -75,5 +75,5 @@ Competitor pages were opened and read on 2026-11-03.
 
 Uoink facts:
 
-- U1. Uoink 3.19.0 summary (updated 2026-12-05): https://uoink.app/llms.txt
-- U2. Uoink 3.19.0 full disclosures (updated 2026-12-05): https://uoink.app/llms-full.txt
+- U1. Uoink 3.20.0 summary: https://uoink.app/llms.txt
+- U2. Uoink 3.20.0 full disclosures: https://uoink.app/llms-full.txt

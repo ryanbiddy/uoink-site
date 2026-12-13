@@ -21,15 +21,15 @@ export const NPX_COMMAND = flags.npx.enabled === true ? flags.npx.command : "";
 export function phoneBlockHtml(): string {
   const mailto = `mailto:?subject=${encodeURIComponent(PHONE_MAIL_SUBJECT)}&body=${encodeURIComponent(PHONE_MAIL_BODY)}`;
   const inbox = PHONE_INBOX_ENABLED
-    ? `<p class="phone-block-inbox">After you install, Uoink has a phone inbox. Share links from your phone to your computer. <a href="/install#phone-inbox">How it works</a></p>`
+    ? `<p class="phone-block-inbox">Once you install Uoink, the phone inbox lets you send links to your library. <a href="/install#phone-inbox">How it works</a></p>`
     : "";
   return `<div class="phone-block" role="region" data-phone-block aria-label="Uoink runs on your computer">
 <h2 class="phone-block-title">Uoink runs on your computer</h2>
-<p class="phone-block-line">It saves to your own disk, and your AI reads it there. A phone can't run it, so send yourself the link and open it on your computer.</p>
+<p class="phone-block-line">Send the install link to your Mac or Windows PC. Your library lives there.</p>
 ${inbox}
 <div class="phone-block-actions">
-<button type="button" class="btn primary" data-phone-share hidden>Send me the link</button>
-<a class="btn ghost" data-phone-mail href="${mailto}">Email it to me</a>
+<button type="button" class="btn primary" data-phone-share hidden>Share install link</button>
+<a class="btn ghost" data-phone-mail href="${mailto}">Email install link</a>
 </div>
 <p class="phone-block-status" data-phone-status role="status" aria-live="polite"></p>
 </div>`;

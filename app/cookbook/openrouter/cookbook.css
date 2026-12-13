@@ -111,6 +111,7 @@
 .ck .ck-source-video { margin: 0; }
 .ck .ck-source-video :is(button, iframe) { width: 100%; aspect-ratio: 16 / 9; display: block; border: 1px solid var(--line-strong); border-radius: var(--r-sm); }
 .ck .ck-source-video button {
+  height: auto;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
   background: var(--surface); color: var(--ink); padding: 12px; font-size: 15px;
 }

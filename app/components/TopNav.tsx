@@ -45,16 +45,18 @@ export function TopNav({ active }: { active: string }) {
           <Link href="/" className="brand-link" aria-label="Uoink home">
             <FamilyWordmark />
           </Link>
-          <Link className="nav-cta" href="/install">
-            Get Uoink
-          </Link>
-        </div>
-        <div className="family-nav-row">
           <nav className="family-nav" aria-label="Primary">
             {links.filter(([href]) => ["/youtube-summarizer", "/how-it-works", "/features"].includes(href)).map(([href, label]) => (
               <NavLink key={href} href={href} label={label} active={active} />
             ))}
           </nav>
+          {active === "/" ? (
+            <Link className="nav-cta" href="/how-it-works#inside-uoink">See inside</Link>
+          ) : (
+            <Link className="nav-cta" href="/install">Get Uoink</Link>
+          )}
+        </div>
+        <div className="family-nav-row">
           <MobileMenu wordmark={<FamilyWordmark />}>
             <div className="links">
               {links.map(([href, label]) => (

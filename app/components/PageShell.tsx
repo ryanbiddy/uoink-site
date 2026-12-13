@@ -1,4 +1,5 @@
 import { CANONICAL_URL, HOME_MOVED_CONTENT, SitePage } from "../content/pages";
+import { CHROME_STORE_URL } from "../content/phone";
 import { breadcrumbs, organization, softwareApplication, website } from "../lib/structured-data";
 import { applySiteLinks } from "../lib/links";
 import { SiteFooter } from "./SiteFooter";
@@ -56,6 +57,9 @@ function JsonLd({ page }: { page: SitePage }) {
   }
 
   if (page.id === "install") {
+    const extensionStep = CHROME_STORE_URL
+      ? "Install the button from the Chrome Web Store or load the bundled extension from"
+      : "Load the bundled extension in Chrome using Load unpacked. Select";
     schemas.push({
       "@context": "https://schema.org",
       "@type": "HowTo",
@@ -63,7 +67,7 @@ function JsonLd({ page }: { page: SitePage }) {
       description: "Install the local helper on Windows or the Mac preview, load the Chrome extension, then click Uoink on a video.",
       step: [
         { "@type": "HowToStep", name: "Download the helper", text: "Download the Windows installer or the Mac preview disk image from GitHub Releases." },
-        { "@type": "HowToStep", name: "Install the extension", text: "The Chrome Web Store listing is pending, so load the extension unpacked from %LOCALAPPDATA%\\Uoink\\extension on Windows or ~/Library/Application Support/Uoink/extension on a Mac. Click the puzzle-piece Extensions icon in the toolbar and pin Uoink so the Uoink button stays visible." },
+        { "@type": "HowToStep", name: "Install the extension", text: `${extensionStep} %LOCALAPPDATA%\\Uoink\\extension on Windows or ~/Library/Application Support/Uoink/extension on a Mac. Click the puzzle-piece Extensions icon in the toolbar and pin Uoink so the Uoink button stays visible.` },
         { "@type": "HowToStep", name: "Click Uoink", text: "Open a supported video page and click the Uoink button." },
       ],
     });

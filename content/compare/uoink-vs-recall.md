@@ -41,7 +41,7 @@ Both tools now connect to AI assistants over MCP, so that is not the dividing li
 | YouTube | Timestamped transcript, screenshots, top comments, channel context and metadata | Summaries with timestamps; 10 AI summaries a month on Free, unlimited on Plus [2] |
 | Videos without captions | Transcribed on your computer with the Whisper base model that ships with Uoink | Not covered in the Recall pages we read |
 | Summaries | Your AI writes them from the saved transcript; optional built-in AI features use your own Anthropic key | Built in [2] |
-| AI assistant access | Local MCP server with 99 tools over stdio, a CLI and an OpenAPI bridge. ChatGPT desktop connects with the 36 core tools. | Hosted MCP server with eight tools for Claude, ChatGPT, Cursor, Codex, Perplexity and Gemini CLI. It reads your knowledge base; Recall says write capabilities are "coming soon." [3] API and MCP access are on the Free plan. [2] |
+| AI assistant access | Local MCP server with 100 tools over stdio, a CLI and an OpenAPI bridge. ChatGPT desktop connects with the 36 core tools. | Hosted MCP server with eight tools for Claude, ChatGPT, Cursor, Codex, Perplexity and Gemini CLI. It reads your knowledge base; Recall says write capabilities are "coming soon." [3] API and MCP access are on the Free plan. [2] |
 | Built-in chat | Not a feature; you ask in your own AI client | Chat with your saved knowledge, the web or both (Plus); pick the model on Max [2] |
 | Export | The files are already on your disk; cited range export | "You can export all your data anytime in Markdown format." [1] |
 | Price | Free, open source (MIT) | Free; Plus $10 a month and Max $38 a month, billed yearly [2] |
@@ -62,7 +62,7 @@ Both tools now connect to AI assistants over MCP, so that is not the dividing li
 - **Windows 10 and 11, plus a Mac preview for Apple Silicon (macOS 15 or later).** Intel Macs are not supported, and there are no phone apps. Recall runs on iOS, Android, the web and four browsers.
 - **No summaries out of the box.** Uoink keeps the transcript; your AI writes the summary when you ask. Recall writes summaries for you.
 - **No sync.** There is no Uoink cloud, so there is no built-in sync between devices.
-- **Rougher install.** The Windows installer is unsigned and about 578 MB, so Windows SmartScreen may warn you (choose More info, then Run anyway). The browser button is sideloaded through Chrome's Developer mode because the Chrome Web Store listing is pending. Chrome is the tested browser.
+- **Rougher install.** The Windows installer is unsigned, so Windows SmartScreen may warn you (choose More info, then Run anyway). The matching Chrome button comes with the desktop app. You load it once in Developer mode. Chrome is the tested browser.
 - **Fewer formats.** PDFs and EPUBs are not among Uoink's listed sources. Recall saves PDFs.
 - **No knowledge graph or spaced review.** Recall links related items and quizzes you on them; Uoink does neither.
 - **Reshelving waits for you.** Uoink picks a shelf for each new save, and Tidy Uncategorized suggests moves you approve. The Librarian only proposes changes, and applying them is off by default because its quality gate has not passed.
@@ -80,5 +80,5 @@ Competitor pages were opened and read on 2026-11-03.
 
 Uoink facts:
 
-- U1. Uoink 3.19.0 summary (updated 2026-12-05): https://uoink.app/llms.txt
-- U2. Uoink 3.19.0 full disclosures (updated 2026-12-05): https://uoink.app/llms-full.txt
+- U1. Uoink 3.20.0 summary: https://uoink.app/llms.txt
+- U2. Uoink 3.20.0 full disclosures: https://uoink.app/llms-full.txt

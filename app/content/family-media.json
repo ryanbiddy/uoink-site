@@ -1,109 +1,6 @@
 {
   "blockedMediaSha256": [
-    "b612e3eecaade90f2ec88b948b70650c74716c9c3c542dafe11efff45a496234"
-  ],
-  "approvedAssets": [
-    {
-      "path": "public/og-cover.png",
-      "source": "og-cover-uoink.png",
-      "sha256": "d0015dd2d2442f0cab67c1fd4f0c51e5a7075d4ea3d317e27353676ef01f75d1"
-    },
-    {
-      "path": "public/og-image.png",
-      "source": "og-cover-uoink.png",
-      "sha256": "d0015dd2d2442f0cab67c1fd4f0c51e5a7075d4ea3d317e27353676ef01f75d1"
-    },
-    {
-      "path": "public/assets/og-image.png",
-      "source": "og-cover-uoink.png",
-      "sha256": "d0015dd2d2442f0cab67c1fd4f0c51e5a7075d4ea3d317e27353676ef01f75d1"
-    },
-    {
-      "path": "public/product/library-search.webp",
-      "source": "Moon and photosynthesis demo library",
-      "sha256": "5b88e682fa28eee814a986b9ab4d2308524328991edea394e6d15ba263acefd8"
-    },
-    {
-      "path": "public/product/topics-overview.webp",
-      "source": "Moon and photosynthesis demo library",
-      "sha256": "d7eb16736af3900243375953df50b76de1b4809b9f03734156fb795471b343f9"
-    }
-  ],
-  "legacyAssets": [
-    {
-      "path": "docs/launch/screens/developers-1440x900-full.png",
-      "sha256": "3787d3bd598de77e125fc675f100e2dacbc3fb258cc6fd2fcbca75e06401dbe0"
-    },
-    {
-      "path": "docs/launch/screens/developers-390x844-full.png",
-      "sha256": "0727bb357d5c3dda2ead4fe1815276cbcef6fa23ffaa13123e3f017ca1cefa0e"
-    },
-    {
-      "path": "docs/launch/screens/home-1440x900-full.png",
-      "sha256": "f41d75a944e74353b837328251673f214f27c7c50b7bf6fb2c48efb94c018908"
-    },
-    {
-      "path": "docs/launch/screens/home-390x844-full.png",
-      "sha256": "fd50d160a3239d9b9255379471337e9547e64402c6134413e3a2bb3c3e101015"
-    },
-    {
-      "path": "docs/launch/screens/install-1440x900-full.png",
-      "sha256": "c18d702a2f53fee2504a24940032b6cecd01495bc0839bdd55cc69516e5cfa69"
-    },
-    {
-      "path": "docs/launch/screens/install-390x844-full.png",
-      "sha256": "83d168f633d18f625f5accce2ac3a00cd46709acbd8e5628ba6311d2bd74f11c"
-    },
-    {
-      "path": "public/product/generate-flow-poster.jpg",
-      "sha256": "49ff1d2490d8e0d9a4e8bcbefc5875357b987708f064cc3963b26d9af5c9ddfc"
-    },
-    {
-      "path": "public/product/generate-result.webp",
-      "sha256": "f0f0c50853cdfdea579b16870a9143f51fd6bbb81521415468040596da2972c4"
-    },
-    {
-      "path": "public/product/hero-library.webp",
-      "sha256": "43d17ecd9cfee57f938b0c92eeb560e2c1bac90973db62ef2dc418e35b854313"
-    },
-    {
-      "path": "public/product/hooks-explainer.webp",
-      "sha256": "1f9c506e3bc692f34feae827678022ab3c05d8d4118eff9dce5707140d585a6c"
-    },
-    {
-      "path": "public/product/writing-studio.webp",
-      "sha256": "10cbf2564081ab867696c9d5c2b0bf4ab2580f193e2673115b85318e2c881cc7"
-    },
-    {
-      "path": "public/screenshots/features/smart-screenshot-picker.png",
-      "sha256": "266fbbe3be1ff7dc6699727000f68e191a88cb6171f404a80342701b3e95a583"
-    },
-    {
-      "path": "public/screenshots/features/youtube-video-capture-clean.png",
-      "sha256": "d744adef2147234bb893b3ae451a8b27eeb657c0d4c605db10b5e367bfacf41d"
-    },
-    {
-      "path": "public/screenshots/features/youtube-video-capture.png",
-      "sha256": "d744adef2147234bb893b3ae451a8b27eeb657c0d4c605db10b5e367bfacf41d"
-    },
-    {
-      "path": "public/screenshots/memory-search/library-linkbacks.png",
-      "sha256": "b228758754757ba6981192f2c666a38ccaf314d0e645752340d66d875b8e1f99"
-    },
-    {
-      "path": "public/screenshots/memory-search/library-populated-computer-use.png",
-      "sha256": "266fbbe3be1ff7dc6699727000f68e191a88cb6171f404a80342701b3e95a583"
-    },
-    {
-      "path": "public/product/generate-flow.mp4",
-      "sha256": "321baf3db9f8727253c4f5e208d99e8fd4150e9ea6423090913961d3a30e2f7c"
-    },
-    {
-      "path": "public/product/generate-flow.webm",
-      "sha256": "b1b9e2dcd8b7dd171c7f05f0ad39296a5f8ef43bde5d1e89fa78a3ccb0a4fa08"
-    }
-  ],
-  "pendingReshootSha256": [
+    "b612e3eecaade90f2ec88b948b70650c74716c9c3c542dafe11efff45a496234",
     "3787d3bd598de77e125fc675f100e2dacbc3fb258cc6fd2fcbca75e06401dbe0",
     "0727bb357d5c3dda2ead4fe1815276cbcef6fa23ffaa13123e3f017ca1cefa0e",
     "f41d75a944e74353b837328251673f214f27c7c50b7bf6fb2c48efb94c018908",
@@ -121,5 +18,194 @@
     "321baf3db9f8727253c4f5e208d99e8fd4150e9ea6423090913961d3a30e2f7c",
     "b1b9e2dcd8b7dd171c7f05f0ad39296a5f8ef43bde5d1e89fa78a3ccb0a4fa08"
   ],
-  "pendingReshootNote": "Live legacy product shots that show third-party sources. Re-shoot with a cleared demo library, then delete this list."
+  "approvedAssets": [
+    {
+      "path": "public/og-cover.png",
+      "source": "Uoink Reader at 22:43, Boris Cherny on Y Combinator",
+      "sha256": "3be18f2a8064446b1e36c21b51db8d8fa61cba379975b388c49aa4fd3d875b16"
+    },
+    {
+      "path": "public/og-image.png",
+      "source": "Uoink Reader at 22:43, Boris Cherny on Y Combinator",
+      "sha256": "3be18f2a8064446b1e36c21b51db8d8fa61cba379975b388c49aa4fd3d875b16"
+    },
+    {
+      "path": "public/assets/og-image.png",
+      "source": "Uoink Reader at 22:43, Boris Cherny on Y Combinator",
+      "sha256": "3be18f2a8064446b1e36c21b51db8d8fa61cba379975b388c49aa4fd3d875b16"
+    },
+    {
+      "path": "public/product/library-search.webp",
+      "source": "Moon and photosynthesis demo library",
+      "sha256": "5b88e682fa28eee814a986b9ab4d2308524328991edea394e6d15ba263acefd8"
+    },
+    {
+      "path": "public/product/topics-overview.webp",
+      "source": "Moon and photosynthesis demo library",
+      "sha256": "d7eb16736af3900243375953df50b76de1b4809b9f03734156fb795471b343f9"
+    },
+    {
+      "path": "docs/launch/screens/developers-1440x900-full.png",
+      "source": "Local static preview of /developers at 1440x900 in light mode.",
+      "sha256": "d3e05ad3dc4c382f24bf2b47cdd28f39883a5f94a2a8c4b2f51a14db9a7943d4"
+    },
+    {
+      "path": "docs/launch/screens/developers-1440x900.png",
+      "source": "Local static preview of /developers at 1440x900 in light mode.",
+      "sha256": "13b9aa781f89516584278c4f896e7f938906c0fc0e87bfeb07678688340140a2"
+    },
+    {
+      "path": "docs/launch/screens/developers-390x844-full.png",
+      "source": "Local static preview of /developers at 390x844 in light mode.",
+      "sha256": "78357c2829e266d2554b628aec7ba0c98561079c3dba01d44f84afa476ccbf16"
+    },
+    {
+      "path": "docs/launch/screens/developers-390x844.png",
+      "source": "Local static preview of /developers at 390x844 in light mode.",
+      "sha256": "05359388612aa5baca2a21a64b049836a395affffccf69cca556492793209698"
+    },
+    {
+      "path": "docs/launch/screens/home-1440x900-full.png",
+      "source": "Local static preview of / at 1440x900 in light mode.",
+      "sha256": "249f78315767b542c51c799e3433f777ddbb21f8dedf056c1e5d89e4d4bc1668"
+    },
+    {
+      "path": "docs/launch/screens/home-1440x900.png",
+      "source": "Local static preview of / at 1440x900 in light mode.",
+      "sha256": "4cf90a69d496a5e0e97615d239c9ce99315b66106e3cca3e517746f432b7ad30"
+    },
+    {
+      "path": "docs/launch/screens/home-390x844-full.png",
+      "source": "Local static preview of / at 390x844 in light mode.",
+      "sha256": "094a3b89bb6ab6cbcafc4c854dfd924b08efe0dc7f4b736f7b7507fb99588d8b"
+    },
+    {
+      "path": "docs/launch/screens/home-390x844.png",
+      "source": "Local static preview of / at 390x844 in light mode.",
+      "sha256": "16a229f55c36b05be35a30929f706c063109d3090ec2cdbc7b80560c6fcfc594"
+    },
+    {
+      "path": "docs/launch/screens/install-1440x900-full.png",
+      "source": "Local static preview of /install at 1440x900 in light mode.",
+      "sha256": "5f5ad8435d4aca78608af18992cb580c0ded2618ba6224d1290b1f376f768adb"
+    },
+    {
+      "path": "docs/launch/screens/install-1440x900.png",
+      "source": "Local static preview of /install at 1440x900 in light mode.",
+      "sha256": "e93afd1125332c824fca9160aa04f9d8f29d3e18f63ba695835c6bb4bdfa88d0"
+    },
+    {
+      "path": "docs/launch/screens/install-390x844-full.png",
+      "source": "Local static preview of /install at 390x844 in light mode.",
+      "sha256": "63575998cd6aea4bd48a58ae43511546c8b7f968648db52805cf5b40716c4c57"
+    },
+    {
+      "path": "docs/launch/screens/install-390x844.png",
+      "source": "Local static preview of /install at 390x844 in light mode.",
+      "sha256": "0cdf505fdf0dcf3162c5d498a0a200ed069473d191da618f09086593958cf057"
+    },
+    {
+      "path": "public/product/app-library-dark.webp",
+      "source": "Uoink 3.20 preview, Building with agents demo shelf",
+      "sha256": "a6e4518275ea4e09e4762d420531adf37fcf47d07f7bda9cc1d14401fc761d96"
+    },
+    {
+      "path": "public/product/hero-library.webp",
+      "source": "Uoink 3.20 preview, Building with agents demo shelf",
+      "sha256": "a6e4518275ea4e09e4762d420531adf37fcf47d07f7bda9cc1d14401fc761d96"
+    },
+    {
+      "path": "public/product/writing-studio.webp",
+      "source": "Uoink 3.20 preview, Building with agents demo shelf, manual draft",
+      "sha256": "ff397264dc3051d2edaf444ce99c099c8c009b94f4287866070c29aed04aa339"
+    },
+    {
+      "path": "public/product/writing-studio-narrow.webp",
+      "source": "Uoink 3.20 preview, Building with agents demo shelf, manual draft",
+      "sha256": "cd9ca9e4949d42a424ba5cb05088602b0b361292559ce32c699249fe1db716d1"
+    },
+    {
+      "path": "public/product/report.webp",
+      "source": "Uoink 3.20 preview, Moon and tides shelf, two checked passages from Astronomy with Mr Guerin",
+      "sha256": "7620aa03cbf71f003f90e0d456845e76f3351b0bdef8a9c712cc2bc7c80b918d"
+    },
+    {
+      "path": "public/product/report-narrow.webp",
+      "source": "Uoink 3.20 preview, Moon and tides shelf, two checked passages from Astronomy with Mr Guerin",
+      "sha256": "7259c7f10776427d9edaed326c4ec9fc57a9af817f4209b4896b0ec0eb1ac211"
+    },
+    {
+      "path": "public/product/hooks-explainer.webp",
+      "source": "Uoink 3.20 preview, Building with agents demo shelf, nine opening patterns",
+      "sha256": "0d27103901c2747fa791c907b9515849e4a762aec2de48dcacf1fd69cfb5066a"
+    },
+    {
+      "path": "public/product/hooks-explainer-narrow.webp",
+      "source": "Uoink 3.20 preview, Building with agents demo shelf, nine opening patterns",
+      "sha256": "3d1600622917b93d0430a13f2cd10941e548613ddb9901e0c09dfe066034e83f"
+    },
+    {
+      "path": "public/product/paste-a-link.webp",
+      "source": "Uoink 3.20 preview, public YouTube Short URL only",
+      "sha256": "d63bea1a1d57cf17a80cf1c0806e9b7260e4c85a8c94c563e5f0aeb58b37972d"
+    },
+    {
+      "path": "public/product/button-on-youtube.webp",
+      "source": "Uoink Chrome store screenshot 01, Introduction to Astronomy (CC BY). Credits on the in-page button page.",
+      "sha256": "5811efce687fc5967ac5211098a5f4976fb76e64ca43930d56d33ccbf0546ad4"
+    },
+    {
+      "path": "public/product/tour/library-wide.webp",
+      "source": "Uoink 3.20 desktop preview, isolated demo shelf with public sources",
+      "sha256": "56568a5b6dcfc1d943b274f23ba0c361d6f775e59a249e137769eb5ad559b817"
+    },
+    {
+      "path": "public/product/tour/library-narrow.webp",
+      "source": "Uoink 3.20 desktop preview, isolated demo shelf with public sources",
+      "sha256": "6dc790570b22feb2e754cb96825aba4fefa5bcb47311d98342a2c929b4f3ecd6"
+    },
+    {
+      "path": "public/product/tour/find-wide.webp",
+      "source": "Uoink 3.20 desktop preview, isolated demo shelf with public sources",
+      "sha256": "6a0cd93fb72847bfca39aa90d375735ae772c0dc31352dc4dcc5d3706b5dccd5"
+    },
+    {
+      "path": "public/product/tour/find-narrow.webp",
+      "source": "Uoink 3.20 desktop preview, isolated demo shelf with public sources",
+      "sha256": "b98ad153820d8cb46986e68c3041d61965c574747ba63ab2a556c04ead6b3a81"
+    },
+    {
+      "path": "public/product/tour/quote-wide.webp",
+      "source": "Uoink 3.20 desktop preview, isolated demo shelf with public sources",
+      "sha256": "ae284abb8051aab785ca22c85ee60a8c9a982fb8d85e5b9ea2a80c64fee96b3e"
+    },
+    {
+      "path": "public/product/tour/quote-narrow.webp",
+      "source": "Uoink 3.20 desktop preview, isolated demo shelf with public sources",
+      "sha256": "30f64eee03c90b0ef492de018fe9963dc5d5169da958047c17b3467a688df570"
+    },
+    {
+      "path": "public/assets/github-social-preview.png",
+      "source": "Uoink Reader at 3:50, Introduction to Astronomy (CC BY)",
+      "sha256": "d0dc0357f3946977ceb248a4d60b8dc7355125c209c113db223cc63ca6f55692"
+    },
+    {
+      "path": "public/product/tour/three-words.mp4",
+      "source": "Three words, Uoink 3.20. Introduction to Astronomy and Astronomy with Mr Guerin (CC BY). Original score and graphics.",
+      "sha256": "613552274a3041c7dfc7b9f9c3ef55552d9458813719af8be49f8454e6d4479d"
+    },
+    {
+      "path": "public/product/tour/three-words.vtt",
+      "source": "Three words, Uoink 3.20. Introduction to Astronomy and Astronomy with Mr Guerin (CC BY). Original score and graphics.",
+      "sha256": "a201195b128495ec90e4c95ce1bfbe055ba3f473bebf225b0c47a39892eba2b2"
+    },
+    {
+      "path": "public/product/tour/three-words.webp",
+      "source": "Three words, Uoink 3.20. Introduction to Astronomy and Astronomy with Mr Guerin (CC BY). Original score and graphics.",
+      "sha256": "3c54635407987062a9fa2f32ed2d891e36adcc8b8e0c13cef40cbcd7b18c71f8"
+    }
+  ],
+  "legacyAssets": [],
+  "pendingReshootSha256": [],
+  "pendingReshootNote": "Replaced or retired all flagged media. Keep prior hashes blocked to catch accidental reuse."
 }

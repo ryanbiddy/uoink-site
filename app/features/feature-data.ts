@@ -14,6 +14,7 @@ export type FeatureScreenshot = {
   title: string;
   alt: string;
   src?: string;
+  narrow?: { src: string; width: number; height: number };
   width?: number;
   height?: number;
 };
@@ -70,7 +71,7 @@ export const features: Feature[] = [
     title: "Deep research",
     category: "Verification",
     status: "shipped",
-    summary: "Ask a question. Your agent writes a report; Uoink checks every quote and timestamp against saved sources.",
+    summary: "Your AI writes the report. Uoink checks the quoted words and timestamps against your saved sources.",
     keywords: ["deep research", "verified quotes", "video research", "timestamp citations"],
     whatItDoes: "Search your library and, once you allow them, YouTube, Hacker News, HackerTube and podcasts. Pick videos to capture within a transcription budget. Uoink gives your agent short, cited excerpts and checks the quotes and timestamps before saving its report. Matching a quote does not prove a claim is true.",
     gettingStarted: [
@@ -78,13 +79,19 @@ export const features: Feature[] = [
       "Enable the network sources you want. Library search is available without network consent.",
       "Pick sources and choose Capture selected.",
       "Copy the prompt to your agent, or start with the deep-research MCP prompt.",
-      "Review the report and its source links, then export Markdown or HTML."
+      "Check the quoted words against the source. In 3.20, Read at takes you to that line in your saved transcript. Go back to pick up where you left off.",
+      "Export the report as Markdown or HTML."
     ],
-    behindScenes: "The six research tools keep the run, excerpts and reports on your disk. Your agent writes the claims. Uoink checks them against the saved excerpts and records accepted, flagged and dropped claims. Research does not yet capture newly discovered podcast episodes or search Reddit; saved podcast transcripts can supply evidence.",
+    behindScenes: "The six research tools keep the run, excerpts and reports on your disk. Your agent writes the claims. Uoink checks them against the saved excerpts and records accepted, flagged and dropped claims. You can use saved podcast transcripts as evidence. Research can’t yet capture newly discovered podcast episodes or search Reddit.",
     mcpTools: ["research_start", "research_discover", "research_capture", "research_status", "research_evidence", "research_publish"],
     related: ["get-transcript", "evidence-panel", "headless-linux"],
     cta: "Start with one question in the Research tab.",
-    screenshot: { title: "Research tab", alt: "Choose sources, capture transcripts and review the report's quotes and timestamps." }
+    screenshot: {
+      title: "In 3.20, Read at 00:44 opens the saved transcript at the first claim.",
+      alt: "The report cites two explanations of the Moon’s origin. Each has a Quote matched label and its own time in the lecture.",
+      src: "/product/report.webp", width: 1524, height: 1208,
+      narrow: { src: "/product/report-narrow.webp", width: 1188, height: 2166 }
+    }
   },
   {
     slug: "thesis-check",
@@ -395,8 +402,8 @@ export const features: Feature[] = [
     "title": "In-page Uoink button",
     "category": "Capture",
     "status": "shipped",
-    "summary": "Capture YouTube transcripts and frames directly from your browser.",
-    "description": "Click the Uoink button under a YouTube video to save its transcript, comments and frames. You can see the capture status without leaving the tab.",
+    "summary": "Save a video without leaving the YouTube tab.",
+    "description": "Click Uoink under a YouTube video, then find the transcript and any saved frames or comments in your local library.",
     "keywords": [
       "uoink feature",
       "in page button",
@@ -406,15 +413,14 @@ export const features: Feature[] = [
       "transcripts",
       "frames"
     ],
-    "whatItDoes": "The in-page button inserts a rust-colored U directly into the YouTube action row below the video title. When you click it, the extension pings your local helper to start the download. It pulls the transcript, audience comments, and video frames without making you copy URLs or leave the browser tab. The status updates right inside the page.",
+    "whatItDoes": "Look for Uoink in the row of actions below the title. Click it once and the extension sends the link to the Uoink app on your computer. You can check the progress in the same tab.",
     "gettingStarted": [
-      "Open a YouTube video page in Chrome.",
-      "Locate the rust-colored U button next to the Save actions.",
-      "Click the button to start the capture job.",
-      "Wait for the green success checkmark to show in the action row.",
-      "The capture is in your library. To paste it into a chat, click Copy for Claude or Copy for ChatGPT in the notification."
+      "Start the Uoink app and install the Chrome extension.",
+      "Open a YouTube video.",
+      "Click Uoink under the title.",
+      "Look for the saved video in your Library. Open it to read the transcript when it’s ready."
     ],
-    "behindScenes": "The browser extension runs a content script that waits for the video player container to render. It injects a native HTML button styled to match the page theme. Clicking the button posts a payload to the loopback server running on your machine. The helper downloads the audio stream, runs the transcription process, and saves the file directly to your local library without sending your data to external servers.",
+    "behindScenes": "The extension passes the link to the local app. Uoink contacts YouTube for the source and available captions. Depending on your settings, it can also save frames, collect comments or transcribe the audio on your computer.",
     "mcpTools": [
       "uoink_video",
       "get_job_status"
@@ -424,11 +430,13 @@ export const features: Feature[] = [
       "right-click-any-link",
       "playlist-mode"
     ],
-    "cta": "Install the browser extension and start capturing video content with one click.",
+    "cta": "Install Uoink and add the Chrome button.",
     "screenshot": {
-      "title": "Rust Uoink button next to YouTube player actions",
-      "alt": "Rust Uoink button next to YouTube player actions",
-      "src": "/screenshots/features/youtube-video-capture-clean.png",
+      "title": "Look for Uoink next to Share under the video.",
+      "alt": "The rust Uoink button sits beside Share under a YouTube lecture on the origin of the Moon.",
+      "src": "/product/button-on-youtube.webp",
+      "width": 1280,
+      "height": 800
     }
   },
   {
@@ -455,7 +463,7 @@ export const features: Feature[] = [
       "Look for the tray icon notification confirming the job started.",
       "Open the library folder once the process completes."
     ],
-    "behindScenes": "The extension registers context menu items via the background script. When triggered, it extracts the URL from the target link and relays it to the local helper. The helper runs the extraction asynchronously, checking your allowlist settings before starting. The background worker communicates status updates to the system tray so you know when the file is ready.",
+    "behindScenes": "The extension registers context menu items via the background script. When triggered, it extracts the URL from the target link and relays it to the local helper. The helper runs the extraction asynchronously, checking your page permissions before starting. The background worker communicates status updates to the system tray so you know when the file is ready.",
     "mcpTools": [
       "uoink_video",
       "uoink_page",
@@ -573,7 +581,7 @@ export const features: Feature[] = [
       "Open an article or documentation page in your browser.",
       "Right-click the page background.",
       "Click Uoink this page to run the extraction.",
-      "Approve the allowlist prompt if this is a new domain.",
+      "If you chose Listed sites only under Pages you save, approve the site first.",
       "Check your library for the clean markdown document."
     ],
     "behindScenes": "The HTTP registry tool uoink_page captures an allowed page with Uoink's built-in article extractor, which reads the fetched HTML on your machine, keeps the article's structure and records which extractor was used. If you have installed Crawl4AI yourself, Uoink can use it as an optional second try for pages the built-in extractor cannot read; neither installer includes it. A basic static HTML read is the last fallback. When you click Uoink this page in the browser, the extension first reads your tab with Defuddle 0.19.6 (MIT), bundled with the extension, and sends the text, title, author and date to the local helper. It skips browser, store, extension, file and PDF tabs, and falls back to fetching the link if the page changes or can't be read.",
@@ -587,7 +595,7 @@ export const features: Feature[] = [
       "memory-search",
       "mcp-server"
     ],
-    "cta": "Add websites to your allowlist and capture articles as clean local markdown.",
+    "cta": "Save the article and its source link as a local Markdown file.",
     "screenshot": {
       "title": "Right-click menu on generic webpage showing Uoink action",
       "alt": "Right-click menu on generic webpage showing Uoink action",
@@ -610,7 +618,7 @@ export const features: Feature[] = [
       "creator",
       "citations"
     ],
-    "whatItDoes": "Extract text and metadata from videos posted on X. Right-click any tweet containing a video to send the media URL to your local helper. The helper downloads the audio stream, runs local transcription, and writes the structured markdown file. Every output includes a citation that links back to the original author and tweet so you can credit creators. Save a long post from its open tab and the extension expands “Show more”, keeping quoted posts and full links. Uoink this article saves an X Article with its headings, lists, quotes, links, code and images. For pasted links, Get full long posts and Articles through FxTwitter is an opt-in switch in Capture settings, off by default.",
+    "whatItDoes": "Extract text and metadata from videos posted on X. Right-click any tweet containing a video to send the media URL to your local helper. The helper downloads the audio stream, runs local transcription, and writes the structured markdown file. Every output includes a citation that links back to the original author and tweet so you can credit creators. Save a long post from its open tab and the extension expands “Show more”, keeping quoted posts and full links. Uoink this article saves an X Article with its headings, lists, quotes, links, code and images. For pasted links, both FxTwitter switches start off. Turn on Get full long posts and Articles through FxTwitter to fill in cut-off text. If you also turn on Get whole X threads through FxTwitter, each X post you save sends its ID to FxTwitter to look for other posts by the same author.",
     "gettingStarted": [
       "Find a tweet containing a video on X.",
       "Right-click the video player or the link.",
@@ -681,7 +689,7 @@ export const features: Feature[] = [
     "title": "YouTube Shorts transcription",
     "category": "Capture",
     "status": "shipped",
-    "summary": "Capture and classify YouTube Shorts to analyze fast-paced video hooks.",
+    "summary": "Keep a Short in your library so you can study the opening line.",
     "keywords": [
       "uoink feature",
       "youtube shorts",
@@ -691,15 +699,14 @@ export const features: Feature[] = [
       "youtube",
       "shorts"
     ],
-    "whatItDoes": "Extract transcripts and analyze hooks from YouTube Shorts. The extension adds a capture button onto the Shorts player interface. When clicked, the helper downloads the short audio track, runs transcription, and classifies the opening hook. It packages the text, metadata, and classification type into a compact markdown file that you can use to study creator hooks.",
+    "whatItDoes": "Save a Short straight from YouTube or paste the link into Uoink. If you have several Shorts on the same subject, search their transcripts to compare how each one starts.",
     "gettingStarted": [
-      "Open YouTube Shorts in your browser.",
-      "Find the rust-colored U button overlaid on the right control bar.",
-      "Click the button to start the capture.",
-      "Open the Uoink dashboard to see the hook classification.",
-      "Paste the markdown file into Claude to study the script structure."
+      "Copy the link to a Short.",
+      "Open Sources and paste the link. Uoink identifies it as a short video.",
+      "Choose Uoink it to start the save.",
+      "When it’s ready, open the item in your Library and check the first lines."
     ],
-    "behindScenes": "The content script matches the YouTube Shorts container and overlays the button next to the native share icons. Clicking it posts the video URL to the local helper API. The helper extracts the media, transcribes the brief audio stream, and passes the first ten seconds of text to the hook classifier. The resulting markdown file is saved to your library.",
+    "behindScenes": "On YouTube Shorts, the Chrome extension floats a Uoink button over the page. Pasting the link in Sources also works without the extension. The text available to search depends on the captions or transcription saved for that clip.",
     "mcpTools": [
       "uoink_video",
       "search_uoinks"
@@ -709,11 +716,13 @@ export const features: Feature[] = [
       "your-channel",
       "faceted-classification"
     ],
-    "cta": "Capture and analyze YouTube Shorts to learn how creators hook their audience.",
+    "cta": "Save a Short to study its opening.",
     "screenshot": {
-      "title": "YouTube capture surface with in-page Uoink button visible",
-      "alt": "YouTube video page showing the in-page Uoink button",
-      "src": "/screenshots/features/youtube-video-capture-clean.png",
+      "title": "Paste a Shorts link into Sources.",
+      "alt": "The Sources tab recognizes a pasted YouTube Shorts URL and offers the Uoink it button.",
+      "src": "/product/paste-a-link.webp",
+      "width": 2608,
+      "height": 1584
     }
   },
   {
@@ -776,7 +785,7 @@ export const features: Feature[] = [
       "Open a Substack article in your browser.",
       "Right-click the page background.",
       "Select Uoink this article from the context menu.",
-      "Approve the domain allowlist prompt.",
+      "If Uoink asks, review the domain before adding it to your list.",
       "Check your library for the clean markdown document."
     ],
     "behindScenes": "The local helper uses a standard extraction path to parse the Substack HTML content. It isolates the article body, filters out marketing widgets, and converts elements to clean markdown syntax. The helper indexes the text in your local database, making it available for local search. Everything runs on your machine.",
@@ -835,7 +844,7 @@ export const features: Feature[] = [
   },
   {
     "slug": "memory-search",
-    "title": "Local SQLite FTS5 search",
+    "title": "Search your library",
     "category": "Library",
     "status": "shipped",
     "summary": "Search and read sources saved in your local library.",
@@ -851,15 +860,14 @@ export const features: Feature[] = [
     ],
     "whatItDoes": [
       "Find saved items through library search. Clip search goes inside videos to return timestamped, deep-linked excerpts, and evidence cards collect material your AI can quote and cite.",
-      "Search no longer needs every word: it skips common words and ranks sources with every word and exact titles first. Choose Exact words when you need every word to match. Optional semantic search finds passages with similar meaning; turn it on in Settings, and it downloads its model once (about 330 MB) and runs on your computer.",
-      "Saves keep the original publish date apart from the day you saved them, so published_from and published_to on the helper's /memory/search route find a source by when it came out.",
+      "Choose All words or Any words in the Library. To find passages with a similar meaning, turn on semantic search in Settings. It downloads a model once (about 330 MB) and runs on your computer.",
+      "You can filter by the day a source came out, even if you saved it months later.",
     ].join(" "),
     "gettingStarted": [
-      "Open the Uoink desktop dashboard.",
-      "Click the search bar at the top of the interface.",
-      "Type your search query, such as a topic, speaker name, or tool.",
-      "View the matching corpus cards with highlighted search snippets.",
-      "Click any card to open the markdown file."
+      "Open Library and pick a shelf if you want to narrow the search.",
+      "Type a phrase you remember from a talk.",
+      "Open the matching item to read the transcript.",
+      "In 3.20, select the time beside the match to jump straight to the line."
     ],
     "behindScenes": [
       "The stdio tools search_library, get_library_item, search_clips, and get_evidence_card expose saved source material to MCP clients.",
@@ -876,11 +884,14 @@ export const features: Feature[] = [
       "resurface-for-you",
       "mcp-server"
     ],
-    "cta": "Search across your entire captured library instantly without cloud latency.",
+    "cta": "Save two videos and look up a phrase you remember from one of them.",
     "screenshot": {
-      "title": "Uoink dashboard showing the main library search bar",
-      "alt": "Uoink dashboard showing the main library search bar",
-      "src": "/screenshots/memory-search/hero-1280x800.png",
+      "title": "Searching for “verify the output” finds a line at 22:43 in Uoink 3.20.",
+      "alt": "A Library search for verify the output shows the matching words and a timestamp from the YC talk.",
+      "src": "/product/tour/find-wide.webp",
+      "width": 2560,
+      "height": 1232,
+      "narrow": { "src": "/product/tour/find-narrow.webp", "width": 780, "height": 1424 }
     }
   },
   {
@@ -1199,10 +1210,10 @@ export const features: Feature[] = [
   },
   {
     "slug": "writing-studio",
-    "title": "Writing studio tool",
+    "title": "Writing Studio",
     "category": "Workspace",
     "status": "in flight",
-    "summary": "Generate tweets, threads, and blog posts grounded in your captured video corpus.",
+    "summary": "Write a post with a saved source open and a link to the passage you used.",
     "keywords": [
       "uoink feature",
       "writing studio",
@@ -1212,15 +1223,14 @@ export const features: Feature[] = [
       "threads",
       "grounded"
     ],
-    "whatItDoes": "Turn captured videos into short-form writing. The Writing Studio generates tweets, threads, and blog articles directly from your saved files. It references the source transcript to keep your summaries factual. Every draft includes a citation referencing the creator and the source link, helping you credit authors when sharing.",
+    "whatItDoes": "Open a saved talk in Writing Studio and use it to write a post or a longer piece. In 3.20, you can paste a draft or start typing. If you prefer a generated draft, connect a writing agent.",
     "gettingStarted": [
-      "Open the Writing Studio tab in your dashboard.",
-      "Select a video from your library to use as the source.",
-      "Choose your output mode: Tweet, Thread, or Blog.",
-      "Select your style mode and anchors.",
-      "Click Generate to write the draft."
+      "Find a video in Library and choose Write from this.",
+      "Pick a format in Generate. For a short post, choose Tweet.",
+      "Choose Write or paste a draft and add your example.",
+      "Include the credit and source link you want readers to see. Check the preview before you copy."
     ],
-    "behindScenes": "The helper formats a request with the source corpus text and sends it to the model. It directs the model to extract key ideas and write the draft. When writing checks are enabled, the helper scans the output and returns canned-phrase warnings in the UI before you copy.",
+    "behindScenes": "A manual draft needs no AI connection. If you ask a connected model for a draft, it can receive the saved text. Check quotes and claims against the original before you publish.",
     "mcpTools": [
       "write_tweet",
       "write_blog"
@@ -1230,11 +1240,14 @@ export const features: Feature[] = [
       "style-anchors",
       "byo-anthropic-key"
     ],
-    "cta": "Use the Writing Studio to summarize videos and podcasts for your social feed.",
+    "cta": "Start with one saved talk and a question your readers might ask.",
     "screenshot": {
-      "title": "Writing Studio tab showing layout and options",
-      "alt": "Writing Studio tab showing layout and options",
-      "src": "/screenshots/writing-studio/hero-1280x800.png",
+      "title": "A manual draft with a timestamped source link in Uoink 3.20.",
+      "alt": "Writing Studio shows a draft about checking a bug fix and the source at 22:43.",
+      "src": "/product/writing-studio.webp",
+      "width": 2880,
+      "height": 1380,
+      "narrow": { "src": "/product/writing-studio-narrow.webp", "width": 1188, "height": 1500 }
     }
   },
   {
