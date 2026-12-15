@@ -32,11 +32,22 @@ test("3.21 guides keep their CLI examples and use a single responsive screenshot
     const narrow = "/product/3.21/" + slug + "-narrow.png";
     const picture = html.match(/<picture>[\s\S]*?<\/picture>/)?.[0];
     assert(picture?.includes('src="' + wide + '"'), slug + ": full screenshot");
-    assert(picture.includes('media="(max-width: 700px)"') && picture.toLowerCase().includes('srcset="' + narrow + '"'), slug + ": mobile screenshot");
-    for (const file of [wide, narrow]) assert(fs.existsSync(path.join(out, file)), file);
+    const retina = narrow.replace("-narrow.png", "-narrow-2x.png");
+    const source = picture.match(/<source\b[^>]+>/)?.[0];
+    assert(source?.includes('media="(max-width: 700px)"'), slug + ": mobile screenshot");
+    assert.equal(source.match(/srcset="([^"]+)"/i)?.[1], narrow + " 1x, " + retina + " 2x", slug + ": phone pixel densities");
+    for (const file of [wide, narrow, retina]) assert(fs.existsSync(path.join(out, file)), file);
+    const dimensions = file => {
+      const data = fs.readFileSync(path.join(out, file));
+      assert.equal(data.toString("ascii", 12, 16), "IHDR", file);
+      return [data.readUInt32BE(16), data.readUInt32BE(20)];
+    };
+    const [width, height] = dimensions(narrow);
+    assert(source.includes('width="' + width + '"') && source.includes('height="' + height + '"'), slug + ": intrinsic dimensions");
+    assert.deepEqual(dimensions(retina), [width * 2, height * 2], slug + ": native double resolution");
     // An unconditional preload bypasses <picture> selection and downloads both files on phones.
     const preloads = html.match(/<link [^>]*rel="preload"[^>]*>/g) || [];
-    assert(!preloads.some(tag => tag.includes(wide) && !tag.includes("media=")), slug + ": desktop-only preload on mobile");
+    assert(!preloads.some(tag => [wide, narrow, retina].some(file => tag.includes(file)) && !tag.includes("media=")), slug + ": unconditional image preload");
     assert(html.includes('href="#commands"') && html.includes('id="commands"'), slug + ": CLI navigation");
     assert.match(html, /<section id="commands">[\s\S]*?<code>uoink [\s\S]*?github\.com\/ryanbiddy\/uoink\/blob\/v[.\d]+\/docs\//);
   }

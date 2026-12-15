@@ -14,7 +14,7 @@ export type FeatureScreenshot = {
   title: string;
   alt: string;
   src?: string;
-  narrow?: { src: string; width: number; height: number };
+  narrow?: { src: string; src2x?: string; width: number; height: number };
   width?: number;
   height?: number;
 };
@@ -127,6 +127,7 @@ export const features: Feature[] = [
       "height": 850,
       "narrow": {
         "src": "/product/3.21/check-video-quotes-narrow.png",
+        "src2x": "/product/3.21/check-video-quotes-narrow-2x.png",
         "width": 390,
         "height": 844
       }
@@ -173,6 +174,7 @@ export const features: Feature[] = [
       "height": 850,
       "narrow": {
         "src": "/product/3.21/check-research-coverage-narrow.png",
+        "src2x": "/product/3.21/check-research-coverage-narrow-2x.png",
         "width": 390,
         "height": 844
       }
@@ -219,6 +221,7 @@ export const features: Feature[] = [
       "height": 850,
       "narrow": {
         "src": "/product/3.21/compare-youtube-channels-narrow.png",
+        "src2x": "/product/3.21/compare-youtube-channels-narrow-2x.png",
         "width": 390,
         "height": 844
       }
@@ -268,8 +271,9 @@ export const features: Feature[] = [
       "height": 850,
       "narrow": {
         "src": "/product/3.21/skip-sponsor-reads-narrow.png",
+        "src2x": "/product/3.21/skip-sponsor-reads-narrow-2x.png",
         "width": 390,
-        "height": 844
+        "height": 886
       }
     },
     "mcpExample": "search_library({ query: \"camera\", skip_sponsors: true })",
@@ -315,6 +319,7 @@ export const features: Feature[] = [
       "height": 808,
       "narrow": {
         "src": "/product/3.21/connected-library-narrow.png",
+        "src2x": "/product/3.21/connected-library-narrow-2x.png",
         "width": 390,
         "height": 844
       }
