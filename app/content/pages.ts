@@ -241,19 +241,19 @@ export const pages: Record<PageId, SitePage> = {
     mode: "mode-light",
     title: liveSummaries ? "Free YouTube Video Summarizer with Timestamps" : "YouTube Video Summary Examples with Timestamps",
     description: liveSummaries
-      ? "Summarize a YouTube video for free. Get the main points, jump to the right moment, and read the transcript quote behind each point."
-      : "Try a YouTube video summary with quotes and timestamps. Pick an example and open the exact moment in the video to check the words for yourself.",
+      ? "Summarize a YouTube video for free. Each key point includes a transcript quote and a timestamp for the section where it appears."
+      : "Read a YouTube video summary with quotes and timestamps. Jump to the section that contains each quote and hear what the speaker said.",
     keywords: ["YouTube video summarizer", "YouTube summary with timestamps"],
     html: "",
     faq: liveSummaries ? [
       { question: "Is it free?", answer: "Yes. The web summarizer is free and needs no account. Live summaries have an hourly limit per connection and a shared daily limit." },
       { question: "Do you store my video?", answer: "We fetch public captions and cache the summary by video ID. The video itself plays from YouTube." },
       { question: "Which videos work?", answer: "Public YouTube videos with captions and a runtime of up to three hours. English captions come first when available. YouTube sometimes blocks caption requests from web servers." },
-      { question: "How are timestamps checked?", answer: "We look for the quoted words in the transcript and link to the start of the passage where they appear. A key point is only shown when its quote can be found." },
+      { question: "How are timestamps checked?", answer: "We look for the quoted words in the transcript and link to the start of that section. If we can’t find the quote, we leave out the point." },
     ] : [
       { question: "Can I try this without installing anything?", answer: "Yes. Pick any example to read the summary and follow its timestamps. You don’t need an account." },
       { question: "Can I use my own YouTube link?", answer: "This page shows saved examples. Paste your own link into the free Uoink desktop app to save a video and search its transcript." },
-      { question: "What does a timestamp open?", answer: "It takes you to the quoted passage in the video here or on YouTube. You can listen to the speaker and check the surrounding conversation." },
+      { question: "What does a timestamp open?", answer: "Playback starts at the beginning of the section that contains the quote. Listen here or on YouTube to hear it in context." },
       { question: "Where do my saves go?", answer: "The desktop app keeps your library on your computer. You can search it without connecting an AI app." },
     ],
   },
