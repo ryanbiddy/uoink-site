@@ -5,8 +5,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageShell } from "../../components/PageShell";
 import { getFeatureLogoKeys, PlatformLogoStrip } from "../../components/PlatformLogoStrip";
-import { CANONICAL_URL, GITHUB_URL, SitePage } from "../../content/pages";
+import { CANONICAL_URL, GITHUB_URL, SitePage, VERSION } from "../../content/pages";
 import { Feature, featureBySlug, features, getRelatedFeatures } from "../feature-data";
+import { toolPath } from "../../content/mcp-tool-pages";
+import useCases from "../../content/use-cases.generated.json";
 import { EmbedMode } from "./EmbedMode";
 
 type Props = {
@@ -40,6 +42,7 @@ export default async function FeaturePage({ params }: Props) {
   if (!feature) notFound();
   const installUrl = feature.slug === "headless-linux" ? "/install#linux" : "/install";
 
+  const mcpHeading = feature.mcpNote ? "Using an AI assistant" : "MCP tools";
   const page: SitePage = {
     id: "features",
     route: `/features/${feature.slug}`,
@@ -98,16 +101,28 @@ export default async function FeaturePage({ params }: Props) {
                 <p>{feature.behindScenes}</p>
               </section>
 
+              {feature.instructions && (
+                <section id="commands">
+                  <h2 className="display-m">From the command line</h2>
+                  <pre className="code-block"><code>{feature.instructions.command}</code></pre>
+                  <p>
+                    <a href={`${GITHUB_URL}/blob/${VERSION}/docs/${feature.instructions.guide}`}>
+                      {feature.instructions.guideText}
+                    </a>
+                  </p>
+                </section>
+              )}
+
               <section id="mcp-reference" data-screen-label={`feature / ${feature.slug} / mcp`}>
-                <h2 className="display-m">MCP tools</h2>
+                <h2 className="display-m">{mcpHeading}</h2>
                 {feature.mcpTools.length ? (
                   <div className="feature-tool-list">
                     {feature.mcpTools.map((tool) => (
-                      <code key={tool}>{tool}</code>
+                      <Link key={tool} href={toolPath(tool)} prefetch={false}><code>{tool}</code></Link>
                     ))}
                   </div>
                 ) : (
-                  <p>This feature runs without a dedicated MCP tool. Agents can still use the local corpus it produces.</p>
+                  <p>{feature.mcpNote ?? "This feature runs without a dedicated MCP tool. Agents can still use the local corpus it produces."}</p>
                 )}
                 {feature.mcpExample ? (
                   <pre className="code-block">
@@ -138,13 +153,17 @@ export default async function FeaturePage({ params }: Props) {
                   <a href="#what-it-does">What you can do</a>
                   <a href="#getting-started">Get started</a>
                   <a href="#behind-scenes">How it works</a>
-                  <a href="#mcp-reference">MCP tools</a>
+                  {feature.instructions && <a href="#commands">From the command line</a>}
+                  <a href="#mcp-reference">{mcpHeading}</a>
                   <a href="#try-it-now">Try it in Uoink</a>
                 </div>
               </nav>
               <div className="side-block">
                 <span className="eyebrow">related</span>
                 <div className="related-list">
+                  {useCases.pages.filter(item => item.guide === feature.slug).map(item => (
+                    <Link key={item.slug} href={item.route}>{item.title}</Link>
+                  ))}
                   {getRelatedFeatures(feature).map((related) => (
                     <Link key={related.slug} href={`/features/${related.slug}`}>
                       {related.title}
@@ -189,7 +208,7 @@ function FeatureVisual({ feature }: { feature: Feature }) {
       <div className="figure-label">
         <span>{feature.category}</span>
         <PlatformLogoStrip logos={getFeatureLogoKeys(feature)} compact />
-        <span>{["deep-research", "writing-studio", "memory-search", "youtube-shorts"].includes(feature.slug) ? "3.20" : feature.status}</span>
+        <span>{feature.instructions ? "3.21" : ["deep-research", "writing-studio", "memory-search", "youtube-shorts"].includes(feature.slug) ? "3.20" : feature.status}</span>
       </div>
       <div className={feature.slug === "in-page-button" ? "button-screenshot" : undefined}>
         <picture>
@@ -200,7 +219,9 @@ function FeatureVisual({ feature }: { feature: Feature }) {
             alt={feature.screenshot.alt}
             width={feature.screenshot.width ?? 1280}
             height={feature.screenshot.height ?? 800}
-            priority
+            priority={!feature.screenshot.narrow}
+            loading={feature.screenshot.narrow ? "eager" : undefined}
+            fetchPriority={feature.screenshot.narrow ? "high" : undefined}
           />
         </picture>
         {feature.slug === "in-page-button" && (
@@ -232,7 +253,7 @@ function FeatureJsonLd({ feature }: { feature: Feature }) {
     {
       "@context": "https://schema.org",
       "@type": "HowTo",
-      name: `Use ${feature.title} in Uoink`,
+      name: feature.instructions ? feature.title : `Use ${feature.title} in Uoink`,
       description: feature.summary,
       step: feature.gettingStarted.map((step, index) => ({
         "@type": "HowToStep",

@@ -1,3 +1,4 @@
+import release from "../../content/release.json";
 import { pageSocials, pageTitle } from "../lib/structured-data";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -68,6 +69,26 @@ const DOWNLOAD_ICON = (
   </svg>
 );
 
+function DownloadCheck({ platform }: { platform: "windows" | "mac" }) {
+  const windows = platform === "windows";
+  const receipt = windows ? release.downloads.exe : release.downloads.dmg;
+  const command = windows
+    ? `(Get-FileHash -Algorithm SHA256 -LiteralPath './Uoink-Setup-${VERSION_NUMBER}.exe').Hash`
+    : `shasum -a 256 './${MAC_DMG_NAME}'`;
+  return (
+    <details className="ip-mini ip-check">
+      <summary>Check the SHA-256</summary>
+      <div id={`${platform}-checksum`}>
+        <p>Open {windows ? "PowerShell" : "Terminal"} in the folder where you saved the file. Run this command with the original filename.</p>
+        <pre className="code-block ip-cmd">{command}</pre>
+        <p>Compare the 64 characters in the result with this release’s SHA-256.</p>
+        {receipt && <code className="ip-digest">{windows ? receipt.sha256.toUpperCase() : receipt.sha256}</code>}
+        <p>If the values differ, do not open the file.</p>
+      </div>
+    </details>
+  );
+}
+
 export default function Page() {
   return (
     <PageShell page={page}>
@@ -96,13 +117,13 @@ export default function Page() {
           ) : null}
 
           <p className="ip-returning desktop-only">
-            <strong>Already added Uoink to Chrome?</strong> Keep your Chrome extension. Install and open the desktop app, then go back to your video and click Uoink.
+            <strong>Already added Uoink to Chrome?</strong> Keep your Chrome extension. Install and open the desktop app (Uoink {VERSION_NUMBER}) from this page, even if Chrome offers an older version. Go back to your video and click Uoink.
           </p>
           <figure className="ip-shot">
             <div className="ip-window">
               <div className="ip-titlebar" aria-hidden="true">
                 <span className="ip-dots"><i /><i /><i /></span>
-                <span className="ip-wintitle">Library in Uoink 3.20</span>
+                <span className="ip-wintitle">Example from Uoink 3.20</span>
                 <span className="ip-dots-spacer" />
               </div>
               <picture>
@@ -112,7 +133,7 @@ export default function Page() {
                   width={2560}
                   height={1232}
                   decoding="async"
-                  alt="Uoink 3.20. The Building with agents shelf has two saved videos with searchable transcripts."
+                  alt="Screenshot from Uoink 3.20. The Building with agents shelf has two saved videos with searchable transcripts."
                 />
               </picture>
             </div>
@@ -130,11 +151,12 @@ export default function Page() {
                 <h3>Windows</h3>
               </header>
               <p className="ip-card-meta">{`${PRODUCT_STATUS.mac.windowsLabel} · ${INSTALLER_SIZE_NOTE}`}</p>
-              <p className="ip-card-status">Unsigned installer. SmartScreen asks first.</p>
+              <p className="ip-card-status">Unsigned installer. Check the SHA-256 before you open it.</p>
               <div className="ip-card-actions">
                 <a className="btn primary with-logo" href={WINDOWS_GET_URL}>{DOWNLOAD_ICON}Download for Windows</a>
-                <a className="ip-sha" href={VERSION_RELEASE_URL}>SHA-256</a>
+                <a className="ip-sha" href={VERSION_RELEASE_URL}>Windows installer on GitHub</a>
               </div>
+              <DownloadCheck platform="windows" />
             </article>
 
             <article className="ip-card" id="mac">
@@ -147,8 +169,9 @@ export default function Page() {
               <p className="ip-card-status">{`Signed and notarized disk image, ${MAC_DMG_SIZE_NOTE}. Intel Macs are not supported.`}</p>
               <div className="ip-card-actions">
                 <a className="btn primary with-logo" href={MAC_DMG_GET_URL}>{DOWNLOAD_ICON}Download for Mac</a>
-                <a className="ip-sha" href={VERSION_RELEASE_URL}>SHA-256</a>
+                <a className="ip-sha" href={VERSION_RELEASE_URL}>Mac disk image on GitHub</a>
               </div>
+              <DownloadCheck platform="mac" />
             </article>
 
             <article className="ip-card" id="linux">
@@ -232,7 +255,7 @@ uoink mcp`}</pre>
                 <p>The helper installs to <code>%LOCALAPPDATA%\Uoink</code> and runs in user space. No admin rights needed. Along with Python, yt-dlp and ffmpeg, it includes SQLite, the local MCP server and the uoink command.</p>
                 <ol>
                   <li>Download <a href={WINDOWS_GET_URL}>Uoink-Setup-{VERSION_NUMBER}.exe</a>. You can also find the installer and its SHA-256 on the <a href={VERSION_RELEASE_URL}>GitHub release page</a>.</li>
-                  <li>Run it. The installer is unsigned. Windows SmartScreen will show a warning. Choose <strong>More info → Run anyway</strong>.</li>
+                  <li>The installer is unsigned. <a href="#windows-checksum">Check the file</a> before opening it. Windows SmartScreen may show a warning. Only choose <strong>More info → Run anyway</strong> if you trust the source and the file matches. Stop if Windows reports malware.</li>
                   <li>Setup opens on one screen. Press <strong>Install</strong>. To pick the install folder, the desktop shortcut or the PATH option for AI agents, tick <strong>Choose the install folder and shortcuts</strong> first.</li>
                   <li>Open Uoink from the Start menu.</li>
                 </ol>
@@ -250,7 +273,7 @@ uoink mcp`}</pre>
                   <li>Keep Uoink open while you save.</li>
                 </ol>
                 <p>If macOS reports an unidentified developer, a damaged app or malware instead, don&apos;t open it. Report it with the DMG&apos;s SHA-256.</p>
-                <p>On an older version than 3.15.1, install this DMG the usual way. Quit Uoink and close MCP clients before replacing the app. Library mirroring is unavailable. macOS still credits Uoink&apos;s alerts to Script Editor.</p>
+                <p>On an older version than 3.15.1, install this DMG the usual way. Quit Uoink and close MCP clients before replacing the app. Library mirroring is unavailable. To read saved text on another device, follow the <Link href="/features/connected-library">connected library guide</Link>. macOS still credits Uoink&apos;s alerts to Script Editor.</p>
               </div>
             </details>
 
@@ -359,7 +382,7 @@ uoink mcp`}</pre>
             </div>
             <div>
               <h3>Free and open source</h3>
-              <p>MIT licensed. No account, no Uoink cloud. Your library stays on your computer.</p>
+              <p>Uoink uses the MIT license. You can save and search on your computer without a Uoink account. <Link href="/privacy#connected-library">Device sharing</Link> is off by default.</p>
             </div>
             <div>
               <h3>Release notes</h3>

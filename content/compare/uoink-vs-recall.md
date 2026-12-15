@@ -59,9 +59,9 @@ Both tools now connect to AI assistants over MCP, so that is not the dividing li
 
 ## Uoink's honest limits
 
-- **Windows 10 and 11, plus a Mac preview for Apple Silicon (macOS 15 or later).** Intel Macs are not supported, and there are no phone apps. Recall runs on iOS, Android, the web and four browsers.
+- **Windows 10 and 11, plus a Mac preview for Apple Silicon (macOS 15 or later).** Intel Macs are not supported, and there’s no native mobile app. Recall runs on iOS, Android, the web and four browsers.
 - **No summaries out of the box.** Uoink keeps the transcript; your AI writes the summary when you ask. Recall writes summaries for you.
-- **No sync.** There is no Uoink cloud, so there is no built-in sync between devices.
+- **Device limits.** Over Tailscale, each Uoink computer can pair with one other computer and one phone. The phone can read and copy passages. Sharing is off by default. Paired computers exchange searchable text, including shelves and pins. They skip saves with more than 8 MiB of text. Media stays on the source computer until you open it. [U3]
 - **Rougher install.** The Windows installer is unsigned, so Windows SmartScreen may warn you (choose More info, then Run anyway). The matching Chrome button comes with the desktop app. You load it once in Developer mode. Chrome is the tested browser.
 - **Fewer formats.** PDFs and EPUBs are not among Uoink's listed sources. Recall saves PDFs.
 - **No knowledge graph or spaced review.** Recall links related items and quizzes you on them; Uoink does neither.
@@ -80,5 +80,6 @@ Competitor pages were opened and read on 2026-11-03.
 
 Uoink facts:
 
-- U1. Uoink 3.20.0 summary: https://uoink.app/llms.txt
-- U2. Uoink 3.20.0 full disclosures: https://uoink.app/llms-full.txt
+- U1. Uoink product summary https://uoink.app/llms.txt
+- U2. Uoink setup and data disclosures https://uoink.app/llms-full.txt
+- U3. Uoink’s guide to pairing and reading on another device https://uoink.app/features/connected-library

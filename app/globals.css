@@ -1119,7 +1119,9 @@ a.doc-row:hover .arr-link { color: var(--rust-deep); text-decoration: underline;
   line-height: 1.85;
 }
 .feature-tool-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
-.feature-tool-list code { padding: 6px 10px; }
+.feature-tool-list a { display: inline-flex; align-items: center; min-height: 44px; min-width: 0; }
+.feature-tool-list code { color: var(--rust); padding: 6px 10px; text-decoration: underline; text-underline-offset: 3px; }
+.feature-tool-list a:hover code { color: var(--ink); }
 .feature-copy .code-block { margin: 18px 0; }
 .feature-side { display: grid; gap: 28px; position: sticky; top: calc(var(--nav-h) + 32px); }
 .side-block { border-top: 1px solid var(--line); display: grid; gap: 8px; justify-items: start; padding-top: 16px; }

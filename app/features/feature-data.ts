@@ -33,6 +33,8 @@ export type Feature = {
   behindScenes: string;
   mcpTools: string[];
   mcpExample?: string;
+  mcpNote?: string;
+  instructions?: { command: string; guide: string; guideText: string };
   related: string[];
   cta: string;
   screenshot?: FeatureScreenshot;
@@ -86,13 +88,247 @@ export const features: Feature[] = [
     ],
     behindScenes: "The six research tools keep the run, excerpts and reports on your disk. Your agent writes the claims. Uoink checks them against the saved excerpts and records accepted, flagged and dropped claims. You can use saved podcast transcripts as evidence. Research can’t yet capture newly discovered podcast episodes or search Reddit.",
     mcpTools: ["research_start", "research_discover", "research_capture", "research_status", "research_evidence", "research_publish"],
-    related: ["get-transcript", "evidence-panel", "headless-linux"],
+    related: ["check-research-coverage", "get-transcript", "evidence-panel", "headless-linux"],
     cta: "Start with one question in the Research tab.",
     screenshot: {
       title: "In 3.20, Read at 00:44 opens the saved transcript at the first claim.",
       alt: "The report cites two explanations of the Moon’s origin. Each has a Quote matched label and its own time in the lecture.",
       src: "/product/report.webp", width: 1524, height: 1208,
       narrow: { src: "/product/report-narrow.webp", width: 1188, height: 2166 }
+    }
+  },
+  {
+    "slug": "check-video-quotes",
+    "mcpNote": "Ask your assistant to find a candidate passage in your local library and include the source link in your draft. To check the draft against the recordings, use Check a script or the command above. There’s no separate script checker in MCP.",
+    "title": "Check a quote against a transcript",
+    "metaTitle": "Check quotes against a video transcript",
+    "description": "Paste a draft into Uoink to find a quote in saved video transcripts. Check the timestamp, read the surrounding lines and copy the passage with its source.",
+    "category": "Verification",
+    "summary": "You have the quote. Find the line where someone said it, check the time and copy a link to the recording.",
+    "whatItDoes": "In the sample draft, “What makes a lighthouse blink?” appears two seconds into a video. The transcript matches. To decide whether the speaker actually answers the question, open the surrounding lines or play the recording.",
+    "gettingStarted": [
+      "In Research, open Check a script. Paste a draft with the words you want to check in quotation marks. Add a timestamp in brackets if you have one, such as [00:02].",
+      "Choose the shelf with your sources and select Check wording. If several passages match, compare the speakers and the lines around each match.",
+      "Choose Read at to open the saved transcript. Use Open source to listen for a number or a word the captions might have missed. Then choose Copy with source."
+    ],
+    "behindScenes": "Uoink compares the wording with saved timed text. It ignores case and punctuation for exact matches. A time you type must fall inside the passage. Uoink recognizes its own playback links, which start two seconds early. A close match is a lead to review. A source without timed text is skipped.",
+    "mcpTools": [],
+    "related": [
+      "get-transcript",
+      "check-research-coverage",
+      "writing-studio"
+    ],
+    "cta": "Start with one quote from a video you saved. Check its time before sending your draft.",
+    "screenshot": {
+      "title": "In this sample, the quote matches at 0:02. The checker also flags a source it had to skip.",
+      "alt": "Check a script shows the matching line in How to photograph a lighthouse, with Read at 0:02 and Copy with source.",
+      "src": "/product/3.21/check-video-quotes.png",
+      "width": 1280,
+      "height": 850,
+      "narrow": {
+        "src": "/product/3.21/check-video-quotes-narrow.png",
+        "width": 390,
+        "height": 844
+      }
+    },
+    "keywords": [
+      "quote checker",
+      "video timestamps",
+      "transcript search"
+    ],
+    "status": "shipped",
+    "instructions": {
+      "command": "uoink verify-script draft.md --shelf Editing --text",
+      "guide": "cli.md#check-quotes-in-a-script",
+      "guideText": "See the supported timestamp formats and match types"
+    }
+  },
+  {
+    "slug": "check-research-coverage",
+    "mcpNote": "Ask your assistant for a list of the saved IDs it used, one per line. Compare that list with the shelf in Check coverage. An MCP search can rank relevant passages and still leave out items from the shelf.",
+    "title": "Which sources did your report miss?",
+    "metaTitle": "Check which video sources a research report missed",
+    "description": "Compare a source list with a Uoink shelf. Find missing videos, see which saves lack timed text and pull cited passages into a follow-up.",
+    "category": "Verification",
+    "summary": "Compare the IDs in a report with the saves on a shelf. See exactly which video was left out and read what it adds.",
+    "whatItDoes": "The sample shelf holds six videos about cameras. The report lists five. Check coverage names the missing one, How to photograph a lighthouse. You can pull a passage from that video before you decide whether the report needs a change.",
+    "gettingStarted": [
+      "Open Research, choose Check coverage and select a shelf. Choose Compare with IDs or an export. Paste one source ID per line or open a finished export index.",
+      "Select Check coverage. Look for missing titles, saves without timed text and captures still waiting in the queue. If you have a research run open, you can compare against that run instead.",
+      "Check Get passage next to a missing save and select Preview selection. Read the passages with their sources. Confirm any retries separately before Uoink contacts the original site."
+    ],
+    "behindScenes": "A source ID tells you whether the list includes a save. It can’t tell you whether the author understood it. A saved research run gives you more detail, including excerpts the run read but never cited. If the scan reaches its limit, Uoink marks the remaining saves unchecked.",
+    "mcpTools": [],
+    "related": [
+      "deep-research",
+      "check-video-quotes",
+      "finish-old-saves"
+    ],
+    "cta": "Try a shelf you know well. Compare it with the source IDs from your last report.",
+    "screenshot": {
+      "title": "The sample report covers five of six videos. Get passage retrieves the missing source’s saved words.",
+      "alt": "Check coverage lists How to photograph a lighthouse as missing and marks the included videos in green.",
+      "src": "/product/3.21/check-research-coverage.png",
+      "width": 1280,
+      "height": 850,
+      "narrow": {
+        "src": "/product/3.21/check-research-coverage-narrow.png",
+        "width": 390,
+        "height": 844
+      }
+    },
+    "keywords": [
+      "research coverage",
+      "missing video sources",
+      "source lists"
+    ],
+    "status": "shipped",
+    "instructions": {
+      "command": "uoink coverage --shelf Editing --covered-by digest-ids.txt --text",
+      "guide": "cli.md#find-evidence-a-digest-left-out",
+      "guideText": "Read the coverage and retry instructions"
+    }
+  },
+  {
+    "slug": "compare-youtube-channels",
+    "mcpNote": "Create the report in Uoink first. If you share it with an assistant, ask it to compare each upload with its own channel’s median and flag missing counts. Channel snapshots and reports run in the app or the CLI.",
+    "title": "Compare YouTube views at the same age",
+    "metaTitle": "Compare YouTube views at the same age after upload",
+    "description": "Find outlier videos by comparing their views with similar uploads on the same YouTube channel. Track snapshots, title changes and questions in saved comments.",
+    "category": "Library",
+    "summary": "A four-day-old video has 2,080 views. Is that high for the channel? Compare it with other videos at about four days old.",
+    "whatItDoes": "In the sample report, five other uploads on the same channel had a median of 240 views at a similar age. The lighthouse video had more than eight times that many. Open the comparison to see which videos set that baseline, then look at the opening lines and questions viewers asked.",
+    "gettingStarted": [
+      "Save several videos of the same format from each channel on a shelf. In Research, open Compare channels, choose the shelf and select Save snapshot. This uses counts you already saved.",
+      "Choose View report and filter by Outliers. Expand the comparison below a video to inspect its peers. Choose View history to check when Uoink recorded a title or view count.",
+      "For fresh numbers, open Check YouTube for updates. Each check sends up to ten video IDs to YouTube. Checking thumbnail images is optional."
+    ],
+    "behindScenes": "Uoink compares each video with 3 to 20 others from its own channel and format. Known ages must be within 10% of each other. An outlier has at least twice the median views. Date-only comparisons are estimates, and Uoink withholds the label for those estimates through day three. The report can show when a title changed. It can’t establish why views rose.",
+    "mcpTools": [],
+    "related": [
+      "your-channel",
+      "deep-research",
+      "youtube-shorts"
+    ],
+    "cta": "Choose one channel and start saving snapshots. If too few uploads have comparable observations, check again as the videos age.",
+    "screenshot": {
+      "title": "Sample data from Harbor Films. The lighthouse video reached 2,080 views at 96 hours. Its peers had a median of 240.",
+      "alt": "Compare channels shows two sample outliers and the views for each beside the channel median.",
+      "src": "/product/3.21/compare-youtube-channels.png",
+      "width": 1280,
+      "height": 850,
+      "narrow": {
+        "src": "/product/3.21/compare-youtube-channels-narrow.png",
+        "width": 390,
+        "height": 844
+      }
+    },
+    "keywords": [
+      "YouTube view comparison",
+      "outlier videos",
+      "channel snapshots"
+    ],
+    "status": "shipped",
+    "instructions": {
+      "command": "uoink channels snapshot --shelf Editing\nuoink channels report --shelf Editing --text",
+      "guide": "cli.md#compare-videos-from-the-same-channel",
+      "guideText": "See the age rules and snapshot commands"
+    }
+  },
+  {
+    "slug": "skip-sponsor-reads",
+    "title": "Skip sponsor reads in transcript search",
+    "metaTitle": "Skip sponsor reads in video and podcast transcripts",
+    "description": "Tag sponsor segments in a saved transcript. Exclude them from search and exports while keeping the original words and timestamps for later checks.",
+    "category": "Library",
+    "summary": "Search for what the guest said about a product without pulling in the same ad from every episode.",
+    "whatItDoes": "A chapter called “Ads - why they work” might be the discussion you came for. Keep that chapter in search and mark the actual sponsor read by its start and end times. You can change either decision later.",
+    "gettingStarted": [
+      "Open a video or episode in Reader and choose Tag sponsor reads. Review the chapter ranges. Select Look for disclosures to find other passages to check.",
+      "Enter a start and end time and choose Save tag. Select Keep chapter beside a chapter you want included, or Remove beside a tag you added.",
+      "In Library filters, turn on Skip tagged sponsor reads and repeat the search. Turn the filter off to see the original matches."
+    ],
+    "behindScenes": "The filter leaves out any transcript line that overlaps a tagged range. If the ad ends halfway through a line, the rest of that line is skipped too. Later timestamps stay where they were. Open the original transcript to check what was left out.",
+    "mcpTools": [
+      "search_library",
+      "search_uoinks",
+      "search_clips"
+    ],
+    "related": [
+      "memory-search",
+      "podcast-feeds",
+      "check-video-quotes"
+    ],
+    "cta": "Start with an episode whose sponsor break you remember. Search the same phrase with the filter on and off.",
+    "screenshot": {
+      "title": "This example shows a manual tag and a chapter you can keep in the results.",
+      "alt": "Tag sponsor reads in Reader, with a manual range from 0:08 to 0:14 and a Keep chapter button beside the next range.",
+      "src": "/product/3.21/skip-sponsor-reads.png",
+      "width": 1280,
+      "height": 850,
+      "narrow": {
+        "src": "/product/3.21/skip-sponsor-reads-narrow.png",
+        "width": 390,
+        "height": 844
+      }
+    },
+    "mcpExample": "search_library({ query: \"camera\", skip_sponsors: true })",
+    "keywords": [
+      "sponsor reads",
+      "podcast transcript search",
+      "exclude ads"
+    ],
+    "status": "shipped",
+    "instructions": {
+      "command": "uoink search \"camera\" --skip-sponsors",
+      "guide": "cli.md#skip-sponsor-reads",
+      "guideText": "See which searches and exports support sponsor tags"
+    }
+  },
+  {
+    "slug": "connected-library",
+    "mcpNote": "MCP searches stay local. Connected copies stay out of those results. To look up a passage from the other computer, open Connected library or use the command above. Choose the lines you want to share with an assistant.",
+    "title": "Read saved transcripts and notes on another device",
+    "metaTitle": "Read saved transcripts and notes on your phone",
+    "description": "Use Tailscale to search transcripts and notes on a second computer or read them on your phone. See what gets copied and how to disconnect.",
+    "category": "Library",
+    "summary": "Use a laptop to find a passage you saved on your desktop. Pair a phone for read-only access over your private Tailscale network.",
+    "whatItDoes": "A paired computer gets searchable copies of saved text, including shelves and pins. Uoink skips saves with more than 8 MiB of text. It can add a note or pin a line in the connected library while the original capture stays as you saved it. A phone can search, read and copy visible text. It can’t edit saves. Media stays on the source computer until you request it.",
+    "gettingStarted": [
+      "Read the pairing guide before you start. Both devices need Tailscale on the same private network. Tailscale Serve uses HTTPS. Requesting a certificate puts the computer’s full network name in a public certificate log.",
+      "In Settings, open Library and export. Under Connected library, choose Manage devices. Follow the Tailscale Serve steps. Keep Funnel off. Check the private address before turning on sharing.",
+      "For a second computer, choose Invite a computer and use the link there. For a phone, scan its one-time QR code while Tailscale is running. Anyone on your Tailscale network with the link can use it. It works once and expires after five minutes."
+    ],
+    "behindScenes": "Sharing is off by default. Each computer can pair with one other computer and one phone. Pause keeps the pairing. Disconnect archives local edits and removes connected copies on this computer. The other device can still hold copies. On a phone, choose Remember this phone and then Keep text offline for the passage you want. Clear offline copies before handing the phone to someone else.",
+    "mcpTools": [],
+    "related": [
+      "local-first",
+      "moment-pins",
+      "memory-search"
+    ],
+    "cta": "Start on the computer that holds the original saves. Leave it awake when you want to open its media elsewhere.",
+    "screenshot": {
+      "title": "A note on a connected copy in the sample library. Edits here stay separate from the original capture.",
+      "alt": "Connected library on a computer shows the Cameras shelf and a note reading Watch the tide at dusk.",
+      "src": "/product/3.21/connected-library.png",
+      "width": 1120,
+      "height": 808,
+      "narrow": {
+        "src": "/product/3.21/connected-library-narrow.png",
+        "width": 390,
+        "height": 844
+      }
+    },
+    "keywords": [
+      "private transcript reader",
+      "Tailscale",
+      "connected library"
+    ],
+    "status": "shipped",
+    "instructions": {
+      "command": "uoink search \"lighthouse\" --connected --text",
+      "guide": "connected-library.md",
+      "guideText": "Read the pairing, privacy and removal guide"
     }
   },
   {
@@ -133,7 +369,7 @@ export const features: Feature[] = [
     ],
     behindScenes: "The saved-copy path needs no network. Caption requests use your own connection; Whisper runs locally. YouTube can block cloud IPs, and transcription helps only when the audio download works. A fallback explains why it ran instead of hiding the caption failure. When YouTube's bot check blocks captions, the capture still finishes with local Whisper and says so. Uoink never signs in to YouTube or uses browser cookies.",
     mcpTools: ["get_transcript"],
-    related: ["deep-research", "mcp-server", "headless-linux"],
+    related: ["check-video-quotes", "deep-research", "mcp-server", "headless-linux"],
     cta: "Ask your connected agent for a YouTube transcript and check its source field.",
     screenshot: { title: "Transcript provenance", alt: "Results identify a saved transcript, captions, auto-captions or local Whisper, with a reason for any fallback." }
   },
@@ -346,7 +582,7 @@ export const features: Feature[] = [
     ],
     behindScenes: "The extension shows the pinned time with first-save help, session details and queue updates. Claude and uoink get can read the pins. When a passage overlaps the 45 seconds on either side of a pin, forgiving keyword search gives it a small boost. Moment pins come from YouTube saves; other sources save without a pin.",
     mcpTools: [],
-    related: ["in-page-button", "memory-search", "get-transcript"],
+    related: ["connected-library", "in-page-button", "memory-search", "get-transcript"],
     cta: "Save a video partway through and open it to copy the moment.",
     screenshot: { title: "Pinned moment", alt: "A saved video with its pinned moment and a Copy this moment button." }
   },
@@ -698,6 +934,7 @@ export const features: Feature[] = [
       "episode_to_corpus"
     ],
     "related": [
+      "skip-sponsor-reads",
       "local-first",
       "memory-search",
       "mobile-playlist-bridge"
@@ -726,14 +963,14 @@ export const features: Feature[] = [
       "youtube",
       "shorts"
     ],
-    "whatItDoes": "Save a Short straight from YouTube or paste the link into Uoink. If you have several Shorts on the same subject, search their transcripts to compare how each one starts.",
+    "whatItDoes": "Paste a youtube.com/shorts/ link into Uoink. Search your saved transcripts to compare the first lines of several Shorts on the same subject.",
     "gettingStarted": [
-      "Copy the link to a Short.",
+      "Open the Short and copy its address, including /shorts/.",
       "Open Sources and paste the link. Uoink identifies it as a short video.",
       "Choose Uoink it to start the save.",
       "When it’s ready, open the item in your Library and check the first lines."
     ],
-    "behindScenes": "On YouTube Shorts, the Chrome extension floats a Uoink button over the page. Pasting the link in Sources also works without the extension. The text available to search depends on the captions or transcription saved for that clip.",
+    "behindScenes": "If a save fails, Retry now keeps the Short label, the timestamp and your save options. A watch link can point to the same video without identifying it as a Short. Paste the /shorts/ address in Sources to keep that information. You can search the captions or transcript even if you don’t keep the video.",
     "mcpTools": [
       "uoink_video",
       "search_uoinks"
@@ -907,6 +1144,7 @@ export const features: Feature[] = [
       "get_evidence_card"
     ],
     "related": [
+      "skip-sponsor-reads",
       "faceted-classification",
       "resurface-for-you",
       "mcp-server"
@@ -991,6 +1229,7 @@ export const features: Feature[] = [
       "analyze_self_channel"
     ],
     "related": [
+      "compare-youtube-channels",
       "faceted-classification",
       "resurface-for-you",
       "taste-anchors"
@@ -1270,6 +1509,7 @@ export const features: Feature[] = [
       "write_blog"
     ],
     "related": [
+      "check-video-quotes",
       "script-studio",
       "style-anchors",
       "byo-anthropic-key"
@@ -1614,6 +1854,7 @@ export const features: Feature[] = [
       "search_uoinks"
     ],
     "related": [
+      "connected-library",
       "no-cloud",
       "byo-anthropic-key",
       "memory-search"

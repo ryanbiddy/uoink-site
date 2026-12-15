@@ -24,6 +24,23 @@ test("feature guides show reader instructions and give small screens a full-size
     if (image) assert(html.includes('href="' + image[1] + '"') && html.includes("View full size"), page);
   }
 });
+test("3.21 guides keep their CLI examples and use a single responsive screenshot", () => {
+  const guides = ["check-video-quotes", "check-research-coverage", "compare-youtube-channels", "skip-sponsor-reads", "connected-library"];
+  for (const slug of guides) {
+    const html = read("features/" + slug + ".html");
+    const wide = "/product/3.21/" + slug + ".png";
+    const narrow = "/product/3.21/" + slug + "-narrow.png";
+    const picture = html.match(/<picture>[\s\S]*?<\/picture>/)?.[0];
+    assert(picture?.includes('src="' + wide + '"'), slug + ": full screenshot");
+    assert(picture.includes('media="(max-width: 700px)"') && picture.toLowerCase().includes('srcset="' + narrow + '"'), slug + ": mobile screenshot");
+    for (const file of [wide, narrow]) assert(fs.existsSync(path.join(out, file)), file);
+    // An unconditional preload bypasses <picture> selection and downloads both files on phones.
+    const preloads = html.match(/<link [^>]*rel="preload"[^>]*>/g) || [];
+    assert(!preloads.some(tag => tag.includes(wide) && !tag.includes("media=")), slug + ": desktop-only preload on mobile");
+    assert(html.includes('href="#commands"') && html.includes('id="commands"'), slug + ": CLI navigation");
+    assert.match(html, /<section id="commands">[\s\S]*?<code>uoink [\s\S]*?github\.com\/ryanbiddy\/uoink\/blob\/v[.\d]+\/docs\//);
+  }
+});
 test("no launch page or archived screenshot still needs a replacement", () => {
   const media = require("../app/content/family-media.json");
   assert.equal(media.legacyAssets.length, 0);
@@ -197,6 +214,12 @@ test("the local files guide explains which extras are optional", () => {
 test("the install image announces the app version even without its title bar", () => {
   assert(/alt="[^"]*3\.20\b[^"]*Building with agents/.test(read("install.html")));
   assert.doesNotMatch(read("install.html"), /3\.20 preview/i);
+  const install = read("install.html").replace(/<!-- -->/g, "");
+  const { version } = require("../content/release.json");
+  const returning = install.match(/<p class="ip-returning [^"]*">([\s\S]*?)<\/p>/)?.[1];
+  assert(returning?.includes(`Uoink ${version}`), "Show the current download version to Chrome users");
+  assert.match(install, /class="ip-wintitle">Example from Uoink 3\.20<\/span>/);
+  assert.match(install, /alt="Screenshot from Uoink 3\.20\. [^"]*Building with agents/);
 });
 
 test("a blocked download counter still leaves a GitHub path for every desktop", () => {

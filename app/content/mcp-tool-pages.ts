@@ -27,6 +27,58 @@ export const toolManifest = manifest;
 // heterogeneous schemas. Runtime schemas are validated by check-mcp-tool-pages.
 export const toolPages = manifest.tools as unknown as Tool[];
 export const toolPath = (name: string) => `/mcp/tools/${name}`;
+
+// Group tools by the work a reader is doing. A tool can connect two tasks,
+// for example selecting a transcript excerpt and exporting the citation.
+const relatedGroups = [
+  ["uoink_video", "check_live_status", "get_transcript"],
+  ["uoink_url", "uoink_video", "uoink_has"],
+  ["uoink_playlist", "get_job_status", "cancel_job"],
+  ["uoink_has", "import_list", "list_recent_uoinks"],
+  ["search_uoinks", "search_clips", "find_mentions", "get_evidence_card"],
+  ["get_uoink_corpus", "get_citation_map", "export_cited_range"],
+  ["get_evidence_card", "get_uoink_corpus", "get_citation_map"],
+  ["search_clips", "export_cited_range", "get_citation_map"],
+  ["get_uoink_health", "get_schema_version", "get_transcript_reliability"],
+  ["get_transcript", "get_transcript_reliability", "get_whisperx_status"],
+  ["list_library_work", "claim_library_work", "submit_library_result"],
+  ["apply_reshelving", "pin_shelf", "undo_library_apply"],
+  ["submit_library_result", "apply_reshelving", "list_library_work"],
+  ["list_sources", "register_source", "source_status", "set_source_consent"],
+  ["analyze_comments", "classify_hook", "get_taxonomy", "analyze_self_channel"],
+  ["get_user_role", "set_user_role", "get_user_memory"],
+  ["get_user_taste", "get_user_memory", "update_user_taste", "get_engagement_signal"],
+  ["add_podcast_feed", "list_podcast_feeds", "remove_podcast_feed", "poll_podcast_feed"],
+  ["list_podcast_feeds", "list_podcast_episodes", "poll_podcast_feed"],
+  ["poll_podcast_feed", "list_podcast_episodes", "download_podcast_episode"],
+  ["download_podcast_episode", "get_whisperx_status", "transcribe_podcast_episode", "episode_to_corpus"],
+  ["add_monitored_playlist", "list_monitored_playlists", "remove_monitored_playlist"],
+  ["uoink_playlist", "list_monitored_playlists", "add_monitored_playlist"],
+  ["list_monitored_playlists", "poll_monitored_playlist", "list_monitored_playlist_events"],
+  ["classify_facets", "query_by_facets", "get_facet_taxonomy"],
+  ["assemble_workspace", "critique_against_corpus", "list_workspaces", "get_workspace"],
+  ["extract_claims", "verify_claim", "list_claims", "get_claim"],
+  ["generate_script", "revise_script", "get_shot_list", "list_scripts", "get_script"],
+  ["generate_script", "get_workspace", "get_script"],
+  ["write_tweet", "write_blog", "list_writing_pieces", "get_writing_piece"],
+  ["add_style_anchor", "list_style_anchors", "remove_style_anchor"],
+  ["list_style_anchors", "write_tweet", "write_blog"],
+  ["uoink_note", "uoink_image", "list_recent_uoinks"],
+  ["uoink_page", "uoink_x", "uoink_reddit_thread", "uoink_url"],
+  ["list_allowed_sites", "add_allowed_site", "remove_allowed_site"],
+  ["list_allowed_sites", "add_allowed_site", "uoink_page"],
+  ["get_library_activity", "get_library_brief_input", "publish_library_brief"],
+  ["search_library", "get_library_item", "read_library_resource", "get_playbook_input"],
+  ["discover_candidates", "queue_discovered", "get_job_status"],
+  ["research_start", "research_discover", "research_capture", "research_status"],
+  ["research_status", "research_capture", "research_evidence", "research_publish"],
+];
+
+export function relatedTools(name: string) {
+  const group = new Set(relatedGroups.filter(names => names.includes(name)).flat());
+  return toolPages.filter(tool => tool.name !== name && group.has(tool.name));
+}
+
 // Preserve source wording, removing only release prefixes and prohibited punctuation.
 export const displayText = (text: string) => text.replace(/\u2014/g, "; ");
 export function toolAnswer(tool: Tool) {

@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { TopNav } from "../../../components/TopNav";
 import { SiteFooter } from "../../../components/SiteFooter";
-import { displayText, exampleCall, inputDefault, inputType, inputVariants, resolveSchema, toolAnswer, toolDescription, toolManifest, toolPages, toolPath, toolTitle } from "../../../content/mcp-tool-pages";
+import { features } from "../../../features/feature-data";
+import { displayText, exampleCall, inputDefault, inputType, inputVariants, relatedTools, resolveSchema, toolAnswer, toolDescription, toolManifest, toolPages, toolPath, toolTitle } from "../../../content/mcp-tool-pages";
 import "./tool-page.css";
 import { breadcrumbs, JsonLd, socialImages } from "../../../lib/structured-data";
 
@@ -30,6 +31,7 @@ export default async function ToolPage({ params }: Props) {
   const tool = toolPages.find(tool => tool.name === name);
   if (!tool) notFound();
   const variants = inputVariants(tool.inputSchema);
+  const guides = features.filter(feature => feature.mcpTools.includes(name));
   const sourceCommit = toolManifest.source.match(/@([a-f0-9]+):/)![1];
   return <div className="site-root mode-light">
     <TopNav active="/mcp" />
@@ -42,7 +44,7 @@ export default async function ToolPage({ params }: Props) {
           <p className="lede" data-tool-answer>{toolAnswer(tool)}</p>
         </header>
         <nav className="mcp-tool-sections" aria-label="On this page">
-          <a href="#inputs">Inputs</a><a href="#outputs">Outputs</a><a href="#example">Example call</a><a href="#clients">Clients</a>
+          <a href="#inputs">Inputs</a><a href="#outputs">Outputs</a><a href="#example">Example call</a><a href="#related">Related tools</a><a href="#clients">Clients</a>
         </nav>
         <section id="inputs">
           <h2>Inputs</h2>
@@ -73,6 +75,27 @@ export default async function ToolPage({ params }: Props) {
             {variants.length > 1 && <h3>Input variant {index + 1}</h3>}
             <pre data-example-call>{JSON.stringify(exampleCall(tool, variant), null, 2)}</pre>
           </div>)}
+        </section>
+        <section id="related">
+          <h2>Related tools</h2>
+          <ul className="mcp-related-tools">
+            {relatedTools(name).map(other => (
+              <li key={other.name}>
+                <Link href={toolPath(other.name)} prefetch={false}>{other.name}</Link>
+                <p>{toolAnswer(other)}</p>
+              </li>
+            ))}
+          </ul>
+          {guides.length > 0 && <>
+            <h3>Feature guides</h3>
+            <ul className="mcp-related-guides">
+              {guides.map(guide => (
+                <li key={guide.slug}>
+                  <Link href={`/features/${guide.slug}`} prefetch={false}>{guide.title}</Link>
+                </li>
+              ))}
+            </ul>
+          </>}
         </section>
         <section id="clients">
           <h2>Clients</h2>

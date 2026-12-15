@@ -1,16 +1,16 @@
 {
   "schema_version": "3.2",
-  "version": "3.20.0",
+  "version": "3.21.0",
   "name": "Uoink MCP Tool Manifest",
   "description": "Local MCP tool inventory with exact registry schemas and supported transports. Both stdio and HTTP advertise flattened top-level schema variants for client compatibility; the server validates the exact registry schemas.",
-  "source": "ryanbiddy/uoink@7e299e4136ea7850752f0618a8d6273459e6090f:uoink_mcp_tools.py",
-  "generated": "2026-12-12",
+  "source": "ryanbiddy/uoink@35067f1efc79e196678d9972f870be6c59eb1893:uoink_mcp_tools.py",
+  "generated": "2026-12-15",
   "tool_count": 100,
   "stdio_tool_count": 100,
   "tools": [
     {
       "name": "uoink_video",
-      "description": "Capture one YouTube video into a saved Markdown corpus with screenshots. Use for a single video; use uoink_playlist for a batch or uoink_url for other supported video platforms and long-video modes. Runs synchronously and needs the local media runtime. Returns the saved corpus and file paths; failures can leave partial capture files. Recapturing a source can replace its saved corpus and metadata. Use detail=light for research batches.",
+      "description": "Save one YouTube transcript in Markdown. Light and full video saves need the local media runtime. New installs use detail=light for agents. Existing settings take precedence. Choose detail=full for screenshots or detail=captions for captions alone without media or local transcription. Use uoink_playlist for batches and uoink_url for other supported video platforms or long-video modes. Returns the saved corpus and file paths. Failures can leave partial files. Recapturing can replace saved text and metadata.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -22,9 +22,18 @@
             "type": "string",
             "enum": [
               "full",
-              "light"
+              "light",
+              "captions"
             ],
-            "description": "Video save detail. Defaults to agent_default_detail (full on a new install)."
+            "description": "Defaults to agent_default_detail (light on a new install). Choose full for screenshots, light for words and a comment sample, or captions for YouTube captions only without media or ASR."
+          },
+          "original_language": {
+            "type": "boolean",
+            "description": "Require original YouTube language evidence. Reject translations and dubbed audio. Retained video in this mode is silent."
+          },
+          "highlights": {
+            "type": "boolean",
+            "description": "Make a contact sheet during a full YouTube save. Implies full when detail is omitted."
           },
           "url": {
             "type": "string",
@@ -78,10 +87,15 @@
     },
     {
       "name": "get_job_status",
-      "description": "Read progress, per-item outcomes and errors for a saved capture or transcription job. Use after uoink_playlist or transcribe_podcast_episode returns a job_id; use cancel_job to request cancellation. Returns the current job object, or an error for an invalid or unknown identifier.",
+      "description": "Read progress, per-item outcomes and errors for a capture or transcription job. Use the job_id from uoink_playlist or transcribe_podcast_episode. If combined Markdown makes the reply exceed 49,152 bytes, job.result.corpus_refusal explains how to read smaller pieces or request full=true.",
       "inputSchema": {
         "type": "object",
         "properties": {
+          "full": {
+            "type": "boolean",
+            "default": false,
+            "description": "Set true to request more than 49,152 bytes. Stdio still trims large replies."
+          },
           "job_id": {
             "type": "string",
             "description": "Job ID from uoink_playlist."
@@ -120,7 +134,7 @@
     },
     {
       "name": "list_recent_uoinks",
-      "description": "List the newest saved captures from the local index, with their slugs, titles, folders and capture times. Use to browse recent additions without a query; use search_uoinks for matching text or search_library for bounded citation-ready retrieval. Returns up to the requested number of items under the legacy yoinks key.",
+      "description": "List the newest saved captures from the local index, with their slugs, titles, folders and capture times. Use to browse recent additions without a query; use search_uoinks for matching text or search_library for bounded citation-ready retrieval. Returns up to the requested number of items under the legacy yoinks key. Each hit reports the saved item's completeness and missing content.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -141,10 +155,15 @@
     },
     {
       "name": "search_uoinks",
-      "description": "Find whole saved items by text, with optional channel and hook filters. Use to select corpora; use search_clips for timed transcript windows, search_library for bounded revision-bound retrieval, or query_by_facets for exact stored labels. Returns ranked item snippets and search-mode metadata. Semantic modes depend on the local index and helper; unavailable semantic search falls back to keyword with a reason.",
+      "description": "Find whole saved items by text, with optional channel and hook filters. Use to select corpora; use search_clips for timed transcript windows, search_library for bounded revision-bound retrieval, or query_by_facets for exact stored labels. Returns ranked item snippets and search-mode metadata. Semantic modes depend on the local index and helper; unavailable semantic search falls back to keyword with a reason. Each hit reports the saved item's completeness and missing content.",
       "inputSchema": {
         "type": "object",
         "properties": {
+          "skip_sponsors": {
+            "type": "boolean",
+            "default": false,
+            "description": "Skip tagged sponsor reads and omit pins. Check candidates_truncated and skipped_items."
+          },
           "mode": {
             "type": "string",
             "enum": [
@@ -195,10 +214,15 @@
     },
     {
       "name": "search_clips",
-      "description": "Find transcript windows in saved items, with timing, source links and ranked snippets. Use to locate quotable passages; use search_uoinks for whole items or search_library for bounded clip-first results with resource URIs. Long source cues keep coarse timing and link to the cue start. Semantic modes can fall back to keyword; inspect the returned search-mode metadata and passage verification before quoting.",
+      "description": "Find transcript windows in saved items, with timing, source links and ranked snippets. Use to locate quotable passages; use search_uoinks for whole items or search_library for bounded clip-first results with resource URIs. Long source cues keep coarse timing and link to the cue start. Semantic modes can fall back to keyword; inspect the returned search-mode metadata and passage verification before quoting. Each hit reports the saved item's completeness and missing content.",
       "inputSchema": {
         "type": "object",
         "properties": {
+          "skip_sponsors": {
+            "type": "boolean",
+            "default": false,
+            "description": "Skip tagged sponsor reads and omit pins. Check candidates_truncated and skipped_items."
+          },
           "mode": {
             "type": "string",
             "enum": [
@@ -2221,10 +2245,15 @@
     },
     {
       "name": "get_uoink_corpus",
-      "description": "Read a saved item's complete Markdown corpus, citation rows and available source or image pointers by slug. Use when you need the full local document; use get_library_item then read_library_resource for bounded chunks, or get_citation_map for citations alone. Returns an error if the corpus is missing or unreadable. Image pointers refer to saved pixels; this call performs no image interpretation.",
+      "description": "Read a saved item's Markdown, citations and source or image pointers by slug. Above 49,152 bytes, use get_library_item then read_library_resource for chunks, or pass full=true for the whole item. Stdio still trims large replies. Returns an error for missing or unreadable items.",
       "inputSchema": {
         "type": "object",
         "properties": {
+          "full": {
+            "type": "boolean",
+            "default": false,
+            "description": "Set true to request more than 49,152 bytes. Stdio still trims large replies."
+          },
           "slug": {
             "type": "string",
             "description": "Folder slug of the saved uoink."
@@ -2329,10 +2358,15 @@
     },
     {
       "name": "get_citation_map",
-      "description": "Read all stored transcript and screenshot citations for one saved capture. Use for citation timing and source links without the full corpus; use get_uoink_corpus for Markdown or export_cited_range for a bounded cue-aligned export. Returns separate transcript and screenshot lists with source-aware deep links where available. Requires a saved video_id in the item's sidecar; missing captures return an error.",
+      "description": "Read a saved item's transcript and screenshot citations with timing and source links. Requires a saved video_id. Above 49,152 bytes, use search_clips for timed passages or pass full=true for the whole map. Stdio still trims large replies.",
       "inputSchema": {
         "type": "object",
         "properties": {
+          "full": {
+            "type": "boolean",
+            "default": false,
+            "description": "Set true to request more than 49,152 bytes. Stdio still trims large replies."
+          },
           "slug": {
             "type": "string",
             "description": "Folder slug of the saved uoink."
@@ -2371,7 +2405,7 @@
     },
     {
       "name": "find_mentions",
-      "description": "Find recorded entity-name mentions across saved items, with stored spans, timing and source links. Use for people, products, tools or topics already indexed as entities; use search_clips for arbitrary transcript text or search_uoinks for whole-item search. Ranks by name match with newest first on ties. Results are limited and do not extract new entities.",
+      "description": "Find recorded entity-name mentions across saved items, with stored spans, timing and source links. Use for people, products, tools or topics already indexed as entities; use search_clips for arbitrary transcript text or search_uoinks for whole-item search. Ranks by name match with newest first on ties. Results are limited and do not extract new entities. Each hit reports the saved item's completeness and missing content.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2992,7 +3026,7 @@
     },
     {
       "name": "query_by_facets",
-      "description": "List saved items matching all supplied facet and tag filters, newest first. Use for exact stored-label selection; use search_uoinks for text relevance, classify_facets to write labels, or get_facet_taxonomy to discover supported axes. Returns yoinks and count from local storage. Filters are AND-combined; omitted filters leave that axis unrestricted.",
+      "description": "List saved items matching all supplied facet and tag filters, newest first. Use for exact stored-label selection; use search_uoinks for text relevance, classify_facets to write labels, or get_facet_taxonomy to discover supported axes. Returns yoinks and count from local storage. Filters are AND-combined; omitted filters leave that axis unrestricted. Each hit reports the saved item's completeness and missing content.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3760,7 +3794,7 @@
     },
     {
       "name": "uoink_url",
-      "description": "Capture a supported video or Hacker News item. Hacker News links save the discussion through Algolia's public API. A comment link highlights that reply. Video capture requires the local media runtime and supports non-YouTube videos and long-video modes. Use uoink_video for a standard YouTube capture, uoink_page for webpage prose, uoink_x for X post chains or uoink_reddit_thread for Reddit comments. Generic video fallback saves metadata and available transcript text. Recapturing a source can replace its saved corpus and metadata. Use detail=light for research batches.",
+      "description": "Capture a supported video or Hacker News item. Hacker News links save the discussion through Algolia's public API. A comment link highlights that reply. Light and full video saves need the local media runtime. New installs use detail=light for agents. Existing settings take precedence. YouTube detail=captions skips media and local transcription. Use uoink_video for a standard YouTube capture, uoink_page for webpage prose, uoink_x for X post chains or uoink_reddit_thread for Reddit comments. Generic video fallback saves metadata and available transcript text. Recapturing a source can replace its saved corpus and metadata.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3775,9 +3809,18 @@
             "type": "string",
             "enum": [
               "full",
-              "light"
+              "light",
+              "captions"
             ],
-            "description": "Video save detail. Defaults to agent_default_detail (full on a new install)."
+            "description": "Defaults to agent_default_detail (light on a new install). Choose full for screenshots, light for words and a comment sample, or captions for YouTube captions only without media or ASR."
+          },
+          "original_language": {
+            "type": "boolean",
+            "description": "Require original YouTube language evidence. Reject translations and dubbed audio. Retained video in this mode is silent."
+          },
+          "highlights": {
+            "type": "boolean",
+            "description": "Make a contact sheet during a full YouTube save. Implies full when detail is omitted."
           },
           "interval": {
             "type": "integer",
@@ -4162,10 +4205,15 @@
     },
     {
       "name": "search_library",
-      "description": "Retrieve a bounded, clip-first selection of saved-library matches with revision-bound card and excerpt URIs. Use for citation-ready research; use search_uoinks for whole-item filters or search_clips for more transcript windows. Check passage_verified before quoting; citation_reason explains missing passages. Follow resource URIs with read_library_resource and next_step for more retrieval. Results are not exhaustive; search-mode metadata explains keyword fallback.",
+      "description": "Retrieve a bounded, clip-first selection of saved-library matches with revision-bound card and excerpt URIs. Use for citation-ready research; use search_uoinks for whole-item filters or search_clips for more transcript windows. Check passage_verified before quoting; citation_reason explains missing passages. Follow resource URIs with read_library_resource and next_step for more retrieval. Results are not exhaustive; search-mode metadata explains keyword fallback. Each hit reports the saved item's completeness and missing content.",
       "inputSchema": {
         "type": "object",
         "properties": {
+          "skip_sponsors": {
+            "type": "boolean",
+            "default": false,
+            "description": "Skip tagged sponsor reads and omit pins. Check candidates_truncated and skipped_items."
+          },
           "mode": {
             "type": "string",
             "enum": [

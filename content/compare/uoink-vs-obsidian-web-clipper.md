@@ -60,7 +60,8 @@ Both tools are free, open source under the MIT license, and save Markdown to you
 
 ## Uoink's honest limits
 
-- **Windows 10 and 11, plus a Mac preview for Apple Silicon (macOS 15 or later).** Intel Macs are not supported, and there is no mobile app. Web Clipper works in Safari on iPhone and iPad and in Firefox Mobile.
+- **Windows 10 and 11, plus a Mac preview for Apple Silicon (macOS 15 or later).** Intel Macs are not supported, and there’s no native mobile app. Web Clipper works in Safari on iPhone and iPad and in Firefox Mobile.
+- **Reading on your phone.** With Tailscale set up, you can pair a phone and search your Uoink saves in its browser. The reader lets you copy a passage. To clip a new page from mobile Safari into a vault, use Web Clipper. [2][U3]
 - **Harder install.** The Windows installer is unsigned, so Windows SmartScreen may warn you (choose More info, then Run anyway). The matching Chrome button comes with the desktop app. You load it once in Developer mode. Web Clipper installs from official stores.
 - **One tested browser.** Chrome is tested. Other Chromium browsers such as Edge and Brave may work but are not tested. No Firefox or Safari extension is listed.
 - **Not a note-taking tool.** Highlighting is not among its features. If you live in Obsidian, Web Clipper fits that habit better.
@@ -88,5 +89,6 @@ Competitor pages were opened and read on 2026-10-24.
 
 Uoink facts:
 
-- U1. Uoink 3.20.0 summary: https://uoink.app/llms.txt
-- U2. Uoink 3.20.0 full disclosures: https://uoink.app/llms-full.txt
+- U1. Uoink product summary https://uoink.app/llms.txt
+- U2. Uoink setup and data disclosures https://uoink.app/llms-full.txt
+- U3. Uoink’s guide to pairing and reading on another device https://uoink.app/features/connected-library

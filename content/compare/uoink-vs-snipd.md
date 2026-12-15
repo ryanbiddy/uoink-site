@@ -57,7 +57,8 @@ These are different kinds of tools, and you could use both. Snipd is where you l
 
 ## Uoink's honest limits
 
-- **Windows 10 and 11, plus a Mac preview for Apple Silicon (macOS 15 or later).** Intel Macs are not supported, and there are no phone apps. Snipd lives on your phone, in your car and on your watch.
+- **Windows 10 and 11, plus a Mac preview for Apple Silicon (macOS 15 or later).** Intel Macs are not supported, and there’s no native mobile app. Snipd lives on your phone, in your car and on your watch.
+- **Reading while you travel.** Pair your phone over Tailscale to read or copy a line. To save a passage in the browser, choose **Remember this phone**, then **Keep text offline**. To pin a moment, open Uoink on your computer. [U3]
 - **Not a player.** You listen somewhere else. Uoink has no headphone snips, no playback queue and no smart downloads.
 - **Podcasts come in through feeds.** You add a show by its RSS or Atom feed. Episode audio stays off until you turn on auto-ingest for that feed.
 - **Transcription takes your computer's time.** Episodes are transcribed locally instead of on a server, so a long backlog takes a while.
@@ -78,5 +79,6 @@ Competitor pages were opened and read on 2026-11-03.
 
 Uoink facts:
 
-- U1. Uoink 3.20.0 summary: https://uoink.app/llms.txt
-- U2. Uoink 3.20.0 full disclosures: https://uoink.app/llms-full.txt
+- U1. Uoink product summary https://uoink.app/llms.txt
+- U2. Uoink setup and data disclosures https://uoink.app/llms-full.txt
+- U3. Uoink’s guide to pairing and reading on another device https://uoink.app/features/connected-library
