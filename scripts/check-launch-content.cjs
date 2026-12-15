@@ -221,7 +221,25 @@ assert.equal(PRODUCT_STATUS.mac.visible, `Windows 10/11, a ${MAC_PREVIEW_STATUS}
 assert(fs.readFileSync("app/developers/page.tsx", "utf8").includes("__html: AGENT_SETUP_HTML"));
 for (const fact of ["Use Uoink from any AI agent", "uoink connect --list", "48 clients and integrations", "10 of them new in 3.11.0", "45 recipes are checked", "verification status", "uoink connect claude-code", "uoink connect cursor", "uoink connect codex", "uoink connect vscode", "Without <code>--write</code>, it does not edit client settings", "<code>uoink connect claude-code --write</code> adds Uoink through the Claude CLI", "backs up existing settings before saving", "Add to Cursor", "Add to VS Code", "uoink skill install --to &lt;dir&gt;", "Claude Code, Codex, pi, Hermes Agent, and OpenClaw", "claude plugin marketplace add ryanbiddy/uoink-agent-kit", "claude plugin install uoink@uoink", 'uoink search "working memory" --limit 5', "uoink recent --limit 10", 'uoink note "A useful thought" --title "Research note"', "What was tested for 3.11.1", "Agent Install 27 passed 11/11 checks", "installed 3.11.1 build in an isolated profile", "Claude Code 2.1.310 (haiku)", "get_schema_version", "35 in core", "91 in modern", "migration 32", "no network sends observed in that check", "bundled ffprobe", "1400 and 1100 pixels wide", "Helper writes persisted across a restart", "Codex CLI was not re-tested in receipt 27", "Earlier 3.11.0 testing", "Claude Code 2.1.308 over MCP: all 91 tools listed; a tool called", "Codex CLI 0.153.4 over MCP: two tools called", "with no MCP server", "tool calls were not run end to end", "Not yet tested: Gemini CLI and pi", "every other recipe", "https://github.com/ryanbiddy/uoink/blob/main/llms-install.md", "Choose Connect beside ChatGPT desktop in setup"]) assert(AGENT_SETUP_HTML.includes(fact), `Agent setup: ${fact}`);
 assert(!AGENT_SETUP_HTML.includes("38 clients"), "Agent setup: stale client count");
+const catalog = JSON.parse(fs.readFileSync("out/api/features-manifest", "utf8"));
+assert.equal(catalog.version, VERSION);
+assert.match(catalog.generated, /^\d{4}-\d{2}-\d{2}$/);
+assert.equal(new Date(catalog.generated).toISOString().slice(0, 10), catalog.generated);
+assert(catalog.generated >= (publishedOn ?? manifest.generated) && catalog.generated <= new Date().toISOString().slice(0, 10),
+  "Feature manifest date must fall between the release and the build");
+assert.equal(catalog.featureCount, features.length);
+assert.equal(catalog.features.length, features.length);
+const bySlug = new Map(catalog.features.map(item => [item.slug, item]));
+assert.equal(bySlug.size, features.length);
+const grouped = catalog.categories.flatMap(category => category.features.map(item => item.slug));
+assert.deepEqual(grouped.sort(), [...bySlug.keys()].sort());
 for (const feature of features) {
+  const entry = bySlug.get(feature.slug);
+  assert.equal(entry?.url, "https://uoink.app/features/" + feature.slug);
+  assert.equal(entry.name, feature.title);
+  assert.equal(entry.summary, feature.summary);
+  assert.equal(entry.status, feature.status);
+  assert.deepEqual(entry.mcpTools, feature.mcpTools);
   for (const name of feature.mcpTools) assert(mcpTools.some(([tool]) => tool === name), `${feature.slug}: unknown tool ${name}`);
 }
 for (const text of ["Living Library and research", "Clip search + evidence cards", "Standing capture", "Library reach over MCP", "Cited range export", "Chapter navigation", "Five research playbooks", "ScrapeCreators", "25-credit daily cap", "Caption rate limits", "five-step strip"]) assert(HOME_MOVED_CONTENT['/changelog'].includes(text), `Relocated to changelog: ${text}`);
