@@ -98,11 +98,29 @@ const results=[];
   for (const key of ['lesson','podcast','x']) assert(saveText.includes(labels.sources[key].title), `Library shows the saved ${key}: ${labels.sources[key].title}`);
   assert((await staticPage.locator('#u-flow').textContent()).includes(labels.sources.lesson.length), 'Hero video shows the lesson length');
   assert((await staticPage.locator('[data-home-part="write"] .hm-disclosure').textContent()).includes(labels.example.disclosure), 'Example disclosure');
-  const receipts = await staticPage.locator('main a[href*="t="]:not([data-phone-mail])').evaluateAll(links => links.map(a => ({label: a.getAttribute('aria-label'), target: a.target, rel: a.rel, visible: a.getBoundingClientRect().height > 0})));
+  const receipts = await staticPage.locator('main a[href*="t="]:not([data-phone-mail])').all();
   assert(receipts.length >= 8, `Receipts on the page: ${receipts.length}`);
-  for (const r of receipts) {
-    assert(/^Open (YC talk|How I AI) at \d\d:\d\d$/.test(r.label), `Receipt name: ${r.label}`);
-    assert.equal(r.target, '_blank'); assert.equal(r.rel, 'noreferrer'); assert(r.visible, 'Receipts render without JavaScript');
+  const byLink = new Map();
+  for (const [key, source] of [['lesson','YC talk'], ['podcast','How I AI']]) {
+    for (const {link, time} of Object.values(labels.sources[key].receipts)) byLink.set(link, {source, time});
+  }
+  for (const receipt of receipts) {
+    const href = await receipt.getAttribute('href');
+    assert(byLink.has(href), `Unknown timestamp link: ${href}`);
+    const {source, time} = byLink.get(href);
+    const chip = await receipt.evaluate(a => a.classList.contains('hm-receipt'));
+    const name = chip ? `${time} ${source}` : `Open ${source} at ${time}`;
+    if (chip) {
+      // Voice commands use the visible words in order. Ignore the decorative arrow.
+      const words = await receipt.locator('b, span:not([aria-hidden])').allInnerTexts();
+      assert.equal(words.join(' '), name);
+      assert.equal(await receipt.getAttribute('aria-description'), 'Opens in a new tab');
+    }
+    const spoken = staticPage.getByRole('link', {name, exact:true});
+    assert.equal(await receipt.and(spoken).count(), 1, `Timestamp link should be named "${name}"`);
+    assert.equal(await receipt.getAttribute('target'), '_blank');
+    assert.equal(await receipt.getAttribute('rel'), 'noreferrer');
+    assert(await receipt.isVisible(), 'Receipts render without JavaScript');
   }
   await staticContext.close();
 
