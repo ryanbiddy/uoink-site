@@ -33,7 +33,7 @@ const link = (source: Spoken, key: string) => label(`sources.${source}.receipts.
 
 // A receipt chip: the minute, linked to that moment in the source.
 const receipt = (source: Spoken, key: string) =>
-  `<a class="hm-receipt" href="${link(source, key)}" target="_blank" rel="noreferrer" aria-label="Open ${SOURCE_NAME[source]} at ${time(source, key)}"><b>${time(source, key)}</b><span>${SOURCE_NAME[source]}</span><span aria-hidden="true">↗</span></a>`;
+  `<a class="hm-receipt" href="${link(source, key)}" target="_blank" rel="noreferrer" aria-description="Opens in a new tab"><b>${time(source, key)}</b> <span>${SOURCE_NAME[source]}</span><span aria-hidden="true">↗</span></a>`;
 
 // A transcript line in the Reader's style: the minute in the gutter, then the words.
 const readerRow = (source: Spoken, key: string) =>
