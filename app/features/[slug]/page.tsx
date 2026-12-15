@@ -202,6 +202,7 @@ function FeatureVisual({ feature }: { feature: Feature }) {
     );
   }
   if (!feature.screenshot?.src) return null;
+  const { narrow } = feature.screenshot;
 
   return (
     <figure className={`figure${feature.slug === "twitter-video" ? " tweet" : ""}`}>
@@ -212,8 +213,14 @@ function FeatureVisual({ feature }: { feature: Feature }) {
       </div>
       <div className={feature.slug === "in-page-button" ? "button-screenshot" : undefined}>
         <picture>
-          {feature.screenshot.narrow && <source media="(max-width: 700px)" srcSet={feature.screenshot.narrow.src}
-            width={feature.screenshot.narrow.width} height={feature.screenshot.narrow.height} />}
+          {narrow && (
+            <source
+              media="(max-width: 700px)"
+              srcSet={narrow.src2x ? `${narrow.src} 1x, ${narrow.src2x} 2x` : narrow.src}
+              width={narrow.width}
+              height={narrow.height}
+            />
+          )}
           <Image
             src={feature.screenshot.src}
             alt={feature.screenshot.alt}
