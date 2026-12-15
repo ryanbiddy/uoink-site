@@ -41,11 +41,35 @@ function check(group) {
     const actual = [...sitemap.matchAll(/<loc>https:\/\/uoink\.app(\/mcp\/tools\/[^<]+)<\/loc>/g)].map(match => match[1]).sort();
     assert.deepEqual(actual, expected, 'Registry and sitemap tool inventories');
     const index = read('out/mcp.html');
+    const { features } = require('../app/features/feature-data.ts');
+    const guidesByTool = new Map(manifest.tools.map(({ name }) => [name, []]));
+    const neighbors = new Map();
+    const destinations = (section, prefix) => [...section.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)]
+      .map(match => match[1]).filter(href => href.startsWith(prefix)).sort();
+    let guideLinks = 0;
+    for (const feature of features) {
+      const route = `/features/${feature.slug}`;
+      const html = read(`out${route}.html`).replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '');
+      const section = html.match(/<section id="mcp-reference"[^>]*>([\s\S]*?)<\/section>/)?.[1] || '';
+      const linked = destinations(section, '/mcp/tools/');
+      assert.deepEqual(linked, feature.mcpTools.map(name => `/mcp/tools/${name}`).sort(), `${route}: links to named tools`);
+      for (const name of feature.mcpTools) {
+        assert(guidesByTool.has(name), `${route}: unknown tool ${name}`);
+        guidesByTool.get(name).push(route);
+        guideLinks++;
+      }
+    }
     let examples = 0;
     for (const tool of manifest.tools) {
       const route = `/mcp/tools/${tool.name}`;
       const { html, main, evidence, text } = page(route, '/mcp');
       assert(index.includes(`href="${route}"`), `${route}: MCP index link`);
+      const related = main.match(/<section id="related"[^>]*>([\s\S]*?)<\/section>/)?.[1] || '';
+      const others = destinations(related, '/mcp/tools/');
+      assert(others.length >= 2 && others.length <= 5 && new Set(others).size === others.length, `${route}: related tool count`);
+      assert(others.every(other => other !== route && expected.includes(other)), `${route}: invalid related tool`);
+      neighbors.set(route, others);
+      assert.deepEqual(destinations(related, '/features/'), guidesByTool.get(tool.name).sort(), `${route}: links back to guides`);
       assert.equal(plain(html.match(/<h1\b[^>]*>(.*?)<\/h1>/)[1]), tool.name);
       assert(evidence.files.includes('public/mcp/manifest.json') && evidence.lastmod >= manifest.generated);
       assert(plain(main.match(/<p\b[^>]*data-tool-answer[^>]*>(.*?)<\/p>/)?.[1] || '').length > 10, `${route}: answer first`);
@@ -63,7 +87,10 @@ function check(group) {
         examples++;
       }
     }
-    console.log(`PASS: ${expected.length} tool pages, registry inventory, metadata, source dates and ${examples} schema-validated examples (static).`);
+    for (const [route, others] of neighbors) {
+      for (const other of others) assert(neighbors.get(other).includes(route), `${route}: no return link from ${other}`);
+    }
+    console.log(`PASS: ${expected.length} tool pages, ${guideLinks} two-way guide links, related tools, registry inventory, metadata, source dates and ${examples} schema-validated examples (static).`);
   } else if (group === 'compare') {
     const { comparisonSlugs, getComparison } = require('../app/compare/comparison-data.ts');
     page('/compare', '/');

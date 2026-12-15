@@ -189,10 +189,23 @@
 .ip .btn.with-logo .ip-mark .os-logo { height: 1.1em; width: 1.1em; }
 
 .ip-mini { margin: 0; }
+.ip-check { min-width: 0; }
+.ip-check > div { scroll-margin-top: calc(var(--nav-h) + 56px); }
+.ip-check .ip-cmd { margin: 10px 0; user-select: all; }
+.ip .ip-check .ip-digest {
+  display: block;
+  margin-top: 8px;
+  font: 500 12px/1.65 var(--mono);
+  letter-spacing: 0;
+  box-sizing: content-box;
+  max-width: 32ch;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
 .ip-mini summary { color: var(--rust); cursor: pointer; font-size: 14px; font-weight: 600; list-style: none; }
 .ip-mini summary::-webkit-details-marker { display: none; }
-.ip-mini summary::before { content: "+ "; }
-.ip-mini[open] summary::before { content: "\2212 "; }
+.ip-mini summary::before { content: "+"; margin-right: 0.4em; }
+.ip-mini[open] summary::before { content: "\2212"; }
 .ip-mini p { color: var(--text-2); font-size: 14px; line-height: 1.55; margin: 8px 0 0; }
 
 /* STEPS */

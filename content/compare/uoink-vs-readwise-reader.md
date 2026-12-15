@@ -60,8 +60,8 @@ Both tools now connect to AI assistants over MCP, so that is no longer the divid
 
 ## Uoink's honest limits
 
-- **Windows 10 and 11, plus a Mac preview for Apple Silicon (macOS 15 or later).** Intel Macs are not supported, and there are no phone apps.
-- **No sync.** There is no Uoink cloud, so there is no built-in sync between devices. Reader keeps every device in step.
+- **Windows 10 and 11, plus a Mac preview for Apple Silicon (macOS 15 or later).** Intel Macs are not supported, and there’s no native mobile app.
+- **Reading on another device.** Reader keeps your devices in step. In Uoink, you can pair a second computer and a phone over Tailscale. The computers exchange saved text. The phone can search and read it. Media stays on the source computer. [U3]
 - **Rougher install.** The Windows installer is unsigned, so Windows SmartScreen may warn you (choose More info, then Run anyway). The matching Chrome button comes with the desktop app. You load it once in Developer mode. Chrome is the tested browser.
 - **Not a reading app.** Highlighting, text-to-speech, an e-ink mode and spaced review are not among its features. If reading is the main job, Reader is the better tool.
 - **Fewer formats.** PDFs and EPUBs are not among Uoink's listed sources.
@@ -84,5 +84,6 @@ Competitor pages were opened and read on 2026-10-24.
 
 Uoink facts:
 
-- U1. Uoink 3.20.0 summary: https://uoink.app/llms.txt
-- U2. Uoink 3.20.0 full disclosures: https://uoink.app/llms-full.txt
+- U1. Uoink product summary https://uoink.app/llms.txt
+- U2. Uoink setup and data disclosures https://uoink.app/llms-full.txt
+- U3. Uoink’s guide to pairing and reading on another device https://uoink.app/features/connected-library

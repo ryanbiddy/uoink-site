@@ -167,7 +167,7 @@ export default function Page() {
               </p>
             </div>
             <p className="gp-note">
-              The installer is unsigned. If SmartScreen asks, choose <b>More info</b>, then <b>Run anyway</b>. No admin rights needed.
+              The installer is unsigned. <a href="/install#windows-checksum">Check its SHA-256</a> before opening it. No admin rights needed.
             </p>
           </div>
 
@@ -194,7 +194,7 @@ export default function Page() {
               </details>
             </div>
             <p className="gp-note">
-              Apple Silicon only. The disk image is signed with a Developer ID and notarized by Apple.
+              Apple Silicon only. The disk image is signed with a Developer ID and notarized by Apple. <a href="/install#mac-checksum">Check its SHA-256</a>.
             </p>
           </div>
         </section>

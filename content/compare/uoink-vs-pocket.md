@@ -56,10 +56,10 @@ Pocket kept your saves in an online account. When Mozilla closed it, users could
 
 ## Uoink's honest limits
 
-- **Windows 10 and 11, plus a Mac preview for Apple Silicon (macOS 15 or later).** Intel Macs are not supported, and there is no phone app. The phone inbox needs a relay you set up yourself.
+- **Windows 10 and 11, plus a Mac preview for Apple Silicon (macOS 15 or later).** Intel Macs are not supported, and the phone reader runs in a browser.
 - **Not a reading app.** Uoink has a Reader view in its dashboard, but highlighting, text-to-speech and an e-reader mode are not among its features.
 - **No Pocket importer.** Uoink does not list one. An agent connected to Uoink can capture URLs, so it can work through a list of links you kept.
-- **No sync.** There is no Uoink cloud, so there is no built-in sync between devices.
+- **Reading on a phone.** Pair a phone over Tailscale to search saved text. Choose **Remember this phone**, then **Keep text offline** on a passage to read it later without a connection. To send new links to your computer, use the separate phone inbox. It needs a relay you set up yourself. [U3]
 - **Rougher install.** The Windows installer is unsigned, so Windows SmartScreen may warn you (choose More info, then Run anyway). The matching Chrome button comes with the desktop app. You load it once in Developer mode. Chrome is the tested browser.
 - **Some pasted links fail.** A pasted link that lands on a sign-in, a paywall preview or a robot check isn't saved. The row says why and offers Open page, so you can sign in and save it from your tab.
 - **A side project.** Uoink is a personal side project by one maker, Ryan Biddy.
@@ -75,5 +75,6 @@ Competitor pages were opened and read on 2026-11-03.
 
 Uoink facts:
 
-- U1. Uoink 3.20.0 summary: https://uoink.app/llms.txt
-- U2. Uoink 3.20.0 full disclosures: https://uoink.app/llms-full.txt
+- U1. Uoink product summary https://uoink.app/llms.txt
+- U2. Uoink setup and data disclosures https://uoink.app/llms-full.txt
+- U3. Uoink’s guide to pairing and reading on another device https://uoink.app/features/connected-library

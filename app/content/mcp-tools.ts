@@ -1,5 +1,5 @@
-// Generated for Uoink 3.20.0 from ryanbiddy/uoink v3.20.0 on 2026-12-12.
-// Source commit: 7e299e4136ea7850752f0618a8d6273459e6090f
+// Generated for Uoink 3.21.0 from ryanbiddy/uoink d198998eccd47449be550d8a5e8f45ee556af96c on 2026-12-15.
+// Source commit: d198998eccd47449be550d8a5e8f45ee556af96c
 // HTTP: TOOL_REGISTRY; stdio: registry inventory (3.9.2+) or @mcp.tool decorators.
 // Regenerate with: python scripts/sync-mcp-from-release.py <product-checkout> [--ref <git-ref>]
 
@@ -114,7 +114,7 @@ export const mcpStdioToolNames = [
 export const mcpTools = [
   [
     "uoink_video",
-    "Capture one YouTube video into a saved Markdown corpus with screenshots."
+    "Save one YouTube transcript in Markdown."
   ],
   [
     "uoink_playlist",
@@ -122,7 +122,7 @@ export const mcpTools = [
   ],
   [
     "get_job_status",
-    "Read progress, per-item outcomes and errors for a saved capture or transcription job."
+    "Read progress, per-item outcomes and errors for a capture or transcription job."
   ],
   [
     "cancel_job",
@@ -186,7 +186,7 @@ export const mcpTools = [
   ],
   [
     "get_uoink_corpus",
-    "Read a saved item's complete Markdown corpus, citation rows and available source or image pointers by slug."
+    "Read a saved item's Markdown, citations and source or image pointers by slug."
   ],
   [
     "analyze_comments",
@@ -202,7 +202,7 @@ export const mcpTools = [
   ],
   [
     "get_citation_map",
-    "Read all stored transcript and screenshot citations for one saved capture."
+    "Read a saved item's transcript and screenshot citations with timing and source links."
   ],
   [
     "get_uoink_health",

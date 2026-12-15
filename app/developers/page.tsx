@@ -275,7 +275,16 @@ get_evidence_card({ video_id })`}</pre>
                 Saves now keep the original publish date apart from the day you saved them. Pass <code>published_from</code> and <code>published_to</code> to <code>/memory/search</code> to search by publish date. Library rows include <code>published_at</code>. No MCP tools were added, and corpus read v1 is unchanged.
               </p>
               <p>
-                New terminal commands: <code>uoink backfill status|start|pause|resume</code> for saves with no words, <code>uoink shelves tidy|apply|move|undo</code> and <code>uoink capture --shelf NAME</code> for shelves, <code>uoink models list|download|delete|use</code> for transcription models, and <code>uoink --text get &lt;id&gt;</code> to print a save, its shelf and any transcript. See <a href={`${GITHUB_URL}/blob/v3.20.0/docs/integrations/timed-cues.md`}>the timed cues guide</a>.
+                Check the sources in a report with <code>uoink coverage</code>. Compare quotes with timed text using <code>uoink verify-script draft.md</code>. To save YouTube captions without downloading audio or video, use <code>uoink capture URL --captions-only</code>. That save stops if captions are unavailable.
+              </p>
+              <p>
+                With no saved preference, agents and the CLI use light video saves. An existing full setting still applies. Use <code>detail=&quot;captions&quot;</code> with <code>uoink_video</code> or <code>uoink_url</code> for a captions-only YouTube save. Set <code>skip_sponsors</code> on a supported search to omit tagged passages. The corpus API keeps its default fields. Add <code>search_details=true</code> for completeness and passage details.
+              </p>
+              <p>
+                If <code>get_uoink_corpus</code> or <code>get_citation_map</code> reports <code>full_required</code>, read a passage first. For a whole read over 48 KiB, pass <code>full=true</code>. A job with a large combined Markdown result may also need this option on <code>get_job_status</code>. The stdio reply limit is 60 KiB. A shortened reply does not require another capture.
+              </p>
+              <p>
+                Other terminal commands include <code>uoink backfill status|start|pause|resume</code> for saves with no words, <code>uoink shelves tidy|apply|move|undo</code> and <code>uoink capture --shelf NAME</code> for shelves, <code>uoink models list|download|delete|use</code> for transcription models, and <code>uoink --text get &lt;id&gt;</code> to print a save, its shelf and any transcript. See <a href={`${GITHUB_URL}/blob/v${VERSION_NUMBER}/docs/integrations/timed-cues.md`}>the timed cues guide</a>.
               </p>
             </div>
           </div>
