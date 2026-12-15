@@ -214,6 +214,12 @@ test("the local files guide explains which extras are optional", () => {
 test("the install image announces the app version even without its title bar", () => {
   assert(/alt="[^"]*3\.20\b[^"]*Building with agents/.test(read("install.html")));
   assert.doesNotMatch(read("install.html"), /3\.20 preview/i);
+  const install = read("install.html").replace(/<!-- -->/g, "");
+  const { version } = require("../content/release.json");
+  const returning = install.match(/<p class="ip-returning [^"]*">([\s\S]*?)<\/p>/)?.[1];
+  assert(returning?.includes(`Uoink ${version}`), "Show the current download version to Chrome users");
+  assert.match(install, /class="ip-wintitle">Example from Uoink 3\.20<\/span>/);
+  assert.match(install, /alt="Screenshot from Uoink 3\.20\. [^"]*Building with agents/);
 });
 
 test("a blocked download counter still leaves a GitHub path for every desktop", () => {

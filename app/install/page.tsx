@@ -117,13 +117,13 @@ export default function Page() {
           ) : null}
 
           <p className="ip-returning desktop-only">
-            <strong>Already added Uoink to Chrome?</strong> Keep your Chrome extension. Install and open the desktop app from this page, even if Chrome offers an older version. Go back to your video and click Uoink.
+            <strong>Already added Uoink to Chrome?</strong> Keep your Chrome extension. Install and open the desktop app (Uoink {VERSION_NUMBER}) from this page, even if Chrome offers an older version. Go back to your video and click Uoink.
           </p>
           <figure className="ip-shot">
             <div className="ip-window">
               <div className="ip-titlebar" aria-hidden="true">
                 <span className="ip-dots"><i /><i /><i /></span>
-                <span className="ip-wintitle">Library in Uoink 3.20</span>
+                <span className="ip-wintitle">Example from Uoink 3.20</span>
                 <span className="ip-dots-spacer" />
               </div>
               <picture>
@@ -133,7 +133,7 @@ export default function Page() {
                   width={2560}
                   height={1232}
                   decoding="async"
-                  alt="Uoink 3.20. The Building with agents shelf has two saved videos with searchable transcripts."
+                  alt="Screenshot from Uoink 3.20. The Building with agents shelf has two saved videos with searchable transcripts."
                 />
               </picture>
             </div>
