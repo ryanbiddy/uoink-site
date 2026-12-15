@@ -50,6 +50,12 @@ for (const route of pages) {
   // Count the brand as a word, not the prefix in a tool name such as uoink_video.
   assert.equal((title.match(/\bUoink\b/gi) || []).length, 1, `${route}: name Uoink once in the page title`);
   assert(!title.includes(': Uoink feature'), `${route}: give the feature a descriptive title`);
+  if (route === '/features') {
+    const hero = html.match(/<section\b[^>]*class="hero"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+    const image = hero?.match(/<img\b[^>]*>/)?.[0] || '';
+    assert.match(image, /\bloading="eager"/, 'Load the feature index screenshot with the first viewport');
+    assert.match(image, /\bfetchpriority="high"/i, 'Prioritize the feature index screenshot');
+  }
   if (route.startsWith('/features/')) {
     for (const key of ['og:title', 'twitter:title']) {
       const preview = meta.get(key);
