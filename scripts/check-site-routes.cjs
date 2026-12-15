@@ -47,6 +47,13 @@ for (const route of pages) {
   const description = meta.get('description');
   assert(title && !titles.has(title), `${route}: missing or duplicate title`);
   assert(description && !descriptions.has(description), `${route}: missing or duplicate description`);
+  if (route === '/youtube-summarizer' || route.startsWith('/youtube-summarizer/')) {
+    for (const key of ['description', 'og:description', 'twitter:description']) {
+      const preview = meta.get(key);
+      assert(preview && !/\bexact (?:moment|time|timestamp|second|passage)\b/i.test(preview), `${route}: ${key} must not promise exact quote timing`);
+      if (route === '/youtube-summarizer') assert(/\bsection\b/i.test(preview), `${route}: explain where timestamps land in ${key}`);
+    }
+  }
   titles.add(title);
   descriptions.add(description);
   const canonicals = [...head.matchAll(/<link rel="canonical" href="([^"]+)"/g)];
