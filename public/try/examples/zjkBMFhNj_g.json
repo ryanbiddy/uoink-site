@@ -3,52 +3,52 @@
   "title": "[1hr Talk] Intro to Large Language Models",
   "channel": "Andrej Karpathy",
   "durationSec": 3588,
-  "tldr": "The speaker re-records a 30-minute intro talk on large language models, explaining that an open-weights model such as Llama 2 70B is just a parameters file plus the code that runs it. Training compresses a large chunk of internet text into those parameters in a costly pre-training stage, then a cheaper fine-tuning stage turns the document generator into an assistant. He closes by covering scaling, tool use, multimodality, future directions and security attacks on these models.",
+  "tldr": "Andrej Karpathy starts with the files behind a language model. He explains how training teaches a network to predict the next word, why fine-tuning uses carefully chosen examples and how a web page can slip instructions into a model’s input.",
   "keyPoints": [
     {
-      "point": "An open-weights LLM is just two files: a parameters file and the code that runs it.",
+      "point": "Karpathy introduces a language model through two files, the weights and the code that runs them.",
       "quote": "a large language model is just two files right",
       "start": 0.16,
       "verified": true
     },
     {
-      "point": "The parameters are stored at 2 bytes each, which makes the parameters file for a 70B model about 140 GB.",
+      "point": "In Karpathy’s example, each parameter takes 2 bytes of storage.",
       "quote": "every one of those parameters is stored as 2 bytes",
       "start": 92.399,
       "verified": true
     },
     {
-      "point": "Training is described as lossy compression of internet text into the parameters, like a zip file of the internet.",
+      "point": "He compares the result of training on internet text to a zip file of the internet.",
       "quote": "best kind of thought of as like a zip file of the internet",
       "start": 309.919,
       "verified": true
     },
     {
-      "point": "At its core the neural network is trained to predict the next word in a sequence.",
+      "point": "The network learns to predict the next word in a sequence.",
       "quote": "this neural network basically is just trying to predict the next word in a sequence",
       "start": 404.96,
       "verified": true
     },
     {
-      "point": "Fine-tuning swaps the internet data for a smaller, high-quality set of human-written conversations, where quality matters more than volume.",
+      "point": "When choosing fine-tuning examples, Karpathy values quality over sheer volume.",
       "quote": "we prefer quality over quantity",
       "start": 969.68,
       "verified": true
     },
     {
-      "point": "Scaling laws make next-word prediction accuracy a smooth, predictable function of parameters and training text.",
+      "point": "Karpathy shows a scaling curve that changes predictably as he varies the size of the model and its training data.",
       "quote": "a remarkably smooth well behaved and predictable function of only two variables",
       "start": 1533.24,
       "verified": true
     },
     {
-      "point": "The speaker argues current LLMs only have fast, instinctive thinking, which he compares to System 1, with no deliberate System 2 reasoning.",
+      "point": "Karpathy compares the models available at the time of the talk to fast, intuitive thinking.",
       "quote": "large language models currently only have a system one",
       "start": 2183.68,
       "verified": true
     },
     {
-      "point": "Prompt injection hijacks a model by hiding instructions in content it retrieves, such as a web page.",
+      "point": "He shows how Bing picked up a prompt injection from a web page.",
       "quote": "one of the web pages that Bing was uh accessing contains a prompt injection attack",
       "start": 3174.52,
       "verified": true

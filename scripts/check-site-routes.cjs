@@ -115,6 +115,17 @@ for (const example of examples) {
   const quotes = [...html.matchAll(/<blockquote[^>]*>“([^<]*)”<\/blockquote>/g)].map(([, quote]) => decode(quote));
   assert.deepEqual(times, video.keyPoints.map(point => `https://www.youtube.com/watch?v=${video.videoId}&t=${Math.floor(point.start)}s`), `${route}: source timestamps`);
   assert.deepEqual(quotes, video.keyPoints.map(point => point.quote), `${route}: transcript quotations`);
+  const points = [...html.matchAll(/<li id="point-\d+">[\s\S]*?<p>([^<]+)<\/p>/g)].map(([, wording]) => decode(wording));
+  assert.deepEqual(points, video.keyPoints.map(item => item.point), `${route}: example and reading page agree`);
+  // A verbatim quote can still fail to support a number in its summary.
+  // Flag quantities for the editor. Context still needs a human read.
+  const quantities = text => text.toLowerCase().match(/\b(?:\d[\d,]*(?:\.\d+)?(?:[kmb]|gb)?|zero|one|two|three|four|five|six|seven|eight|nine|ten|hundred|thousand|million|billion)\b/g) || [];
+  for (const { point, quote } of video.keyPoints) {
+    for (const number of quantities(point)) {
+      assert(quantities(quote).includes(number), `${route}: check the source for "${number}" in ${point}`);
+    }
+  }
+  assert(html.includes('start of a transcript section') && !/exact (?:passage|second|quote time)/i.test(example.description), `${route}: label the section time accurately`);
 }
 const counts = {};
 for (const route of actual) {

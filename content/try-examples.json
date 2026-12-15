@@ -23,7 +23,7 @@
     "channel": "Andrej Karpathy",
     "slug": "intro-to-large-language-models",
     "title": "Intro to Large Language Models | Karpathy Summary",
-    "description": "Jump to Andrej Karpathy’s explanations of model weights, next-word prediction, fine-tuning and scaling. Each point links to the exact passage in the talk.",
+    "description": "Jump to Andrej Karpathy’s explanations of model weights, next-word prediction, fine-tuning and scaling. Each point links to a section of the talk.",
     "intro": "Andrej Karpathy opens a large language model and shows what you actually download. He then explains how training produces the weights. For the difference between pre-training and fine-tuning, compare his account of compressing internet text at 5:09 with his discussion of curated examples at 16:09."
   },
   {

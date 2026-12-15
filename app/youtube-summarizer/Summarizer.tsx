@@ -139,6 +139,7 @@ function Result({ summary }: { summary: VideoSummary }) {
       </div>
       <section className="yt-points" aria-labelledby="yt-points-title">
         <h3 id="yt-points-title">Key points</h3>
+        <p className="yt-context">The links start at the beginning of each section, about 30 seconds of transcript.</p>
         <ul>
           {summary.keyPoints.map(({ point, quote, start }, index) => (
             <li key={`${index}:${start}`}>

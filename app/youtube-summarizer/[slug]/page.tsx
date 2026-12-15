@@ -73,12 +73,12 @@ export default async function SummaryPage({ params }: Props) {
         </header>
         <section className="yt-result yt-points" aria-labelledby="points-heading">
           <h2 id="points-heading">Key points and timestamps</h2>
-          <p className="yt-context">These AI notes include quotes from the transcript. Pick a timestamp to hear the passage on YouTube.</p>
+          <p className="yt-context">Each timestamp opens YouTube at the start of a transcript section. Each section covers about 30 seconds, so you may hear some context first.</p>
           <ol>
             {video.keyPoints.map(({ point, quote, start }, index) => (
               <li key={index} id={`point-${index + 1}`}>
                 <a className="yt-timestamp" href={watchUrl(example.id, start)}
-                  aria-label={`Play point ${index + 1} at ${formatTimestamp(start)} on YouTube`}>
+                  aria-label={`Play the section for point ${index + 1} from ${formatTimestamp(start)} on YouTube`}>
                   {formatTimestamp(start)}
                 </a>
                 <div>
