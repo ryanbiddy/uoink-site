@@ -233,9 +233,19 @@ const bySlug = new Map(catalog.features.map(item => [item.slug, item]));
 assert.equal(bySlug.size, features.length);
 const grouped = catalog.categories.flatMap(category => category.features.map(item => item.slug));
 assert.deepEqual(grouped.sort(), [...bySlug.keys()].sort());
+for (const category of catalog.categories) {
+  for (const item of category.features) {
+    const { related, ...listing } = bySlug.get(item.slug);
+    assert.equal(item.category, category.name);
+    assert.deepEqual(item, listing, `Category entry differs for ${item.slug}`);
+  }
+}
 for (const feature of features) {
   const entry = bySlug.get(feature.slug);
   assert.equal(entry?.url, "https://uoink.app/features/" + feature.slug);
+  assert.equal(entry.embedUrl, entry.url + "?embed=true");
+  assert.equal(entry.category, feature.category);
+  assert.deepEqual(entry.related, feature.related);
   assert.equal(entry.name, feature.title);
   assert.equal(entry.summary, feature.summary);
   assert.equal(entry.status, feature.status);
