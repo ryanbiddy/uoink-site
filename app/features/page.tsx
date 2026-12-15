@@ -30,7 +30,7 @@ const page: SitePage = {
     </div>
     <figure class="figure">
       <div class="figure-label"><span>topics</span><span>local library</span></div>
-      <img src="/product/topics-overview.webp" width="1280" height="800" loading="lazy" decoding="async" alt="The Library shows eight saves. The two topics in the sidebar are “Moon and tides” and “Photosynthesis”." />
+      <img src="/product/topics-overview.webp" width="1280" height="800" loading="eager" fetchpriority="high" decoding="async" alt="The Library shows eight saves. The two topics in the sidebar are “Moon and tides” and “Photosynthesis”." />
       <figcaption>Browse the sources saved in your local library. New saves land on a shelf, and you can move them.</figcaption>
     </figure>
   </div>
