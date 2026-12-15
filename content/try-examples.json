@@ -1,6 +1,38 @@
 [
-  { "id": "f2O6mQkFiiw", "label": "How to practice effectively", "channel": "TED-Ed" },
-  { "id": "aircAruvnKk", "label": "What is a neural network?", "channel": "3Blue1Brown" },
-  { "id": "zjkBMFhNj_g", "label": "Intro to large language models", "channel": "Andrej Karpathy" },
-  { "id": "xBIVlM435Zg", "label": "How to get your ideas to spread", "channel": "Seth Godin · TED" }
+  {
+    "id": "f2O6mQkFiiw",
+    "label": "How to practice effectively",
+    "channel": "TED-Ed",
+    "slug": "how-to-practice-effectively",
+    "title": "How to Practice Effectively | TED-Ed Summary",
+    "description": "How much practice should you do at once? Jump to the TED-Ed passages on focused sessions, breaks and mental rehearsal, with quotes from the transcript.",
+    "intro": "Annie Bosler and Don Greene explain why the way you practice matters as much as the hours you put in. At 3:26 they describe how elite performers divide a day’s practice into shorter sessions. At 3:59 they turn to basketball players who rehearsed free throws in their heads."
+  },
+  {
+    "id": "aircAruvnKk",
+    "label": "What is a neural network?",
+    "channel": "3Blue1Brown",
+    "slug": "what-is-a-neural-network",
+    "title": "What Is a Neural Network? | 3Blue1Brown Summary",
+    "description": "Follow a handwritten digit through a neural network. Find the 3Blue1Brown explanations of input pixels, weights, biases and activation functions by timestamp.",
+    "intro": "How can a computer tell a handwritten 3 from an 8? In the first chapter of his deep learning series, 3Blue1Brown starts with the brightness of each pixel. At 10:14 he shows how the sigmoid function turns a weighted sum into a number between zero and one."
+  },
+  {
+    "id": "zjkBMFhNj_g",
+    "label": "Intro to large language models",
+    "channel": "Andrej Karpathy",
+    "slug": "intro-to-large-language-models",
+    "title": "Intro to Large Language Models | Karpathy Summary",
+    "description": "Jump to Andrej Karpathy’s explanations of model weights, next-word prediction, fine-tuning and scaling. Each point links to the exact passage in the talk.",
+    "intro": "Andrej Karpathy opens a large language model and shows what you actually download. He then explains how training produces the weights. For the difference between pre-training and fine-tuning, compare his account of compressing internet text at 5:09 with his discussion of curated examples at 16:09."
+  },
+  {
+    "id": "xBIVlM435Zg",
+    "label": "How to get your ideas to spread",
+    "channel": "Seth Godin · TED",
+    "slug": "how-to-get-your-ideas-to-spread",
+    "title": "How to Get Your Ideas to Spread | Seth Godin Summary",
+    "description": "Why did sliced bread take so long to catch on? Read Seth Godin’s TED talk summary and jump to the purple cow example and his advice on finding an audience.",
+    "intro": "Seth Godin uses two examples to explain why a useful idea can go unnoticed. He starts with sliced bread and brings in a purple cow at 6:17. By 9:58 he’s asking a more practical question. Who cares enough about your idea to tell someone else?"
+  }
 ]

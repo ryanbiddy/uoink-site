@@ -249,12 +249,17 @@ export function Summarizer({ apiBase }: { apiBase: string }) {
         <section className="yt-examples" aria-labelledby="yt-examples-title">
           <h2 id="yt-examples-title">Try an example</h2>
           <div className="yt-example-list">
-            {examples.map(({ id, label, channel }) => (
-              <button key={id} type="button" className="yt-example" aria-pressed={selectedId === id}
-                onClick={() => { setInput(watchUrl(id)); void load(id); }}>
-                <span>{label}</span>
-                <small>{channel}</small>
-              </button>
+            {examples.map(({ id, slug, label, channel }) => (
+              <div key={id} className="yt-example-card">
+                <button type="button" className="yt-example" aria-pressed={selectedId === id}
+                  onClick={() => { setInput(watchUrl(id)); void load(id); }}>
+                  <span>{label}</span>
+                  <small>{channel}</small>
+                </button>
+                <Link href={`/youtube-summarizer/${slug}`} prefetch={false} aria-label={`Read summary of ${label}`}>
+                  Read summary <span aria-hidden="true">→</span>
+                </Link>
+              </div>
             ))}
           </div>
         </section>

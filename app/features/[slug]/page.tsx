@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageSocials } from "../../lib/structured-data";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -29,13 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description,
     keywords: feature.keywords,
     alternates: { canonical: `/features/${feature.slug}` },
-    openGraph: {
-      title,
-      description,
-      url: `/features/${feature.slug}`,
-      images: [{ url: "/og-image.png", width: 1200, height: 630, alt: `${feature.title} in Uoink` }],
-    },
-    twitter: { title, description, images: ["/og-image.png"] },
+    ...pageSocials({ route: `/features/${feature.slug}`, title, description }),
   };
 }
 
@@ -136,7 +131,7 @@ export default async function FeaturePage({ params }: Props) {
               </section>
             </div>
 
-            <aside className="feature-side">
+            <div className="feature-side">
               <nav className="side-block feature-contents" aria-label="On this page">
                 <span className="eyebrow">on this page</span>
                 <div className="related-list">
@@ -163,7 +158,7 @@ export default async function FeaturePage({ params }: Props) {
                   Read the source on GitHub →
                 </a>
               </div>
-            </aside>
+            </div>
           </div>
         </section>
       </article>

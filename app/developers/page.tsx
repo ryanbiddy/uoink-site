@@ -1,4 +1,4 @@
-import { OG_IMAGE } from "../lib/structured-data";
+import { pageSocials } from "../lib/structured-data";
 import { AGENT_SETUP_HTML } from "../content/agent-setup";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -43,8 +43,7 @@ export const metadata: Metadata = {
   description: page.description,
   keywords: page.keywords,
   alternates: { canonical: page.route },
-  openGraph: { title: page.title, description: page.description, url: page.route, images: [OG_IMAGE] },
-  twitter: { title: page.title, description: page.description, images: [OG_IMAGE] },
+  ...pageSocials(page),
   other: {
     "mcp-manifest": "https://uoink.app/mcp/manifest.json",
   },
@@ -370,6 +369,14 @@ get_evidence_card({ video_id })`}</pre>
                   <p>Short product summary, install links, source pages, and agent docs in crawler-friendly text.</p>
                   <span className="arr-link">Open llms.txt {"->"}</span>
                 </a>
+              </li>
+              <li>
+                <Link className="doc-row" href="/cookbook/openrouter">
+                  <span className="num">04</span>
+                  <h3>Image editing costs on OpenRouter</h3>
+                  <p>Compare MAI-Image-2.7 and GPT Image on the same prompts and source images.</p>
+                  <span className="arr-link">See the results {"→"}</span>
+                </Link>
               </li>
             </ol>
           </div>

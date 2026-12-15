@@ -1,5 +1,5 @@
 import { CANONICAL_URL, HOME_MOVED_CONTENT, SitePage } from "../content/pages";
-import { breadcrumbs, organization, softwareApplication, website } from "../lib/structured-data";
+import { breadcrumbs, JsonLd, organization, softwareApplication, website } from "../lib/structured-data";
 import { applySiteLinks } from "../lib/links";
 import { SiteFooter } from "./SiteFooter";
 import { TopNav } from "./TopNav";
@@ -13,15 +13,15 @@ export function PageShell({ page, children }: { page: SitePage; children?: React
         {children}
         {HOME_MOVED_CONTENT[page.route] && <div dangerouslySetInnerHTML={{ __html: applySiteLinks(HOME_MOVED_CONTENT[page.route]) }} />}
       </main>
-      <JsonLd page={page} />
+      {page.route !== "/404" && <PageData page={page} />}
       <SiteFooter home={page.id === "home"} />
     </div>
   );
 }
 
-const SECTION_NAMES: Record<string, string> = { sources: "Sources", compare: "Compare", features: "Features", mcp: "MCP" };
+const SECTION_NAMES: Record<string, string> = { sources: "Sources", compare: "Compare", features: "Features", mcp: "MCP", "youtube-summarizer": "YouTube summarizer" };
 
-function JsonLd({ page }: { page: SitePage }) {
+function PageData({ page }: { page: SitePage }) {
   const pageUrl = `${CANONICAL_URL}${page.route === "/" ? "" : page.route}`;
   const schemas: object[] = [
     organization,
@@ -39,8 +39,13 @@ function JsonLd({ page }: { page: SitePage }) {
   ];
 
   const [section, leaf] = page.route.split("/").filter(Boolean);
+  const label = page.title.replace(/ \| Uoink$/, "");
   if (leaf && SECTION_NAMES[section]) {
-    schemas.push(breadcrumbs([[SECTION_NAMES[section], `/${section}`], [page.title.replace(/ \| Uoink$/, ""), page.route]]));
+    schemas.push(breadcrumbs([[SECTION_NAMES[section], `/${section}`], [label, page.route]]));
+  } else if (section === "cookbook") {
+    schemas.push(breadcrumbs([["Field notes", "/blog"], [label, page.route]]));
+  } else if (section && !leaf) {
+    schemas.push(breadcrumbs([[label, page.route]]));
   }
 
   if (page.faq?.length) {
@@ -69,5 +74,5 @@ function JsonLd({ page }: { page: SitePage }) {
     });
   }
 
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas) }} />;
+  return <JsonLd data={schemas} />;
 }

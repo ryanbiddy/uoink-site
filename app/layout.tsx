@@ -11,12 +11,9 @@ import "./globals.css";
 import "./family-kit.css";
 import "./phone.css";
 
-const inter = localFont({ src: [
-  { path: "./fonts/inter.woff", weight: "100 900", style: "normal" },
-  { path: "./fonts/inter-italic.woff", weight: "100 900", style: "italic" },
-], variable: "--font-inter", display: "swap" });
-const bungee = localFont({ src: "./fonts/bungee.woff", weight: "400", variable: "--font-bungee", display: "swap" });
-const mono = localFont({ src: "./fonts/jetbrains-mono.woff", weight: "100 800", variable: "--font-mono", display: "swap" });
+const inter = localFont({ src: "./fonts/inter.woff", weight: "100 900", style: "normal", variable: "--font-inter", display: "swap" });
+const italic = localFont({ src: "./fonts/inter-italic.woff", weight: "100 900", style: "italic", variable: "--font-inter-italic", display: "swap", preload: false });
+const mono = localFont({ src: "./fonts/jetbrains-mono.woff", weight: "100 800", variable: "--font-mono", display: "swap", preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(CANONICAL_URL),
@@ -56,21 +53,9 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${bungee.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${italic.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: PHONE_CLASS_SCRIPT }} />
-        {/*
-          Google Search Console site verification (HTML-tag method).
-          HOW TO USE:
-            1. Go to https://search.google.com/search-console and add a URL-prefix
-               property for https://uoink.app.
-            2. Choose the "HTML tag" verification method. Google shows you a tag like
-               <meta name="google-site-verification" content="AbC123..." />.
-            3. Paste that content token below, delete the surrounding comment markers
-               on the next line so the <meta> renders, then redeploy and click Verify.
-          TODO: paste your token, then uncomment the line below.
-        */}
-        {/* <meta name="google-site-verification" content="PASTE_YOUR_GOOGLE_TOKEN_HERE" /> */}
         <link href="/assets/favicon.svg" rel="mask-icon" color="#C2410C" />
         <link rel="alternate" type="application/json" title="Uoink MCP manifest" href="/mcp/manifest.json" />
       </head>

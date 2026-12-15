@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageSocials } from "../lib/structured-data";
 import Link from "next/link";
 import { PageShell } from "../components/PageShell";
 import { getFeatureLogoKeys, PlatformLogoStrip } from "../components/PlatformLogoStrip";
@@ -41,13 +42,7 @@ export const metadata: Metadata = {
   description: page.description,
   keywords: page.keywords,
   alternates: { canonical: "/features" },
-  openGraph: {
-    title: page.title,
-    description: page.description,
-    url: "/features",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Uoink feature inventory" }],
-  },
-  twitter: { title: page.title, description: page.description, images: ["/og-image.png"] },
+  ...pageSocials(page),
 };
 
 export default function Page() {

@@ -125,9 +125,9 @@ export function SampleLibrary({ videos }: { videos: SampleVideo[] }) {
             );
           })}
         </ul>
-        <aside className="sl-pane" aria-label="Reader">
+        <section className="sl-pane" aria-label="Reader">
           <Reader video={current} rank={ranks.get(current.youtube_id) ?? 0} place="pane" />
-        </aside>
+        </section>
       </div>
     </div>
   );

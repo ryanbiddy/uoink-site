@@ -60,7 +60,23 @@
 .yt-request form + .yt-examples { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
 .yt-examples h2 { margin: 0 0 8px; font-size: 14px; line-height: 1.4; letter-spacing: 0; }
 .yt-example-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.yt-example-card { display: flex; flex-direction: column; min-width: 0; }
+.yt-example-card > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 4px 8px;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--rust-deep);
+}
+.yt-example-card > a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .yt-example-list .yt-example {
+  width: 100%;
+  flex: 1;
+  overflow-wrap: anywhere;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -217,6 +233,9 @@
 .yt-faq details[open] summary::after { content: "\2212"; }
 .yt-faq details p { margin: 0; padding: 0 14px 12px; }
 
+@media (max-width: 379px) {
+  .yt-example-card > a { padding-inline: 3px; font-size: 13px; }
+}
 @media (max-width: 760px) {
   .yt-example-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

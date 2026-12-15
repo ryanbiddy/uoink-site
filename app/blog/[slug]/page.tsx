@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialImages } from "../../lib/structured-data";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DocRule } from "../../components/Doc";
@@ -27,15 +28,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     keywords: article.tags,
     alternates: { canonical: `/blog/${article.slug}` },
     openGraph: {
+      ...socialImages.openGraph,
       title,
       description: article.dek,
       url: `/blog/${article.slug}`,
       type: "article",
       publishedTime: article.publishedAt,
       tags: article.tags,
-      images: [{ url: "/og-image.png", width: 1200, height: 630, alt: `${article.title} by Uoink` }],
     },
-    twitter: { title, description: article.dek, images: ["/og-image.png"] },
+    twitter: { ...socialImages.twitter, title, description: article.dek },
   };
 }
 

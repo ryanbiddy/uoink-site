@@ -36,6 +36,42 @@ assert(home.includes(`<title>${homeTitle}</title>`), 'Homepage must preserve the
 for (const name of ['description', 'og:description', 'twitter:description']) assert(home.includes(`${name}" content="${homeDescription}"`), `Homepage ${name}`);
 for (const name of ['og:title', 'twitter:title']) assert(home.includes(`${name}" content="${homeTitle}"`), `Homepage ${name}`);
 assert(read(path.join(root, 'public/llms.txt')).includes('> Uoink is a free, open-source local library of the YouTube videos, podcasts, X posts and articles you study, saved on your own computer (Windows, plus a Mac preview), that your AI can search and cite with timestamps.'), 'llms.txt summary blockquote (llmstxt.org format)');
+const pages = new Set(actual.filter(route => !route.endsWith('.xml')));
+const outgoing = new Map();
+const titles = new Set(), descriptions = new Set();
+for (const route of pages) {
+  const html = read(resolve(route));
+  const head = html.slice(0, html.indexOf('</head>'));
+  const meta = new Map([...head.matchAll(/<meta (?:name|property)="([^"]+)" content="([^"]*)"/g)].map(([, key, value]) => [key, decode(value)]));
+  const title = decode(head.match(/<title>([^<]+)<\/title>/)?.[1] || '');
+  const description = meta.get('description');
+  assert(title && !titles.has(title), `${route}: missing or duplicate title`);
+  assert(description && !descriptions.has(description), `${route}: missing or duplicate description`);
+  titles.add(title);
+  descriptions.add(description);
+  const canonicals = [...head.matchAll(/<link rel="canonical" href="([^"]+)"/g)];
+  assert.equal(canonicals.length, 1, `${route}: one canonical URL`);
+  const url = new URL(route, origin).href;
+  assert.equal(new URL(canonicals[0][1]).href, url, `${route}: canonical target`);
+  assert(!/noindex/i.test(meta.get('robots') || ''), `${route}: noindex in sitemap`);
+  assert.equal(meta.get('og:site_name'), 'Uoink', `${route}: missing site name`);
+  assert.equal(new URL(meta.get('og:url')).href, url, `${route}: social URL`);
+  for (const prefix of ['og', 'twitter']) {
+    for (const field of ['title', 'description', 'image', 'image:alt']) {
+      assert(meta.get(`${prefix}:${field}`), `${route}: missing ${prefix}:${field}`);
+    }
+    const image = new URL(meta.get(`${prefix}:image`));
+    assert(image.protocol === 'https:' && (image.origin !== origin || resolve(image.pathname)), `${route}: missing social image`);
+  }
+  const data = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .flatMap(([, body]) => JSON.parse(body)).flatMap(item => item['@graph'] || item);
+  assert(data.length, `${route}: missing structured data`);
+  if (route !== '/') {
+    const trail = data.find(item => item['@type'] === 'BreadcrumbList')?.itemListElement;
+    assert(trail?.length >= 2 && trail.at(-1).item === origin + route, `${route}: breadcrumb target`);
+  }
+  outgoing.set(route, new Set());
+}
 let links = 0;
 for (const file of walk(out).filter(file => file.endsWith('.html'))) {
   const route = '/' + path.relative(out, file).replaceAll('\\', '/').replace(/index\.html$/, '').replace(/\.html$/, '');
@@ -44,6 +80,7 @@ for (const file of walk(out).filter(file => file.endsWith('.html'))) {
     const href = decode(encoded), url = new URL(href, origin + route);
     if (url.origin !== origin) continue;
     links++;
+    if (pages.has(url.pathname)) outgoing.get(route)?.add(url.pathname);
     const target = resolve(url.pathname);
     if (!target) { issues.push({ route, href, reason: 'Missing route or file' }); continue; }
     if (url.hash && target.endsWith('.html')) {
@@ -52,6 +89,32 @@ for (const file of walk(out).filter(file => file.endsWith('.html'))) {
       if (!ids.includes(id)) issues.push({ route, href, reason: 'Missing fragment' });
     }
   }
+}
+// A sitemap entry alone cannot lead a reader there. Follow ordinary links from home.
+const reachable = new Set(['/']);
+for (const route of reachable) {
+  for (const destination of outgoing.get(route)) reachable.add(destination);
+}
+assert.deepEqual([...pages].filter(route => !reachable.has(route)), [], 'Pages unreachable from home');
+const notFound = read(path.join(out, '404.html'));
+assert(notFound.includes('name="robots" content="noindex"') && !notFound.includes('application/ld+json'), '404 must stay out of the index and omit product schema');
+const examples = JSON.parse(read(path.join(root, 'content/try-examples.json')));
+const summaries = '/youtube-summarizer';
+const sourceIds = new Set();
+for (const example of examples) {
+  const route = summaries + '/' + example.slug;
+  assert(outgoing.get(summaries).has(route) && outgoing.get(route)?.has(summaries), `${route}: visible links in both directions`);
+  assert(!sourceIds.has(example.id), `${route}: repeated source`);
+  sourceIds.add(example.id);
+  const file = `public/try/examples/${example.id}.json`;
+  const video = JSON.parse(read(path.join(root, file)));
+  assert.equal(video.videoId, example.id);
+  const html = read(resolve(route)).split('<main>')[1].split('</main>')[0].replaceAll('<!-- -->', '');
+  assert(!html.includes('<iframe') && !html.includes('<form'), `${route}: static reading page`);
+  const times = [...html.matchAll(/<a class="yt-timestamp" href="([^"]+)"/g)].map(([, href]) => decode(href));
+  const quotes = [...html.matchAll(/<blockquote[^>]*>“([^<]*)”<\/blockquote>/g)].map(([, quote]) => decode(quote));
+  assert.deepEqual(times, video.keyPoints.map(point => `https://www.youtube.com/watch?v=${video.videoId}&t=${Math.floor(point.start)}s`), `${route}: source timestamps`);
+  assert.deepEqual(quotes, video.keyPoints.map(point => point.quote), `${route}: transcript quotations`);
 }
 const counts = {};
 for (const route of actual) {

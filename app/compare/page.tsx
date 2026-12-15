@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageSocials } from "../lib/structured-data";
 import Link from "next/link";
 import { PageShell } from "../components/PageShell";
 import type { SitePage } from "../content/pages";
@@ -11,7 +12,12 @@ const page: SitePage = {
   description: "Compare Uoink with Readwise Reader, Obsidian Web Clipper, NotebookLM, Recall, Snipd, Pocket and YouTube transcript MCP servers. See what each saves.",
   keywords: [], html: "",
 };
-export const metadata: Metadata = { title: page.title, description: page.description, alternates: { canonical: page.route } };
+export const metadata: Metadata = {
+  title: page.title,
+  description: page.description,
+  alternates: { canonical: page.route },
+  ...pageSocials(page),
+};
 
 export default function Page() {
   return <PageShell page={page}>

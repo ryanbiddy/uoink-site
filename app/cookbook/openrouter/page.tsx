@@ -45,7 +45,7 @@ const shareImages = preview?.image && previewTask ? [{
 export const metadata: Metadata = {
   title: headline, description: page.description, keywords: page.keywords,
   alternates: { canonical: page.route },
-  openGraph: { type: "article", title: headline, description: page.description, url: page.route, images: shareImages },
+  openGraph: { siteName: "Uoink", type: "article", title: headline, description: page.description, url: page.route, images: shareImages },
   twitter: { card: "summary_large_image", title: headline, description: page.description, images: shareImages },
 };
 const article = {
