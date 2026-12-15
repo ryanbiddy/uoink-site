@@ -121,10 +121,10 @@ ${readerRow("lesson", "verify")}
 <div class="container hm-sec-grid">
 <div class="hm-sec-copy">
 <h2 id="save-title">Save it.</h2>
-<p class="hm-lead">Paste a link into the desktop app. Uoink saves the text of a post or article. For videos and podcasts, it saves a timed transcript when available.</p>
-${CHROME_STORE_URL ? `<p class="desktop-only hm-chrome" data-flag-chrome><a class="hm-link" href="${CHROME_STORE_URL}">Add to Chrome</a> <span>Use one copy of the extension.</span></p>` : ""}
+<p class="hm-lead">Paste a link to save the text of a post or article, or a timed transcript when available.</p>
+${CHROME_STORE_URL ? `<p class="desktop-only hm-chrome" data-flag-chrome><a class="hm-link" href="${CHROME_STORE_URL}">Add to Chrome</a> <span>Requires the free desktop app.</span></p>` : ""}
 <ul class="hm-facts"><li>YouTube, podcasts, X posts and videos, Reddit threads and web articles</li><li>Whisper can transcribe audio on your computer</li><li>Markdown and JSON files. No account required.</li></ul>
-<p class="hm-imports">Bring in your <a class="hm-link" href="/features/import-saves">YouTube Watch Later, X bookmarks and Reddit saves</a>. Weekly checks flag sources that are <a class="hm-link" href="/features/source-availability">Gone from the web</a>. Your saved copy stays.</p>
+<p class="hm-imports">Import <a class="hm-link" href="/features/import-saves">YouTube Watch Later, X bookmarks and Reddit saves</a>. Use the <a class="hm-link" href="/features/source-availability">Gone from the web</a> filter to find saved copies of missing pages.</p>
 <p class="hm-links"><a class="hm-link" href="/sources">Everything Uoink can save -&gt;</a><a class="hm-link" href="/sample">Browse a sample library -&gt;</a></p>
 </div>
 <div class="hm-win hm-library hm-library-full">

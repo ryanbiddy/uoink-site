@@ -1,11 +1,11 @@
 {
   "/": {
-    "date": "2026-12-14",
-    "digest": "21ede3fbf157295cefdb6c8640abfeecfa0f55007422aef21d2f362db4cc59a2"
+    "date": "2026-12-15",
+    "digest": "3022abd5df045002b56c7948fab8565c3796cafd0b136938e3d077d08a7d768e"
   },
   "/about": {
     "date": "2026-12-15",
-    "digest": "eb59433e2d4431bbf13f0101e07ad5799bdbe68c970224753b34cbee90c3032f"
+    "digest": "9c7813deb9cf8d525f316525fc068017c18f69f261cdb6e05e1fdac9b00e7a7f"
   },
   "/blog": {
     "date": "2026-12-15",
@@ -29,7 +29,7 @@
   },
   "/blog/local-first-no-uoink-cloud-what-it-costs-us": {
     "date": "2026-12-13",
-    "digest": "1a93d3b18402ad7d501e0cee203dd20114fb48f9bae0ffc77457a0a351ac5dd2"
+    "digest": "300e17cbd117cada52dbc8efa5f25d63d066a5e284fe090fecca2e32325cb6f5"
   },
   "/blog/loop-engineering": {
     "date": "2026-12-13",
@@ -45,11 +45,11 @@
   },
   "/blog/uoink-any-page-crawl4ai-fork": {
     "date": "2026-12-13",
-    "digest": "223af62152c282307a3811c4bc8b99dd8dd572671a02d4abb53a82605e4902d5"
+    "digest": "6b5cac35a3165dab92fe97df56bbfb2eb02e4ee839df12ce3ee2f43fe9ff0c47"
   },
   "/blog/voice-dna-how-uoink-writes": {
     "date": "2026-12-13",
-    "digest": "fd93e28b9f637d0a822bc76ff3cc70efc6de5ef6d9b9895d9550d765b7530674"
+    "digest": "9f2d3e1b2cb4272c12c81735eb32a82af7b8921f683244380b496653ea76130d"
   },
   "/blog/why-your-ai-agent-should-have-a-corpus": {
     "date": "2026-12-13",
@@ -61,131 +61,131 @@
   },
   "/changelog/3-10-0": {
     "date": "2026-12-13",
-    "digest": "76293b16562b135c7885232619e3f636ef9dc4ea92b83813e425dccc8cd2db13"
+    "digest": "23a997b5c9e4d30ce1491b9421e95b686f622186a7091865e345dc88b8a10a2f"
   },
   "/changelog/3-11-0": {
     "date": "2026-12-13",
-    "digest": "7ffd554f389a3ada044ba5bd8741f94b87fbd1d57b436405aba7863f36fa8090"
+    "digest": "cd8cbf6244853dfa133f214d63aae9407576cb1569e503e794bf6ec283db32b1"
   },
   "/changelog/3-11-1": {
     "date": "2026-12-13",
-    "digest": "92b063691bc60510356b078c800bce809399871073576d18667618ed5d44dd92"
+    "digest": "aa03d93dcfe43e51a1b90e86d61672cdbfbb3444dc97c8912910e47ca6d8bf9c"
   },
   "/changelog/3-11-2": {
     "date": "2026-12-13",
-    "digest": "696a1cb230cedb2eb2d27a1392e6863cdde653949372d1d0411975a21ca11f79"
+    "digest": "a6f07a2422beb097ee0d0b436b8a45350a702bca26c134852d7d4897ed55d852"
   },
   "/changelog/3-12-0": {
     "date": "2026-12-13",
-    "digest": "77cf4598b4e4b01526a04d2d201dd6e55474bf7402c3fb1ff74ad935d498d551"
+    "digest": "f45186cc41e37a6cc1c3284c0d74f73df469bfca631111a0a5efa610becf3e5e"
   },
   "/changelog/3-12-1": {
     "date": "2026-12-13",
-    "digest": "9deb2da28845c7c3ce5f316bc6dc09cfc2f837f3553cd9f21e2ceb0befa6c812"
+    "digest": "2028009e2824b39fcd085b7bc1c43e81513ab2758e7c706b7faf31b5806c45ae"
   },
   "/changelog/3-13-0": {
     "date": "2026-12-13",
-    "digest": "0a158850e98aa79d822fe53542cdc7eb04103a7abdac52ab27240050df472c88"
+    "digest": "225ed9d38df4ac75d88a8a77ffc7d3c706410485dcce0678ea58a76ddc672071"
   },
   "/changelog/3-14-0": {
     "date": "2026-12-13",
-    "digest": "f2c801738ede272311d8d224326e0d0baa6c890df0c59f867bc5395e69dae7e0"
+    "digest": "7a805b470b1956b9f6927e1395570b584b19ddcdb76d2c28df5f8ed1ab626073"
   },
   "/changelog/3-14-1": {
     "date": "2026-12-13",
-    "digest": "c00df5d264a9160f70fc37c6b0d6583219b3650f1ad44c4a629f139ef11ad215"
+    "digest": "0b5d194d430d7ce9a16e430015935a88d079a9269d3bc34a5f599ae24e069aed"
   },
   "/changelog/3-15-0": {
     "date": "2026-12-13",
-    "digest": "059b2d2254a984f44dd73006d755f5117f56d3f78abefcadb7912c15ba086151"
+    "digest": "c95aa7715acebb5914346edb1627f019473fa189a2fe590a62d0e1b13f113aa8"
   },
   "/changelog/3-15-1": {
     "date": "2026-12-13",
-    "digest": "0e695b722ca76bb296536a7566418c436006955bf53da80884834e0c0ad786a0"
+    "digest": "b8adffd95046afc2a09fe0b7570cc9825812233a67c2ed5e85593bc171502fa6"
   },
   "/changelog/3-16-0": {
     "date": "2026-12-13",
-    "digest": "005cf7105c82ed70d1639d958ee323b6dfd92db9cd3b292848ff6db894afbe9a"
+    "digest": "9a0b75803746865ad650804ac163e090cc169e279b43854940b992f6b6ea9da9"
   },
   "/changelog/3-16-1": {
     "date": "2026-12-13",
-    "digest": "0deb663588097bc1989b7a4bc363fb7f99164a3ea9a9a3bf43ebe94f6b8d643a"
+    "digest": "e5234943dcef78bee3c94b78252b5d1e3b2b190777c8eba80dcfc2c55070e37e"
   },
   "/changelog/3-16-2": {
     "date": "2026-12-13",
-    "digest": "a80fe4f1e589a4c7a055141f3c3831a5e57700c4b327229691947c222cf6ce50"
+    "digest": "d22585419b7e2fdc1138cbdb4a2d15d0a97599b2b1981d905569d00c1fe1be3a"
   },
   "/changelog/3-16-3": {
     "date": "2026-12-13",
-    "digest": "1799f139beb33d925710b16027ca7ca6cd0ec18fc8f0e4735f4d01b71f5c1eba"
+    "digest": "1f4fa6f29bf20c532fd205e23395040cc59569867184eed8cb8d9e2c81266ab2"
   },
   "/changelog/3-17-0": {
     "date": "2026-12-13",
-    "digest": "81b03eebe7c42eb1104e51a7577d338f2c0fe8474e32952262aa7846cc3bef46"
+    "digest": "00930b67444f4212c67323f992aabe6eb9c54d14438f389b2f48b8ac506a3fbf"
   },
   "/changelog/3-18-0": {
     "date": "2026-12-13",
-    "digest": "bd4e9f18637c400bf0d3eaae614cf2948cc1385deae85fb29178aa2f349a8cdd"
+    "digest": "30ad66b1d4da15ebd76a3d09b1fc51eb7f97aee5191dd229e697f0c0ae9c2d4a"
   },
   "/changelog/3-18-1": {
     "date": "2026-12-13",
-    "digest": "6f7f9cc9512d83fcb20161a3ad4bab77c7300f0f94e646ed242c3b4b36adf41f"
+    "digest": "18ff31623dbd9fc8193cdb3370edd7f2f5b4f16e429b5cc9c7dd628f31280fd3"
   },
   "/changelog/3-19-0": {
     "date": "2026-12-13",
-    "digest": "bb1b318af2ec2700a353254ef1916c546d1c821a1957ee242c56162d8c2398db"
+    "digest": "2b9088b4b854dacda31b6b27b830fd210bdcefc5d7174da621cf551bb9477e25"
   },
   "/changelog/3-20-0": {
     "date": "2026-12-13",
-    "digest": "241d45bde6d1f4745e7a87bc26b2e938eda993b8a082b3bcc6aef328006f997f"
+    "digest": "89ed5648904520d171de133df3251934745d10cb92b459580c08fca5daaed0b7"
   },
   "/changelog/3-4-0": {
     "date": "2026-12-13",
-    "digest": "5ce53d4f1efde2a974adcbd9b9273e704ee1718320360c34dd9d15fa51a1b3ff"
+    "digest": "9fef9be7056a5a5c46762ac1a4569a7a5a281c5c8259bb3d8359519db8f59184"
   },
   "/changelog/3-4-1": {
     "date": "2026-12-13",
-    "digest": "d500040d6b58005295befba4414a5e82d6f4382b2c7599f268e21dc4ed3fd1ca"
+    "digest": "234ac7ac71772fc4427a4e987a530b06cca4da26ca45d69996f3e8b975e16812"
   },
   "/changelog/3-5-0": {
     "date": "2026-12-13",
-    "digest": "53a10d04162c94cf7b8e54e059ad1aadde644168ac85b0a6339835ad3469ae96"
+    "digest": "9a049f928a793d027fbcceca6d761ab46dd6525288f450b25a60765cb1520534"
   },
   "/changelog/3-6-0": {
     "date": "2026-12-13",
-    "digest": "196f3fcdcabe6f02837ca9430ef46867418a1f56ec43e88f327adfd2b958b939"
+    "digest": "ed051432c0621ab3b2ba73566ef06842211003a723af1c40fdb4dbc02c6eba89"
   },
   "/changelog/3-7-0": {
     "date": "2026-12-13",
-    "digest": "185ce11319d2398478d85a5199d3a2781346856cac97752ea877471952aecf7b"
+    "digest": "c43f7d2739fe233c33148fbe08dc8b703cc8639b8b371dc70ac1a814230b2ce9"
   },
   "/changelog/3-9-0": {
     "date": "2026-12-13",
-    "digest": "fe51381c47f6226dab0eca218141639e8bbee4f575e2a214748abae9d5c0f5c2"
+    "digest": "7d3b4aff1d3f164f48044e8f5afbdd01605083049a7628194a87a40a65bf9840"
   },
   "/changelog/3-9-1": {
     "date": "2026-12-13",
-    "digest": "208becd68da34783c88a46b07413bca9357f2191cf2885db41b358042efb7def"
+    "digest": "2ca64f430c26046c77cadafbc0733ecc2fbc5948d16ce7367f0e490a41ccc647"
   },
   "/changelog/3-9-2": {
     "date": "2026-12-13",
-    "digest": "12cca5970e50c0bdd11a836d133198e8922650e35722c06f67549c5dcd5579a3"
+    "digest": "81c7ab575807358439baa33800285508006bec058904d70e8d29e4b1fbac4297"
   },
   "/changelog/3-9-3": {
     "date": "2026-12-13",
-    "digest": "d21dd506c7938c016ca173fd6d5af10eb2a87e8b02dac412e05953706494cf1f"
+    "digest": "5c95ca6fffba13932c9a04fdcae8a93181030e62b7ca180c246dd1ee4a83e6dd"
   },
   "/compare": {
     "date": "2026-12-15",
-    "digest": "6404ad10b1a19b31a1dc3dbbb6031ef2edb0a7cf7ddc33cb2071483f70e30836"
+    "digest": "69d5fbb18a120abe6c5a6fee82d54ec2881e387f8e3fa5ebe96f5e06d386aa76"
   },
   "/compare/notebooklm": {
     "date": "2026-12-13",
-    "digest": "11ea5455ea7ce0217b7f243386e0f657f7a2561ef95187487a743b11618bff04"
+    "digest": "84959ecaf56f65e795e93f7f21965470643f3b2119d50007084ed9045b4c0cc5"
   },
   "/compare/obsidian-web-clipper": {
     "date": "2026-12-13",
-    "digest": "84568c44e83ab5034808fe44046235dc0be1e140207a73ba29ba5bd4fea69239"
+    "digest": "fec9f3e995a6427110b488b5fef95b7476edb193449b203da2583787f8fb8a9e"
   },
   "/compare/pocket": {
     "date": "2026-12-13",
@@ -193,19 +193,19 @@
   },
   "/compare/readwise-reader": {
     "date": "2026-12-13",
-    "digest": "9e5ab98c83bfd6833602367141f84231e8bd031a223ac7b7c01b556a1bad9a0b"
+    "digest": "70e0a70941300831c46957a6903934e32e5771a3e84467c5e0970771614821fc"
   },
   "/compare/recall": {
     "date": "2026-12-13",
-    "digest": "bd91fba5076f1a785b6ce9cd10858844c160eee0a2778dc050fd662a370d2501"
+    "digest": "80a7e1a63879f86afe81d806bb02d7cb7e0c4eff369a096f715ddcae534c8b06"
   },
   "/compare/snipd": {
     "date": "2026-12-13",
-    "digest": "44a2e5ce5fc39c1d78ecbcd13f12b70d2bd7fffbdba3d7b67481afadd52a81e4"
+    "digest": "8717ddaede727469a6cc39c47b6596b8cde887910849cf34b38553cea8aa7e70"
   },
   "/compare/youtube-transcript-mcp": {
     "date": "2026-12-13",
-    "digest": "85fcf362dffad2b53ba59fc52e9c7e43553bab6b73febcad26792bb0b5091777"
+    "digest": "d46af78978e87e7e0b848ff47c985320dc4faa6987394116c26cbb9e8b992f5b"
   },
   "/cookbook/openrouter": {
     "date": "2026-12-15",
@@ -217,215 +217,215 @@
   },
   "/developers": {
     "date": "2026-12-15",
-    "digest": "b9d5a6276fb3a2dafd20e44bcd52f1a5d2379fcf67ca66b6ae6da026f1f15e87"
+    "digest": "3621d36aba1db045069efcd0892e9afa381fe5476e818ee0e953f27753d78237"
   },
   "/facts": {
     "date": "2026-12-13",
-    "digest": "12db0e2704bf78cf592dcd6eb5f8738c08289d6a760b587e2ab6a6fbc0a8f91c"
+    "digest": "3f5304e5add778ef8bae1a084fdde5c92fc43f040b6de46aa594244a6e7a1fad"
   },
   "/features": {
     "date": "2026-12-15",
-    "digest": "e5feca220a485d52661ebe94b7dfb398295559cbc7c85bd5427b550bdb88f2fa"
+    "digest": "6e63b194f845480d445c2102f0bbe6bd67e7d915530318b1ac5c2b34d0186119"
   },
   "/features/build-workspace": {
-    "date": "2026-12-13",
-    "digest": "c6f12a0b9eb57a25afc7d2c0d959b34d68da34b4910ccfbd4c2090a0f643e565"
+    "date": "2026-12-15",
+    "digest": "5aebac889b19818255ea3ed0b2ce8190f444ee93acec20622b432628f6e90a83"
   },
   "/features/byo-anthropic-key": {
-    "date": "2026-12-13",
-    "digest": "a53e8f9db7d195363cc568aa0ed92a774c5957be6b31099f3f017532ed5db0f3"
+    "date": "2026-12-15",
+    "digest": "efc31212d06db5f3ebd202ec34b9a54611178b4014849c8dfd3e1cc481137bc4"
   },
   "/features/claim-extraction": {
-    "date": "2026-12-13",
-    "digest": "e64497c286d92baf8cc60195223383e3b8000b1565687136a763145a5b0c2491"
+    "date": "2026-12-15",
+    "digest": "ba1a9908ce2208c32e75d299f69f1a1fc988de6ab03387c89fbf3f7def6d0593"
   },
   "/features/claude-desktop-integration": {
-    "date": "2026-12-13",
-    "digest": "f7027e1000460164b78069842740d052efd0db347b4f116ac75ae756d06f026a"
+    "date": "2026-12-15",
+    "digest": "5fbe73659a1a579e01c1edd1bcf6dd6bf5dfcc07ce3615d7b49af73ecbe01258"
   },
   "/features/cleaner-transcripts": {
-    "date": "2026-12-13",
-    "digest": "6fbfd046e3e6e8f5bd7a47d43a4a309413e5f3f0f32de38d4fcc423379452290"
+    "date": "2026-12-15",
+    "digest": "ba3e9d545fe4c2a30aaa63321c800326f75deaead14f7c7386cb1e1eb616ea2f"
   },
   "/features/critique-corpus": {
-    "date": "2026-12-13",
-    "digest": "5931e44fd5f60e50288cc5ec25e93fba90f126e0055ac6e0f303384b26d8638a"
+    "date": "2026-12-15",
+    "digest": "16a8a4181ee6ce4321337e7b7b7b3ec0edf60b821552d0fb3bc55bb8a6c96316"
   },
   "/features/cursor-integration": {
-    "date": "2026-12-13",
-    "digest": "76082d3d2e43a94902dd35b725273f558594323053e1f38b5300b466743d1bda"
+    "date": "2026-12-15",
+    "digest": "563fd13f4e703ecee1014c38772ab4a8d93ebd9bb4e56d3833d106ba12d3d2d9"
   },
   "/features/deep-research": {
-    "date": "2026-12-13",
-    "digest": "0abf38d19ccd0429cba6fea637fb690c55c7a15afce5011bc092838142a12f41"
+    "date": "2026-12-15",
+    "digest": "c8c2de249ebebe22ce456fdc290757ba020fbef08d47dd93143c96a665056760"
   },
   "/features/engagement-memory": {
-    "date": "2026-12-13",
-    "digest": "b3d120099a647b84c6ff837b0380e621d1b3eeffbf26edc7d14b6456c1a88b16"
+    "date": "2026-12-15",
+    "digest": "7446906d0960d24072548feb502b5d54923b1a0c14bbc4238aec7a64198517ab"
   },
   "/features/evidence-panel": {
-    "date": "2026-12-13",
-    "digest": "08158ce4878a8488831f13074dbbb8d4e8989197ae0f660316c6525b3b93f44d"
+    "date": "2026-12-15",
+    "digest": "058a6e67526f16ae004a9d4badfe56aa9b258bf670d019f97e9a0384816425a9"
   },
   "/features/faceted-classification": {
-    "date": "2026-12-13",
-    "digest": "f73c1858c1ed825ee95260b684c84ca37a54967811c3b6a0859c1d88f53380cc"
+    "date": "2026-12-15",
+    "digest": "444807a31cad4554039863f642aab9371ec45954951a83a04f13cbbb32d63964"
   },
   "/features/finish-old-saves": {
-    "date": "2026-12-13",
-    "digest": "69aba56c9cc57051c28a7f3f7d4644fec49f4a3cb69862ff72be3011dad0264c"
+    "date": "2026-12-15",
+    "digest": "130e880a6e20031b912e72b3f86cdbe2392b3dc4441179d1e61f86f9c9393cd7"
   },
   "/features/get-transcript": {
-    "date": "2026-12-13",
-    "digest": "6f960eff36d59965915694febb266a13b789012c4b3ae047e5d932a11294639b"
+    "date": "2026-12-15",
+    "digest": "1f86d4a1f3e8648e3651723a9977cc251aebbc401c7359a301cc89150bf2d88b"
   },
   "/features/hacker-news": {
-    "date": "2026-12-13",
-    "digest": "f6f3d8bbc86d9c2332226025d668a58b6969f2988d8a2a737c6fde560c2710c9"
+    "date": "2026-12-15",
+    "digest": "8d0b5fd6144f5195f1bc7c3642de6c0ed128ff31536d6a62e1adda0da74141cf"
   },
   "/features/headless-linux": {
-    "date": "2026-12-13",
-    "digest": "5cf1f0340bfcc42534aef073598f0258b7bb1409c7b76195dff8063a45baf07f"
+    "date": "2026-12-15",
+    "digest": "cef7765121c9211f642afac6896afde5ef11e528238e09f6945a87a4a5875f8f"
   },
   "/features/idea-starters": {
-    "date": "2026-12-13",
-    "digest": "df052c30fe0590321a8ab64497b47774c002e647b9c0c31fe254ebee6ec8bdda"
+    "date": "2026-12-15",
+    "digest": "532ac0e378da994d35b5fe7f0f13ba4ee799421097385cc6cbb0f5ae0758a6a0"
   },
   "/features/import-saves": {
-    "date": "2026-12-13",
-    "digest": "2817baaf6ab836b7a09dbcda9210fddcd0f17c4eb8b248b2973bf6e53cafcc9c"
+    "date": "2026-12-15",
+    "digest": "ef8af575d1b71b269360c8eb15fa7c53cb156a13e947c989e7c226ddb9fadeea"
   },
   "/features/in-page-button": {
-    "date": "2026-12-13",
-    "digest": "b470cfb16182110f97c18980019a1175af85ff5278778c39340c5eb9362a830c"
+    "date": "2026-12-15",
+    "digest": "33df05d0b389dd3abe3e4f0871fef7c63fda34491000d8f2fdeb17c458e32af0"
   },
   "/features/keyboard-shortcut": {
-    "date": "2026-12-13",
-    "digest": "4818cd472cfdf01f2ef3e427ea83af2c80d11fa60bf171b40e2fcf0ac25b91b0"
+    "date": "2026-12-15",
+    "digest": "105b7d9a9dcfa95b533d2450457b86b898a2aff462f09109d822e26f8d04d58b"
   },
   "/features/local-first": {
-    "date": "2026-12-13",
-    "digest": "410f8084f39f3cf2fc84d4046faba00b39e9f916e631bfe704f65a7a81ad621f"
+    "date": "2026-12-15",
+    "digest": "257808cb8ea648b876bd296e496f1d52bfcce4de6ff16d1abe48eba86a8a3426"
   },
   "/features/make-a-short-with-zing": {
-    "date": "2026-12-13",
-    "digest": "c234cdd36c2b0416edc4eec06983963abafb6a392e0f0b753bfcc58569cc72c5"
+    "date": "2026-12-15",
+    "digest": "141e1134af95d9776a19299e5017666462fff8e19fd525c910ca891f71c43e0f"
   },
   "/features/mcp-server": {
-    "date": "2026-12-13",
-    "digest": "fc46828902c9757c34412e0d8a864b547ff72db6ad33844d7185d97dbc39f386"
+    "date": "2026-12-15",
+    "digest": "7a20bcc4386d0e5967284096742ea6d8bac09382d1673461a605bed65f36ffee"
   },
   "/features/memory-search": {
-    "date": "2026-12-13",
-    "digest": "d1de76fabd531a5b5ad98b50c3545a2f81e7c3c6d9b895775cc60995ddbe49b3"
+    "date": "2026-12-15",
+    "digest": "9b8fea71ca1d9a8e7e173a2138f7d62d13c54956c61220d032040a0192e44657"
   },
   "/features/mobile-playlist-bridge": {
-    "date": "2026-12-13",
-    "digest": "63669312e2eaa57dd9170b2a929aff554d07b19fea386907316b12ae06bbbaef"
+    "date": "2026-12-15",
+    "digest": "567e56b30356d923d6ee88c9ea408f7aa277440b79028eec71f12986c72a987d"
   },
   "/features/moment-pins": {
-    "date": "2026-12-13",
-    "digest": "9ff6e02b7fc48f4144a6d73cfc7188edf03f16f65a23b08a7b9c840068350229"
+    "date": "2026-12-15",
+    "digest": "3f65a93ccd769c4d7ccec697b3b5c17b048c579c09a87eda3e8b19291898a909"
   },
   "/features/no-cloud": {
-    "date": "2026-12-13",
-    "digest": "34382cf0807e11a8b75344fd3adc20c03907cbb166ed17a8c0b970eab51ce1f6"
+    "date": "2026-12-15",
+    "digest": "2eac513b7b06ffe41eec78e41fe7438526ddcce3dfa604613b445bc052be0419"
   },
   "/features/playlist-mode": {
-    "date": "2026-12-13",
-    "digest": "1b67cc525a1c6a72c286cd5337bac43951cfd5fd4bab3202ca2ecff0acb0d411"
+    "date": "2026-12-15",
+    "digest": "5ecc065e5e6590146414c1e46894077e1beffeee0bfd748f33c883df276c997b"
   },
   "/features/podcast-feeds": {
-    "date": "2026-12-13",
-    "digest": "e9fabc31f06556f489505fe34ea110a7efd9ff4e81f990d880b1211bfddac912"
+    "date": "2026-12-15",
+    "digest": "8108d460d5884836ee2a67993de5597d39c679ff11382ea82a832589469c3c3c"
   },
   "/features/reddit-threads": {
-    "date": "2026-12-13",
-    "digest": "641e4063cfa32cc4c579a8aef55392dbf3284c1051ab97f00160f6a7ab9b8074"
+    "date": "2026-12-15",
+    "digest": "417413f2a65c214500a677b0d1a9bdb32aa8c1445164ba025b29d2c3736d6e34"
   },
   "/features/rediscover": {
-    "date": "2026-12-13",
-    "digest": "ac5cb1ab9e08e1190775fc4d81aac7573095a0b8123ebadb6557e60a96f5e557"
+    "date": "2026-12-15",
+    "digest": "12c967bfa17416f435fd4cc77b56ad13743df63fb0daf760670ca0e71a65ba1b"
   },
   "/features/resurface-for-you": {
-    "date": "2026-12-13",
-    "digest": "0c91c39ac5e3c9159eb312516f411a513c0aea56242eb2c5bd1c851c3e3aed4d"
+    "date": "2026-12-15",
+    "digest": "bcd2b28843b291dc442455e73c07259e26f7b6c77dd4e2c474f211cb0275138f"
   },
   "/features/right-click-any-link": {
-    "date": "2026-12-13",
-    "digest": "3e471108ed8985746e1163d152da0a071297bb43338e0e1856ad9f4536995e85"
+    "date": "2026-12-15",
+    "digest": "00f814b20e9ae6dbc02a85623b6f93286b6c83b9749af21c9fadc2b3e6f4f18e"
   },
   "/features/save-a-whole-show": {
-    "date": "2026-12-13",
-    "digest": "9c6de111c4cffc07cb38472d61fedf06b22c3a17298d45a3d2f1a0311779d3d4"
+    "date": "2026-12-15",
+    "digest": "70ae2bf19e9c43f0222d292014dc082e4dd4a283c1acb57c34faee29023ee35c"
   },
   "/features/script-studio": {
-    "date": "2026-12-13",
-    "digest": "50fad494e1cce562643c63bc10818e7541a10ad5628aca729ef78456a4d322bb"
+    "date": "2026-12-15",
+    "digest": "f8fc626a6a28d586d31322a75a0d7b1e4973783e0d7be577c0f6e1e94c36dbba"
   },
   "/features/shelves": {
-    "date": "2026-12-13",
-    "digest": "cfef952a47787b5dd637f2302ed7b5cc5246958192410f7aef86440c41a07d84"
+    "date": "2026-12-15",
+    "digest": "b6a02ae953da23175f4b93d9cfb487dfe106d4e766be5f1f817ec3846e831500"
   },
   "/features/source-availability": {
-    "date": "2026-12-13",
-    "digest": "d613448c14cd5687fe1d5bacdf43c05fc191fa101e6c1133d4d35738327fe0a6"
+    "date": "2026-12-15",
+    "digest": "9ee9e734b6987bde458444d24a33ef2180e2677789059d9b7ba022b4b8628b3d"
   },
   "/features/style-anchors": {
-    "date": "2026-12-13",
-    "digest": "ceda16391c67071a0b1d4a68b403f5d21d7aec6d7c9cc1f4c6da1a43e0b05d71"
+    "date": "2026-12-15",
+    "digest": "330aa089551b45ba5fc32f0841bee1fa0cb84a2d7e3609ec4b87bb8e0f9af52b"
   },
   "/features/substack": {
-    "date": "2026-12-13",
-    "digest": "c2f57b1e9e5458470fb5932867a5fb5b184c64c77ebc953aa5cd3e2f82b1f0b6"
+    "date": "2026-12-15",
+    "digest": "a9597beab2c8fa59dd71cc92882f9aa40cc6caee977bdc91d20e30a7ea8cdd5a"
   },
   "/features/taste-anchors": {
-    "date": "2026-12-13",
-    "digest": "3d093aa1a4080a1ad7f5b7eba98a339d6767deb96745e661e18ea6916128f548"
+    "date": "2026-12-15",
+    "digest": "7c5671705b5427c29af725c3140779eb06fb21b25e10a031b8c4ce2844bec873"
   },
   "/features/thesis-check": {
-    "date": "2026-12-13",
-    "digest": "9c0d3a7f1379622b845335e55890153c6bfae1285c9be3f2c84beaf6e0a32a75"
+    "date": "2026-12-15",
+    "digest": "c555eef1c0d5caa908e5e8820bfd20792f720ff42cca5dccb38e6d6a59d84bce"
   },
   "/features/transcription-models": {
-    "date": "2026-12-13",
-    "digest": "e81312b6124dc1400b839fb62113b4657ca04135f5112bab2b7b148c10cfb4d9"
+    "date": "2026-12-15",
+    "digest": "52320ce6a80137ea5d8ab762ce7b0a2b35cd36cf801379b7b440d642840f9a4d"
   },
   "/features/twitter-video": {
-    "date": "2026-12-13",
-    "digest": "5ad5e70f475123858e910bb7f8d95d4a117d405e24c670c4891a52bff6ed9f80"
+    "date": "2026-12-15",
+    "digest": "255b228fcf53fb0d2a20c060cbe618df49ca6153e7761a140e5b067daa53229f"
   },
   "/features/universal-page-uoink": {
-    "date": "2026-12-13",
-    "digest": "45163e4dbe9df850e70da14bccac075fd79f5051966366cff4920c5ac7f4c0e8"
+    "date": "2026-12-15",
+    "digest": "70f49fc8af87388e24799bed9cf7d458cd2e4c59c87798d12f123f5746c585ce"
   },
   "/features/writing-studio": {
-    "date": "2026-12-13",
-    "digest": "98716437d305217b9fa7abd68064acbe3163af1f653f13e36c572a653ef4afae"
+    "date": "2026-12-15",
+    "digest": "5f0af1c1ce0a7d52dfcee593305d36e54b08cd3d1ad715314c30d2afa51625b7"
   },
   "/features/your-channel": {
-    "date": "2026-12-13",
-    "digest": "c7a9a7d9d2bd5347ab171db6dc4ecfb8bff842c12323c7fac7cb815945c9b992"
+    "date": "2026-12-15",
+    "digest": "dbd205029d278e6879adf6230ee15f350e44a84f100deaf6b1eab5e08150ad07"
   },
   "/features/youtube-shorts": {
-    "date": "2026-12-13",
-    "digest": "6f166fa02d138f36e59d60fd4c1736732cad9fee00c3688e385582e58c0f102d"
+    "date": "2026-12-15",
+    "digest": "d6af35a88624d11e91b45451a8b68c8514f7612ca4482c0a5c419457b74b7a31"
   },
   "/get": {
     "date": "2026-12-15",
-    "digest": "e236dab51995f59a972678c291b9a904238613d2426e0944314e17be2993803d"
+    "digest": "6aea127cc15e5208ccd31463d4d8a8c10cd8a1edcd10d44edcde3be3228934fd"
   },
   "/how-it-works": {
     "date": "2026-12-15",
-    "digest": "d22e9de94514cc7e83503b0836646d1aaf9bb6c02443925511b0abdbb82e7de9"
+    "digest": "13b6c164c13ea93d74249f3841a2a9f48ef0ba1d1fe67cb9c315f2693e5a40da"
   },
   "/install": {
     "date": "2026-12-15",
-    "digest": "7010ffbaf56669ab1a3a0970a6adfbf6283e1dd55036fba99d1ff1bdc8a6d5f5"
+    "digest": "862362a17db940572d538270b2dcee6e4cb8bcdebfc6953fd3bb9423fea72391"
   },
   "/mcp": {
     "date": "2026-12-15",
-    "digest": "93793ea837097cb55b05123b3397b7f626df2485cfc15d4ce3c6d7f9510d77a6"
+    "digest": "2772248d1cf4a2796aea1a84f74cf9b056ad7454bcb27662e837930cef7c5381"
   },
   "/mcp/tools/add_allowed_site": {
     "date": "2026-12-13",
@@ -704,8 +704,8 @@
     "digest": "d81c30a2759a99a3bd5b1e10b73c7fad95ea27b0335210a89d611ed0778f3d70"
   },
   "/mcp/tools/remove_podcast_feed": {
-    "date": "2026-12-13",
-    "digest": "a954164293dfc60b394c5e85495fc4556afa2fc7e875f4e36d3513ecb256b23b"
+    "date": "2026-12-15",
+    "digest": "08ad3fc8a8f45e14fdf62bf48d20c991298736389f7fe3ef44f8c046c899f3b1"
   },
   "/mcp/tools/remove_style_anchor": {
     "date": "2026-12-13",
@@ -800,12 +800,12 @@
     "digest": "eb611311f0b1ea67f71e35c12b038838e6a5e51ac9c28933a95213a637df0aeb"
   },
   "/mcp/tools/uoink_url": {
-    "date": "2026-12-13",
-    "digest": "336080b33007b28ce7f1c9acab863f4c35c2013e03c96b041da30b2e818fd7f6"
+    "date": "2026-12-15",
+    "digest": "6e6efb97bc6fda085ffd4eacedf4e09bdc574d7cb526bf62ea7edc90daeb2c02"
   },
   "/mcp/tools/uoink_video": {
-    "date": "2026-12-13",
-    "digest": "d21fd35dbae3d64e4f0811d4f923d53bdae83ca63f9a941d8c2c315fc9d27aa7"
+    "date": "2026-12-15",
+    "digest": "c502ad9864f131a08297879139dc89e95364f01bd2025de7049a97fd8676fa96"
   },
   "/mcp/tools/uoink_x": {
     "date": "2026-12-13",
@@ -837,7 +837,7 @@
   },
   "/sources": {
     "date": "2026-12-15",
-    "digest": "64f756f280e62633b6ba2ab3f92b2a335928d810fb836659f91510f82332b2e1"
+    "digest": "7b99099a1c383f466c28b8f1dcfde1462983ed67c1a404afa9a4c6d807537f4b"
   },
   "/sources/podcasts": {
     "date": "2026-12-13",

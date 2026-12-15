@@ -23,6 +23,11 @@ export const socialImages = {
   twitter: { card: "summary_large_image" as const, images: [OG_IMAGE] },
 };
 
+// The root layout appends “ | Uoink” unless the title already names the app.
+export function pageTitle(title: string) {
+  return /\bUoink\b/i.test(title) ? { absolute: title } : title;
+}
+
 export function pageSocials({ route, title, description }: { route: string; title: string; description: string }) {
   return {
     openGraph: { ...socialImages.openGraph, type: "website" as const, url: route, title, description },

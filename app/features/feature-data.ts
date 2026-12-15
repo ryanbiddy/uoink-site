@@ -35,7 +35,8 @@ export type Feature = {
   mcpExample?: string;
   related: string[];
   cta: string;
-  screenshot: FeatureScreenshot;
+  screenshot?: FeatureScreenshot;
+  facts?: { heading: string; rows: [string, string][] };
 };
 
 export const featureCategories: { name: FeatureCategory; deck: string }[] = [
@@ -69,6 +70,7 @@ export const features: Feature[] = [
   {
     slug: "deep-research",
     title: "Deep research",
+    metaTitle: "Check quotes and timestamps in AI research reports",
     category: "Verification",
     status: "shipped",
     summary: "Your AI writes the report. Uoink checks the quoted words and timestamps against your saved sources.",
@@ -96,6 +98,7 @@ export const features: Feature[] = [
   {
     slug: "thesis-check",
     title: "Thesis check",
+    metaTitle: "Test a claim against sources you’ve saved",
     category: "Verification",
     status: "shipped",
     summary: "Give it a claim and some saved sources. Your AI tests the claim against them and cites every point.",
@@ -137,6 +140,7 @@ export const features: Feature[] = [
   {
     slug: "import-saves",
     title: "Import your saves",
+    metaTitle: "Import Watch Later, X bookmarks and Reddit saves",
     category: "Capture",
     status: "shipped",
     summary: "Bring YouTube Watch Later, X bookmarks and Reddit saves into your local library.",
@@ -157,6 +161,7 @@ export const features: Feature[] = [
   {
     slug: "source-availability",
     title: "Gone from the web",
+    metaTitle: "Check whether a saved video or page is still online",
     category: "Library",
     status: "shipped",
     summary: "Know when a saved video, post, podcast or page disappears. Your saved copy stays in Uoink.",
@@ -177,6 +182,7 @@ export const features: Feature[] = [
   {
     slug: "rediscover",
     title: "Rediscover",
+    metaTitle: "Rediscover older saves in your library",
     category: "Library",
     status: "shipped",
     summary: "A shelf on the Library brings back up to four of your saves each day.",
@@ -198,6 +204,7 @@ export const features: Feature[] = [
   {
     slug: "make-a-short-with-zing",
     title: "Make a Short with Zing",
+    metaTitle: "Send a saved video to Zing to make a Short",
     category: "Workspace",
     status: "shipped",
     summary: "When Zing is installed, a reader button hands the open item to Zing and opens Zing's review page.",
@@ -218,6 +225,7 @@ export const features: Feature[] = [
   {
     slug: "idea-starters",
     title: "Idea starters",
+    metaTitle: "Find writing ideas in sources on the same topic",
     category: "Workspace",
     status: "shipped",
     summary: "Up to three writing ideas built from saves that share a topic.",
@@ -239,6 +247,7 @@ export const features: Feature[] = [
   {
     slug: "finish-old-saves",
     title: "Finish old saves",
+    metaTitle: "Finish a partial save or add a missing transcript",
     category: "Library",
     status: "shipped",
     summary: "Transcribe saves that ended with no words, and finish captures that stopped partway.",
@@ -259,6 +268,7 @@ export const features: Feature[] = [
   {
     slug: "save-a-whole-show",
     title: "Save a whole show",
+    metaTitle: "Save a YouTube channel or podcast back catalog",
     category: "Capture",
     status: "shipped",
     summary: "Paste a YouTube channel, a playlist or a podcast feed and save its back catalog.",
@@ -279,6 +289,7 @@ export const features: Feature[] = [
   {
     slug: "shelves",
     title: "Shelves that fill themselves",
+    metaTitle: "Organize saved research into automatic shelves",
     category: "Library",
     status: "shipped",
     summary: "New saves land on a shelf, picked on your computer. Tidy Uncategorized suggests the rest.",
@@ -299,9 +310,11 @@ export const features: Feature[] = [
   {
     slug: "transcription-models",
     title: "Choose how to transcribe",
+    metaTitle: "Choose a model for local audio transcription",
     category: "Capture",
     status: "shipped",
     summary: "Pick Balanced, English quick or English best, and redo a transcript with another model.",
+    description: "Compare the built-in Balanced model with two English options. Check download sizes and learn how to redo a saved transcript with another model.",
     keywords: ["local transcription model", "whisper english model", "re-transcribe", "offline transcription"],
     whatItDoes: "In Capture settings, English, quick (336 MB) and English, best (1.5 GB) join Balanced, the offline model that ships with Uoink. The chooser lists each model's languages, download size, quality and a speed estimate for your computer, and recommends an English model. To redo a transcript, open the item and choose Re-transcribe with. The old transcript stays if the new job fails.",
     gettingStarted: [
@@ -319,6 +332,7 @@ export const features: Feature[] = [
   {
     slug: "moment-pins",
     title: "Pin the moment",
+    metaTitle: "Pin a YouTube timestamp for later",
     category: "Library",
     status: "shipped",
     summary: "Save a YouTube video partway through and Uoink pins the moment you were watching.",
@@ -339,6 +353,7 @@ export const features: Feature[] = [
   {
     slug: "hacker-news",
     title: "Hacker News discussions",
+    metaTitle: "Save a Hacker News thread with nested replies",
     category: "Capture",
     status: "shipped",
     summary: "Save a Hacker News thread with its nested replies, each with its own link.",
@@ -359,6 +374,7 @@ export const features: Feature[] = [
   {
     slug: "cleaner-transcripts",
     title: "Cleaner transcripts",
+    metaTitle: "How Uoink filters false lines from Whisper transcripts",
     category: "Capture",
     status: "shipped",
     summary: "Hold back lines Whisper invented, and read YouTube auto-captions as sentences.",
@@ -379,6 +395,7 @@ export const features: Feature[] = [
   {
     slug: "headless-linux",
     title: "Headless Linux for agents",
+    metaTitle: "Run a local MCP server on Linux with Docker",
     category: "Distribution",
     status: "shipped",
     summary: "Run Uoink's CLI and MCP server in Docker, Codespaces or a Linux sandbox, with no tray or app windows.",
@@ -400,6 +417,7 @@ export const features: Feature[] = [
   {
     "slug": "in-page-button",
     "title": "In-page Uoink button",
+    "metaTitle": "Save a YouTube transcript from the Chrome button",
     "category": "Capture",
     "status": "shipped",
     "summary": "Save a video without leaving the YouTube tab.",
@@ -442,10 +460,11 @@ export const features: Feature[] = [
   {
     "slug": "right-click-any-link",
     "title": "Right-click context capture",
+    "metaTitle": "Save a YouTube or X video link with a right-click",
     "category": "Capture",
     "status": "shipped",
     "summary": "Capture YouTube and X videos directly from link context menus.",
-    "description": "Right-click a YouTube or X video link to save its transcript, comments and frames in the background. You can keep reading without opening the video.",
+    "description": "Save a video from a YouTube or X link in Chrome while you keep reading. Open the Library to check which text and frames Uoink could save.",
     "keywords": [
       "uoink feature",
       "right click any link",
@@ -484,10 +503,11 @@ export const features: Feature[] = [
   {
     "slug": "keyboard-shortcut",
     "title": "Keyboard capture shortcut",
+    "metaTitle": "Save the current tab with a Chrome shortcut",
     "category": "Capture",
     "status": "shipped",
     "summary": "Capture from the keyboard with Alt+U.",
-    "description": "Press Alt+U to send the active tab to Uoink. The helper saves the capture to your local library in the background while you keep browsing.",
+    "description": "Press Alt+U in Chrome to save the current tab with the Uoink desktop app. Keep browsing while it saves to your library.",
     "keywords": [
       "uoink feature",
       "keyboard shortcut",
@@ -524,6 +544,7 @@ export const features: Feature[] = [
   {
     "slug": "mobile-playlist-bridge",
     "title": "Mobile playlist bridge",
+    "metaTitle": "Send YouTube videos from your phone with a playlist",
     "category": "Capture",
     "status": "shipped",
     "summary": "Follow a YouTube playlist and capture new videos into your local library.",
@@ -563,6 +584,7 @@ export const features: Feature[] = [
   {
     "slug": "universal-page-uoink",
     "title": "Universal page extraction",
+    "metaTitle": "Save web articles as Markdown on your computer",
     "category": "Capture",
     "status": "shipped",
     "summary": "Save web articles as Markdown and a JSON sidecar on your disk.",
@@ -597,14 +619,15 @@ export const features: Feature[] = [
     ],
     "cta": "Save the article and its source link as a local Markdown file.",
     "screenshot": {
-      "title": "Right-click menu on generic webpage showing Uoink action",
-      "alt": "Right-click menu on generic webpage showing Uoink action",
+      "title": "Web page capture in the desktop app",
+      "alt": "The Uoink dashboard lists Universal page uoink under Features",
       "src": "/screenshots/universal-page-uoink/hero-1280x800.png",
     }
   },
   {
     "slug": "twitter-video",
     "title": "X video transcripts",
+    "metaTitle": "Transcribe X videos and save posts and articles",
     "category": "Capture",
     "status": "shipped",
     "summary": "Capture X video, long posts and X Articles into your local library.",
@@ -647,9 +670,11 @@ export const features: Feature[] = [
   {
     "slug": "podcast-feeds",
     "title": "Podcast RSS ingestion",
+    "metaTitle": "Follow podcast feeds and transcribe new episodes",
     "category": "Capture",
     "status": "shipped",
     "summary": "Watch RSS/Atom feeds with optional auto-ingest and local WhisperX transcription.",
+    "description": "Follow a podcast with an RSS feed or Apple Podcasts link. Choose whether to download new episodes and transcribe them on your computer.",
     "keywords": [
       "uoink feature",
       "podcast feeds",
@@ -687,9 +712,11 @@ export const features: Feature[] = [
   {
     "slug": "youtube-shorts",
     "title": "YouTube Shorts transcription",
+    "metaTitle": "Transcribe and search YouTube Shorts",
     "category": "Capture",
     "status": "shipped",
     "summary": "Keep a Short in your library so you can study the opening line.",
+    "description": "Save a YouTube Short and search the transcript for its opening line. Compare how several creators start videos on the same topic.",
     "keywords": [
       "uoink feature",
       "youtube shorts",
@@ -728,9 +755,11 @@ export const features: Feature[] = [
   {
     "slug": "playlist-mode",
     "title": "Playlist queue extraction",
+    "metaTitle": "Queue YouTube videos for batch transcription",
     "category": "Capture",
     "status": "shipped",
     "summary": "Batch extract up to 10 YouTube videos at once with partial-failure tolerance.",
+    "description": "Queue a batch of YouTube videos for local transcription. Follow progress in the background and see which saves need another try.",
     "keywords": [
       "uoink feature",
       "playlist mode",
@@ -767,28 +796,21 @@ export const features: Feature[] = [
   },
   {
     "slug": "substack",
-    "title": "Substack article extraction",
+    "title": "Save a Substack post",
+    "metaTitle": "Save a Substack post from an open Chrome tab",
     "category": "Capture",
-    "status": "in flight",
-    "summary": "Extract clean markdown texts and metadata from Substack newsletters.",
-    "description": "Substack support is in development. The plan is to save newsletter text and links as Markdown on your disk, without the menus and subscription prompts.",
-    "keywords": [
-      "uoink feature",
-      "substack",
-      "substack article extraction",
-      "extract",
-      "markdown",
-      "newsletters"
-    ],
-    "whatItDoes": "Extract structured texts from Substack posts. Uoink strips ads, menus, and subscription prompts, saving clean markdown on disk. It preserves external links and layout. The files share the same format as your video corpus and save to your local library automatically.",
+    "status": "planned",
+    "summary": "Dedicated Substack support is planned. Today you can use the Chrome button to save a public post as a web page.",
+    "description": "Save a public Substack post as Markdown with the Chrome extension and desktop app. Check the saved text against the article before quoting it.",
+    "keywords": ["Substack", "web articles", "Markdown", "Chrome extension"],
+    "whatItDoes": "The Chrome extension can read the article in your open tab and send it to the desktop app. This is the same option you use for other web pages. A newsletter preview may contain only the opening paragraphs.",
     "gettingStarted": [
-      "Open a Substack article in your browser.",
-      "Right-click the page background.",
-      "Select Uoink this article from the context menu.",
-      "If Uoink asks, review the domain before adding it to your list.",
-      "Check your library for the clean markdown document."
+      "Open the Uoink desktop app and a public Substack post you have permission to save.",
+      "Wait for the article to load. In Chrome, open the Uoink extension and choose Uoink this page.",
+      "If Pages you save is set to Listed sites only, check that you allow the publication’s domain.",
+      "Open the save in Library. Compare the first and last paragraphs with the original before you quote it."
     ],
-    "behindScenes": "The local helper uses a standard extraction path to parse the Substack HTML content. It isolates the article body, filters out marketing widgets, and converts elements to clean markdown syntax. The helper indexes the text in your local database, making it available for local search. Everything runs on your machine.",
+    "behindScenes": "The Chrome button uses the page in your open tab. An assistant using uoink_page fetches HTML directly from an allowed public URL. Compare the two if the results look different.",
     "mcpTools": [
       "uoink_page"
     ],
@@ -798,16 +820,20 @@ export const features: Feature[] = [
       "local-first",
       "mcp-server"
     ],
-    "cta": "Extract Substack posts as clean local markdown documents.",
-    "screenshot": {
-      "title": "Substack article source with clean markdown body",
-      "alt": "Substack article source with clean markdown body",
-      "src": "/screenshots/universal-page-uoink/hero-1280x800.png"
+    "cta": "Keep a local copy of a public article.",
+    "facts": {
+      "heading": "What each option can read",
+      "rows": [
+        ["Uoink this page", "The text Chrome can see in your open tab."],
+        ["MCP tool uoink_page", "The HTML a public link returns to the desktop app."],
+        ["A preview", "Only the part of the article the publisher makes available."]
+      ]
     }
   },
   {
     "slug": "reddit-threads",
     "title": "Reddit thread extraction",
+    "metaTitle": "Save Reddit threads and search the comments",
     "category": "Capture",
     "status": "shipped",
     "summary": "Save structured text discussions from Reddit posts into your local library.",
@@ -845,6 +871,7 @@ export const features: Feature[] = [
   {
     "slug": "memory-search",
     "title": "Search your library",
+    "metaTitle": "Search saved transcripts and jump to a timestamp",
     "category": "Library",
     "status": "shipped",
     "summary": "Search and read sources saved in your local library.",
@@ -897,6 +924,7 @@ export const features: Feature[] = [
   {
     "slug": "faceted-classification",
     "title": "Facet and tag organization",
+    "metaTitle": "Filter saved videos by topic, format and tags",
     "category": "Library",
     "status": "shipped",
     "summary": "Organize your video corpus using facets and tags you or your agent assign.",
@@ -937,6 +965,7 @@ export const features: Feature[] = [
   {
     "slug": "your-channel",
     "title": "Your channel mode",
+    "metaTitle": "Check trends in your saved YouTube videos",
     "category": "Library",
     "status": "in flight",
     "summary": "Configure your own YouTube channel to analyze hook performance and audience patterns.",
@@ -976,6 +1005,7 @@ export const features: Feature[] = [
   {
     "slug": "resurface-for-you",
     "title": "Resurface for you",
+    "metaTitle": "How Uoink picks saved sources to show you again",
     "category": "Library",
     "status": "shipped",
     "summary": "Resurfacing shipped in 3.17.0 as the Rediscover shelf on the Library.",
@@ -1011,49 +1041,47 @@ export const features: Feature[] = [
   },
   {
     "slug": "engagement-memory",
-    "title": "Engagement memory",
+    "title": "Check recorded activity with MCP",
+    "metaTitle": "How Uoink scores activity on a saved video",
     "category": "Library",
-    "status": "planned",
-    "summary": "Track which videos you reference most to build a durable local knowledge base.",
-    "keywords": [
-      "uoink feature",
-      "engagement memory",
-      "videos",
-      "reference",
-      "durable",
-      "knowledge"
-    ],
-    "whatItDoes": "Keep track of the research that you use. Uoink monitors when you copy a transcript, export a citation, or search for specific video files. It updates the database to rank your captures by utility. The helper uses these engagement signals to improve your local search results and highlight your most valuable research assets.",
+    "status": "shipped",
+    "summary": "See which actions Uoink recorded for a video and when the last one happened.",
+    "description": "Look up local activity for a saved YouTube video with MCP. See which actions count toward its score and how the score changes over time.",
+    "keywords": ["saved videos", "engagement memory", "local activity", "MCP"],
+    "whatItDoes": "An AI assistant can look up activity that other tools have recorded for a saved video. The report can be empty even if you’ve watched the video. It covers only events in the local index and leaves out YouTube views and likes.",
     "gettingStarted": [
-      "Use Uoink to copy transcripts and cite videos.",
-      "Open the dashboard Activity tab to view your engagement log.",
-      "Sort your library by Most referenced in the dashboard.",
-      "View the videos that have driven your writing.",
-      "Configure retention rules for tracking logs in settings."
+      "Choose a YouTube video you saved. Copy the 11 characters after v= in its watch link.",
+      "In an assistant connected to the full Uoink MCP toolset, ask it to run get_engagement_signal with that ID as video_id.",
+      "Look at event_counts for a breakdown by action and last_event_ts for the most recent event.",
+      "If total_events is zero, Uoink has no activity on record for that ID. Check the ID before drawing conclusions."
     ],
-    "behindScenes": "The desktop helper logs actions like clipboard copy events, citation exports, and search clicks into the SQLite database. It calculates a utility score for each video using a decay algorithm. This score influences local search ranking and resurfacing recommendations. Your activity data is stored in the local index file, maintaining privacy.",
+    "behindScenes": "Uoink weighs a click more heavily than an appearance in search results. Each event’s contribution to value_score halves every 30 days. The count stays the same. A high score can come from a handful of recent actions.",
     "mcpTools": [
-      "analyze_comments",
-      "find_mentions"
+      "get_engagement_signal"
     ],
     "related": [
       "resurface-for-you",
       "memory-search",
       "taste-anchors"
     ],
-    "cta": "Revisit the sources you reference in your local library.",
-    "screenshot": {
-      "title": "Activity tab showing engagement history and action logs",
-      "alt": "Activity tab showing engagement history and action logs",
-      "src": "/screenshots/engagement-memory/hero-1280x800.png",
+    "cta": "Check the activity behind a saved video’s score.",
+    "facts": {
+      "heading": "Example score for two recorded events",
+      "rows": [
+        ["Search click now", "1.5 points"],
+        ["Search appearance 30 days ago", "0.15 points, down from 0.3"],
+        ["Total score", "1.65 points"]
+      ]
     }
   },
   {
     "slug": "taste-anchors",
     "title": "Taste anchors calibration",
+    "metaTitle": "Choose reference videos for your writing",
     "category": "Library",
     "status": "in flight",
     "summary": "Calibrate your local memory layer by selecting reference videos that define your research taste.",
+    "description": "Choose saved videos as examples of the topics and formats you like. See how to use them as references for a new project.",
     "keywords": [
       "uoink feature",
       "taste anchors",
@@ -1091,6 +1119,7 @@ export const features: Feature[] = [
   {
     "slug": "build-workspace",
     "title": "Workspace assembly",
+    "metaTitle": "Group saved sources in a research workspace",
     "category": "Workspace",
     "status": "in flight",
     "summary": "Assemble a local markdown corpus from multiple video sources for a project workspace.",
@@ -1131,9 +1160,11 @@ export const features: Feature[] = [
   {
     "slug": "critique-corpus",
     "title": "Corpus analysis critique",
+    "metaTitle": "Check a draft against your research library",
     "category": "Workspace",
     "status": "in flight",
     "summary": "Run structured critiques on your draft against a local video and article corpus.",
+    "description": "Give an AI assistant a draft and a set of saved sources. See how to collect context for the critique and save the findings.",
     "keywords": [
       "uoink feature",
       "critique corpus",
@@ -1171,9 +1202,11 @@ export const features: Feature[] = [
   {
     "slug": "script-studio",
     "title": "Script studio workspace",
+    "metaTitle": "Plan a video script with saved sources",
     "category": "Workspace",
     "status": "in flight",
     "summary": "Generate, revise, and outline video scripts grounded in your local markdown corpus.",
+    "description": "Use saved videos and articles to outline a script. Keep the source material close while you draft and revise.",
     "keywords": [
       "uoink feature",
       "script studio",
@@ -1211,6 +1244,7 @@ export const features: Feature[] = [
   {
     "slug": "writing-studio",
     "title": "Writing Studio",
+    "metaTitle": "Write a post beside a saved transcript",
     "category": "Workspace",
     "status": "in flight",
     "summary": "Write a post with a saved source open and a link to the passage you used.",
@@ -1253,6 +1287,7 @@ export const features: Feature[] = [
   {
     "slug": "style-anchors",
     "title": "Style anchor management",
+    "metaTitle": "Give your writing assistant a style reference",
     "category": "Workspace",
     "status": "in flight",
     "summary": "Import and manage style anchors from Substack or text to guide AI voice tone.",
@@ -1294,9 +1329,11 @@ export const features: Feature[] = [
   {
     "slug": "claim-extraction",
     "title": "Claim extraction tool",
+    "metaTitle": "Save claims from a transcript for fact-checking",
     "category": "Verification",
     "status": "in flight",
     "summary": "Extract factual claims from transcripts to audit evidence and source references.",
+    "description": "Have your AI assistant identify claims in a saved transcript. Store them with the source so you can check the evidence for each one.",
     "keywords": [
       "uoink feature",
       "claim extraction",
@@ -1335,6 +1372,7 @@ export const features: Feature[] = [
   {
     "slug": "evidence-panel",
     "title": "Evidence and citation panel",
+    "metaTitle": "Trace a claim back to its source",
     "category": "Verification",
     "status": "in flight",
     "summary": "View supporting evidence and source citations for claims in your corpus.",
@@ -1375,6 +1413,7 @@ export const features: Feature[] = [
   {
     "slug": "mcp-server",
     "title": "Model Context Protocol server",
+    "metaTitle": "Connect an AI assistant to a local MCP server",
     "category": "Distribution",
     "status": "shipped",
     "summary": `Every Uoink tool is available to your AI: ${MCP_STDIO_TOOL_COUNT} tools over stdio and ${MCP_TOOL_COUNT} in the local HTTP registry for capture, search, citations, and writing.`,
@@ -1417,9 +1456,11 @@ export const features: Feature[] = [
   {
     "slug": "claude-desktop-integration",
     "title": "Claude Desktop MCP integration",
+    "metaTitle": "Search transcripts in Claude Desktop with MCP",
     "category": "Distribution",
     "status": "shipped",
     "summary": "Connect Uoink to Claude Desktop to let Claude capture and search video files.",
+    "description": "Connect Claude Desktop to Uoink with MCP. Ask Claude to search saved transcripts and show the source and timestamp for a quote.",
     "keywords": [
       "uoink feature",
       "claude desktop integration",
@@ -1458,9 +1499,11 @@ export const features: Feature[] = [
   {
     "slug": "cursor-integration",
     "title": "Cursor MCP integration",
+    "metaTitle": "Search video transcripts in Cursor with MCP",
     "category": "Distribution",
     "status": "shipped",
     "summary": "Add Uoink to Cursor to search and reference your video corpus inside your editor.",
+    "description": "Connect Cursor to your local library with MCP. Look up a line from a saved video while you work in the editor.",
     "keywords": [
       "uoink feature",
       "cursor integration",
@@ -1501,9 +1544,11 @@ export const features: Feature[] = [
   {
     "slug": "byo-anthropic-key",
     "title": "Bring your own API key",
+    "metaTitle": "Use your Anthropic API key for video analysis",
     "category": "Identity",
     "status": "shipped",
     "summary": "Use your own Anthropic API key to run Hook Type and Comment Intelligence passes.",
+    "description": "Learn which video analysis features use your Anthropic API key, where Uoink stores it and where to check usage.",
     "keywords": [
       "uoink feature",
       "byo anthropic key",
@@ -1542,6 +1587,7 @@ export const features: Feature[] = [
   {
     "slug": "local-first",
     "title": "Local-first architecture",
+    "metaTitle": "Where Uoink stores your research files",
     "category": "Identity",
     "status": "shipped",
     "summary": "Save transcripts, comments, and databases to your local drive for private research.",
@@ -1582,6 +1628,7 @@ export const features: Feature[] = [
   {
     "slug": "no-cloud",
     "title": "No cloud database",
+    "metaTitle": "Keep a research library without a cloud database",
     "category": "Identity",
     "status": "shipped",
     "summary": "Keep your video corpus and research in local files and a local index without a Uoink-hosted database.",

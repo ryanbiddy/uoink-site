@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SeoArticle } from "../../components/SeoArticle";
 import { releases } from "../../content/seo-pages";
-import { breadcrumbs, JsonLd, socialImages } from "../../lib/structured-data";
+import { breadcrumbs, JsonLd, pageTitle, socialImages } from "../../lib/structured-data";
 
 type Props = { params: Promise<{ version: string }> };
 export const dynamicParams = false;
@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const release = releases.find(item => item.slug === version);
   if (!release) notFound();
   return {
-    title: release.title,
+    title: pageTitle(release.title),
     description: release.description,
     alternates: { canonical: release.route },
     openGraph: { ...socialImages.openGraph, title: release.title, description: release.description, url: release.route },

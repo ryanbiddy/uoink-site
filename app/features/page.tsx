@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { pageSocials } from "../lib/structured-data";
+import { pageSocials, pageTitle } from "../lib/structured-data";
 import Link from "next/link";
 import { PageShell } from "../components/PageShell";
 import { getFeatureLogoKeys, PlatformLogoStrip } from "../components/PlatformLogoStrip";
@@ -12,7 +12,7 @@ const page: SitePage = {
   mode: "mode-light",
   title: "Uoink Features: Capture, Library, Writing and MCP",
   description:
-    "Every Uoink feature, grouped by capture, library, workspace, verification, distribution, and identity surfaces.",
+    "Learn how to save YouTube videos and podcasts, find a quote by timestamp and search your local library with an AI assistant.",
   keywords: [
     "youtube transcript tool features",
     "local video corpus database",
@@ -38,7 +38,7 @@ const page: SitePage = {
 };
 
 export const metadata: Metadata = {
-  title: page.title,
+  title: pageTitle(page.title),
   description: page.description,
   keywords: page.keywords,
   alternates: { canonical: "/features" },

@@ -2,10 +2,10 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { SeoArticle } from "../components/SeoArticle";
 import { facts, factsTitle, factsOpening, factsDescription } from "../content/seo-pages";
-import { breadcrumbs, JsonLd, LISTINGS, MCP_REGISTRY_URL, socialImages, softwareApplication } from "../lib/structured-data";
+import { breadcrumbs, JsonLd, LISTINGS, MCP_REGISTRY_URL, pageTitle, socialImages, softwareApplication } from "../lib/structured-data";
 
 export const metadata: Metadata = {
-  title: factsTitle,
+  title: pageTitle(factsTitle),
   description: factsDescription,
   alternates: { canonical: "/facts" },
   openGraph: { ...socialImages.openGraph, title: factsTitle, description: factsDescription, url: "/facts" },

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { socialImages } from "../../lib/structured-data";
+import { pageTitle, socialImages } from "../../lib/structured-data";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DocRule } from "../../components/Doc";
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const title = article.metaTitle ?? article.title;
   return {
-    title,
+    title: pageTitle(title),
     description: article.dek,
     keywords: article.tags,
     alternates: { canonical: `/blog/${article.slug}` },

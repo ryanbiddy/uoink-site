@@ -1,4 +1,4 @@
-import { pageSocials } from "../lib/structured-data";
+import { pageSocials, pageTitle } from "../lib/structured-data";
 import type { Metadata } from "next";
 import { Fragment } from "react";
 import Link from "next/link";
@@ -12,7 +12,7 @@ const page: SitePage = {
   id: "how",
   route: "/how-it-works",
   mode: "mode-light",
-  title: "How Uoink Works | Search a video by the words you remember",
+  title: "How to find and cite a line in a saved video",
   description:
     "See how to find a line in a saved YouTube transcript, check the original minute and copy the quote with its source.",
   keywords: [
@@ -70,7 +70,7 @@ const steps = [
 ];
 
 export const metadata: Metadata = {
-  title: page.title,
+  title: pageTitle(page.title),
   description: page.description,
   keywords: page.keywords,
   alternates: { canonical: page.route },

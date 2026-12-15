@@ -1,4 +1,4 @@
-import { pageSocials } from "../lib/structured-data";
+import { pageSocials, pageTitle } from "../lib/structured-data";
 import type { Metadata } from "next";
 import { PageShell } from "../components/PageShell";
 import { pages } from "../content/pages";
@@ -11,7 +11,7 @@ const page = {
 };
 
 export const metadata: Metadata = {
-  title: page.title,
+  title: pageTitle(page.title),
   description: page.description,
   alternates: { canonical: page.route },
   ...pageSocials(page),
