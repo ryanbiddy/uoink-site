@@ -29,20 +29,21 @@ export default function Page() {
     <PageShell page={page}>
       <div className="yt-tool container">
         <header className="yt-hero">
-          <h1>YouTube video summarizer</h1>
-          <p>Get the main points from a YouTube video, with a timestamp and a quote you can check.</p>
+          <h1>{apiBase ? "YouTube video summarizer" : "See a video summary with timestamps"}</h1>
+          <p>{apiBase ? "Paste a YouTube link or pick an example. Click a timestamp to check the quote in the video." : "Pick an example, then click a timestamp to check the quote in the video."}</p>
         </header>
         <Summarizer apiBase={apiBase} />
         <section className="yt-desktop" aria-labelledby="yt-desktop-title">
           <div>
             <h2 id="yt-desktop-title">Keep a library of what you watch</h2>
-            <p>The Uoink app does this for every video you save and keeps them all in a searchable library on your computer. Connect Claude or ChatGPT through MCP to ask across your library and get answers that cite the original moment.</p>
+            <p>Paste a YouTube link into the free desktop app. When the transcript is ready, you can find a line across all your saved videos.</p>
+            <Link className="yt-sample" href="/sample">Browse the sample library</Link>
           </div>
-          <Link className="btn primary" href="/install">Get Uoink</Link>
+          <Link className="btn primary" href="/install">Get Uoink for your own videos</Link>
         </section>
         <section className="yt-how" aria-labelledby="yt-how-title">
           <h2 id="yt-how-title">How it works</h2>
-          <p>Paste a YouTube link or choose an example. We read the captions, summarize the video, and check each quote against the transcript. Pick a timestamp to hear that part for yourself.</p>
+          <p>Each key point comes with a quote from the transcript. Click the timestamp to play that passage here or on YouTube. You can listen to what came before and after it.</p>
         </section>
         <section className="yt-faq" aria-labelledby="yt-faq-title">
           <h2 id="yt-faq-title">Frequently asked questions</h2>
@@ -52,7 +53,7 @@ export default function Page() {
               <p>{answer}</p>
             </details>
           ))}
-          <p className="yt-privacy-link">Read the <Link href="/privacy#web-summarizer">web summarizer privacy policy</Link>.</p>
+          <p className="yt-privacy-link"><Link href="/privacy#web-summarizer">How Uoink handles video links</Link></p>
         </section>
       </div>
     </PageShell>

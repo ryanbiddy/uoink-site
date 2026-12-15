@@ -207,7 +207,7 @@ export default function Page() {
             </p>
           ) : (
             <p className="gp-next-line">
-              <a href="/install#setup">Set up the bundled extension in Chrome</a>
+              <a href="/install#chrome-instructions">Set up the bundled extension in Chrome</a>
               <span>Use one copy at a time.</span>
             </p>
           )}

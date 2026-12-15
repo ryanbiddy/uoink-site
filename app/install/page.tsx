@@ -44,13 +44,13 @@ const heroOptions: Record<"windows" | "mac" | "linux", HeroOption> = {
     label: "Download for Windows",
     href: WINDOWS_GET_URL,
     markHtml: WINDOWS_MARK,
-    meta: [VERSION, PRODUCT_STATUS.mac.windowsLabel, INSTALLER_SIZE_NOTE, "No admin rights"],
+    meta: [VERSION, PRODUCT_STATUS.mac.windowsLabel, INSTALLER_SIZE_NOTE, "Unsigned installer", "No admin rights"],
   },
   mac: {
-    label: "Download for Mac",
+    label: "Download for Mac (preview)",
     href: MAC_DMG_GET_URL,
     markHtml: MAC_MARK,
-    meta: [VERSION, "Apple Silicon", "macOS 15 or later", MAC_DMG_SIZE_NOTE, "Signed and notarized", "Preview"],
+    meta: [VERSION, "Apple Silicon", "macOS 15 or later", MAC_DMG_SIZE_NOTE, "Signed and notarized"],
   },
   linux: {
     label: "Set up on Linux",
@@ -69,16 +69,6 @@ const DOWNLOAD_ICON = (
   </svg>
 );
 
-const U_PATH = "M 0 0 L 32 0 L 32 60 L 68 60 L 68 0 L 100 0 L 100 80 Q 100 100 80 100 L 20 100 Q 0 100 0 80 Z";
-
-function UMark({ size = 14 }: { size?: number }) {
-  return (
-    <svg viewBox="0 0 100 100" width={size} height={size} aria-hidden="true" focusable="false">
-      <path d={U_PATH} fill="currentColor" />
-    </svg>
-  );
-}
-
 export default function Page() {
   return (
     <PageShell page={page}>
@@ -86,9 +76,9 @@ export default function Page() {
         {/* 1. Hero */}
         <section className="ip-hero" data-screen-label="install / hero" aria-labelledby="ip-title">
           <img className="ip-icon" src="/assets/icon-512.png" width={120} height={120} alt="" decoding="async" />
-          <h1 id="ip-title" className="ip-title">Download Uoink</h1>
+          <h1 id="ip-title" className="ip-title">Start with the free desktop app</h1>
           <p className="ip-lede">
-            Save videos, podcasts and posts to a library on your computer. Your AI searches it and cites the minute.
+            Open Uoink and paste a YouTube link. When the transcript is ready, open Library and search for a line you remember.
           </p>
           <div className="desktop-only">
             <InstallHero options={heroOptions} />
@@ -106,6 +96,9 @@ export default function Page() {
             </p>
           ) : null}
 
+          <p className="ip-returning desktop-only">
+            <strong>Already added Uoink to Chrome?</strong> Keep your Chrome extension. Install and open the desktop app, then go back to your video and click Uoink.
+          </p>
           <figure className="ip-shot">
             <div className="ip-window">
               <div className="ip-titlebar" aria-hidden="true">
@@ -184,7 +177,7 @@ uoink mcp`}</pre>
         {/* 3. Setup in three steps */}
         <section className="ip-section" id="setup" data-screen-label="install / setup" aria-labelledby="ip-setup-title">
           <h2 id="ip-setup-title" className="ip-h2">Set up in three steps</h2>
-          <p className="ip-sub">Windows and Mac include the Chrome button. No command line needed.</p>
+          <p className="ip-sub">You can paste a link right into the desktop app. The Chrome button is optional.</p>
           <ol className="ip-steps">
             <li className="ip-step">
               <div className="ip-art" aria-hidden="true">
@@ -192,35 +185,48 @@ uoink mcp`}</pre>
                 <span className="ip-art-bar"><i /></span>
               </div>
               <h3>Install the app</h3>
-              <p>On Windows, run the installer and press Install. On a Mac, open the disk image and drag Uoink onto Applications. The helper bundles Python, yt-dlp and ffmpeg and does the work on your computer.</p>
+              <p>On Windows, run the installer and press Install. On a Mac, open the disk image and drag Uoink to Applications. Then open Uoink.</p>
             </li>
             <li className="ip-step">
               <div className="ip-art" aria-hidden="true">
-                <span className="ip-art-toolbar"><i /><i /><b><UMark size={13} /></b></span>
+                <span className="ip-art-field">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" focusable="false">
+                    <path d="M10 13a5 5 0 0 0 7 .2l3-3a5 5 0 0 0-7-7L11 5M14 11a5 5 0 0 0-7-.2l-3 3a5 5 0 0 0 7 7l2-2" />
+                  </svg>
+                  <span>youtube.com/watch…</span>
+                  <kbd>↵</kbd>
+                </span>
               </div>
-              <h3>Add the Chrome button</h3>
-              {CHROME_STORE_URL ? (
-                <>
-                  <p>Use one copy. Install the store version or follow the steps below for the bundled version.</p>
-                  <p className="desktop-only" data-flag-chrome>
-                    <a className="btn ghost small" href={CHROME_STORE_URL}>Add to Chrome</a>
-                  </p>
-                </>
-              ) : (
-                <p>Use one copy. If you already have the Chrome button, pin it in the toolbar. Otherwise, follow the steps below to load the bundled extension from Uoink {VERSION_NUMBER}.</p>
-              )}
+              <h3>Save a video</h3>
+              <p>Paste a YouTube link into Library. If you already have the Chrome button, click Uoink on the video instead.</p>
             </li>
             <li className="ip-step">
               <div className="ip-art" aria-hidden="true">
-                <span className="ip-art-video"><i /></span>
-                <span className="ip-art-pill"><em /><UMark size={11} />Uoink</span>
+                <span className="ip-art-match">
+                  <span>22:43</span>
+                  <q>give it a way to <mark>verify</mark> the output of its work</q>
+                </span>
               </div>
-              <h3>Click Uoink on a video</h3>
-              <p>Uoink saves X posts and videos, podcasts, Reddit threads and web articles too. <Link href="/sources">Sources</Link> shows how to save each one.</p>
+              <h3>Find a line</h3>
+              <p>Search Library for a few words you heard. Click the timestamp in the result to read the passage. Click the time beside the line to hear it on YouTube.</p>
             </li>
           </ol>
 
+          <p className="ip-sub">Uoink also saves <Link href="/sources">X posts and videos, podcasts, Reddit threads and web articles</Link>.</p>
+
           <div className="ip-disclosures">
+            <div className="ip-browser desktop-only">
+              <h3>Want a button on YouTube?</h3>
+              <p>Windows and Mac include the Chrome button. No command line needed.</p>
+              <p>Keep the desktop app open while you save. Use one copy of the extension.</p>
+              {CHROME_STORE_URL ? (
+                <p data-flag-chrome>
+                  <a className="btn ghost small" href={CHROME_STORE_URL}>Add to Chrome</a> <span>Then pin Uoink in your toolbar.</span>
+                </p>
+              ) : (
+                <p>See Advanced setup below to add the button to Chrome.</p>
+              )}
+            </div>
             <details className="ip-details desktop-only" id="windows-steps">
               <summary><Mark html={WINDOWS_MARK} />Windows steps</summary>
               <div className="ip-details-body" id="windows-instructions">
@@ -229,8 +235,7 @@ uoink mcp`}</pre>
                   <li>Download <a href={WINDOWS_GET_URL}>Uoink-Setup-{VERSION_NUMBER}.exe</a>. You can also find the installer and its SHA-256 on the <a href={VERSION_RELEASE_URL}>GitHub release page</a>.</li>
                   <li>Run it. The installer is unsigned. Windows SmartScreen will show a warning. Choose <strong>More info → Run anyway</strong>.</li>
                   <li>Setup opens on one screen. Press <strong>Install</strong>. To pick the install folder, the desktop shortcut or the PATH option for AI agents, tick <strong>Choose the install folder and shortcuts</strong> first.</li>
-                  <li>If you already use the store version, skip this step. Otherwise, load the bundled extension. In Chrome, open <code>chrome://extensions</code>, turn on <strong>Developer mode</strong> and click <strong>Load unpacked</strong>. Select the <code>%LOCALAPPDATA%\Uoink\extension</code> folder.</li>
-                  <li>Click the puzzle-piece Extensions icon in the toolbar and pin Uoink so the Uoink button stays visible.</li>
+                  <li>Open Uoink from the Start menu.</li>
                 </ol>
               </div>
             </details>
@@ -243,19 +248,34 @@ uoink mcp`}</pre>
                   <li>Download <a href={MAC_DMG_GET_URL}>{MAC_DMG_NAME}</a>. You can also find the disk image and its SHA-256 on the <a href={VERSION_RELEASE_URL}>GitHub release page</a>.</li>
                   <li>Open the DMG. A window shows Uoink, an arrow and Applications. Drag Uoink onto Applications.</li>
                   <li>Eject the disk, then open Uoink from Applications and confirm the &quot;downloaded from the internet&quot; prompt.</li>
-                  <li>If you already use the store version, skip this step. Otherwise, load the bundled extension. Open Uoink once so it creates the extension folder. In Chrome, open <code>chrome://extensions</code>, turn on <strong>Developer mode</strong> and click <strong>Load unpacked</strong>. The picker hides <code>~/Library</code>, so press ⌘⇧G, paste the path that the dashboard&apos;s <strong>Get the extension</strong> card copies (<code>{MAC_EXTENSION_PATH}</code>) and press Return.</li>
-                  <li>Click the puzzle-piece Extensions icon in the toolbar and pin Uoink so the Uoink button stays visible.</li>
+                  <li>Keep Uoink open while you save.</li>
                 </ol>
                 <p>If macOS reports an unidentified developer, a damaged app or malware instead, don&apos;t open it. Report it with the DMG&apos;s SHA-256.</p>
                 <p>On an older version than 3.15.1, install this DMG the usual way. Quit Uoink and close MCP clients before replacing the app. Library mirroring is unavailable. macOS still credits Uoink&apos;s alerts to Script Editor.</p>
               </div>
             </details>
 
+            <details className="ip-details desktop-only" id="advanced-setup">
+              <summary>Advanced setup for the bundled Chrome extension</summary>
+              <div className="ip-details-body" id="chrome-instructions">
+                <p>If you already use the store version, skip these steps. Otherwise, open Uoink once, then follow the steps for your computer.</p>
+                <h4>Windows</h4>
+                <ol>
+                  <li>In Chrome, open <code>chrome://extensions</code>, turn on <strong>Developer mode</strong> and click <strong>Load unpacked</strong>. Select the <code>%LOCALAPPDATA%\Uoink\extension</code> folder.</li>
+                  <li>Click the puzzle-piece Extensions icon in the toolbar and pin Uoink so the Uoink button stays visible.</li>
+                </ol>
+                <h4>Mac</h4>
+                <ol>
+                  <li>In Chrome, open <code>chrome://extensions</code>, turn on <strong>Developer mode</strong> and click <strong>Load unpacked</strong>. The picker hides <code>~/Library</code>, so press ⌘⇧G, paste the path that the dashboard&apos;s <strong>Get the extension</strong> card copies (<code>{MAC_EXTENSION_PATH}</code>) and press Return.</li>
+                  <li>Click the puzzle-piece Extensions icon in the toolbar and pin Uoink so the Uoink button stays visible.</li>
+                </ol>
+              </div>
+            </details>
             <details className="ip-details">
               <summary>About the Chrome button</summary>
               <div className="ip-details-body" id="extension">
                 <p>Chrome is tested. Other Chromium browsers such as Edge and Brave may work but are not tested. The extension adds capture buttons directly to supported web pages. It communicates locally with the helper and skips broad history permissions. The bundled version matches your desktop app. The Chrome Web Store updates separately. If it offers an older installer, <a href="#ip-title">get Uoink {VERSION_NUMBER} from this page</a>.</p>
-                <p>If you use the bundled version, reload the extension once from your browser&apos;s extensions page after updating Uoink. If its ID changes to the pinned <code>bkcapfidedhfcjpmjabeopfbcjcbmdmi</code>, reapply your extension preferences. Your saved captures are unaffected.</p>
+                <p>Chrome updates the store version automatically. If you use the bundled version, reload the extension once at <code>chrome://extensions</code> after updating Uoink. Refresh any open video tabs. If its ID changes to the pinned <code>bkcapfidedhfcjpmjabeopfbcjcbmdmi</code>, reapply your extension preferences. Your saved captures are unaffected.</p>
               </div>
             </details>
 

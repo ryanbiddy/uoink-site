@@ -251,6 +251,13 @@ test("the Chrome link follows the verified version and the bundled button remain
   const install = fs.readFileSync(path.join(out, "install.html"), "utf8");
   const stale = /Chrome Web Store (?:approval|listing) (?:is )?pending|because the Chrome Web Store listing|button is sideloaded in Chrome/i;
   assert.doesNotMatch(install, stale, "including structured install steps");
+  assert.match(install, /Already added Uoink to Chrome\?/);
+  assert.match(install, /Keep your Chrome extension\. Install and open the desktop app/);
+  assert.match(install, /class="ip-art-field"[\s\S]+youtube\.com\/watch/);
+  assert.match(install, /class="ip-art-match"[\s\S]+22:43[\s\S]+<mark>verify<\/mark>/);
+  const advanced = area(install, 'id="advanced-setup"', '</details>');
+  assert.equal((advanced.match(/<strong>Load unpacked<\/strong>/g) || []).length, 2);
+  assert(install.indexOf("Paste a YouTube link") < install.indexOf('id="advanced-setup"'));
   assert.doesNotMatch(read("llms-full.txt"), stale);
   for (const file of fs.readdirSync(path.join(out, "compare")).filter(f => f.endsWith(".html"))) {
     assert.doesNotMatch(read("compare/" + file), stale, file);
@@ -265,7 +272,7 @@ test("the Chrome link follows the verified version and the bundled button remain
       assert.match(page, /bundled (?:button|extension|version)/i);
       assert.match(page, /[Uu]se one copy/i);
     }
-    assert.match(get, /href="\/install#setup"/);
+    assert.match(get, /href="\/install#chrome-instructions">Set up the bundled extension in Chrome/);
     const help = area(read("install.html"), 'id="extension"', '</details>');
     assert.match(help, /older installer/i);
     // React separates text and the interpolated version with empty comments.
@@ -274,7 +281,8 @@ test("the Chrome link follows the verified version and the bundled button remain
     const steps = [...install.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
       .flatMap(match => JSON.parse(match[1])).find(data => data["@type"] === "HowTo");
     assert(steps, "HowTo is present");
-    assert.match(steps.step[1].text, /bundled extension/);
+    assert.match(steps.step[1].text, /Paste a YouTube link/);
     assert.doesNotMatch(steps.step[1].text, /from the Chrome Web Store/);
+    assert.match(steps.step[2].text, /Click the timestamp/);
   }
 });

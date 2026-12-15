@@ -4,6 +4,7 @@ import { MCP_TOOL_COUNT, MCP_STDIO_TOOL_COUNT, mcpTools } from "./mcp-tools";
 import { CLAUDE_CODE_COMMAND, MCP_CURSOR_CONFIG, MCP_STDIO_CONFIG } from "./mcp-config";
 import { GET_BASE, MAC_DMG_GET_URL, PRODUCT_STATUS } from "./product-status";
 import release from "../../content/release.json";
+import flags from "../../content/flags.json";
 
 export type PageId =
   | "home"
@@ -231,20 +232,29 @@ get_evidence_card(video_id)</pre>
   "/sources": `<section class="section"><div class="container"><div class="doc"><ul class="doc-list linked"><li><a class="doc-row" href="/sources"><h3>Sources.</h3><p>Capture YouTube, X video and post text, podcasts, web articles, and Reddit threads into one local library.</p><span class="arr-link">Browse supported sources -></span></a></li></ul></div></div></section>`,
 };
 
+const liveSummaries = Boolean(flags.tryApi.enabled && flags.tryApi.url.trim());
+
 export const pages: Record<PageId, SitePage> = {
   youtubeSummarizer: {
     id: "youtubeSummarizer",
     route: "/youtube-summarizer",
     mode: "mode-light",
-    title: "Free YouTube Video Summarizer with Timestamps",
-    description: "Summarize a YouTube video for free. Get the main points, jump to the right moment, and read the transcript quote behind each point.",
+    title: liveSummaries ? "Free YouTube Video Summarizer with Timestamps" : "YouTube Video Summary Examples with Timestamps",
+    description: liveSummaries
+      ? "Summarize a YouTube video for free. Get the main points, jump to the right moment, and read the transcript quote behind each point."
+      : "Try a YouTube video summary with quotes and timestamps. Pick an example and open the exact moment in the video to check the words for yourself.",
     keywords: ["YouTube video summarizer", "YouTube summary with timestamps"],
     html: "",
-    faq: [
+    faq: liveSummaries ? [
       { question: "Is it free?", answer: "Yes. The web summarizer is free and needs no account. Live summaries have an hourly limit per connection and a shared daily limit." },
       { question: "Do you store my video?", answer: "We fetch public captions and cache the summary by video ID. The video itself plays from YouTube." },
       { question: "Which videos work?", answer: "Public YouTube videos with captions and a runtime of up to three hours. English captions come first when available. YouTube sometimes blocks caption requests from web servers." },
       { question: "How are timestamps checked?", answer: "We look for the quoted words in the transcript and link to the start of the passage where they appear. A key point is only shown when its quote can be found." },
+    ] : [
+      { question: "Can I try this without installing anything?", answer: "Yes. Pick any example to read the summary and follow its timestamps. You don’t need an account." },
+      { question: "Can I use my own YouTube link?", answer: "This page shows saved examples. Paste your own link into the free Uoink desktop app to save a video and search its transcript." },
+      { question: "What does a timestamp open?", answer: "It takes you to the quoted passage in the video here or on YouTube. You can listen to the speaker and check the surrounding conversation." },
+      { question: "Where do my saves go?", answer: "The desktop app keeps your library on your computer. You can search it without connecting an AI app." },
     ],
   },
   home: {
@@ -279,7 +289,7 @@ export const pages: Record<PageId, SitePage> = {
     mode: "mode-dark",
     title: "Download Uoink: Windows, Mac preview and Linux",
     description:
-      "Install Uoink on Windows, the Mac preview or headless Linux. Save transcripts locally and connect your AI over MCP.",
+      "Get the free Uoink desktop app for Windows or Apple silicon Macs. Paste a link and find a spoken line in your library. The Chrome extension is optional.",
     keywords: ["install uoink", "uoink download windows", "uoink download mac", "uoink chrome extension", "yt-dlp Chrome extension", "reddit context for AI"],
     // The page is a real component in app/install/page.tsx (PageShell supplies the
     // nav, footer and HowTo JSON-LD). Its facts are asserted against the built

@@ -92,7 +92,7 @@ async function checkStructure(page) {
   }
   // Hero visual: the real flow, in order, starting above the fold.
   assert.deepEqual(structure.steps.map(s => s.tag), ['LI', 'LI', 'LI'], 'Three flow steps');
-  assert.deepEqual(structure.steps.map(s => [s.number, s.caption]), [['1', 'Click Uoink while you watch'], ['2', 'Open this talk’s transcript'], ['3', 'Your AI quotes it, with the minute']]);
+  assert.deepEqual(structure.steps.map(s => [s.number, s.caption]), [['1', 'Save with the Chrome button'], ['2', 'Open this talk’s transcript'], ['3', 'Your AI quotes it, with the minute']]);
   assert(structure.flowTop < structure.viewport.height, 'The product flow starts above the fold');
   assert(structure.video, 'Step 1: the saved video with the Uoink button');
   assert(structure.savedRow, 'Step 2: a saved Library row');
@@ -205,7 +205,7 @@ async function checkGetLinks(page, origin) {
     ['#windows', 'windows-steps'],
     ['.gp-next', 'extension'],
   ];
-  if (!require('../content/flags.json').addToChrome.enabled) destinations.push(['.gp-next', 'setup']);
+  if (!require('../content/flags.json').addToChrome.enabled) destinations.push(['.gp-next', 'chrome-instructions']);
   for (const [panel, id] of destinations) {
     await page.goto(origin + '/get');
     if (panel.startsWith('#')) {
@@ -219,9 +219,7 @@ async function checkGetLinks(page, origin) {
     await page.waitForURL(origin + href, {timeout: 5000});
     const section = page.locator('#' + id);
     await section.waitFor({state: 'visible'});
-    if (id !== 'setup') {
-      assert(await section.evaluate(el => el.closest('details').open), href + ' opens its instructions');
-    }
+    assert(await section.evaluate(el => el.closest('details').open), href + ' opens its instructions');
   }
 }
 
