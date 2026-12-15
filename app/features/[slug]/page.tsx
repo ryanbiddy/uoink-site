@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { pageSocials } from "../../lib/structured-data";
+import { pageSocials, pageTitle } from "../../lib/structured-data";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -22,11 +22,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const feature = featureBySlug.get(slug);
   if (!feature) return {};
 
-  const title = feature.metaTitle ?? `${feature.title}: Uoink feature`;
+  const title = feature.metaTitle ?? feature.title;
   const description = feature.description ?? feature.summary;
 
   return {
-    title,
+    title: pageTitle(title),
     description,
     keywords: feature.keywords,
     alternates: { canonical: `/features/${feature.slug}` },
@@ -44,7 +44,7 @@ export default async function FeaturePage({ params }: Props) {
     id: "features",
     route: `/features/${feature.slug}`,
     mode: "mode-light",
-    title: `${feature.title}: Uoink feature`,
+    title: feature.metaTitle ?? feature.title,
     description: feature.summary,
     keywords: feature.keywords,
     html: "",
@@ -170,7 +170,19 @@ export default async function FeaturePage({ params }: Props) {
 // A real product screenshot, labelled with its category, platforms and status.
 // Features without a screenshot use a text-only hero.
 function FeatureVisual({ feature }: { feature: Feature }) {
-  if (!feature.screenshot.src) return null;
+  if (feature.facts) {
+    return (
+      <aside className="facts" aria-labelledby="feature-facts">
+        <p id="feature-facts" className="facts-head"><span>{feature.facts.heading}</span></p>
+        <dl className="facts-list">
+          {feature.facts.rows.map(([term, detail]) => (
+            <div key={term}><dt>{term}</dt><dd>{detail}</dd></div>
+          ))}
+        </dl>
+      </aside>
+    );
+  }
+  if (!feature.screenshot?.src) return null;
 
   return (
     <figure className={`figure${feature.slug === "twitter-video" ? " tweet" : ""}`}>
@@ -232,7 +244,7 @@ function FeatureJsonLd({ feature }: { feature: Feature }) {
     {
       "@context": "https://schema.org",
       "@type": "WebPage",
-      name: `${feature.title}: Uoink feature`,
+      name: feature.metaTitle ?? feature.title,
       description: feature.summary,
       url,
       isPartOf: { "@type": "WebSite", name: "Uoink", url: CANONICAL_URL },

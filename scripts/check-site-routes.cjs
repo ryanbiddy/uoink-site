@@ -47,6 +47,29 @@ for (const route of pages) {
   const description = meta.get('description');
   assert(title && !titles.has(title), `${route}: missing or duplicate title`);
   assert(description && !descriptions.has(description), `${route}: missing or duplicate description`);
+  // Count the brand as a word, not the prefix in a tool name such as uoink_video.
+  assert.equal((title.match(/\bUoink\b/gi) || []).length, 1, `${route}: name Uoink once in the page title`);
+  assert(!title.includes(': Uoink feature'), `${route}: give the feature a descriptive title`);
+  if (route.startsWith('/features/')) {
+    for (const key of ['og:title', 'twitter:title']) {
+      const preview = meta.get(key);
+      assert(preview && !preview.includes(': Uoink feature') &&
+        (title === preview || title === `${preview} | Uoink`), `${route}: ${key} must describe the same feature`);
+    }
+  }
+  if (route === '/features/engagement-memory' || route === '/features/substack') {
+    const steps = html.match(/<section id="getting-started"[^>]*>([\s\S]*?)<\/section>/)?.[1] || '';
+    if (route.endsWith('/engagement-memory')) {
+      assert.match(html, /1\.65 points/);
+      assert.match(steps, /get_engagement_signal/);
+      assert.match(steps, /video_id/);
+      assert.doesNotMatch(steps, /Most referenced/i);
+    } else {
+      assert.match(html, /Dedicated Substack support is planned/);
+      assert.match(steps, /Uoink this page/);
+      assert.doesNotMatch(steps, /Uoink this article/);
+    }
+  }
   if (route === '/youtube-summarizer' || route.startsWith('/youtube-summarizer/')) {
     for (const key of ['description', 'og:description', 'twitter:description']) {
       const preview = meta.get(key);
