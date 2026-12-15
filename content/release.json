@@ -2,7 +2,7 @@
   "version": "3.21.0",
   "mcpSourceRef": "d198998eccd47449be550d8a5e8f45ee556af96c",
   "installerSizeBytes": 578050731,
-  "macDmgSizeBytes": null,
+  "macDmgSizeBytes": 543404961,
   "stdioToolCount": 100,
   "httpToolCount": 100,
   "publishedOn": null,
@@ -15,7 +15,13 @@
       "bytes": 127229,
       "sha256": "e2cc92de3e403cda77c4b40f190416fcb5a9e909ef38877885782f509814d8c3"
     },
-    "dmg": null,
-    "macMcpb": null
+    "dmg": {
+      "bytes": 543404961,
+      "sha256": "4c7372e0a3779fdbc7859da7c61c914f4ae7d69534aaf69b93d3516bba422a8b"
+    },
+    "macMcpb": {
+      "bytes": 124865,
+      "sha256": "2529d954fdd12cbb70b9b6da6ae70e247935ab8606536d1d9a15bf8832fbb4b1"
+    }
   }
 }

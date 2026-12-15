@@ -262,8 +262,8 @@ The copy includes references. An existing copy needs `--force` to overwrite. Res
 
 - Uoink-Setup-3.21.0.exe: 578,050,731 bytes (about 578 MB). SHA-256: `42addee58c147c9ce24f6ad994ea9dec7079ba2b8e9a19aafa181e752d1bd6af`.
 - uoink-3.21.0.mcpb: 127,229 bytes. SHA-256: `e2cc92de3e403cda77c4b40f190416fcb5a9e909ef38877885782f509814d8c3`.
-- Uoink-3.21.0-macos-arm64.dmg (Mac preview): DMG_BYTES_TBD bytes. SHA-256: `__DMG_SHA__`.
-- uoink-3.21.0-macos.mcpb: __MACMCPB_SIZE__ bytes. SHA-256: `__MAC_MCPB_SHA__`.
+- Uoink-3.21.0-macos-arm64.dmg (Mac preview): 543,404,961 bytes. SHA-256: `4c7372e0a3779fdbc7859da7c61c914f4ae7d69534aaf69b93d3516bba422a8b`.
+- uoink-3.21.0-macos.mcpb: 124,865 bytes. SHA-256: `2529d954fdd12cbb70b9b6da6ae70e247935ab8606536d1d9a15bf8832fbb4b1`.
 
 ## Local HTTP and OpenAPI
 
