@@ -1,5 +1,5 @@
-// Generated for Uoink 3.21.0 from ryanbiddy/uoink d198998eccd47449be550d8a5e8f45ee556af96c on 2026-12-15.
-// Source commit: d198998eccd47449be550d8a5e8f45ee556af96c
+// Generated for Uoink 3.21.0 from ryanbiddy/uoink v3.21.0 on 2026-12-15.
+// Source commit: 35067f1efc79e196678d9972f870be6c59eb1893
 // HTTP: TOOL_REGISTRY; stdio: registry inventory (3.9.2+) or @mcp.tool decorators.
 // Regenerate with: python scripts/sync-mcp-from-release.py <product-checkout> [--ref <git-ref>]
 

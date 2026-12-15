@@ -1,11 +1,11 @@
 {
   "version": "3.21.0",
-  "mcpSourceRef": "d198998eccd47449be550d8a5e8f45ee556af96c",
+  "mcpSourceRef": "v3.21.0",
   "installerSizeBytes": 578050731,
   "macDmgSizeBytes": 543404961,
   "stdioToolCount": 100,
   "httpToolCount": 100,
-  "publishedOn": null,
+  "publishedOn": "2026-12-15",
   "downloads": {
     "exe": {
       "bytes": 578050731,

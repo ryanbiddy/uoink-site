@@ -1,4 +1,4 @@
-<!-- updated: __RELEASE_DATE__ / uoink v3.21.0 -->
+<!-- updated: 2026-12-15 / uoink v3.21.0 -->
 # Uoink 3.21.0: Check a quote against your saved sources
 
 > Uoink is a free, open-source local library of the YouTube videos, podcasts, X posts and articles you study, saved on your own computer (Windows, plus a Mac preview), that your AI can search and cite with timestamps.
@@ -288,4 +288,4 @@ Add `--audience-sample` to an export for up to 40 most liked and 20 newest saved
 
 ## Tool inventory
 
-Source: v3.21.0, commit d198998eccd47449be550d8a5e8f45ee556af96c. The shared TOOL_REGISTRY and default stdio inventory expose 100 tools over stdio and 100 in the HTTP registry, with the 36 core tools checked against .mcpb/manifest.json. Tool names, descriptions, HTTP registry schemas, and transport labels are in https://uoink.app/mcp/manifest.json. Both HTTP and stdio advertise the same flattened top-level schema variants for client compatibility; handlers still validate the exact registry schema.
+Source: v3.21.0, commit 35067f1efc79e196678d9972f870be6c59eb1893. The shared TOOL_REGISTRY and default stdio inventory expose 100 tools over stdio and 100 in the HTTP registry, with the 36 core tools checked against .mcpb/manifest.json. Tool names, descriptions, HTTP registry schemas, and transport labels are in https://uoink.app/mcp/manifest.json. Both HTTP and stdio advertise the same flattened top-level schema variants for client compatibility; handlers still validate the exact registry schema.

@@ -3,7 +3,7 @@
   "version": "3.21.0",
   "name": "Uoink MCP Tool Manifest",
   "description": "Local MCP tool inventory with exact registry schemas and supported transports. Both stdio and HTTP advertise flattened top-level schema variants for client compatibility; the server validates the exact registry schemas.",
-  "source": "ryanbiddy/uoink@d198998eccd47449be550d8a5e8f45ee556af96c:uoink_mcp_tools.py",
+  "source": "ryanbiddy/uoink@35067f1efc79e196678d9972f870be6c59eb1893:uoink_mcp_tools.py",
   "generated": "2026-12-15",
   "tool_count": 100,
   "stdio_tool_count": 100,

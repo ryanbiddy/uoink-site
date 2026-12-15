@@ -32,7 +32,7 @@ node scripts/check-launch-content.cjs
 
 The sync script reads committed files with `git show`, parses Python ASTs without importing product code, and checks stdio names against `.mcpb/manifest.json`. It defaults to the product ref in `content/release.json`; `--ref <git-ref>` selects another ref. It updates the counts in content/release.json and writes the site's tool catalog and manifest.
 
-For 3.21.0, the catalog was generated from commit `d198998eccd47449be550d8a5e8f45ee556af96c`. The default server exposes 100 tools over stdio and 100 in the HTTP registry. The Claude Desktop bundle advertises the 36 core tools. Core mode has 36 tools, search mode 9 and research mode 7. Both transports advertise flattened tool schemas; the server still checks the exact schema. Historical changelog entries and acceptance receipts keep their original versions and counts.
+For 3.21.0, the catalog was generated from commit `35067f1efc79e196678d9972f870be6c59eb1893`. The default server exposes 100 tools over stdio and 100 in the HTTP registry. The Claude Desktop bundle advertises the 36 core tools. Core mode has 36 tools, search mode 9 and research mode 7. Both transports advertise flattened tool schemas; the server still checks the exact schema. Historical changelog entries and acceptance receipts keep their original versions and counts.
 
 3.21.0 adds report coverage checks, script citations, channel comparisons, captions-only saves, sponsor filters and optional sharing over Tailscale. [Release notes](https://github.com/ryanbiddy/uoink/releases/tag/v3.21.0).
 
@@ -68,7 +68,7 @@ For 3.21.0, the catalog was generated from commit `d198998eccd47449be550d8a5e8f4
 
 The Mac build is still a preview for Apple Silicon on macOS 15 or later: [Uoink-3.21.0-macos-arm64.dmg](https://github.com/ryanbiddy/uoink/releases/download/v3.21.0/Uoink-3.21.0-macos-arm64.dmg), signed with a Developer ID and notarized by Apple, plus a separate Claude Desktop bundle, [uoink-3.21.0-macos.mcpb](https://github.com/ryanbiddy/uoink/releases/download/v3.21.0/uoink-3.21.0-macos.mcpb). Intel Macs are not supported. `app/content/product-status.ts` holds every Mac string the site renders. The Windows installer is still unsigned. The [Chrome Web Store listing](https://chromewebstore.google.com/detail/uoink/jfboebelijdejhffkiklkfpikonmkfhi) is live. The public Chrome extension updated to 3.21.0 on December 15. Its setup page offers desktop 3.20.0 for Windows and Apple silicon Macs. The copy bundled with desktop 3.21.0 offers 3.21.0. Keep `addToChrome` off until the public extension sends Windows and Mac users to the current release. Then set `verifiedVersion` in `content/flags.json` to the verified **desktop version**, set `url` to the listing and enable the flag. The build checks the version against `content/release.json`.
 
-The tool inventory line in `public/llms-full.txt` names release commit `d198998eccd47449be550d8a5e8f45ee556af96c`. `check-launch-content.cjs` checks it against the generated manifest's source commit. Use the published `SHA256SUMS.txt` to verify the four downloads before filling in sizes and hashes. The site check blocks a release with pending values.
+The tool inventory line in `public/llms-full.txt` names release commit `35067f1efc79e196678d9972f870be6c59eb1893`. `check-launch-content.cjs` checks it against the generated manifest's source commit. Use the published `SHA256SUMS.txt` to verify the four downloads before filling in sizes and hashes. The site check blocks a release with pending values.
 
 ## Connect a local Uoink install
 
