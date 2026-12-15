@@ -66,15 +66,18 @@ if (args.has("--static")) {
     if (!html.includes("is-phone")) fail(`${name}: is-phone class script missing`);
     const chromeShown = html.includes("data-flag-chrome");
     const npxShown = html.includes("data-flag-npx");
+    if (chromeShown !== !!chrome.enabled) fail(`${name}: Add to Chrome is ${chromeShown ? "shown" : "hidden"} but the flag is ${chrome.enabled ? "on" : "off"}`);
     if (name !== "home") {
-      if (chromeShown !== !!chrome.enabled) fail(`${name}: Add to Chrome is ${chromeShown ? "shown" : "hidden"} but the flag is ${chrome.enabled ? "on" : "off"}`);
       if (npxShown !== !!npx.enabled) fail(`${name}: npx row is ${npxShown ? "shown" : "hidden"} but the flag is ${npx.enabled ? "on" : "off"}`);
     }
   }
   const summarizer = read("youtube-summarizer.html") || "";
   const mode = tryApi.enabled && typeof tryApi.url === "string" && tryApi.url.trim() ? "on" : "off";
   if (!summarizer.includes('data-try-api="' + mode + '"')) fail("youtube-summarizer: live API mode does not match the flag and URL");
-  if ((mode === "off") !== summarizer.includes("Live summaries are coming soon.")) fail("youtube-summarizer: live API notice does not match its mode");
+  if ((mode === "on") !== summarizer.includes('id="yt-url"')) fail("youtube-summarizer: only show the link input when live summaries are available");
+  if ((mode === "on") !== summarizer.includes('type="submit"')) fail("youtube-summarizer: only offer submission when the API is enabled");
+  if (!summarizer.includes('class="yt-example"') || !summarizer.includes('href="/sample"')) fail("youtube-summarizer: missing example or sample library link");
+  if (mode === "off" && (!summarizer.includes("This page shows saved examples.") || summarizer.includes("Live summaries are coming soon."))) fail("youtube-summarizer: explain how to use your own link while the API is off");
 
   const install = read("install.html") || "";
   const inboxShown = install.includes('id="phone-inbox"');

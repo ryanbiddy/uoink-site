@@ -237,7 +237,7 @@ export function Summarizer({ apiBase }: { apiBase: string }) {
   return (
     <>
       <div className="yt-request" data-try-api={apiBase ? "on" : "off"}>
-        <form onSubmit={submit}>
+        {apiBase && <form onSubmit={submit}>
           <label htmlFor="yt-url">YouTube link</label>
           <div className="yt-form-row">
             <input id="yt-url" type="text" inputMode="url" autoComplete="off" spellCheck="false" maxLength={2048}
@@ -245,8 +245,7 @@ export function Summarizer({ apiBase }: { apiBase: string }) {
               placeholder="https://www.youtube.com/watch?v=…" value={input} onChange={event => setInput(event.target.value)} />
             <button className="btn primary" type="submit" disabled={state.kind === "loading"}>Summarize</button>
           </div>
-          {!apiBase && <p className="yt-offline">Live summaries are coming soon. Try an example or <Link href="/install">get Uoink</Link>.</p>}
-        </form>
+        </form>}
         <section className="yt-examples" aria-labelledby="yt-examples-title">
           <h2 id="yt-examples-title">Try an example</h2>
           <div className="yt-example-list">

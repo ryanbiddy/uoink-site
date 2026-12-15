@@ -1,5 +1,5 @@
 import labels from "../../public/media/hero/labels.json";
-import { phoneBlockHtml } from "./phone";
+import { CHROME_STORE_URL, phoneBlockHtml } from "./phone";
 
 // The homepage, product first: a hero that shows the real flow in one glance
 // (click Uoink on a video, the save lands in your library with its transcript,
@@ -72,22 +72,23 @@ export function homeHtml(o: HomeLinks): string {
 <div class="container hm-hero-grid">
 <div class="hm-hero-copy">
 <h1 id="u-headline">Uoink that shit.</h1>
-<p class="hm-hero-line">Save YouTube videos, podcasts and X posts on your computer. You and your AI can search for a line and find the exact minute.</p>
+<p class="hm-hero-line">Save a YouTube video or podcast. Weeks later, type a few words you remember and jump straight to the moment you heard them. Your library lives on your computer.</p>
 <div class="hm-downloads desktop-only">
 <a class="btn primary with-logo" data-download="windows" href="${o.windowsUrl}">${o.windowsMark}Download for Windows</a>
 <a class="btn ghost with-logo" data-download="mac" href="${o.macUrl}">${o.macMark}Download for Mac (preview)</a>
 </div>
+<p class="hm-try">Free. No Uoink account needed. <a class="hm-link" href="/youtube-summarizer">See an example before you install</a></p>
 <blockquote class="hm-proof">
 <p>“${quote("lesson", "verify")}”</p>
 <cite>${receipt("lesson", "verify")} Boris Cherny</cite>
 </blockquote>
 ${phoneBlockHtml()}
-<p class="hm-hero-note">Free and open source (MIT). Windows 10/11 and Apple Silicon Macs running macOS 15 or later.</p>
+<p class="hm-hero-note">Windows 10 or 11 (unsigned installer) · Apple silicon Macs with macOS 15 or later · Open source (MIT)</p>
 <p class="hm-hero-note"><a class="hm-link" href="/install">Install guide →</a><span class="desktop-only"> · <a class="hm-link" href="${o.releaseUrl}">GitHub downloads</a></span></p>
 </div>
 <ol class="hm-flow" id="u-flow" aria-label="How Uoink works, in three steps">
 <li class="hm-step hm-step-watch">
-<p class="hm-cap"><span class="hm-num" aria-hidden="true">1</span>Click Uoink while you watch</p>
+<p class="hm-cap"><span class="hm-num" aria-hidden="true">1</span>Save with the Chrome button</p>
 <div class="hm-win hm-watch">
 <div class="hm-video">${cover("source-lesson", "Boris Cherny on stage at YC Startup School", 640, 360, true)}<span class="hm-bar" aria-hidden="true"><i></i></span><span class="hm-video-time"><b>${time("lesson", "verify")}</b> / ${label("sources.lesson.length")}</span></div>
 <div class="hm-watch-meta">
@@ -120,9 +121,10 @@ ${readerRow("lesson", "verify")}
 <div class="container hm-sec-grid">
 <div class="hm-sec-copy">
 <h2 id="save-title">Save it.</h2>
-<p class="hm-lead">Uoink saves the text of a post or article. For videos and podcasts, it saves a timed transcript when available.</p>
+<p class="hm-lead">Paste a link into the desktop app. Uoink saves the text of a post or article. For videos and podcasts, it saves a timed transcript when available.</p>
+${CHROME_STORE_URL ? `<p class="desktop-only hm-chrome" data-flag-chrome><a class="hm-link" href="${CHROME_STORE_URL}">Add to Chrome</a> <span>Use one copy of the extension.</span></p>` : ""}
 <ul class="hm-facts"><li>YouTube, podcasts, X posts and videos, Reddit threads and web articles</li><li>Whisper can transcribe audio on your computer</li><li>Markdown and JSON files. No account required.</li></ul>
-<p>Bring in your <a class="hm-link" href="/features/import-saves">YouTube Watch Later, X bookmarks and Reddit saves</a>. Weekly checks flag sources that are <a class="hm-link" href="/features/source-availability">Gone from the web</a>. Your saved copy stays.</p>
+<p class="hm-imports">Bring in your <a class="hm-link" href="/features/import-saves">YouTube Watch Later, X bookmarks and Reddit saves</a>. Weekly checks flag sources that are <a class="hm-link" href="/features/source-availability">Gone from the web</a>. Your saved copy stays.</p>
 <p class="hm-links"><a class="hm-link" href="/sources">Everything Uoink can save -&gt;</a><a class="hm-link" href="/sample">Browse a sample library -&gt;</a></p>
 </div>
 <div class="hm-win hm-library hm-library-full">

@@ -45,19 +45,19 @@
 .yt-form-row input::placeholder { color: var(--text-2); opacity: 1; }
 .yt-form-row input[aria-invalid="true"] { border-color: var(--rust); }
 .yt-form-row button:disabled { opacity: .68; cursor: progress; }
-.yt-offline, .yt-status p, .yt-error p {
+.yt-status p, .yt-error p {
   margin: 10px 0 0;
   color: var(--text-2);
   font-size: 14px;
   line-height: 1.5;
 }
-.yt-tool p a, .yt-video > a {
+.yt-tool p a, .yt-video > a, .yt-desktop .yt-sample {
   color: var(--rust-deep);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-.yt-examples { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+.yt-request form + .yt-examples { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
 .yt-examples h2 { margin: 0 0 8px; font-size: 14px; line-height: 1.4; letter-spacing: 0; }
 .yt-example-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .yt-example-list .yt-example {
@@ -193,6 +193,9 @@
   border-radius: var(--r-md);
 }
 .yt-desktop > div { flex: 1 1 500px; }
+.yt-desktop .btn { height: auto; min-height: 48px; max-width: 100%; white-space: normal; text-align: center; }
+.yt-sample { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650; }
+.yt-desktop .yt-sample:hover { text-decoration-thickness: 2px; }
 .yt-desktop h2, .yt-how h2, .yt-faq h2 { font-size: clamp(22px, 2.5vw, 30px); }
 .yt-desktop p, .yt-how p, .yt-faq p { margin: 8px 0 0; color: var(--text-2); font-size: 15px; line-height: 1.6; }
 .yt-how, .yt-faq { max-width: 770px; margin-top: 38px; }
