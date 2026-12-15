@@ -68,7 +68,16 @@ export default async function SummaryPage({ params }: Props) {
           <Link className="yt-back" href="/youtube-summarizer">← All video summaries</Link>
           <p className="yt-byline">{example.channel} · {formatTimestamp(video.durationSec)} · Video summary</p>
           <h1>{example.label}</h1>
-          <p>{example.intro}</p>
+          <p className="yt-intro">
+            {example.intro.map(({ point, text }, i) => {
+              const time = formatTimestamp(video.keyPoints[point - 1].start);
+              return (
+                <span key={point}>{i > 0 && " "}{text}{" "}
+                  <a href={`#point-${point}`} aria-label={`Read the transcript quote at ${time}`}>{time}</a>
+                </span>
+              );
+            })}
+          </p>
           <a className="yt-source" href={source}>Watch the full video on YouTube <span aria-hidden="true">↗</span></a>
         </header>
         <section className="yt-result yt-points" aria-labelledby="points-heading">

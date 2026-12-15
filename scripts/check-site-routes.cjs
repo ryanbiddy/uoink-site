@@ -120,10 +120,24 @@ for (const example of examples) {
   // A verbatim quote can still fail to support a number in its summary.
   // Flag quantities for the editor. Context still needs a human read.
   const quantities = text => text.toLowerCase().match(/\b(?:\d[\d,]*(?:\.\d+)?(?:[kmb]|gb)?|zero|one|two|three|four|five|six|seven|eight|nine|ten|hundred|thousand|million|billion)\b/g) || [];
-  for (const { point, quote } of video.keyPoints) {
-    for (const number of quantities(point)) {
-      assert(quantities(quote).includes(number), `${route}: check the source for "${number}" in ${point}`);
+  const checkQuantities = (wording, quote) => {
+    for (const number of quantities(wording)) {
+      assert(quantities(quote).includes(number), `${route}: check the source for "${number}" in ${wording}`);
     }
+  };
+  for (const { point, quote } of video.keyPoints) checkQuantities(point, quote);
+  const intro = html.split('<p class="yt-intro">')[1].split('</p>')[0];
+  const leads = [...intro.matchAll(/<span>\s*([^<]+)<a href="#point-(\d+)"[^>]*>([\d:]+)<\/a><\/span>/g)];
+  assert.equal(leads.length, example.intro.length, `${route}: every intro sentence links to a quote`);
+  assert(leads.length > 0);
+  for (const [index, [, wording, point, clock]] of leads.entries()) {
+    const lead = example.intro[index];
+    assert.equal(decode(wording).trim(), lead.text);
+    assert.equal(Number(point), lead.point);
+    const cited = video.keyPoints[lead.point - 1];
+    assert(cited, `${route}: intro point ${point} exists`);
+    assert.equal(clock.split(':').reduce((time, unit) => time * 60 + Number(unit), 0), Math.floor(cited.start));
+    checkQuantities(lead.text, cited.quote);
   }
   assert(html.includes('start of a transcript section') && !/exact (?:passage|second|quote time)/i.test(example.description), `${route}: label the section time accurately`);
 }
