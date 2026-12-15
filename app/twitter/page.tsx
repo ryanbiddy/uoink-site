@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageSocials } from "../lib/structured-data";
 import Image from "next/image";
 import Link from "next/link";
 import { DocRule } from "../components/Doc";
@@ -27,13 +28,7 @@ export const metadata: Metadata = {
   description: page.description,
   keywords: page.keywords,
   alternates: { canonical: "/twitter" },
-  openGraph: {
-    title: page.title,
-    description: page.description,
-    url: "/twitter",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Uoink for Twitter video" }],
-  },
-  twitter: { title: page.title, description: page.description, images: ["/og-image.png"] },
+  ...pageSocials(page),
 };
 
 export default function TwitterPage() {

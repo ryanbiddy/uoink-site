@@ -3,52 +3,52 @@
   "title": "But what is a neural network? | Deep learning chapter 1",
   "channel": "3Blue1Brown",
   "durationSec": 1120,
-  "tldr": "This video introduces what a neural network is, using the task of recognizing handwritten digits as the example, and treats it as plain math rather than a buzzword. The network is built from neurons that each hold a number between 0 and 1, arranged in layers, with weights and biases that set how activations pass from one layer to the next. The speaker says the learning process will be covered in the following video.",
+  "tldr": "3Blue1Brown shows how a neural network can recognize a handwritten digit. Start with the brightness of each pixel. Follow the numbers through layers of neurons and see how weights and biases change the output.",
   "keyPoints": [
     {
-      "point": "Recognizing a handwritten digit is effortless for a brain but very hard to write as a program.",
+      "point": "Recognizing a handwritten digit feels easy until you try writing rules for it.",
       "quote": "the task goes from comically trivial to dauntingly difficult",
       "start": 37.52,
       "verified": true
     },
     {
-      "point": "The video aims to explain the structure of a neural network as math, assuming no background.",
+      "point": "The first chapter focuses on what a neural network is.",
       "quote": "what I want to do here is show you what a neural network actually is",
       "start": 70.857,
       "verified": true
     },
     {
-      "point": "A neuron is a thing that holds a number between 0 and 1.",
+      "point": "For this example, think of a neuron as a place to hold a number.",
       "quote": "Right now when I say neuron all I want you to think about is a thing that holds a number",
       "start": 163.38,
       "verified": true
     },
     {
-      "point": "The input layer has one neuron per pixel, holding the grayscale value of that pixel.",
+      "point": "Each input neuron holds the grayscale value of its pixel.",
       "quote": "Each one of these holds a number that represents the grayscale value of the corresponding pixel",
       "start": 194.7,
       "verified": true
     },
     {
-      "point": "A sigmoid function squishes a weighted sum into the range between 0 and 1.",
+      "point": "The sigmoid function used here also goes by the name logistic curve.",
       "quote": "a common function that does this is called the sigmoid function, also known as a logistic curve",
       "start": 614.26,
       "verified": true
     },
     {
-      "point": "The example network has about 13,000 weights and biases, which are the values that get tuned.",
+      "point": "The example network has nearly 13,000 weights and biases.",
       "quote": "All said and done, this network has almost exactly 13,000 total weights and biases",
       "start": 711.6,
       "verified": true
     },
     {
-      "point": "The next video will cover how the network learns its weights and biases from data.",
+      "point": "The next chapter takes up how the network learns.",
       "quote": "Well that's what I'll show in the next video",
       "start": 963.4,
       "verified": true
     },
     {
-      "point": "Modern networks mostly moved away from sigmoid, because sigmoids made training hard.",
+      "point": "The speaker explains why sigmoid functions made training difficult.",
       "quote": "Using sigmoids didn't help training or it was very difficult to",
       "start": 1062.68,
       "verified": true

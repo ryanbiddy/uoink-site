@@ -23,6 +23,13 @@ export const socialImages = {
   twitter: { card: "summary_large_image" as const, images: [OG_IMAGE] },
 };
 
+export function pageSocials({ route, title, description }: { route: string; title: string; description: string }) {
+  return {
+    openGraph: { ...socialImages.openGraph, type: "website" as const, url: route, title, description },
+    twitter: { ...socialImages.twitter, title, description },
+  };
+}
+
 export const UOINK_SUMMARY =
   "Uoink is a free, open-source, local-first research library for Windows, with a Mac preview. It saves YouTube videos, podcasts, X posts, Reddit threads and web articles with their transcripts as Markdown and JSON on your own disk, and lets Claude, Cursor, Codex and other MCP clients search the library and cite the source and timestamp.";
 

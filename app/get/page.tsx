@@ -1,4 +1,4 @@
-import { OG_IMAGE } from "../lib/structured-data";
+import { breadcrumbs, JsonLd, pageSocials, softwareApplication } from "../lib/structured-data";
 import type { Metadata } from "next";
 import Link from "next/link";
 import labels from "../../public/media/hero/labels.json";
@@ -25,8 +25,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/get" },
-  openGraph: { title, description, url: "/get", images: [OG_IMAGE] },
-  twitter: { title, description, images: [OG_IMAGE] },
+  ...pageSocials({ route: "/get", title, description }),
 };
 
 // Tap and cask verified in github.com/ryanbiddy/homebrew-uoink (Casks/uoink.rb).
@@ -51,7 +50,7 @@ const COPY_ICON = (
 function Command({ command, label }: { command: string; label: string }) {
   return (
     <span className="gp-cmd">
-      <code>{command}</code>
+      <code tabIndex={0}>{command}</code>
       <button type="button" className="gp-copy" data-copy={command} aria-label={`Copy ${label}`} hidden>
         {COPY_ICON}
         <span className="gp-copy-text" aria-hidden="true">Copy</span>
@@ -89,6 +88,7 @@ v.addEventListener('play',sync);v.addEventListener('pause',sync);sync();}
 export default function Page() {
   return (
     <div className="site-root gp" id="gp">
+      <JsonLd data={[softwareApplication(), breadcrumbs([["Download Uoink", "/get"]])]} />
       <header className="gp-head">
         <Link href="/" className="gp-brand" aria-label="Uoink home">
           <FamilyWordmark cap={22} />

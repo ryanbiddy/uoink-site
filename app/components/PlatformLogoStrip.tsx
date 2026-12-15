@@ -104,14 +104,13 @@ export function PlatformLogoStrip({
   compact?: boolean;
 }) {
   return (
-    <span className={`platform-logo-strip ${compact ? "compact" : ""} ${className}`.trim()} aria-label={logos.map((logo) => logoMeta[logo].label).join(", ")}>
+    <span className={`platform-logo-strip ${compact ? "compact" : ""} ${className}`.trim()} role="img" aria-label={logos.map((logo) => logoMeta[logo].label).join(", ")}>
       {logos.map((logo) => {
         const meta = logoMeta[logo];
 
         return (
           <span
             className={`platform-logo-chip platform-logo-${logo} ${meta.wide ? "wide" : ""} ${meta.dark ? "dark" : ""}`.trim()}
-            aria-label={meta.label}
             key={logo}
             title={meta.label}
           >

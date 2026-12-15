@@ -1,19 +1,22 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
+import { contentDigest, modificationDate } from './sitemap-content.mjs';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 require('./register-typescript.cjs');
 const { releases } = require('../app/content/seo-pages.ts');
-const seoRoutes = new Set(['/facts', '/changelog', '/youtube-summarizer', ...releases.map(release => release.route)]);
+const examples = require('../content/try-examples.json');
+const exampleRoutes = new Map(examples.map(item => [`/youtube-summarizer/${item.slug}`, item.id]));
+const seoRoutes = new Set([...exampleRoutes.keys(), '/facts', '/changelog', '/youtube-summarizer', ...releases.map(release => release.route)]);
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const buildDate = new Date().toISOString().slice(0, 10);
 const relative = file => path.relative(root, file).replaceAll('\\', '/');
 function sourceFiles(route) {
   let entry = route === '/' ? 'app/page.tsx' : `app${route}/page.tsx`;
+  if (exampleRoutes.has(route)) entry = 'app/youtube-summarizer/[slug]/page.tsx';
   if (route.startsWith('/mcp/tools/')) entry = 'app/mcp/tools/[tool]/page.tsx';
   if (route.startsWith('/use-cases/')) entry = 'app/use-cases/[slug]/page.tsx';
   if (fs.existsSync(path.join(root, `app${route}/route.ts`))) entry = `app${route}/route.ts`;
@@ -33,6 +36,7 @@ function sourceFiles(route) {
     }
   }
   visit(path.join(root, entry));
+  if (exampleRoutes.has(route)) visit(path.join(root, 'public/try/examples', exampleRoutes.get(route) + '.json'));
   visit(path.join(root, 'app/layout.tsx'));
   if (route.startsWith('/use-cases/')) {
     for (const file of ['public/llms.txt', 'public/mcp/manifest.json', 'scripts/generate-use-cases.cjs']) visit(path.join(root, file));
@@ -41,31 +45,6 @@ function sourceFiles(route) {
   if (route.startsWith('/compare/') && route !== '/compare/notebooklm') visit(path.join(root, `content/compare/uoink-vs-${route.split('/').at(-1)}.md`));
   if (route === '/facts') visit(path.join(root, 'public/llms.txt'));
   return [...found].map(relative);
-}
-// New SEO pages use source history and actual working-file timestamps. A page
-// modification date is separate from its release date (which can be unknown).
-function seoLastmod(files) {
-  let dates = [];
-  try {
-    dates = execFileSync('git', ['log', '--format=%cI', '--', ...files], { cwd: root, encoding: 'utf8' }).trim().split('\n').filter(Boolean).map(date => new Date(date).getTime());
-    const dirty = execFileSync('git', ['status', '--porcelain=v1', '-z', '--untracked-files=all', '--', ...files], { cwd: root, encoding: 'utf8' });
-    for (const record of dirty.split('\0').filter(Boolean)) {
-      const file = record.slice(3);
-      if (files.includes(file) && fs.existsSync(path.join(root, file))) dates.push(fs.statSync(path.join(root, file)).mtimeMs);
-    }
-  } catch { /* Source timestamps also support builds from source archives. */ }
-  if (!dates.length) dates = files.map(file => fs.statSync(path.join(root, file)).mtimeMs);
-  if (!dates.length) throw new Error('Missing lastmod evidence');
-  return new Date(Math.max(...dates)).toISOString().slice(0, 10);
-}
-export function lastmod(files) {
-  try {
-    // Uncommitted edits are part of this build, even when the previous commit is old.
-    const dirty = execFileSync('git', ['status', '--porcelain', '--', ...files], { cwd: root, encoding: 'utf8' }).trim();
-    if (dirty) return buildDate;
-    const dates = execFileSync('git', ['log', '--format=%cs', '--', ...files], { cwd: root, encoding: 'utf8' }).trim().split('\n').filter(Boolean).sort();
-    return dates.at(-1) || buildDate;
-  } catch { return buildDate; }
 }
 // Reconcile against this build, so added pages appear and retired URLs disappear.
 // The registry and generated use cases must agree with the exported routes.
@@ -91,17 +70,11 @@ const priorities = new Map([...previous.matchAll(/<url>([\s\S]*?)<\/url>/g)].map
   new URL(body.match(/<loc>(.*?)<\/loc>/)[1]).pathname, body.match(/<priority>.*?<\/priority>/)?.[0] || '',
 ]));
 const template = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...routes].sort().map(route => `  <url><loc>https://uoink.app${route === '/' ? '' : route}</loc><lastmod></lastmod>${priorities.get(route) || ''}</url>`).join('\n')}\n</urlset>\n`;
-// Tool dates use source history or local edit times, with the registry sync date
-// as a lower bound. A clean rebuild must not advance them.
-const toolFileDates = new Map();
-function toolLastmod(files) {
-  const dates = [manifest.generated];
-  for (const file of files) {
-    if (!toolFileDates.has(file)) toolFileDates.set(file, seoLastmod([file]));
-    dates.push(toolFileDates.get(file));
-  }
-  return dates.sort().at(-1);
-}
+// The history is committed with the export's sitemap, so builds from a zip or
+// a shallow checkout assign the same dates as a full repository checkout.
+const historyFile = path.join(root, 'content/sitemap-history.json');
+const history = JSON.parse(fs.readFileSync(historyFile, 'utf8'));
+const nextHistory = {};
 const evidence = [];
 const cookbook = require('../content/cookbook-openrouter.json');
 const xmlText = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
@@ -115,15 +88,21 @@ const cookbookVideo = `
   `;
 const sitemap = template.replace(/<url>([\s\S]*?)<\/url>/g, (block, body) => {
   const route = new URL(body.match(/<loc>(.*?)<\/loc>/)[1]).pathname;
-  const files = sourceFiles(route), date = route.startsWith('/mcp/tools/') ? toolLastmod(files) : seoRoutes.has(route) ? seoLastmod(files) : lastmod(files);
-  evidence.push({ route, lastmod: date, files });
+  const files = sourceFiles(route);
+  const filename = route === '/' ? 'index.html' : route.slice(1) + (route.endsWith('.xml') ? '' : '.html');
+  const digest = contentDigest(fs.readFileSync(path.join(root, 'out', filename), 'utf8'), route);
+  const registryDate = route.startsWith('/mcp/tools/') ? manifest.generated : undefined;
+  const date = modificationDate(history[route], digest, buildDate, registryDate);
+  nextHistory[route] = { date, digest };
+  evidence.push({ route, lastmod: date, digest, files });
   if (route === '/cookbook/openrouter') block = block.replace('</url>', cookbookVideo + '</url>');
   return block.replace(/<lastmod>.*?<\/lastmod>/, `<lastmod>${date}</lastmod>`);
 });
+fs.writeFileSync(historyFile, JSON.stringify(nextHistory, null, 2) + '\n');
 fs.writeFileSync(path.join(root, 'public/sitemap.xml'), sitemap);
 fs.writeFileSync(path.join(root, 'out/sitemap.xml'), sitemap);
 fs.mkdirSync(path.join(root, '_scratch/shots-hero'), { recursive: true });
 fs.writeFileSync(path.join(root, '_scratch/shots-hero/sitemap-dates.json'), JSON.stringify(evidence, null, 2));
-console.log(`sitemap: ${evidence.length} route dates from source history, with build-date fallback`);
+console.log(`sitemap: ${evidence.length} route dates from exported content`);
 fs.mkdirSync(path.join(root, '_scratch/shots-seo'), { recursive: true });
 fs.writeFileSync(path.join(root, '_scratch/shots-seo/sitemap-dates.json'), JSON.stringify(evidence, null, 2));

@@ -473,9 +473,10 @@ code {
   margin: 0;
   overflow-x: auto;
   padding: 16px 18px;
-  white-space: pre;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
-pre code { background: transparent; border: 0; color: inherit; font-size: inherit; font-weight: inherit; overflow-wrap: normal; padding: 0; }
+pre code { background: transparent; border: 0; color: inherit; font-size: inherit; font-weight: inherit; overflow-wrap: inherit; padding: 0; }
 .code-block + .code-block { margin-top: 14px; }
 
 /* HERO - inner pages open either on the reading column, or with the copy
@@ -1020,6 +1021,13 @@ a.doc-row:hover .arr-link { color: var(--rust-deep); text-decoration: underline;
 .article .release-subheading,
 .article h3 { font-size: 21px; letter-spacing: -0.015em; margin: 32px 0 10px; }
 .article p { font-size: 17px; line-height: 1.7; margin: 0 0 16px; }
+:where(em, i), .article blockquote {
+  font-family: var(--font-inter-italic), var(--body);
+}
+:where(h1, h2, h3, h4, h5, h6) em, .tool-group summary em {
+  font-family: inherit;
+}
+
 .article blockquote {
   border-left: 3px solid var(--line-strong);
   color: var(--ink);

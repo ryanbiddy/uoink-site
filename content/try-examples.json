@@ -1,6 +1,74 @@
 [
-  { "id": "f2O6mQkFiiw", "label": "How to practice effectively", "channel": "TED-Ed" },
-  { "id": "aircAruvnKk", "label": "What is a neural network?", "channel": "3Blue1Brown" },
-  { "id": "zjkBMFhNj_g", "label": "Intro to large language models", "channel": "Andrej Karpathy" },
-  { "id": "xBIVlM435Zg", "label": "How to get your ideas to spread", "channel": "Seth Godin · TED" }
+  {
+    "id": "f2O6mQkFiiw",
+    "label": "How to practice effectively",
+    "channel": "TED-Ed",
+    "slug": "how-to-practice-effectively",
+    "title": "How to Practice Effectively | TED-Ed Summary",
+    "description": "How can you get more out of practice? Read TED-Ed’s advice on focused repetition, distractions and spacing sessions through the day, with transcript quotes.",
+    "intro": [
+      {
+        "point": 4,
+        "text": "TED-Ed recommends choosing a weakness and giving it your full attention."
+      },
+      {
+        "point": 6,
+        "text": "Many people split their practice into several sessions throughout the day."
+      }
+    ]
+  },
+  {
+    "id": "aircAruvnKk",
+    "label": "What is a neural network?",
+    "channel": "3Blue1Brown",
+    "slug": "what-is-a-neural-network",
+    "title": "What Is a Neural Network? | 3Blue1Brown Summary",
+    "description": "What does a neuron hold? Follow 3Blue1Brown from pixel brightness to the sigmoid function and see how many weights and biases the example network uses.",
+    "intro": [
+      {
+        "point": 4,
+        "text": "In the network 3Blue1Brown describes, each input neuron stores the brightness of a pixel."
+      },
+      {
+        "point": 5,
+        "text": "The sigmoid function he uses also goes by another name, the logistic curve."
+      }
+    ]
+  },
+  {
+    "id": "zjkBMFhNj_g",
+    "label": "Intro to large language models",
+    "channel": "Andrej Karpathy",
+    "slug": "intro-to-large-language-models",
+    "title": "Intro to Large Language Models | Karpathy Summary",
+    "description": "How does a language model work? Read Andrej Karpathy’s zip file analogy and his explanation of next-word prediction, with quotes and links to the talk.",
+    "intro": [
+      {
+        "point": 3,
+        "text": "Andrej Karpathy compares a trained language model to a zip file of the internet."
+      },
+      {
+        "point": 4,
+        "text": "When you give the network a sequence of words, it tries to predict the next word."
+      }
+    ]
+  },
+  {
+    "id": "xBIVlM435Zg",
+    "label": "How to get your ideas to spread",
+    "channel": "Seth Godin · TED",
+    "slug": "how-to-get-your-ideas-to-spread",
+    "title": "How to Get Your Ideas to Spread | Seth Godin Summary",
+    "description": "Who will spread an idea? See what Seth Godin says about ordinary cows, audiences who care and why a very good product can still seem average.",
+    "intro": [
+      {
+        "point": 3,
+        "text": "Seth Godin starts his purple cow example with the cows you barely notice."
+      },
+      {
+        "point": 5,
+        "text": "His advice for finding an audience is to start with the people who already care."
+      }
+    ]
+  }
 ]

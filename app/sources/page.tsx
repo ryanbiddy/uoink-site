@@ -1,4 +1,4 @@
-import { OG_IMAGE } from "../lib/structured-data";
+import { pageSocials } from "../lib/structured-data";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageShell } from "../components/PageShell";
@@ -101,8 +101,7 @@ export const metadata: Metadata = {
   description: page.description,
   keywords: page.keywords,
   alternates: { canonical: page.route },
-  openGraph: { title: page.title, description: page.description, url: page.route, images: [OG_IMAGE] },
-  twitter: { title: page.title, description: page.description, images: [OG_IMAGE] },
+  ...pageSocials(page),
 };
 
 export default function Page() {

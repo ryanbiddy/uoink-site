@@ -1,4 +1,4 @@
-import { OG_IMAGE } from "../lib/structured-data";
+import { pageSocials } from "../lib/structured-data";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageShell } from "../components/PageShell";
@@ -14,13 +14,7 @@ export const metadata: Metadata = {
   title: page.title,
   description: page.description,
   alternates: { canonical: page.route },
-  openGraph: {
-    ...social,
-    type: "website",
-    url: page.route,
-    images: [OG_IMAGE],
-  },
-  twitter: { ...social, images: [OG_IMAGE] },
+  ...pageSocials({ route: page.route, ...social }),
 };
 
 export default function Page() {
@@ -43,7 +37,7 @@ export default function Page() {
         </section>
         <section className="yt-how" aria-labelledby="yt-how-title">
           <h2 id="yt-how-title">How it works</h2>
-          <p>Each key point comes with a quote from the transcript. Click the timestamp to play that passage here or on YouTube. You can listen to what came before and after it.</p>
+          <p>Choose a timestamp to start a section here or on YouTube. It can take about 30 seconds to reach the quote. Points from the same section share a timestamp.</p>
         </section>
         <section className="yt-faq" aria-labelledby="yt-faq-title">
           <h2 id="yt-faq-title">Frequently asked questions</h2>

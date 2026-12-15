@@ -443,7 +443,7 @@ ${DOC_RULE}
     html: `
 <section class="section" data-screen-label="mcp / manifest">
   <div class="container docs-shell">
-    <aside class="docs-sidebar"><p class="mini-heading">MCP</p><ul><li><a href="#server">Server</a></li><li><a href="#tools">Tools</a></li><li><a href="/mcp/manifest.json">manifest.json</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></aside>
+    <nav class="docs-sidebar" aria-label="MCP guide"><p class="mini-heading">MCP</p><ul><li><a href="#server">Server</a></li><li><a href="#tools">Tools</a></li><li><a href="/mcp/manifest.json">manifest.json</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></nav>
     <article class="docs-main">
       <p class="crumb">machine-readable product surface</p>
       <h1 class="display-l">Uoink MCP <em>manifest.</em></h1>

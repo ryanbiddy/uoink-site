@@ -87,6 +87,13 @@ Not on the Mac yet: Update with **Download update** in Settings (it checks the D
 
 On a Mac, captures (including `_yoink-trash`) are in `~/Desktop/Uoink/`; the library index, settings, helper state, discovery runs, optional usage counts and the extension copy are in `~/Library/Application Support/Uoink/`; the Anthropic and ScrapeCreators keys are in the macOS Keychain; login-startup logs are in `~/Library/Logs/Uoink/`. To uninstall, close AI clients that use Uoink and run `bash /Applications/Uoink.app/Contents/Resources/scripts/mac/uninstall.sh /Applications/Uoink.app --remove`. It removes the app and its login item and keeps your data. To remove the data too, delete `~/Library/Application Support/Uoink/` and `~/Desktop/Uoink/`, and the Uoink entries in Keychain Access.
 
+## Video summaries with timestamped quotes
+
+- [How to practice effectively (TED-Ed)](https://uoink.app/youtube-summarizer/how-to-practice-effectively)
+- [What is a neural network? (3Blue1Brown)](https://uoink.app/youtube-summarizer/what-is-a-neural-network)
+- [Intro to large language models (Andrej Karpathy)](https://uoink.app/youtube-summarizer/intro-to-large-language-models)
+- [How to get your ideas to spread (Seth Godin · TED)](https://uoink.app/youtube-summarizer/how-to-get-your-ideas-to-spread)
+
 ## Capture and library
 
 YouTube: timestamped transcript, screenshots, top comments, channel context, metadata. Also X video, long posts and X Articles, podcast RSS/Atom feeds and Apple Podcasts links, web articles, Reddit threads and Hacker News discussions. Saving a YouTube video partway through pins the moment being watched. Save a whole show saves the back catalog of a channel, playlist or podcast feed. Capture with the YouTube button, right-click, Alt+U, or your AI agent. Files are structured Markdown plus a JSON sidecar on your own disk, indexed in one local library.
