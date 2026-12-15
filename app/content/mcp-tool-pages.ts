@@ -90,9 +90,11 @@ export function toolAnswer(tool: Tool) {
 }
 export const toolTitle = (tool: Tool) => `${tool.name} MCP tool | Uoink`;
 const descriptions: Record<string, string> = {
+  uoink_url: "Save a supported video or Hacker News discussion through MCP. See the URL and video options, an example call and what a comment link saves.",
+  uoink_video: "Save a YouTube transcript as Markdown through MCP. See how to pass a video URL, set the screenshot interval and read the result.",
   list_workspaces: "List saved video-planning workspaces from newest to oldest. Use a workspace ID to open its details, assemble examples or generate a script.",
   remove_monitored_playlist: "Stop monitoring a playlist you registered in Uoink. Find its ID with list_monitored_playlists. Your saved captures stay in the library.",
-  remove_podcast_feed: "Stop monitoring a registered podcast feed by ID. Uoink archives a source-linked feed and deletes a legacy unlinked feed. Published captures stay in your library.",
+  remove_podcast_feed: "Stop monitoring a podcast feed by ID. Uoink archives feeds linked to a subscription and deletes unlinked feeds. Published captures stay in your library.",
   remove_style_anchor: "Delete a saved writing-style reference by ID. Use list_style_anchors to find it first. Previously saved writing pieces stay in your library.",
   research_publish: "Check this run's claims against its stored excerpts and current transcript revisions, then write the report as Markdown and HTML with a local ledger.",
 };

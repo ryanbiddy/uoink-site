@@ -1,4 +1,4 @@
-import { breadcrumbs, JsonLd, pageSocials, softwareApplication } from "../lib/structured-data";
+import { breadcrumbs, JsonLd, pageSocials, pageTitle, softwareApplication } from "../lib/structured-data";
 import type { Metadata } from "next";
 import Link from "next/link";
 import labels from "../../public/media/hero/labels.json";
@@ -19,10 +19,10 @@ import "./get.css";
 
 const title = "Get Uoink for Windows and Mac";
 const description =
-  "Download Uoink free for Windows or Mac. Save YouTube videos, podcasts, X posts and web pages. Search your library and cite a passage with Claude, Cursor or Codex.";
+  "Download Uoink for Windows or Mac. Save YouTube videos, podcasts, X posts and articles. Search your library and cite a passage with Claude, Cursor or Codex.";
 
 export const metadata: Metadata = {
-  title,
+  title: pageTitle(title),
   description,
   alternates: { canonical: "/get" },
   ...pageSocials({ route: "/get", title, description }),
@@ -201,8 +201,8 @@ export default function Page() {
 
         <div className="gp-next desktop-only">
           {CHROME_STORE_URL ? (
-            <p className="gp-next-line" data-flag-chrome>
-              <span>Use one copy of the Chrome button. Skip this step if you loaded it from the app.</span>
+            <p className="gp-next-line desktop-only" data-flag-chrome>
+              <span>Requires the free desktop app. Use one copy. Skip this step if you already have the Chrome button.</span>
               <a className="btn ghost small" href={CHROME_STORE_URL}>Add to Chrome</a>
             </p>
           ) : (

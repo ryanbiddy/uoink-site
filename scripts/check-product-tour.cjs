@@ -280,6 +280,9 @@ test("the Chrome link follows the verified version and the bundled button remain
     assert.doesNotMatch(read("compare/" + file), stale, file);
   }
   if (store.enabled) {
+    assert.match(install, /Chrome updates the store version automatically/);
+    assert.match(install, /Already have the button\? Skip this step\./);
+    assert.match(read("get.html"), /Skip this step if you already have the Chrome button/);
     assert.match(install, /[Ss]tore version/);
     assert.match(install, /[Bb]undled (?:copy|version)/);
   } else {

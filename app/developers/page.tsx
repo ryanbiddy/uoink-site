@@ -1,4 +1,4 @@
-import { pageSocials } from "../lib/structured-data";
+import { pageSocials, pageTitle } from "../lib/structured-data";
 import { AGENT_SETUP_HTML } from "../content/agent-setup";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -39,7 +39,7 @@ const toolGroups = [
 ];
 
 export const metadata: Metadata = {
-  title: page.title,
+  title: pageTitle(page.title),
   description: page.description,
   keywords: page.keywords,
   alternates: { canonical: page.route },

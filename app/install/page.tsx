@@ -1,5 +1,5 @@
 import release from "../../content/release.json";
-import { pageSocials } from "../lib/structured-data";
+import { pageSocials, pageTitle } from "../lib/structured-data";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageShell } from "../components/PageShell";
@@ -30,7 +30,7 @@ import "./install.css";
 const page = pages.install;
 
 export const metadata: Metadata = {
-  title: page.title,
+  title: pageTitle(page.title),
   description: page.description,
   alternates: { canonical: page.route },
   ...pageSocials(page),
@@ -242,8 +242,8 @@ uoink mcp`}</pre>
               <p>Windows and Mac include the Chrome button. No command line needed.</p>
               <p>Keep the desktop app open while you save. Use one copy of the extension.</p>
               {CHROME_STORE_URL ? (
-                <p data-flag-chrome>
-                  <a className="btn ghost small" href={CHROME_STORE_URL}>Add to Chrome</a> <span>Then pin Uoink in your toolbar.</span>
+                <p className="desktop-only" data-flag-chrome>
+                  <a className="btn ghost small" href={CHROME_STORE_URL}>Add to Chrome</a> <span>Requires the free desktop app. Already have the button? Skip this step.</span>
                 </p>
               ) : (
                 <p>See Advanced setup below to add the button to Chrome.</p>

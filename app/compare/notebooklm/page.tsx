@@ -1,4 +1,4 @@
-import { pageSocials } from "../../lib/structured-data";
+import { pageSocials, pageTitle } from "../../lib/structured-data";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DocRule, FaqList } from "../../components/Doc";
@@ -59,7 +59,7 @@ const page: SitePage = {
 };
 
 export const metadata: Metadata = {
-  title: page.title,
+  title: pageTitle(page.title),
   description: page.description,
   keywords: page.keywords,
   alternates: { canonical: page.route },

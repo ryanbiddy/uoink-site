@@ -25,7 +25,7 @@ const storeOk = /^https:\/\/(chromewebstore\.google\.com|chrome\.google\.com\/we
 if (chrome.enabled && !storeOk) fail("addToChrome is on but url is not a Chrome Web Store link");
 // The extension setup tab links to the release it shipped with.
 if (chrome.enabled && chrome.verifiedVersion !== require("../content/release.json").version) {
-  fail("addToChrome points to a different installer. Keep it off until the Store version matches the app.");
+  fail("addToChrome points to a different installer. Keep it off until the installers in the extension match the current desktop release.");
 }
 if (chrome.enabled && chrome.url !== "https://chromewebstore.google.com/detail/uoink/jfboebelijdejhffkiklkfpikonmkfhi") {
   fail("addToChrome needs Uoink's verified Chrome Web Store URL");
@@ -67,6 +67,13 @@ if (args.has("--static")) {
     const chromeShown = html.includes("data-flag-chrome");
     const npxShown = html.includes("data-flag-npx");
     if (chromeShown !== !!chrome.enabled) fail(`${name}: Add to Chrome is ${chromeShown ? "shown" : "hidden"} but the flag is ${chrome.enabled ? "on" : "off"}`);
+    const storeLinks = html.match(/<a\b[^>]*href="https:\/\/chromewebstore\.google\.com\/[^"]+"[^>]*>[^<]*<\/a>/g) || [];
+    if (storeLinks.length !== Number(chrome.enabled)) fail(`${name}: expected one Store button when enabled and none otherwise`);
+    if (chrome.enabled) {
+      const row = html.match(/<p\b[^>]*data-flag-chrome[^>]*>[\s\S]*?<\/p>/)?.[0] || "";
+      if (!row.includes(`href="${chrome.url}">Add to Chrome</a>`)) fail(`${name}: wrong Chrome listing or label`);
+      if (!row.includes("desktop-only") || !row.includes("Requires the free desktop app.")) fail(`${name}: desktop requirement missing at Chrome link`);
+    }
     if (name !== "home") {
       if (npxShown !== !!npx.enabled) fail(`${name}: npx row is ${npxShown ? "shown" : "hidden"} but the flag is ${npx.enabled ? "on" : "off"}`);
     }
