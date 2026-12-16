@@ -1,7 +1,7 @@
 {
   "/": {
     "date": "2026-12-16",
-    "digest": "5380012f8df3c74dcf69f706ad623af5988f9385a172a3f008681d3e39c75771"
+    "digest": "d012f9309571b31970f92258b2ffb86b60a305d9cfb82b65e577b56c8e44b30e"
   },
   "/about": {
     "date": "2026-12-15",
@@ -437,7 +437,7 @@
   },
   "/get": {
     "date": "2026-12-16",
-    "digest": "1c5017db7208d76da6b891c0e63fc7128c70e338b51d4f8388759313ed4548a7"
+    "digest": "f66de0f5124755bf6c4ab51d2fdc7e2820d94f1b43ff0afde9881c9db3f99904"
   },
   "/how-it-works": {
     "date": "2026-12-15",
@@ -445,7 +445,7 @@
   },
   "/install": {
     "date": "2026-12-16",
-    "digest": "1a203508e7af39f6d0f5138fc51afdbeb757d5732d2951c1d84156d7c47d1000"
+    "digest": "b54cb5261eb184c0f8b3da7fb93037f6df732365a9d19db61a09583cb73610a8"
   },
   "/mcp": {
     "date": "2026-12-16",
