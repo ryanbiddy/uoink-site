@@ -1,5 +1,6 @@
 ﻿// Run after export; npm run build runs the static checks automatically.
 // Add --screenshots to exercise the exported routes in Chrome at 390 px.
+const isDownload = require('./download-route.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -82,6 +83,7 @@ for (const route of routes) {
     const url = new URL(href, origin + route);
     if (url.origin !== origin) continue;
     internalLinks++;
+    if (isDownload(url)) continue;
     const target = resolveFile(url.pathname);
     assert(target, `${route}: unresolved link ${href}`);
     if (url.hash && target.endsWith('.html')) {

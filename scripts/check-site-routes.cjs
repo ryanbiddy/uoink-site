@@ -16,7 +16,9 @@ function resolve(route) {
   return [base, base + '.html', path.join(base, 'index.html')].find(file => fs.existsSync(file) && fs.statSync(file).isFile());
 }
 // Redirected routes (vercel.json) and JSON endpoints are exported but not canonical pages.
-const redirected = new Set(JSON.parse(read(path.join(root, 'vercel.json'))).redirects.map(item => item.source));
+const config = JSON.parse(read(path.join(root, 'vercel.json')));
+const redirected = new Set(config.redirects.map(item => item.source));
+const isDownload = require('./download-route.cjs');
 const expected = Object.keys(JSON.parse(read(path.join(root, '.next/prerender-manifest.json'))).routes)
   .filter(route => !route.startsWith('/_') && !route.startsWith('/api/') && !redirected.has(route)).sort();
 const actual = [...read(path.join(out, 'sitemap.xml')).matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => new URL(url).pathname).sort();
@@ -114,7 +116,9 @@ for (const file of walk(out).filter(file => file.endsWith('.html'))) {
   const html = read(file).replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '');
   for (const [, encoded] of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
     const href = decode(encoded), url = new URL(href, origin + route);
+    assert(url.hostname !== 'usage.uoink.app' || !url.pathname.startsWith('/get/'), 'Old download host on ' + route);
     if (url.origin !== origin) continue;
+    if (isDownload(url)) continue;
     links++;
     if (pages.has(url.pathname)) outgoing.get(route)?.add(url.pathname);
     const target = resolve(url.pathname);

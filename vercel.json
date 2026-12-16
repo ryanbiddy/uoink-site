@@ -1,4 +1,22 @@
 {
+  "rewrites": [
+    {
+      "source": "/get/windows",
+      "destination": "https://uoink-usage.vercel.app/get/windows"
+    },
+    {
+      "source": "/get/mac",
+      "destination": "https://uoink-usage.vercel.app/get/mac"
+    },
+    {
+      "source": "/get/mcpb",
+      "destination": "https://uoink-usage.vercel.app/get/mcpb"
+    },
+    {
+      "source": "/get/mcpb-mac",
+      "destination": "https://uoink-usage.vercel.app/get/mcpb-mac"
+    }
+  ],
   "redirects": [
     {
       "source": "/podcasts",

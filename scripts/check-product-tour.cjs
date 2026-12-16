@@ -246,7 +246,7 @@ test("a blocked download counter still leaves a GitHub path for every desktop", 
   for (const os of ["windows", "mac"]) {
     const panel = area(get, 'id="' + os + '" role="tabpanel"', os === "mac" ? "</section>" : 'id="mac" role="tabpanel"');
     const steps = area(install, 'id="' + os + '-steps"', '</details>');
-    const primary = 'href="https://usage.uoink.app/get/' + os + '?v=' + version + '"';
+    const primary = 'href="https://uoink.app/get/' + os + '?v=' + version + '"';
     const backup = 'href="' + tag + '"';
     if (os === "mac") {
       assert(panel.indexOf(backup) < panel.indexOf('<details class="gp-brew"'),

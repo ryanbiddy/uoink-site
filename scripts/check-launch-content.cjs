@@ -64,7 +64,7 @@ function checkMacDownloads(text, file) {
 }
 // Guard the guard: reject other installer files, other versions and download
 // calls to action, even when a download endpoint has no file extension.
-for (const unsafe of ['<a href="/build.dmg">Preview</a>', '<a href="/build.pkg">Preview</a>', '<a href="/download">Download for Mac</a>', '<a href="/mac-preview.zip">Get preview</a>', '<a href="https://github.com/ryanbiddy/uoink/releases/download/v3.11.1/Uoink-3.11.1-macos-arm64.dmg">Download for Mac</a>', '<a href="https://github.com/ryanbiddy/uoink/releases/download/v3.11.2/Uoink-3.11.2-macos-arm64.dmg">Download for Mac</a>', '<a href="https://usage.uoink.app/get/mac?v=3.11.2">Download for Mac</a>', '<a href="https://usage.uoink.app/get/mac">Download for Mac</a>']) {
+for (const unsafe of ['<a href="/build.dmg">Preview</a>', '<a href="/build.pkg">Preview</a>', '<a href="/download">Download for Mac</a>', '<a href="/mac-preview.zip">Get preview</a>', '<a href="https://github.com/ryanbiddy/uoink/releases/download/v3.11.1/Uoink-3.11.1-macos-arm64.dmg">Download for Mac</a>', '<a href="https://github.com/ryanbiddy/uoink/releases/download/v3.11.2/Uoink-3.11.2-macos-arm64.dmg">Download for Mac</a>', '<a href="https://uoink.app/get/mac?v=3.11.2">Download for Mac</a>', '<a href="https://uoink.app/get/mac">Download for Mac</a>']) {
   assert.throws(() => checkMacDownloads(unsafe, "regression fixture"));
 }
 for (const safe of [`<a href="${MAC_DMG_URL}">Download for Mac</a>`, `<a href="${MAC_DMG_GET_URL}">Download for Mac</a>`, `<a href="${MAC_MCPB_GET_URL}">${MAC_MCPB_NAME}</a>`, `<a href="${MAC_MCPB_URL}">${MAC_MCPB_NAME}</a>`, `[${MAC_DMG_NAME}](${MAC_DMG_URL})`, `<code>${MAC_DMG_NAME}</code>`]) {
@@ -472,15 +472,15 @@ for (const file of [...contentFiles, "README.md", ...fs.readdirSync("content/com
   });
 }
 const summary = `${VERSION}, ${MCP_TOOL_COUNT} registry schemas, ${MCP_STDIO_TOOL_COUNT} stdio names, discovery cards, config, ${features.length} feature tool lists, Living Library, research, privacy (with Mac storage and uninstall), installer, agent setup, release plus ${versions.length - 1} earlier releases, crawler text, and checksums. Windows 10/11, the Mac preview and headless Linux; Mac downloads point at the ${VERSION} DMG and macOS bundle.`;
-// Tracked download links (usage.uoink.app/get): people click these, so every one must carry this release's version.
+// Tracked download links (uoink.app/get): people click these, so every one must carry this release's version.
 // Machine-readable places keep the direct GitHub file so agents and crawlers get the real asset.
-assert.equal(GET_BASE, "https://usage.uoink.app/get");
+assert.equal(GET_BASE, "https://uoink.app/get");
 assert.equal(WINDOWS_GET_URL, `${GET_BASE}/windows?v=${release.version}`);
 assert.equal(WINDOWS_MCPB_GET_URL, `${GET_BASE}/mcpb?v=${release.version}`);
 assert.equal(MAC_DMG_GET_URL, `${GET_BASE}/mac?v=${release.version}`);
 assert.equal(MAC_MCPB_GET_URL, `${GET_BASE}/mcpb-mac?v=${release.version}`);
 {
-  const TRACKED = /https:\/\/usage\.uoink\.app\/get\/([a-z-]+)\?([^"'<>\s\\]*)/g;
+  const TRACKED = /https:\/\/uoink\.app\/get\/([a-z-]+)\?([^"'<>\s\\]*)/g;
   let tracked = 0;
   let humanDownloads = 0;
   for (const file of walk("out").filter(file => /\.(?:html|txt)$/.test(file))) {
@@ -506,11 +506,11 @@ assert.equal(MAC_MCPB_GET_URL, `${GET_BASE}/mcpb-mac?v=${release.version}`);
   for (const [file, needles] of Object.entries(direct)) {
     const text = fs.readFileSync(file, "utf8");
     for (const needle of needles) assert(text.includes(needle), `${file}: keeps the direct GitHub file ${needle}`);
-    assert(!text.includes("usage.uoink.app/get"), `${file}: machine-readable file must not use the tracked link`);
+    assert(!text.includes(GET_BASE + "/") && !text.includes("usage.uoink.app/get/"), `${file}: machine-readable file must not use the tracked link`);
   }
   assert(fs.readFileSync("app/lib/structured-data.tsx", "utf8").includes("downloadUrl: [DOWNLOAD_URL, MAC_DMG_URL]"), "JSON-LD downloadUrl keeps the direct GitHub files");
   for (const file of walk("out").filter(file => /\.(?:html)$/.test(file))) {
-    for (const [, json] of fs.readFileSync(file, "utf8").matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) assert(!json.includes("usage.uoink.app/get"), `${file}: JSON-LD stays on the direct GitHub file`);
+    for (const [, json] of fs.readFileSync(file, "utf8").matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) assert(!json.includes(GET_BASE + "/") && !json.includes("usage.uoink.app/get/"), `${file}: JSON-LD stays on the direct GitHub file`);
   }
 }
 if (pending.length) {

@@ -5,7 +5,7 @@ import release from "../../content/release.json";
 // macOS 15 or later. The app and DMG are signed with a Developer ID, notarized and
 // stapled. Intel Macs are not supported. Facts come from the product's
 // docs/mac/INSTALL.md, docs/privacy-policy.md and CHANGELOG.md.
-export const GET_BASE = "https://usage.uoink.app/get";
+export const GET_BASE = "https://uoink.app/get";
 const RELEASE_DOWNLOADS = `https://github.com/ryanbiddy/uoink/releases/download/v${release.version}`;
 export const MAC_DMG_SIZE = release.macDmgSizeBytes ? `${Math.round(release.macDmgSizeBytes / 1_000_000)} MB` : "size pending";
 export const MAC_DMG_SIZE_NOTE = release.macDmgSizeBytes ? `about ${MAC_DMG_SIZE}` : MAC_DMG_SIZE;

@@ -10,8 +10,8 @@ const moves = require('./fixtures/home-content-moves.json').map(move => ({...mov
 const HOME_PARTS = ['header', 'first-screen', 'save', 'find', 'write', 'connect', 'go-deeper', 'sibling', 'closing', 'footer'];
 const SECTION_TITLES = ['Save it.', 'Find it.', 'Write with receipts.'];
 const DOWNLOADS = {
-  windows: `https://usage.uoink.app/get/windows?v=${release.version}`,
-  mac: `https://usage.uoink.app/get/mac?v=${release.version}`,
+  windows: `https://uoink.app/get/windows?v=${release.version}`,
+  mac: `https://uoink.app/get/mac?v=${release.version}`,
 };
 // The old 7-chapter story ran about 12,000 px at 1440 and 11,000 px at 390.
 const MAX_HEIGHT = { desktop: 5000, phone: 7000 };

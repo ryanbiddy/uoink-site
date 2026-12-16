@@ -4,6 +4,7 @@ if (process.argv.includes('--static')) { require('./check-seo-static.cjs').check
 const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
+const isDownload = require('./download-route.cjs');
 const assert = require('node:assert/strict');
 const { spawnSync } = require('node:child_process');
 let chromium;
@@ -72,6 +73,7 @@ const samples = new Set(['search_clips', 'get_schema_version', 'claim_library_wo
       for (const href of data.links) {
         const url = new URL(href, origin + route);
         if (![origin, 'https://uoink.app'].includes(url.origin)) continue;
+        if (isDownload(url)) continue;
         const target = resolveFile(url.pathname);
         assert(target, `${route}: unresolved link ${href}`);
         if (url.hash && target.endsWith('.html')) {
