@@ -1,7 +1,7 @@
 {
   "/": {
-    "date": "2026-12-15",
-    "digest": "fd350183e2267a15f7eb4cbe8a6e92f54856f62b403d47bab78b6c6f8c8944aa"
+    "date": "2026-12-16",
+    "digest": "5380012f8df3c74dcf69f706ad623af5988f9385a172a3f008681d3e39c75771"
   },
   "/about": {
     "date": "2026-12-15",
@@ -56,8 +56,8 @@
     "digest": "6753885caff0bd50c0fc420c76b5b4cca9b2611dcc245097cb24dc7611d9f105"
   },
   "/changelog": {
-    "date": "2026-12-15",
-    "digest": "dae2e4905cb0e99e0543d5ed2cd90e9dda7b9dde14e29ad4dad4cdfdd63be1cc"
+    "date": "2026-12-16",
+    "digest": "d66b65c5a6b61222a1153c1089a087d2d6af13c65ac65d464cea829d0e7c7664"
   },
   "/changelog/3-10-0": {
     "date": "2026-12-13",
@@ -72,8 +72,8 @@
     "digest": "aa03d93dcfe43e51a1b90e86d61672cdbfbb3444dc97c8912910e47ca6d8bf9c"
   },
   "/changelog/3-11-2": {
-    "date": "2026-12-15",
-    "digest": "5fafe89e1b92bae4b281c1b46f97d0327bdee6f59492c6565beb67fe71459e41"
+    "date": "2026-12-16",
+    "digest": "a7648d82bda46e4d557d28c3af3f9cb35124d327126f35c6f095a7ac4d4c6b84"
   },
   "/changelog/3-12-0": {
     "date": "2026-12-13",
@@ -220,8 +220,8 @@
     "digest": "7c528595e40f0f9c9b42a3f4646a117a8b29c7be13e6215c905f11e190283d0a"
   },
   "/developers": {
-    "date": "2026-12-15",
-    "digest": "66def1c2135d3aba3742d6d3b8a045fdb6cf3b624b64208cd6afcf8b2faa7f18"
+    "date": "2026-12-16",
+    "digest": "f0e5c4aa244a4bd296fb7f844dd6d5b83f83be243f2fa1877d1d67a3c077114f"
   },
   "/facts": {
     "date": "2026-12-15",
@@ -436,20 +436,20 @@
     "digest": "f7520e7ae1af5ba41504b60390690de743c5375ef2b74d234206fdbdedae8570"
   },
   "/get": {
-    "date": "2026-12-15",
-    "digest": "1dbb856a7d3d14b7114165e82b954410f2d67e24c8df4ebb6b3a22e2a6965645"
+    "date": "2026-12-16",
+    "digest": "1c5017db7208d76da6b891c0e63fc7128c70e338b51d4f8388759313ed4548a7"
   },
   "/how-it-works": {
     "date": "2026-12-15",
     "digest": "13b6c164c13ea93d74249f3841a2a9f48ef0ba1d1fe67cb9c315f2693e5a40da"
   },
   "/install": {
-    "date": "2026-12-15",
-    "digest": "dd41d2f354ecc162dba4bb7268c44c843e80084b38c61b47c6ed421529c997a3"
+    "date": "2026-12-16",
+    "digest": "1a203508e7af39f6d0f5138fc51afdbeb757d5732d2951c1d84156d7c47d1000"
   },
   "/mcp": {
-    "date": "2026-12-15",
-    "digest": "e871024c53a77c16cadb90d18c94f0554b5d48b1c5dd300837e1e1d6ceab8d6d"
+    "date": "2026-12-16",
+    "digest": "74c4300fa65074e11334f20c98b906919e1e91b5d52a1ce2f7c0ec7fb4aa981a"
   },
   "/mcp/tools/add_allowed_site": {
     "date": "2026-12-15",
@@ -852,8 +852,8 @@
     "digest": "fe8b3e25d7e432d8c6175467950ad44b9a5b1974d4be9cfbe428c12d2fa4e0f8"
   },
   "/privacy": {
-    "date": "2026-12-15",
-    "digest": "60f295d1858b2a79d1f134b40a8222730b3439db259169087be9163826d6d20b"
+    "date": "2026-12-16",
+    "digest": "bfa3386af4f1c241d02c4afc0debd26b54a3b433ab467c74ab35eae6269c0899"
   },
   "/sample": {
     "date": "2026-12-15",

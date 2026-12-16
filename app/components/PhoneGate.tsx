@@ -12,7 +12,7 @@ import { PHONE_SHARE_URL } from "../content/phone";
 //    CSS media query didn't match (a desktop browser pretending to be a phone).
 // No tracking: nothing is sent anywhere.
 
-const INSTALLER = 'a[href^="https://usage.uoink.app/get/"], a[href*="/releases/download"], a[href$="/releases/latest"]';
+const INSTALLER = 'a[href^="https://uoink.app/get/"], a[href*="/releases/download"], a[href$="/releases/latest"]';
 
 function isPhone(): boolean {
   return document.documentElement.classList.contains("is-phone") || window.matchMedia("(hover: none) and (pointer: coarse)").matches;

@@ -10,12 +10,12 @@
 @media (hover: none) and (pointer: coarse) {
   .phone-block { display: block; }
   .desktop-only,
-  a.btn[href^="https://usage.uoink.app/get/"],
+  a.btn[href^="https://uoink.app/get/"],
   a.btn[href*="/releases/download"],
   a.btn[href$="/releases/latest"],
   .ip-sha { display: none !important; }
   /* Installer links inside a sentence keep their words but stop being links. */
-  a[href^="https://usage.uoink.app/get/"],
+  a[href^="https://uoink.app/get/"],
   a[href*="/releases/download"],
   a[href$="/releases/latest"] {
     color: inherit;
@@ -27,11 +27,11 @@
 
 html.is-phone .phone-block { display: block; }
 html.is-phone .desktop-only,
-html.is-phone a.btn[href^="https://usage.uoink.app/get/"],
+html.is-phone a.btn[href^="https://uoink.app/get/"],
 html.is-phone a.btn[href*="/releases/download"],
 html.is-phone a.btn[href$="/releases/latest"],
 html.is-phone .ip-sha { display: none !important; }
-html.is-phone a[href^="https://usage.uoink.app/get/"],
+html.is-phone a[href^="https://uoink.app/get/"],
 html.is-phone a[href*="/releases/download"],
 html.is-phone a[href$="/releases/latest"] {
   color: inherit;
