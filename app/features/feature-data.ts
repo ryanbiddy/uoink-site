@@ -48,23 +48,23 @@ export const featureCategories: { name: FeatureCategory; deck: string }[] = [
   },
   {
     "name": "Library",
-    "deck": "Turn captures into memory: search, facets, your channel, taste anchors, and resurfacing."
+    "deck": "Find what you saved: search, tags, your own channel, and old saves worth another look."
   },
   {
     "name": "Workspace",
-    "deck": "Assemble source sets, critique ideas against evidence, write scripts, and draft posts from the corpus."
+    "deck": "Assemble source sets, critique ideas against evidence, write scripts, and draft posts from your library."
   },
   {
     "name": "Verification",
-    "deck": "Extract claims and keep the evidence panel close so outputs stay grounded."
+    "deck": "Check quotes, timestamps, and claims against the sources you saved."
   },
   {
     "name": "Distribution",
-    "deck": "Give Claude Desktop, Cursor, and other clients a local MCP path into your research library."
+    "deck": "Connect Claude Desktop, Cursor, and other AI apps to the library on your computer."
   },
   {
     "name": "Identity",
-    "deck": "Keep the trust layer visible: BYO keys, local-first processing, and no Uoink cloud."
+    "deck": "Use your own API key. Your library stays on your computer, with no Uoink cloud."
   }
 ];
 
@@ -83,7 +83,7 @@ export const features: Feature[] = [
       "Enable the network sources you want. Library search is available without network consent.",
       "Pick sources and choose Capture selected.",
       "Copy the prompt to your agent, or start with the deep-research MCP prompt.",
-      "Check the quoted words against the source. In 3.20, Read at takes you to that line in your saved transcript. Go back to pick up where you left off.",
+      "Check the quoted words against the source. Read at takes you to that line in your saved transcript. Go back to pick up where you left off.",
       "Export the report as Markdown or HTML."
     ],
     behindScenes: "The six research tools keep the run, excerpts and reports on your disk. Your agent writes the claims. Uoink checks them against the saved excerpts and records accepted, flagged and dropped claims. You can use saved podcast transcripts as evidence. Research can’t yet capture newly discovered podcast episodes or search Reddit.",
@@ -91,7 +91,7 @@ export const features: Feature[] = [
     related: ["check-research-coverage", "get-transcript", "evidence-panel", "headless-linux"],
     cta: "Start with one question in the Research tab.",
     screenshot: {
-      title: "In 3.20, Read at 00:44 opens the saved transcript at the first claim.",
+      title: "Read at 00:44 opens the saved transcript at the first claim.",
       alt: "The report cites two explanations of the Moon’s origin. Each has a Quote matched label and its own time in the lecture.",
       src: "/product/report.webp", width: 1524, height: 1208,
       narrow: { src: "/product/report-narrow.webp", width: 1188, height: 2166 }
@@ -500,7 +500,7 @@ export const features: Feature[] = [
       "Pick longest or newest first, then press Start.",
       "Pause any time. The repair picks up after a restart."
     ],
-    behindScenes: "When a site refuses requests, the repair waits 5, 20, then 60 minutes, and longer after a bot check. New words show up in keyword and meaning search, the corpus Markdown and get_transcript without rebuilding the index. From a terminal, run uoink backfill status, start, pause or resume, with --order longest or newest. A missing source can't be transcribed unless its media is still on disk.",
+    behindScenes: "When a site refuses requests, the repair waits 5, 20, then 60 minutes, and longer after a bot check. New words show up in keyword and meaning search, the saved Markdown and get_transcript without rebuilding the index. From a terminal, run uoink backfill status, start, pause or resume, with --order longest or newest. A missing source can't be transcribed unless its media is still on disk.",
     mcpTools: [],
     related: ["get-transcript", "source-availability", "transcription-models"],
     cta: "Open Settings > Library and export to see how many saves have no words.",
@@ -715,7 +715,7 @@ export const features: Feature[] = [
       "videos",
       "directly"
     ],
-    "whatItDoes": "You can capture videos without opening the watch pages. Right-click any YouTube or X video link, select the capture option from your browser context menu, and the helper starts the job in the background. It extracts the transcript, comments, and frames while you continue reading your feed. Your new corpus lands in your local library as soon as the background extraction finishes.",
+    "whatItDoes": "You can capture videos without opening the watch pages. Right-click any YouTube or X video link, select the capture option from your browser context menu, and the helper starts the job in the background. It extracts the transcript, comments, and frames while you continue reading your feed. The new save lands in your local library as soon as the background extraction finishes.",
     "gettingStarted": [
       "Hover over any video link on YouTube or X.",
       "Right-click the link to open the context menu.",
@@ -1136,7 +1136,7 @@ export const features: Feature[] = [
       "Open Library and pick a shelf if you want to narrow the search.",
       "Type a phrase you remember from a talk.",
       "Open the matching item to read the transcript.",
-      "In 3.20, select the time beside the match to jump straight to the line."
+      "Select the time beside the match to jump straight to the line."
     ],
     "behindScenes": [
       "The stdio tools search_library, get_library_item, search_clips, and get_evidence_card expose saved source material to MCP clients.",
@@ -1156,7 +1156,7 @@ export const features: Feature[] = [
     ],
     "cta": "Save two videos and look up a phrase you remember from one of them.",
     "screenshot": {
-      "title": "Searching for “verify the output” finds a line at 22:43 in Uoink 3.20.",
+      "title": "Searching for “verify the output” finds a line at 22:43.",
       "alt": "A Library search for verify the output shows the matching words and a timestamp from the YC talk.",
       "src": "/product/tour/find-wide.webp",
       "width": 2560,
@@ -1170,7 +1170,8 @@ export const features: Feature[] = [
     "metaTitle": "Filter saved videos by topic, format and tags",
     "category": "Library",
     "status": "shipped",
-    "summary": "Organize your video corpus using facets and tags you or your agent assign.",
+    "summary": "Organize your saved videos with tags and categories you or your agent assign.",
+    "description": "Organize your video corpus using facets and tags you or your agent assign.",
     "keywords": [
       "uoink feature",
       "faceted classification",
@@ -1210,8 +1211,8 @@ export const features: Feature[] = [
     "title": "Your channel mode",
     "metaTitle": "Check trends in your saved YouTube videos",
     "category": "Library",
-    "status": "in flight",
-    "summary": "Configure your own YouTube channel to analyze hook performance and audience patterns.",
+    "status": "shipped",
+    "summary": "Look back at the videos you've saved from your own YouTube channel: which openings you used, and which did best.",
     "keywords": [
       "uoink feature",
       "your channel",
@@ -1221,15 +1222,15 @@ export const features: Feature[] = [
       "channel",
       "analyze"
     ],
-    "whatItDoes": "The HTTP registry tool analyze_self_channel aggregates your own saved videos. It can scope the read to a registered channel handle.",
+    "whatItDoes": "Tell Uoink which channel is yours. Your connected AI can then read a summary of your saved videos from that channel: the hooks and formats you used each month, how the videos performed, and your top performers. It covers the videos in your library. It isn't live YouTube analytics.",
     "gettingStarted": [
-      "Open settings in the Uoink dashboard.",
-      "Locate the Your Channel configuration section.",
-      "Paste your YouTube channel handle or ID.",
-      "Click Verify to connect and fetch public channel metadata.",
-      "View your channel analytics dashboard to study your hook performance."
+      "Open Settings, then Library and export, and find Your channels.",
+      "Paste your channel handle and choose Add.",
+      "Choose Verify beside the channel.",
+      "Choose Recognize past uoinks to include videos you've already saved.",
+      "Ask your connected AI to summarize your own channel."
     ],
-    "behindScenes": "The tool reads the existing corpus and returns hook and format evolution, monthly performance, and top performers.",
+    "behindScenes": "The analyze_self_channel tool reads your saved videos and returns hook and format history, monthly performance, and top performers. Give it a handle to look at one channel.",
     "mcpTools": [
       "analyze_self_channel"
     ],
@@ -1239,12 +1240,7 @@ export const features: Feature[] = [
       "resurface-for-you",
       "taste-anchors"
     ],
-    "cta": "Connect your own YouTube channel to analyze your performance trends.",
-    "screenshot": {
-      "title": "Settings showing Your Channel configuration field",
-      "alt": "Settings showing Your Channel configuration field",
-      "src": "/screenshots/your-channel/hero-1280x800.png",
-    }
+    "cta": "Add your channel, then ask your AI what your best openings have in common.",
   },
   {
     "slug": "resurface-for-you",
@@ -1320,11 +1316,11 @@ export const features: Feature[] = [
   },
   {
     "slug": "taste-anchors",
-    "title": "Taste anchors calibration",
+    "title": "Taste anchors",
     "metaTitle": "Choose reference videos for your writing",
     "category": "Library",
-    "status": "in flight",
-    "summary": "Calibrate your local memory layer by selecting reference videos that define your research taste.",
+    "status": "shipped",
+    "summary": "Mark saved videos as ones to learn from or avoid, and Uoink uses them to judge new suggestions.",
     "description": "Choose saved videos as examples of the topics and formats you like. See how to use them as references for a new project.",
     "keywords": [
       "uoink feature",
@@ -1335,38 +1331,33 @@ export const features: Feature[] = [
       "selecting",
       "reference"
     ],
-    "whatItDoes": "Calibrate your local memory layer. You select a set of reference videos that define your research interests or script style. The helper uses these taste anchors to guide search weights and highlight relevant patterns in new captures. It helps align recommendations with your creative style without sharing your personal preferences with external services.",
+    "whatItDoes": "Pick a few saved videos that show what you like, and any you'd rather avoid. Uoink scores podcast suggestions and imported videos against them. If you turn on Taste-aware auto-uoink, it also uses them to choose which new playlist videos to save. The scoring runs on your computer.",
     "gettingStarted": [
-      "Open a video card in the dashboard.",
-      "Click the star icon to designate it as a Taste Anchor.",
-      "Open your settings to review active Taste Anchors.",
-      "Toggle anchors on or off depending on your current project.",
-      "Observe how search highlights adapt to your selections."
+      "Open Settings, then AI features, and find Taste anchors.",
+      "Paste the ID of a saved capture. You'll find it in the item's Library link.",
+      "Choose “10/10 · Learn from this” or “Avoid this”.",
+      "Choose Add anchor.",
+      "To save matching playlist videos automatically, turn on Taste-aware auto-uoink under Settings, Capture. It's off by default."
     ],
-    "behindScenes": "The helper stores Taste Anchor selections in a local configurations table. When calculating relevance for search queries and recommendations, it applies a multiplier to documents matching the topic nodes of your anchors. This calculation runs on your GPU or CPU, ensuring your taste profile stays private. No analytics tags or profiles are sent online.",
+    "behindScenes": "Uoink compares a new video's channel and title with your anchors, the channels you admire, and what you've saved before. A connected AI can read these preferences with get_user_taste and change a section with update_user_taste.",
     "mcpTools": [
-      "add_style_anchor",
-      "list_style_anchors"
+      "get_user_taste",
+      "update_user_taste"
     ],
     "related": [
       "engagement-memory",
       "resurface-for-you",
       "faceted-classification"
     ],
-    "cta": "Set your taste anchors to customize your local search weights.",
-    "screenshot": {
-      "title": "Writing Studio style anchor controls",
-      "alt": "Writing Studio controls used for local voice calibration",
-      "src": "/screenshots/style-anchors/hero-1280x800.png",
-    }
+    "cta": "Mark one saved video you'd happily watch again.",
   },
   {
     "slug": "build-workspace",
     "title": "Workspace assembly",
     "metaTitle": "Group saved sources in a research workspace",
     "category": "Workspace",
-    "status": "in flight",
-    "summary": "Assemble a local markdown corpus from multiple video sources for a project workspace.",
+    "status": "shipped",
+    "summary": "Ask your connected AI to pull saved examples for a video you're planning.",
     "keywords": [
       "uoink feature",
       "build workspace",
@@ -1376,17 +1367,18 @@ export const features: Feature[] = [
       "corpus",
       "multiple"
     ],
-    "whatItDoes": "Build a workspace for your writing projects. You select multiple captures from your library and group them into a workspace folder. The helper compiles transcripts, comments, and citation anchors into one project corpus. This organizes your source material, making it easy to paste into Claude or open in Obsidian.",
+    "whatItDoes": "You use this through a connected AI. Give it a topic, a format, or a style of opening. Uoink ranks matching videos from your library and adds questions viewers asked in saved comments. If you've registered your own channel, your past videos can be part of the picture.",
     "gettingStarted": [
-      "Open the Build Workspace tab in the dashboard.",
-      "Select the video cards you want to include.",
-      "Click Assemble Workspace to compile the sources.",
-      "Name your workspace folder.",
-      "Open the folder to view the compiled markdown corpus."
+      "Connect an AI app to Uoink.",
+      "Tell it what you're planning, such as a talking-head video about camera tests.",
+      "Ask it to assemble examples from your Uoink library.",
+      "Open the examples it names and check them against the original videos."
     ],
-    "behindScenes": "The helper reads the selected document files from your local storage. It extracts the content blocks and references, merging them into a unified project file. The helper writes the compiled file to a project directory under your Uoink path, updating the SQLite index to track the relationship between source documents and the new workspace.",
+    "behindScenes": "assemble_workspace ranks by format, performance, and how much you've used each save. With a workspace ID it also stores the selection. MCP can list, read, and update saved workspaces. Creating one takes a POST /workspaces request to Uoink's local API.",
     "mcpTools": [
       "assemble_workspace",
+      "list_workspaces",
+      "get_workspace",
       "search_uoinks"
     ],
     "related": [
@@ -1394,20 +1386,15 @@ export const features: Feature[] = [
       "script-studio",
       "writing-studio"
     ],
-    "cta": "Assemble your references into a clean workspace to start your next project.",
-    "screenshot": {
-      "title": "Build Workspace tab showing source selection columns",
-      "alt": "Build Workspace tab showing source selection columns",
-      "src": "/screenshots/build-workspace/hero-1280x800.png",
-    }
+    "cta": "Ask your AI for five saved examples on the topic you're planning.",
   },
   {
     "slug": "critique-corpus",
-    "title": "Corpus analysis critique",
+    "title": "Critique a draft against your library",
     "metaTitle": "Check a draft against your research library",
     "category": "Workspace",
-    "status": "in flight",
-    "summary": "Run structured critiques on your draft against a local video and article corpus.",
+    "status": "shipped",
+    "summary": "Compare a draft with related videos in your library before you publish.",
     "description": "Give an AI assistant a draft and a set of saved sources. See how to collect context for the critique and save the findings.",
     "keywords": [
       "uoink feature",
@@ -1418,15 +1405,14 @@ export const features: Feature[] = [
       "against",
       "article"
     ],
-    "whatItDoes": "The HTTP registry tool critique_against_corpus supplies context for an agent to critique a draft and can save findings the agent supplies.",
+    "whatItDoes": "In Generate, Uoink looks at your draft beside saved videos on the same topic. It shows how many related examples it found, the hook they use most, and a few revision ideas. For a deeper read, have your connected AI write the critique and save its findings.",
     "gettingStarted": [
-      "Navigate to the Critique tab in the dashboard.",
-      "Paste your draft text into the editor.",
-      "Select the reference corpus files from the list.",
-      "Click Analyze Draft to run the critique.",
-      "Review the highlighted corrections and source links."
+      "Open Generate and pick a source.",
+      "Write or paste your draft.",
+      "In the preview, open Revise and choose Critique against corpus.",
+      "Read the examples and revision ideas, then edit your draft."
     ],
-    "behindScenes": "The calling agent performs the analysis. The local tool retrieves context and persists supplied findings.",
+    "behindScenes": "The button makes no AI call. critique_against_corpus gives a connected AI the same kind of context for a saved workspace. The AI does the analysis, and Uoink keeps its findings with that workspace.",
     "mcpTools": [
       "critique_against_corpus",
       "get_citation_map"
@@ -1436,20 +1422,15 @@ export const features: Feature[] = [
       "evidence-panel",
       "script-studio"
     ],
-    "cta": "Compare your draft against your corpus to verify your facts before publishing.",
-    "screenshot": {
-      "title": "Critique tab showing draft upload field and corpus selector",
-      "alt": "Critique tab showing draft upload field and corpus selector",
-      "src": "/screenshots/critique-corpus/hero-1280x800.png",
-    }
+    "cta": "Try it on a draft you already have.",
   },
   {
     "slug": "script-studio",
-    "title": "Script studio workspace",
+    "title": "Video script drafts",
     "metaTitle": "Plan a video script with saved sources",
     "category": "Workspace",
-    "status": "in flight",
-    "summary": "Generate, revise, and outline video scripts grounded in your local markdown corpus.",
+    "status": "shipped",
+    "summary": "Have your connected AI draft a video script from your saved sources, and keep every version.",
     "description": "Use saved videos and articles to outline a script. Keep the source material close while you draft and revise.",
     "keywords": [
       "uoink feature",
@@ -1460,17 +1441,20 @@ export const features: Feature[] = [
       "outline",
       "scripts"
     ],
-    "whatItDoes": "Draft scripts backed by your research files. Script Studio helps you outline and write video scripts using your captured library. It pulls outlines, quotes, and formatting templates from your saved corpus files, inserting citation anchors. You write with the support of your reference database, avoiding generic scripts.",
+    "whatItDoes": "You use this through a connected AI. Uoink gives it saved examples, viewer questions, and your taste notes. The AI writes the script. Uoink stores each version with its beats and sources, so you can go back to an earlier one.",
     "gettingStarted": [
-      "Open the Script Studio tab in the dashboard.",
-      "Select the source files from the sidebar.",
-      "Choose a template or paste an outline.",
-      "Click Generate Script Draft.",
-      "Review the script and the cited source quotes."
+      "Connect an AI app to Uoink.",
+      "Ask it to list your saved workspaces and pick one. A workspace holds the topic, format, and examples.",
+      "Ask for a script based on that workspace.",
+      "Check the lines it borrows against the original videos.",
+      "Ask for a revision or a shot list. Uoink saves the revision as a new version."
     ],
-    "behindScenes": "The helper loads the selected corpus files and outline templates. It formats the prompt with the reference text and calls the model via the API. The model generates the script draft, linking quotes to specific source segments. The helper saves the draft to your workspace folder and updates the local project index.",
+    "behindScenes": "generate_script and revise_script hand over the source material, then save what your AI wrote. Uoink doesn't write the script itself. The tools need a saved workspace. Creating one takes a POST /workspaces request to Uoink's local API.",
     "mcpTools": [
+      "list_workspaces",
       "generate_script",
+      "revise_script",
+      "get_shot_list",
       "get_uoink_corpus"
     ],
     "related": [
@@ -1478,19 +1462,14 @@ export const features: Feature[] = [
       "writing-studio",
       "style-anchors"
     ],
-    "cta": "Open Script Studio to draft scripts directly connected to your research files.",
-    "screenshot": {
-      "title": "Script Studio showing script editor and source panel",
-      "alt": "Script Studio showing script editor and source panel",
-      "src": "/screenshots/script-studio/hero-1280x800.png",
-    }
+    "cta": "Start with one video idea and the saved sources behind it.",
   },
   {
     "slug": "writing-studio",
     "title": "Writing Studio",
     "metaTitle": "Write a post beside a saved transcript",
     "category": "Workspace",
-    "status": "in flight",
+    "status": "shipped",
     "summary": "Write a post with a saved source open and a link to the passage you used.",
     "keywords": [
       "uoink feature",
@@ -1501,7 +1480,7 @@ export const features: Feature[] = [
       "threads",
       "grounded"
     ],
-    "whatItDoes": "Open a saved talk in Writing Studio and use it to write a post or a longer piece. In 3.20, you can paste a draft or start typing. If you prefer a generated draft, connect a writing agent.",
+    "whatItDoes": "Open a saved talk in Writing Studio and use it to write a post or a longer piece. You can paste a draft or start typing. If you prefer a generated draft, connect a writing agent.",
     "gettingStarted": [
       "Find a video in Library and choose Write from this.",
       "Pick a format in Generate. For a short post, choose Tweet.",
@@ -1521,7 +1500,7 @@ export const features: Feature[] = [
     ],
     "cta": "Start with one saved talk and a question your readers might ask.",
     "screenshot": {
-      "title": "A manual draft with a timestamped source link in Uoink 3.20.",
+      "title": "A manual draft with a timestamped source link.",
       "alt": "Writing Studio shows a draft about checking a bug fix and the source at 22:43.",
       "src": "/product/writing-studio.webp",
       "width": 2880,
@@ -1531,11 +1510,11 @@ export const features: Feature[] = [
   },
   {
     "slug": "style-anchors",
-    "title": "Style anchor management",
+    "title": "Style anchors",
     "metaTitle": "Give your writing assistant a style reference",
     "category": "Workspace",
-    "status": "in flight",
-    "summary": "Import and manage style anchors from Substack or text to guide AI voice tone.",
+    "status": "shipped",
+    "summary": "Save writing samples in Writing Studio and use them to guide the voice of a draft.",
     "keywords": [
       "uoink feature",
       "style anchors",
@@ -1545,15 +1524,15 @@ export const features: Feature[] = [
       "anchors",
       "substack"
     ],
-    "whatItDoes": "Train the helper on your voice. You add and manage up to ten style anchors using Substack URLs or raw text files. The helper analyzes these references to guide the tone of your generated scripts and posts. This keeps your output matching your personal writing style, avoiding generic AI marketing phrasing.",
+    "whatItDoes": "Add a web page or paste some writing you like. You can keep up to ten samples active and pick which ones guide a draft. They steer the voice. Facts and creator credit still come from your source.",
     "gettingStarted": [
-      "Open the Writing tab and look for the Style Anchors section.",
-      "Click Add Anchor to open the form.",
-      "Paste a Substack URL or type a text sample.",
-      "View the extracted prose preview and click Save.",
-      "Toggle active status for your anchors before generating a draft."
+      "Open Generate and find the Style anchors panel.",
+      "Name the sample, then choose URL or Text.",
+      "Paste the link or the writing. For a link, choose Preview URL to see the text first.",
+      "Choose Add anchor.",
+      "For your next draft, open Advanced options and set Style to From anchors or Specific anchor."
     ],
-    "behindScenes": "When you provide a Substack URL, the helper fetches the page content using the local crawler. It strips HTML to extract your prose style and saves it locally. When generating drafts, the helper includes these style anchors in the prompt, directing the model to analyze and match your writing patterns.",
+    "behindScenes": "Uoink keeps the samples on your computer. When you ask for a draft, the active samples go to the AI you've chosen along with the source.",
     "mcpTools": [
       "add_style_anchor",
       "list_style_anchors",
@@ -1564,20 +1543,15 @@ export const features: Feature[] = [
       "taste-anchors",
       "byo-anthropic-key"
     ],
-    "cta": "Add your style anchors to ensure your AI assistant matches your tone.",
-    "screenshot": {
-      "title": "Settings panel showing style anchors management list",
-      "alt": "Settings panel showing style anchors management list",
-      "src": "/screenshots/style-anchors/hero-1280x800.png",
-    }
+    "cta": "Paste a few paragraphs you wrote and liked.",
   },
   {
     "slug": "claim-extraction",
-    "title": "Claim extraction tool",
+    "title": "Claim extraction",
     "metaTitle": "Save claims from a transcript for fact-checking",
     "category": "Verification",
-    "status": "in flight",
-    "summary": "Extract factual claims from transcripts to audit evidence and source references.",
+    "status": "shipped",
+    "summary": "Have your connected AI list the checkable claims in a saved video, then keep them with that video.",
     "description": "Have your AI assistant identify claims in a saved transcript. Store them with the source so you can check the evidence for each one.",
     "keywords": [
       "uoink feature",
@@ -1588,15 +1562,14 @@ export const features: Feature[] = [
       "claims",
       "transcripts"
     ],
-    "whatItDoes": "The calling agent identifies claims in saved source material. The HTTP registry tool extract_claims validates and stores supplied claims; it does not decide whether they are true.",
+    "whatItDoes": "Your connected AI reads a saved transcript and picks out claims worth checking. Uoink stores them with the video, so you can come back and look for evidence. It doesn't decide whether a claim is true.",
     "gettingStarted": [
-      "Open a video in the Uoink dashboard.",
-      "Navigate to the Claims tab.",
-      "Click Extract Claims to analyze the transcript.",
-      "Review the list of isolated assertions and metrics.",
-      "Click any claim timestamp to play the video segment."
+      "Open a saved video in Library.",
+      "Ask your connected AI to extract the claims from that video and save them in Uoink.",
+      "On the video, open More actions and choose Evidence.",
+      "Open a claim to see what's recorded, or choose Reload if the list hasn't updated."
     ],
-    "behindScenes": "The verify_claim tool records supporting or conflicting evidence. The user decides what the evidence establishes.",
+    "behindScenes": "extract_claims stores the claims your AI supplies. verify_claim records evidence that supports or conflicts with one. You decide what the evidence means.",
     "mcpTools": [
       "extract_claims",
       "verify_claim",
@@ -1607,20 +1580,15 @@ export const features: Feature[] = [
       "critique-corpus",
       "faceted-classification"
     ],
-    "cta": "Extract claims from your video library to verify source facts.",
-    "screenshot": {
-      "title": "Card view showing Claims tab layout",
-      "alt": "Card view showing Claims tab layout",
-      "src": "/screenshots/claim-extraction/hero-1280x800.png",
-    }
+    "cta": "Try it on a talk with a few numbers you'd want to check.",
   },
   {
     "slug": "evidence-panel",
-    "title": "Evidence and citation panel",
+    "title": "Evidence for saved claims",
     "metaTitle": "Trace a claim back to its source",
     "category": "Verification",
-    "status": "in flight",
-    "summary": "View supporting evidence and source citations for claims in your corpus.",
+    "status": "shipped",
+    "summary": "See the claims saved from a video, with the quotes and links recorded for each one.",
     "keywords": [
       "uoink feature",
       "evidence panel",
@@ -1630,16 +1598,17 @@ export const features: Feature[] = [
       "source",
       "citations"
     ],
-    "whatItDoes": "Trace claims back to their source material. The evidence panel displays the transcripts, comments, and screenshot frames that back up each claim. It helps you verify assertions by linking them to specific timestamps and media files. This keeps your research grounded, making it easy to cite original sources.",
+    "whatItDoes": "Evidence lists the claims saved for one video. Open a claim to see each quote, its source link, and whether it supports or conflicts with the claim. The labels are signals for you to weigh. Uoink doesn't rule on what's true.",
     "gettingStarted": [
-      "Open the Evidence panel in your workspace.",
-      "Select a claim from the project list.",
-      "View the supporting transcript segments and screenshots.",
-      "Click the link to open the source video at that moment.",
-      "Export the citation to your notes or editor."
+      "Open a saved video in Library.",
+      "Open More actions and choose Evidence.",
+      "Open a claim to read the quotes and links recorded for it.",
+      "If there aren't any claims yet, ask your connected AI to extract them.",
+      "Ask your AI to look for evidence on one claim and record what it finds."
     ],
-    "behindScenes": "The helper uses the SQLite database to query matches between claims and source transcript segments. It maps the results to media timestamps and writes the output as citation anchors. The dashboard reads these anchors to display the source context and media frames, ensuring that references remain verifiable.",
+    "behindScenes": "Your connected AI adds claims with extract_claims and evidence with verify_claim. To trace a quote back to the video, get_citation_map returns transcript and screenshot citations with their times and source links.",
     "mcpTools": [
+      "list_claims",
       "get_citation_map",
       "get_uoink_corpus"
     ],
@@ -1648,12 +1617,7 @@ export const features: Feature[] = [
       "critique-corpus",
       "mcp-server"
     ],
-    "cta": "Use the evidence panel to review the references supporting your notes.",
-    "screenshot": {
-      "title": "Workspace view showing Evidence panel sidebar",
-      "alt": "Workspace view showing Evidence panel sidebar",
-      "src": "/screenshots/evidence-panel/hero-1280x800.png",
-    }
+    "cta": "Open a video you plan to quote and check one claim.",
   },
   {
     "slug": "mcp-server",
@@ -1671,7 +1635,7 @@ export const features: Feature[] = [
       "cursor",
       "capture"
     ],
-    "whatItDoes": "Give your AI tools access to video data. The local helper runs an MCP server that exposes the local corpus to your AI clients. Your agent can capture videos, query your library, analyze comments, and pull citations without clipboard steps. The server runs on localhost, keeping your research database private.",
+    "whatItDoes": "Give your AI tools access to video data. The local helper runs an MCP server that opens your local library to your AI apps. Your agent can capture videos, query your library, analyze comments, and pull citations without clipboard steps. The server runs on localhost, keeping your research database private.",
     "gettingStarted": [
       "Install the Uoink helper on your machine.",
       "Open the setup page to get the command path.",
@@ -1747,7 +1711,7 @@ export const features: Feature[] = [
     "metaTitle": "Search video transcripts in Cursor with MCP",
     "category": "Distribution",
     "status": "shipped",
-    "summary": "Add Uoink to Cursor to search and reference your video corpus inside your editor.",
+    "summary": "Add Uoink to Cursor to search and cite your saved videos inside your editor.",
     "description": "Connect Cursor to your local library with MCP. Look up a line from a saved video while you work in the editor.",
     "keywords": [
       "uoink feature",
@@ -1758,7 +1722,7 @@ export const features: Feature[] = [
       "reference",
       "corpus"
     ],
-    "whatItDoes": "Bring your video corpus into Cursor. Register the helper as an MCP server to reference transcripts and documentation directly in your editor. You can prompt Cursor to write code matching a video walkthrough, citing sources as you write. Everything runs on your machine, protecting your workspace.",
+    "whatItDoes": "Bring your saved videos into Cursor. Register the helper as an MCP server to reference transcripts and documentation directly in your editor. You can prompt Cursor to write code matching a video walkthrough, citing sources as you write. Everything runs on your machine, protecting your workspace.",
     "gettingStarted": [
       "Open Settings in Cursor.",
       "Navigate to features and select MCP.",
@@ -1779,7 +1743,7 @@ export const features: Feature[] = [
       "claude-desktop-integration",
       "local-first"
     ],
-    "cta": "Configure Cursor to query your transcript corpus directly from the editor.",
+    "cta": "Configure Cursor to query your saved transcripts directly from the editor.",
     "screenshot": {
       "title": "Cursor settings panel showing MCP server list",
       "alt": "Cursor settings panel showing MCP server list",
@@ -1849,7 +1813,7 @@ export const features: Feature[] = [
     "gettingStarted": [
       "Install the desktop helper.",
       "Open the dashboard and check the library path.",
-      "Open File Explorer to see your corpus folders.",
+      "Open File Explorer to see your library folders.",
       "Open any markdown file in your text editor.",
       "Backup your library by copying the folder."
     ],
@@ -1877,7 +1841,8 @@ export const features: Feature[] = [
     "metaTitle": "Keep a research library without a cloud database",
     "category": "Identity",
     "status": "shipped",
-    "summary": "Keep your video corpus and research in local files and a local index without a Uoink-hosted database.",
+    "summary": "Keep your videos and research in local files and a local index, with no Uoink-hosted database.",
+    "description": "Keep your video corpus and research in local files and a local index without a Uoink-hosted database.",
     "keywords": [
       "uoink feature",
       "no cloud",
@@ -1888,7 +1853,7 @@ export const features: Feature[] = [
       "databases"
     ],
     "whatItDoes": [
-      "No Uoink cloud database. The helper stores captured transcripts and files on your computer without an account or hosted corpus. Source requests, background polling, model downloads and dependency telemetry still use the network. AI features, connected clients, exports and mirrors can share saved content.",
+      "No Uoink cloud database. The helper stores captured transcripts and files on your computer without an account or a hosted library. Source requests, background polling, model downloads and dependency telemetry still use the network. AI features, connected clients, exports and mirrors can share saved content.",
       "Anonymous usage counts are off by default. If you turn them on in Settings, the helper sends one daily report of counts with a random install ID, never content, URLs, titles, file paths or search text.",
     ].join(" "),
     "gettingStarted": [
