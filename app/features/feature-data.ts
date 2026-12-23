@@ -1248,7 +1248,7 @@ export const features: Feature[] = [
     "metaTitle": "How Uoink picks saved sources to show you again",
     "category": "Library",
     "status": "shipped",
-    "summary": "Resurfacing shipped in 3.17.0 as the Rediscover shelf on the Library.",
+    "summary": "The Rediscover shelf on the Library brings back older saves, including ones you never opened.",
     "description": "Uoink 3.17.0 added Rediscover to the Library. It uses your local history to bring back older saves, including items you haven't opened.",
     "keywords": [
       "uoink feature",

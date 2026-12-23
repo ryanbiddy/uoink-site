@@ -188,7 +188,10 @@ export default async function FeaturePage({ params }: Props) {
   );
 }
 
-// A real product screenshot, labelled with its category and platforms.
+// The release each screenshot was taken in, where we know it.
+const SCREENSHOTS_FROM_3_20 = ["deep-research", "writing-studio", "memory-search", "youtube-shorts"];
+
+// A real product screenshot, labelled with its category, version and platforms.
 // Features without a screenshot use a text-only hero.
 function FeatureVisual({ feature }: { feature: Feature }) {
   if (feature.facts) {
@@ -205,11 +208,13 @@ function FeatureVisual({ feature }: { feature: Feature }) {
   }
   if (!feature.screenshot?.src) return null;
   const { narrow } = feature.screenshot;
+  const shownIn = feature.instructions ? "3.21" : SCREENSHOTS_FROM_3_20.includes(feature.slug) ? "3.20" : null;
 
   return (
     <figure className={`figure${feature.slug === "twitter-video" ? " tweet" : ""}`}>
       <div className="figure-label">
         <span>{feature.category}</span>
+        {shownIn && <span>Screenshot from {shownIn}</span>}
         <PlatformLogoStrip logos={getFeatureLogoKeys(feature)} compact />
       </div>
       <div className={feature.slug === "in-page-button" ? "button-screenshot" : undefined}>

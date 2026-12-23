@@ -174,6 +174,7 @@ export const HOME_MOVED_CONTENT: Record<string, string> = {
         ["Make a Short with Zing", "When Zing is installed, a button in the reader hands the open item to Zing. It uses the media Uoink kept (short videos only), or downloads the video only after you click Download for that item."],
         ["Tighter local boundaries", "Extension token minting checks the pinned extension ID, and page scripts cannot trigger capture buttons. Public-network checks protect supported fetch paths; error responses scrub paths and credentials, and corpus imports stay inside the exports folder."]
       ])}</ul>
+      <p class="doc-links"><a class="arr-link" href="${GITHUB_URL}/releases/tag/${VERSION}">${VERSION_NUMBER} release notes</a> <a class="arr-link" href="/changelog">Changelog</a></p>
     </div>
   </div>
 </section>`,
