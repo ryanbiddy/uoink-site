@@ -63,7 +63,9 @@ export default async function FeaturePage({ params }: Props) {
               <p className="crumb">
                 <Link href="/features">Features</Link> / {feature.category}
               </p>
-              <span className="eyebrow">{feature.status}</span>
+              {feature.status !== "shipped" && (
+                <span className="eyebrow">{feature.status === "in flight" ? "coming soon" : feature.status}</span>
+              )}
               <h1 className="display-xl">{feature.title}</h1>
               <p className="lede">{feature.summary}</p>
               <div className="ctas">
@@ -122,7 +124,7 @@ export default async function FeaturePage({ params }: Props) {
                     ))}
                   </div>
                 ) : (
-                  <p>{feature.mcpNote ?? "This feature runs without a dedicated MCP tool. Agents can still use the local corpus it produces."}</p>
+                  <p>{feature.mcpNote ?? "This feature runs without a dedicated MCP tool. Your AI can still search what it saves."}</p>
                 )}
                 {feature.mcpExample ? (
                   <pre className="code-block">
@@ -186,7 +188,7 @@ export default async function FeaturePage({ params }: Props) {
   );
 }
 
-// A real product screenshot, labelled with its category, platforms and status.
+// A real product screenshot, labelled with its category and platforms.
 // Features without a screenshot use a text-only hero.
 function FeatureVisual({ feature }: { feature: Feature }) {
   if (feature.facts) {
@@ -209,7 +211,6 @@ function FeatureVisual({ feature }: { feature: Feature }) {
       <div className="figure-label">
         <span>{feature.category}</span>
         <PlatformLogoStrip logos={getFeatureLogoKeys(feature)} compact />
-        <span>{feature.instructions ? "3.21" : ["deep-research", "writing-studio", "memory-search", "youtube-shorts"].includes(feature.slug) ? "3.20" : feature.status}</span>
       </div>
       <div className={feature.slug === "in-page-button" ? "button-screenshot" : undefined}>
         <picture>
@@ -246,7 +247,7 @@ function FeatureVisual({ feature }: { feature: Feature }) {
           <> Compare the <a href="https://www.youtube.com/watch?v=noGJmYSxWd0&amp;t=44s">collision at 0:44</a> with the <a href="https://www.youtube.com/watch?v=noGJmYSxWd0&amp;t=161s">alternative at 2:41</a> in Astronomy with Mr Guerin’s <em>The Moon</em>.</>
         )}
         {feature.slug === "youtube-shorts" && (
-          <> Uoink 3.20 with a link to <a href="https://www.youtube.com/shorts/bTC5IUiFNNM">Fernando Braga’s lunar eclipse Short</a>.</>
+          <> The link is <a href="https://www.youtube.com/shorts/bTC5IUiFNNM">Fernando Braga’s lunar eclipse Short</a>.</>
         )}
         <a href={feature.screenshot.src} className="feature-full">View full size</a>
       </figcaption>

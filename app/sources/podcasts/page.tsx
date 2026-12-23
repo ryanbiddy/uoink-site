@@ -40,7 +40,7 @@ const faq = [
   {
     question: "Are podcast feeds uploaded to Uoink?",
     answer:
-      "Feed polling, audio download, transcription, and corpus writing run from your machine.",
+      "No. Your own computer checks the feeds, downloads the audio, transcribes it and saves the text.",
   },
   {
     question: "Can Uoink suggest podcast episodes?",
@@ -69,7 +69,7 @@ export default function Page() {
                 Uoink your <em>podcasts</em> too.
               </h1>
               <p className="lede">
-                Add an RSS feed, transcribe episodes locally, and file speaker-aware transcripts beside your video corpus.
+                Add an RSS feed or an episode link and get the transcript on your own computer, in the same library as your videos.
               </p>
               <div className="ctas">
                 <Link className="btn primary large" href="/install">
@@ -94,8 +94,7 @@ export default function Page() {
             </div>
             <figure className="code-figure">
               <div className="figure-label">
-                <span>podcast corpus</span>
-                <span>audio-first</span>
+                <span>What a saved episode holds</span>
               </div>
               <pre className="code-block">{`# Episode title
 feed, episode URL, duration, publish date
@@ -114,29 +113,29 @@ companies, tools, people, topics`}</pre>
         <div className="container">
           <div className="doc">
             <div className="doc-head">
-              <span className="eyebrow">audio to corpus</span>
+              <span className="eyebrow">from audio to text</span>
               <h2 className="display-l">
-                Same source card, longer <em>runtime.</em>
+                Three steps to a <em>transcript.</em>
               </h2>
               <p className="lede">
-                Podcasts sit in the same local library as videos. Your agent can search a founder interview, a lecture, and a YouTube teardown with the same tool call.
+                Podcasts sit in the same local library as videos. Your AI can look through a founder interview, a lecture and a YouTube teardown in one search.
               </p>
             </div>
             <ol className="doc-list numbered">
               <li>
                 <span className="num">01</span>
-                <h3>Feed in.</h3>
-                <p>Add a public RSS feed or episode URL from the settings page.</p>
+                <h3>Add a feed.</h3>
+                <p>Paste a public RSS feed or an episode link into Uoink.</p>
               </li>
               <li>
                 <span className="num">02</span>
-                <h3>Whisper runs local.</h3>
-                <p>The helper downloads audio and runs transcription on your machine.</p>
+                <h3>Uoink transcribes it.</h3>
+                <p>Uoink downloads the audio and turns it into text on your computer with Whisper.</p>
               </li>
               <li>
                 <span className="num">03</span>
-                <h3>Corpus lands.</h3>
-                <p>Episode markdown, speaker labels, metadata, and entities land in the library.</p>
+                <h3>The transcript lands.</h3>
+                <p>The text joins your library with the episode details, any speaker labels, and the people and companies it mentions.</p>
               </li>
             </ol>
           </div>
@@ -149,12 +148,11 @@ companies, tools, people, topics`}</pre>
         <div className="container">
           <div className="doc">
             <div className="doc-head">
-              <span className="eyebrow">the local whisper trade</span>
               <h2 className="display-l">
-                Private transcription costs <em>time.</em>
+                Local transcription takes <em>time.</em>
               </h2>
               <p className="body-l">
-                Expect compute time for long audio, especially on CPU. Uoink keeps the job in the background and saves the transcript on disk when it finishes.
+                Long episodes can take a while, especially without a graphics card. Uoink works in the background and saves the transcript on your computer when it finishes.
               </p>
             </div>
             <div className="ctas">
@@ -177,7 +175,7 @@ companies, tools, people, topics`}</pre>
             <div className="doc-head">
               <span className="eyebrow">podcast FAQ</span>
               <h2 className="display-l">
-                Useful caveats, kept <em>visible.</em>
+                Common <em>questions.</em>
               </h2>
             </div>
             <FaqList items={faq} />
