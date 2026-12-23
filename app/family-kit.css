@@ -52,11 +52,12 @@
 
 .site-footer { padding-top: 0; }
 .site-footer > .footer-grid { padding-top: 56px; }
+@media (max-width: 768px) { .site-footer > .footer-grid { padding-top: 36px; } }
 .family-footer { background: #0A0A0A; color: #FFF4EC; padding: 28px 0 24px; line-height: 1.5; --family-focus: var(--rust); }
-.family-footer > .container { padding-inline: 20px; }
+.family-footer > .container { padding-inline: var(--gutter); }
 .family-strip { width: 350px; max-width: 100%; }
 .family-footer p { margin: 0; }
-.family-caption { font-size: 24px; line-height: 28px; letter-spacing: -.035em; font-weight: 700; }
+.family-caption { font-size: 24px; line-height: 28px; letter-spacing: -.02em; font-weight: 700; }
 .family-stage { height: 84px; position: relative; margin-top: 20px; }
 .family-wordmarks { display: flex; align-items: center; gap: 0; padding-top: 23px; }
 .family-dot { width: 27.2px; flex: none; text-align: center; font-size: 24px; line-height: 34px; color: var(--text-2); }
@@ -75,7 +76,8 @@
 .charge-status { font-size: 11px; color: #B8ADA6; }
 .family-credit { font-size: 11px; line-height: 18px; border-top: 1px solid #48413D; padding-top: 18px; }
 .family-footer .maker-credit { font-size: 12px; line-height: 18px; color: #B8ADA6; margin-top: 7px; }
-.maker-credit a { text-decoration: none; }
+/* padding on the inline link makes a 44px target without moving the line */
+.maker-credit a { text-decoration: none; padding-block: 14px; }
 /* Keep the same row height as the primary links move into the menu. */
 @media (max-width: 1000px) {
   .family-header > .container { display: flex; align-items: center; gap: 8px; height: 72px; }
@@ -83,7 +85,9 @@
   .family-header .family-nav-row { display: flex; align-items: center; flex: none; height: 72px; }
 }
 @media (max-width: 389px) {
-  .family-wordmarks { transform: scale(.93); transform-origin: left center; }
+  /* keep both marks whole with the dot between them, and still 44px tall once scaled */
+  .family-wordmarks { transform: scale(.9); transform-origin: left center; padding-top: 20px; }
+  .family-product { flex: none; padding-block: 8px; }
   .family-header > .container { padding-inline: 16px; }
   .family-nav { gap: 16px; }
 }
