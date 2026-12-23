@@ -168,7 +168,7 @@ ${winBar("Your AI")}
 <div class="container hm-sec-grid">
 <div class="hm-sec-copy">
 <h2 id="write-title">Write with receipts.</h2>
-<p class="hm-lead">Ask a connected agent to turn a saved talk into a thread. In 3.20, you can bring your own draft to Writing Studio. Check the quotes and add the credit before you post.</p>
+<p class="hm-lead">Ask a connected agent to turn a saved talk into a thread, or bring your own draft to Writing Studio. Check the quotes and add the credit before you post.</p>
 <p class="hm-links"><a class="hm-link" href="/features/writing-studio">Writing Studio -&gt;</a><a class="hm-link" data-home-link="field-notes" href="/blog/loop-engineering">Loop engineering field notes -&gt;</a></p>
 </div>
 <div class="hm-win hm-studio">
