@@ -199,7 +199,9 @@ export default function Page() {
 
       <section className="section" aria-labelledby="use-cases">
         <div className="container"><div className="doc">
-          <h2 id="use-cases" className="display-l">Search and cite your sources</h2>
+          <div className="doc-head">
+            <h2 id="use-cases" className="display-l">Search and cite your sources</h2>
+          </div>
           <ul className="doc-list">
             {useCases.pages.map(item => <li key={item.slug}><Link className="arr-link" href={item.route}>{item.title}</Link></li>)}
           </ul>

@@ -28,12 +28,8 @@ const page: SitePage = {
       <span class="eyebrow">field notes</span>
       <h1 class="display-xl">The working notes behind Uoink.</h1>
       <p class="lede">See how creators open a video, how to find a quote you half remember and how to check what an AI agent wrote against the source.</p>
-      <div class="ctas"><a class="btn primary large" href="/install">Install Uoink</a><a class="btn ghost large" href="/blog/rss.xml">RSS feed</a></div>
-      <aside class="callout" aria-label="Image editing cost comparison">
-        <span class="eyebrow">OpenRouter cost comparison</span>
-        <p>Which cost less for the same edit, MAI-Image-2.7 or GPT Image? Compare the results against the original and check the price of each run.</p>
-        <a class="arr-link" href="/cookbook/openrouter">Compare the image edits &rarr;</a>
-      </aside>
+      <div class="ctas"><a class="btn primary large" href="/install">Get Uoink</a></div>
+      <p class="doc-links"><a class="arr-link" href="/blog/rss.xml">Follow by RSS</a></p>
     </div>
   </div>
 </section>`,
@@ -59,14 +55,14 @@ export default function BlogPage() {
         <div className="container">
           <div className="doc">
             <div className="doc-head">
-              <span className="eyebrow">crawl this first</span>
-              <h2 className="display-m">Canonical paths for people and agents.</h2>
+              <span className="eyebrow">keep going</span>
+              <h2 className="display-m">More about Uoink.</h2>
             </div>
-            <nav className="doc-links" aria-label="Canonical paths">
-              <Link className="arr-link" href="/features">Feature index</Link>
-              <Link className="arr-link" href="/mcp">MCP manifest</Link>
-              <a className="arr-link" href="/llms-full.txt">llms-full.txt</a>
-              <a className="arr-link" href="/blog/rss.xml">RSS</a>
+            <nav className="doc-links" aria-label="More about Uoink">
+              <Link className="arr-link" href="/features">Features</Link>
+              <Link className="arr-link" href="/mcp">For AI agents</Link>
+              <a className="arr-link" href="/llms-full.txt">Plain text for AI (llms-full.txt)</a>
+              <a className="arr-link" href="/blog/rss.xml">RSS feed</a>
             </nav>
           </div>
         </div>

@@ -125,7 +125,8 @@
 .gp-title {
   font-size: clamp(44px, 8.5vw, 92px);
   font-weight: 800;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.025em;
+  word-spacing: 0.04em;
   line-height: 1;
   margin: clamp(28px, 4vw, 40px) 0 0;
 }

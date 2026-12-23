@@ -112,7 +112,7 @@ export default function Page() {
                 <span className="num">03</span>
                 <span className="eyebrow">write</span>
                 <h3>Give the reader an example.</h3>
-                <p>Choose <strong>Write from this</strong>. Here the post asks how you’d check a bug fix, then suggests running the test that caught the bug.</p>
+                <p>Choose <strong>Write from this</strong>. Here the post asks how you’d check a bug fix, then suggests running the test that caught the bug. If you’re stuck on the first line, open the Hooks guide in Uoink and compare nine ways to start.</p>
               </li>
               <li>
                 <span className="num">04</span>
@@ -122,24 +122,6 @@ export default function Page() {
               </li>
             </ol>
           </div>
-          <figure className="figure">
-            <div className="figure-label">
-              <span>hooks</span>
-              <span>read the source</span>
-            </div>
-            <picture>
-              <source media="(max-width: 700px)" srcSet="/product/hooks-explainer-narrow.webp" width={1188} height={2364} />
-              <img
-                src="/product/hooks-explainer.webp"
-                width={2880}
-                height={1800}
-                loading="lazy"
-                decoding="async"
-                alt="The Hooks guide in Uoink explains how questions, stories and other openings work."
-              />
-            </picture>
-            <figcaption>Uoink 3.20. Open the Hooks guide to compare nine ways to start. This post opens with a question.</figcaption>
-          </figure>
         </div>
       </section>
 
@@ -200,7 +182,7 @@ export default function Page() {
                 alt="A manual draft about testing a bug fix, with the saved YC talk and a link to 22:43 in the preview."
               />
             </picture>
-            <figcaption>This manual draft includes a link to 22:43. In 3.20, Copy puts everything you see in the draft on your clipboard.</figcaption>
+            <figcaption>This manual draft includes a link to 22:43. Copy puts everything you see in the draft on your clipboard.</figcaption>
           </figure>
           <div className="doc">
             <div className="ctas">

@@ -10,7 +10,8 @@
   font-size: clamp(36px, 5.3vw, 62px);
   font-weight: 800;
   line-height: 1.05;
-  letter-spacing: -.045em;
+  letter-spacing: -.025em;
+  word-spacing: .04em;
   text-wrap: balance;
 }
 .yt-hero p {
@@ -118,7 +119,7 @@
   margin: 0;
   font-size: clamp(23px, 2.7vw, 36px);
   line-height: 1.15;
-  letter-spacing: -.034em;
+  letter-spacing: -.025em;
   text-wrap: pretty;
 }
 .yt-result-head h2:focus { outline: none; }

@@ -43,11 +43,11 @@ export default async function Page({ params }: Props) {
         <section aria-labelledby="flow">
           <h2 id="flow">Search, then get the evidence</h2>
           <ol className="doc-list numbered">
-            {data.flow.map((call, index) => <li key={call.name}>
+            {data.flow.map((call, index) => <li key={call.name} style={{ alignItems: "baseline" }}>
               <span className="num">{String(index + 1).padStart(2, "0")}</span>
-              <h3><Link href={toolPath(call.name)} prefetch={false}><code>{call.name}</code></Link></h3>
-              <p>{index === 0 ? "Replace YOUR_TOPIC with what you want to find." : "Choose a source from the search results. Replace VIDEO_ID_FROM_SEARCH with its video_id."}</p>
-              <pre className={`code-block ${styles.code}`}><code>{JSON.stringify(call, null, 2)}</code></pre>
+              <h3 style={{ margin: 0 }}><Link href={toolPath(call.name)} prefetch={false}><code>{call.name}</code></Link></h3>
+              <p style={{ margin: "4px 0 10px" }}>{index === 0 ? "Replace YOUR_TOPIC with what you want to find." : "Choose a source from the search results. Replace VIDEO_ID_FROM_SEARCH with its video_id."}</p>
+              <pre className={`code-block ${styles.code}`} style={{ width: "100%" }}><code>{JSON.stringify(call, null, 2)}</code></pre>
             </li>)}
           </ol>
           <p>The full and core toolsets include both calls. If you use the search toolset, replace <code>get_evidence_card</code> in step 2 with <Link href={toolPath(data.searchCard.name)} prefetch={false}><code>{data.searchCard.name}</code></Link>. Keep the same <code>video_id</code>, even for a podcast episode.</p>

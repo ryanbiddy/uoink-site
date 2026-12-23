@@ -98,7 +98,7 @@ export default function Page() {
           <img className="ip-icon" src="/assets/icon-512.png" width={120} height={120} alt="" decoding="async" />
           <h1 id="ip-title" className="ip-title">Start with the free desktop app</h1>
           <p className="ip-lede">
-            Open Uoink and paste a YouTube link. When the transcript is ready, open Library and search for a line you remember.
+            Paste a YouTube link into Uoink, then search the transcript for a line you remember.
           </p>
           <div className="desktop-only">
             <InstallHero options={heroOptions} />
@@ -315,7 +315,7 @@ uoink mcp`}</pre>
         {/* 4. Connect your AI */}
         <section className="ip-section" id="connect" data-screen-label="install / connect" aria-labelledby="ip-connect-title">
           <h2 id="ip-connect-title" className="ip-h2">Connect your AI</h2>
-          <p className="ip-sub">Your AI can search and cite your library over MCP. In setup, choose <strong>Connect</strong> beside Claude Desktop or ChatGPT desktop. After setup shows your first save and confirms the connection, choose <strong>Copy question</strong> and paste it into your chat.</p>
+          <p className="ip-sub ip-sub-long">Your AI can search and cite your library over MCP. In setup, choose <strong>Connect</strong> beside Claude Desktop or ChatGPT desktop. After setup shows your first save and confirms the connection, choose <strong>Copy question</strong> and paste it into your chat.</p>
           <div className="ip-cards ip-cards-two">
             <article className="ip-card desktop-only">
               <header className="ip-card-head">
@@ -354,9 +354,9 @@ uoink mcp`}</pre>
               <li><strong>Connect it.</strong> Paste the relay&apos;s address and pull token into Uoink. It says Connected, or Not connected and why.</li>
               <li><strong>Scan the QR code with your phone.</strong> It opens a page on your own relay. Paste links there, add Uoink to the Android share sheet, or follow the one-time iPhone Shortcut steps.</li>
             </ol>
-            <p className="ip-sub">Uoink draws the QR code on your computer, with no outside QR service. The key in it sits after the # in the link, so opening it never puts the key in a server log.</p>
-            <p className="ip-sub">The relay holds each link with an optional note, an ID and the time it arrived. It deletes each one after your computer picks it up, or after 7 days. No Uoink cloud is involved.</p>
-            <p className="ip-sub">Made your relay before 3.17.0? Open it in Render and choose Manual Deploy to get the phone page. Your existing Shortcut keeps working either way.</p>
+            <p className="ip-sub ip-sub-long">Uoink draws the QR code on your computer, with no outside QR service. The key in it sits after the # in the link, so opening it never puts the key in a server log.</p>
+            <p className="ip-sub ip-sub-long">The relay holds each link with an optional note, an ID and the time it arrived. It deletes each one after your computer picks it up, or after 7 days. No Uoink cloud is involved.</p>
+            <p className="ip-sub ip-sub-long">Made your relay before 3.17.0? Open it in Render and choose Manual Deploy to get the phone page. Your existing Shortcut keeps working either way.</p>
           </section>
         ) : null}
 

@@ -32,7 +32,8 @@
 .ip-title {
   font-size: clamp(36px, 5.4vw, 56px);
   font-weight: 800;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.025em;
+  word-spacing: 0.04em;
   line-height: 1.05;
   margin: 28px 0 0;
 }
@@ -117,7 +118,7 @@
 .ip-h2 {
   font-size: clamp(26px, 3.4vw, 36px);
   font-weight: 800;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
   line-height: 1.1;
   margin: 0;
   text-align: center;
@@ -319,6 +320,7 @@
 }
 @media (max-width: 640px) {
   .ip-hero, .ip-section { padding-left: 16px; padding-right: 16px; }
+  .ip-sub-long { text-align: left; text-wrap: pretty; }
   .ip-icon { height: 104px; width: 104px; border-radius: 23px; }
   .ip-action .ip-cta { display: flex; width: 100%; }
   .ip-titlebar { grid-template-columns: auto 1fr auto; height: 32px; padding: 0 10px; }

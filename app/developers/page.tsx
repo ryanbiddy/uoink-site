@@ -91,22 +91,25 @@ export default function Page() {
               </div>
               <div className="brand-strip" aria-label="Developer clients">
                 {/* Claude logo source: https://www.anthropic.com/ and https://claude.ai/favicon.svg; official Claude site mark, unmodified integration callout. */}
-                <span className="logo-chip brand-mark-pill logo-mark" aria-label="Claude">
-                  <img src="/assets/brand-logos/claude.svg" alt="Claude" width="30" height="30" loading="lazy" decoding="async" />
+                <span className="logo-chip brand-mark-pill logo-mark">
+                  <img src="/assets/brand-logos/claude.svg" alt="" width="30" height="30" loading="lazy" decoding="async" />
+                  Claude
                 </span>
                 {/* Cursor logo source: https://cursor.com/; official Cursor site asset, unmodified integration callout. */}
-                <span className="logo-chip brand-mark-pill logo-mark" aria-label="Cursor">
-                  <img src="/assets/brand-logos/cursor.svg" alt="Cursor" width="30" height="30" loading="lazy" decoding="async" />
+                <span className="logo-chip brand-mark-pill logo-mark">
+                  <img src="/assets/brand-logos/cursor.svg" alt="" width="30" height="30" loading="lazy" decoding="async" />
+                  Cursor
                 </span>
                 {/* GitHub logo source: https://github.com/logos; official GitHub mark, unmodified integration callout under GitHub logo guidelines. */}
-                <span className="logo-chip brand-mark-pill logo-mark" aria-label="GitHub">
-                  <img src="/assets/brand-logos/github.svg" alt="GitHub" width="30" height="30" loading="lazy" decoding="async" />
+                <span className="logo-chip brand-mark-pill logo-mark">
+                  <img src="/assets/brand-logos/github.svg" alt="" width="30" height="30" loading="lazy" decoding="async" />
+                  GitHub
                 </span>
               </div>
             </div>
             <aside className="facts" aria-label="Local MCP trace">
               <p className="facts-head">
-                <span>local mcp trace</span>
+                <span>local MCP trace</span>
                 <span>stdio</span>
               </p>
               <ol className="facts-list">

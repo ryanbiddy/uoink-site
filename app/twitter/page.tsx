@@ -38,30 +38,18 @@ export default function TwitterPage() {
         <div className="container hero-grid">
           <div className="copy">
             <span className="eyebrow">twitter video</span>
-            <div className="x-lockup" aria-label="X and Uoink">
-              <span className="x-mark" aria-hidden="true">X</span>
-              <span>into your corpus</span>
-            </div>
             <h1 className="display-xl">Turn an X video into a source you can cite.</h1>
             <p className="lede">
-              Right-click a Twitter video, capture the source locally, then use Uoink to draft a credited thread grounded in what the creator actually said.
+              Right-click a video on X and save it to Uoink. You get a transcript you can search, with a link back to the person who posted it.
             </p>
             <div className="ctas">
               <Link className="btn primary large" href="/install">
-                Install Uoink
+                Get Uoink
               </Link>
               <Link className="btn ghost large" href="/features/twitter-video">
-                Open feature page
+                How X videos are saved
               </Link>
             </div>
-            <div
-              className="brand-strip"
-              aria-label="Twitter source logo"
-              dangerouslySetInnerHTML={{
-                __html:
-                  '<!-- X logo source: https://about.x.com/en/who-we-are/brand-toolkit; license/usage confirmation: official X brand toolkit asset, unmodified integration callout. --><span class="logo-chip brand-mark-pill logo-mark" aria-label="X video"><img src="/assets/brand-logos/x.png" alt="X video" width="30" height="30" loading="lazy" decoding="async" /></span>',
-              }}
-            />
           </div>
           <figure className="figure tweet">
             <Image
@@ -71,7 +59,7 @@ export default function TwitterPage() {
               height={471}
               priority
             />
-            <figcaption>X video source with creator credit intact.</figcaption>
+            <figcaption>A post on X with a video you can save.</figcaption>
           </figure>
         </div>
       </section>
@@ -80,15 +68,15 @@ export default function TwitterPage() {
         <div className="container">
           <div className="doc">
             <div className="doc-head">
-              <span className="eyebrow">the loop</span>
+              <span className="eyebrow">how it works</span>
               <h2 className="display-l">Right-click. Save. Write with credit.</h2>
-              <p className="lede">A tweet with video is still a source. Uoink treats it like one.</p>
+              <p className="lede">Save the video while you’re looking at it, then come back when you’re ready to write.</p>
             </div>
             <ol className="doc-list numbered">
               {[
-                ["01", "Capture the video", "Use the browser context menu on a Twitter or X video link. Uoink sends the URL to the local helper."],
-                ["02", "Keep creator credit", "The corpus keeps source URL, creator handle, title text, and citation notes close to the transcript."],
-                ["03", "Draft from evidence", "Writing Studio turns the corpus into a post, thread, or blog draft while keeping the original creator visible."],
+                ["01", "Save the video", "On X, right-click the video or its link and choose Uoink video. Uoink transcribes it on your computer."],
+                ["02", "Keep the credit", "The creator’s handle and the link to the post are saved with the transcript."],
+                ["03", "Write from what they said", "Start a post, thread or blog draft from the save in Writing Studio, and credit the person who said it."],
               ].map(([num, title, body]) => (
                 <li key={num}>
                   <span className="num">{num}</span>
@@ -126,10 +114,10 @@ export default function TwitterPage() {
         <div className="container">
           <div className="doc">
             <div className="doc-head">
-              <span className="eyebrow">agent path</span>
-              <h2 className="display-l">Let the agent run the capture.</h2>
+              <span className="eyebrow">with a connected AI</span>
+              <h2 className="display-l">Let your AI save the video.</h2>
               <p className="body-l">
-                If your client can call Uoink through MCP, the clipboard step disappears. The agent can capture the source, fetch the corpus, then draft with creator credit.
+                If your AI app is connected to Uoink over MCP, you can give it the link. It can save the video, read the transcript and write a draft that credits the creator.
               </p>
             </div>
             <pre className="code-block">
@@ -157,12 +145,12 @@ export default function TwitterPage() {
               <span className="eyebrow">creator credit</span>
               <h2 className="display-m">The source stays attached.</h2>
               <p className="body-l">
-                Uoink is built for research and remixing with receipts. Twitter video capture keeps the creator handle, source link, and citation trail in the corpus so your output points back to the person who made the original thing.
+                Every video you save from X keeps the creator’s handle and the link to their post, so what you write can point back to the person who made it.
               </p>
             </div>
             <div className="ctas">
               <Link className="btn primary" href="/blog/tweet-what-you-learned-from-a-youtube-video">
-                Read the writing workflow
+                From a video to a post
               </Link>
               <Link className="btn ghost" href="/features/writing-studio">
                 Writing Studio

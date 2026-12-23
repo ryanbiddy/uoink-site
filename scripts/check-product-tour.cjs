@@ -74,7 +74,7 @@ test("the example uses the current library word for a finished save", () => {
 });
 test("visitor pages use reviewed product images and describe the action shown", () => {
   const sources = {
-    "creators": ["hooks-explainer.webp", "writing-studio.webp"],
+    "creators": ["writing-studio.webp"],
     "install": ["tour/library-wide.webp"],
     "features/deep-research": ["report.webp"],
     "features/writing-studio": ["writing-studio.webp"],
