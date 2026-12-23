@@ -1,0 +1,24 @@
+/* Index rows: the title is the link and stretches over its row.
+   Used by /features, /sources and /compare. */
+.row-list > li { position: relative; }
+.row-list.compact > li { gap: 4px; padding: 14px 0 16px; }
+.row-list.compact > li:last-child { border-bottom: 0; }
+.row-list .row-link { color: inherit; display: flex; gap: 12px; justify-content: space-between; }
+.row-list .row-link::after { content: ""; inset: 0; position: absolute; }
+.row-list .row-link > span { color: var(--rust); flex: none; font-weight: 600; }
+.row-list h2,
+.row-list h3 { width: 100%; }
+.row-list .row-link:hover { color: var(--rust); }
+.row-list > li:has(.row-link:focus-visible) { border-radius: var(--r-sm); outline: 2px solid var(--rust); outline-offset: 4px; }
+.row-list .row-link:focus-visible { outline: 0; }
+
+@media (max-width: 600px) {
+  .features-shot { display: none; }
+  .feature-jump { column-gap: 24px; row-gap: 0; }
+  .feature-jump .arr-link { min-height: 44px; }
+  .feature-category .doc-head { gap: 8px; margin-bottom: 16px; }
+  .feature-category + .feature-category { margin-top: 16px; padding-top: 32px; }
+  .row-list.compact > li { padding: 12px 0 14px; }
+  .row-list.compact h3 { font-size: 18px; }
+  .row-list.compact p { font-size: 15px; line-height: 1.5; }
+}
