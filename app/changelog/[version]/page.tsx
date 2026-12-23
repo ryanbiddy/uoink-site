@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SeoArticle } from "../../components/SeoArticle";
+import { humanDate } from "../../content/pages";
 import { releases } from "../../content/seo-pages";
 import { breadcrumbs, JsonLd, pageTitle, socialImages } from "../../lib/structured-data";
 
@@ -32,7 +33,7 @@ export default async function ReleasePage({ params }: Props) {
     <SeoArticle route={release.route}>
       <p className="meta"><Link href="/changelog">All release notes</Link></p>
       <h1>{release.heading}</h1>
-      <p className="meta">{release.date ? <>Released <time dateTime={release.date}>{release.date}</time></> : "Release date not recorded in the changelog."}</p>
+      <p className="meta">{release.date ? <>Released <time dateTime={release.date}>{humanDate(release.date)}</time></> : "Release date not recorded in the changelog."}</p>
       <div dangerouslySetInnerHTML={{ __html: release.html }} />
       {release.context ? <p className="meta">{release.context}</p> : null}
       <div className="ctas"><Link className="btn ghost" href="/changelog">All releases</Link><Link className="btn primary" href="/install">Get Uoink</Link></div>

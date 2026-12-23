@@ -15,6 +15,10 @@ fs.mkdirSync(shots, { recursive: true });
 const routes = ['/changelog', '/facts', '/youtube-summarizer', ...releases.map(release => release.route)];
 const origin = 'https://uoink.app';
 const decode = text => text.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+const humanDate = iso => {
+  const [year, month, day] = iso.split('-').map(Number);
+  return `${'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[month - 1]} ${day}, ${year}`;
+};
 const walk = dir => fs.readdirSync(dir, { withFileTypes: true }).flatMap(item => item.isDirectory() ? walk(path.join(dir, item.name)) : [path.join(dir, item.name)]);
 function resolveFile(route) {
   const file = path.resolve(out, '.' + decodeURIComponent(route));
@@ -65,7 +69,7 @@ for (const route of routes) {
   const release = releases.find(release => release.route === route);
   if (release) {
     assert(main.includes(release.html), `${route}: notes must match source`);
-    if (release.date) assert(main.includes(`<time dateTime="${release.date}">${release.date}</time>`), `${route}: release date`);
+    if (release.date) assert(main.includes(`<time dateTime="${release.date}">${humanDate(release.date)}</time>`), `${route}: release date`);
     else assert(main.includes('Release date not recorded in the changelog.') && !/<time\b/.test(main), `${route}: do not invent a date`);
   }
   if (route === '/youtube-summarizer') {
