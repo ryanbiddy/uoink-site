@@ -32,7 +32,8 @@
 .ip-title {
   font-size: clamp(36px, 5.4vw, 56px);
   font-weight: 800;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.025em;
+  word-spacing: 0.04em;
   line-height: 1.05;
   margin: 28px 0 0;
 }
@@ -43,9 +44,16 @@
   margin: 14px auto 0;
   max-width: 46ch;
 }
+.ip-returning { max-width: 52ch; margin: 14px auto 0; font-size: 16px; line-height: 1.5; text-wrap: pretty; }
+.ip-browser { margin-bottom: 24px; text-align: center; }
+.ip-browser h3 { margin: 0; font-size: 21px; letter-spacing: -0.02em; }
+.ip-browser p { margin: 8px auto 0; color: var(--text-2); line-height: 1.55; }
+.ip-browser .btn { margin: 4px; }
+.ip-steps + .ip-sub { margin-top: 24px; }
+.ip-steps + .ip-sub a { text-decoration: underline; text-underline-offset: 3px; }
 .ip-action { margin: 28px auto 0; max-width: var(--ip-col); }
 /* Family button size (48px, 12px 16px); the hero CTA only gets extra width. */
-.ip .ip-cta { min-width: 248px; }
+.ip .ip-cta { min-width: min(248px, 100%); max-width: 100%; white-space: normal; }
 .ip-cta-mark { display: inline-flex; }
 .ip-cta-mark .os-logo { height: 1.2em; width: 1.2em; }
 .ip-seg { white-space: nowrap; }
@@ -73,7 +81,7 @@
 }
 .ip-other a:hover { color: var(--rust-deep); }
 
-/* Framed product shot: a light title bar around the dark app window */
+/* Use the Library at its own viewport width. */
 .ip-shot { margin: clamp(40px, 6vw, 64px) auto 0; max-width: var(--ip-wide); }
 .ip-window {
   background: var(--ip-window-bar);
@@ -94,11 +102,12 @@
 .ip-dots i { background: var(--line-strong); border-radius: 50%; display: block; height: 11px; width: 11px; }
 .ip-wintitle { color: var(--text-2); font-size: 13px; font-weight: 600; }
 .ip-window img {
-  aspect-ratio: 16 / 10;
-  background: var(--ink);
+  display: block;
   height: auto;
-  object-fit: cover;
   width: 100%;
+}
+@media (max-width: 700px) {
+  .ip-shot { max-width: 414px; margin-top: 26px; }
 }
 
 /* SECTIONS */
@@ -109,7 +118,7 @@
 .ip-h2 {
   font-size: clamp(26px, 3.4vw, 36px);
   font-weight: 800;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
   line-height: 1.1;
   margin: 0;
   text-align: center;
@@ -177,14 +186,27 @@
 .ip-sha:hover { color: var(--rust-deep); }
 .ip-card-actions .ip-sha { flex-basis: 100%; margin-top: -2px; }
 .ip .ip-cmd { font-size: 12px; overflow-wrap: anywhere; padding: 12px 14px; white-space: pre-wrap; }
-.ip .btn { white-space: normal; text-align: center; }
+.ip .btn { height: auto; min-height: 48px; white-space: normal; text-align: center; }
 .ip .btn.with-logo .ip-mark .os-logo { height: 1.1em; width: 1.1em; }
 
 .ip-mini { margin: 0; }
+.ip-check { min-width: 0; }
+.ip-check > div { scroll-margin-top: calc(var(--nav-h) + 56px); }
+.ip-check .ip-cmd { margin: 10px 0; user-select: all; }
+.ip .ip-check .ip-digest {
+  display: block;
+  margin-top: 8px;
+  font: 500 12px/1.65 var(--mono);
+  letter-spacing: 0;
+  box-sizing: content-box;
+  max-width: 32ch;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
 .ip-mini summary { color: var(--rust); cursor: pointer; font-size: 14px; font-weight: 600; list-style: none; }
 .ip-mini summary::-webkit-details-marker { display: none; }
-.ip-mini summary::before { content: "+ "; }
-.ip-mini[open] summary::before { content: "\2212 "; }
+.ip-mini summary::before { content: "+"; margin-right: 0.4em; }
+.ip-mini[open] summary::before { content: "\2212"; }
 .ip-mini p { color: var(--text-2); font-size: 14px; line-height: 1.55; margin: 8px 0 0; }
 
 /* STEPS */
@@ -221,58 +243,27 @@
 .ip-art-icon img { border-radius: 10px; box-shadow: 0 6px 14px -6px rgba(92, 74, 64, 0.5); height: 44px; width: 44px; }
 .ip-art-bar { background: var(--line); border-radius: var(--r-pill); display: block; flex: 1; height: 8px; max-width: 120px; overflow: hidden; }
 .ip-art-bar i { background: var(--rust); display: block; height: 100%; width: 72%; }
-.ip-art-toolbar {
+.ip-art-field, .ip-art-match {
   align-items: center;
   background: var(--surface);
   border: 1px solid var(--line-strong);
-  border-radius: var(--r-pill);
-  display: inline-flex;
-  gap: 10px;
-  height: 36px;
-  padding: 0 12px;
-}
-.ip-art-toolbar i { background: var(--line); border-radius: 50%; display: block; height: 14px; width: 14px; }
-.ip-art-toolbar b {
-  align-items: center;
-  background: var(--rust);
-  border-radius: 8px;
-  color: var(--on-action);
-  display: inline-flex;
-  height: 24px;
-  justify-content: center;
-  width: 24px;
-}
-.ip-art-video {
-  align-items: center;
-  background: var(--ink);
-  border-radius: 8px;
+  border-radius: var(--r-md);
+  color: var(--text-2);
   display: flex;
-  height: 64px;
-  justify-content: center;
-  width: 104px;
+  font-size: 14px;
+  gap: 10px;
+  max-width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
 }
-.ip-art-video i {
-  border-color: transparent transparent transparent var(--on-action);
-  border-style: solid;
-  border-width: 8px 0 8px 14px;
-  display: block;
-  height: 0;
-  margin-left: 3px;
-  width: 0;
-}
-.ip-art-pill {
-  align-items: center;
-  background: var(--rust);
-  border-radius: 14px;
-  color: var(--on-action);
-  display: inline-flex;
-  font-size: 12px;
-  font-weight: 600;
-  gap: 5px;
-  height: 26px;
-  padding: 0 10px;
-}
-.ip-art-pill em { background: #00C853; border-radius: 50%; display: block; height: 6px; width: 6px; }
+.ip-art-field svg { color: var(--rust); flex-shrink: 0; }
+.ip-art-field span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ip-art-field kbd { color: var(--rust-deep); font: inherit; font-size: 18px; line-height: 1; }
+.ip-art-match { align-items: baseline; font-size: 13px; line-height: 1.45; max-width: 258px; }
+.ip-art-match span { flex-shrink: 0; color: var(--rust-deep); font-weight: 700; font-variant-numeric: tabular-nums; }
+.ip-art-match q { color: var(--ink); }
+.ip-art-match mark { color: #21160e; background: #ffe283; }
+.ip-browser [data-flag-chrome] { align-items: center; justify-content: center; display: flex; flex-wrap: wrap; gap: 8px 12px; }
 
 /* DISCLOSURES */
 .ip-disclosures { margin: 36px auto 0; max-width: 760px; }
@@ -299,6 +290,8 @@
 }
 .ip-details[open] summary::after { content: "\2212"; }
 .ip-details-body { border-top: 1px solid var(--line); padding: 16px 18px 20px; }
+/* Fragment links inside a disclosure reveal its contents. Keep the summary in view too. */
+.ip-details-body[id] { scroll-margin-top: 64px; }
 .ip-details-body > :first-child { margin-top: 0; }
 .ip-details-body p, .ip-details-body li { color: var(--text-2); font-size: 15px; line-height: 1.6; }
 .ip-details-body p { margin: 12px 0 0; }
@@ -327,6 +320,7 @@
 }
 @media (max-width: 640px) {
   .ip-hero, .ip-section { padding-left: 16px; padding-right: 16px; }
+  .ip-sub-long { text-align: left; text-wrap: pretty; }
   .ip-icon { height: 104px; width: 104px; border-radius: 23px; }
   .ip-action .ip-cta { display: flex; width: 100%; }
   .ip-titlebar { grid-template-columns: auto 1fr auto; height: 32px; padding: 0 10px; }

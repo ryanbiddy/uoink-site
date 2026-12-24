@@ -17,11 +17,23 @@ export const MCP_REGISTRY_URL = "https://registry.modelcontextprotocol.io/v0/ser
 
 // Pages that set their own openGraph/twitter metadata replace the layout's, so
 // they pass these to keep the share image.
-export const OG_IMAGE = { url: "/og-cover.png", width: 1200, height: 630, alt: "Uoink: Save what you watch. Your AI writes from it, with receipts." };
+export const OG_IMAGE = { url: "/og-cover.png", width: 1200, height: 630, alt: "Uoink finds “verify the output” at 22:43 in a saved talk. A Copy quote button sits below the highlighted passage." };
 export const socialImages = {
   openGraph: { siteName: "Uoink", images: [OG_IMAGE] },
   twitter: { card: "summary_large_image" as const, images: [OG_IMAGE] },
 };
+
+// The root layout appends “ | Uoink” unless the title already names the app.
+export function pageTitle(title: string) {
+  return /\bUoink\b/i.test(title) ? { absolute: title } : title;
+}
+
+export function pageSocials({ route, title, description }: { route: string; title: string; description: string }) {
+  return {
+    openGraph: { ...socialImages.openGraph, type: "website" as const, url: route, title, description },
+    twitter: { ...socialImages.twitter, title, description },
+  };
+}
 
 export const UOINK_SUMMARY =
   "Uoink is a free, open-source, local-first research library for Windows, with a Mac preview. It saves YouTube videos, podcasts, X posts, Reddit threads and web articles with their transcripts as Markdown and JSON on your own disk, and lets Claude, Cursor, Codex and other MCP clients search the library and cite the source and timestamp.";

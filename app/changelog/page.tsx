@@ -1,20 +1,45 @@
+import { pageSocials, pageTitle } from "../lib/structured-data";
 import type { Metadata } from "next";
 import { PageShell } from "../components/PageShell";
-import { pages } from "../content/pages";
+import { humanDate, pages } from "../content/pages";
 import { releases, withoutEmDashes } from "../content/seo-pages";
 
-const index = `<nav aria-label="Releases"><ul>${releases.map(release => `<li><a href="${release.route}">Uoink ${release.version}</a>${release.date ? `: <time datetime="${release.date}">${release.date}</time>` : ": release date not recorded"}</li>`).join("")}</ul></nav><p><a href="/">Uoink home</a> / <a href="/facts">Uoink facts</a></p>`;
-const page = {
-  ...pages.changelog,
-  html: withoutEmDashes(pages.changelog.html).replace(/(<p class="standfirst">[\s\S]*?<\/p>)/, `$1${index}`),
-};
+// pages.changelog.html holds every release in full: the release pages, the sitemap
+// and the build checks read it. This page shows the newest few and lists the rest.
+const FULL_RELEASES = 3;
+const recent = releases.slice(0, FULL_RELEASES);
+const earlier = releases.slice(FULL_RELEASES);
+const anchor = (slug: string) => `v${slug}`;
+
+function changelogHtml() {
+  let html = withoutEmDashes(pages.changelog.html);
+  const cut = html.indexOf(`<h2>v${earlier[0].version}`);
+  const end = html.indexOf('<div class="ctas">', cut);
+  if (cut < 0 || end < 0) throw new Error("pages.changelog.html: earlier releases not found");
+  html = html.slice(0, cut) + html.slice(end);
+  for (const release of recent) {
+    html = html.replace(`<h2>v${release.version}`, `<h2 id="${anchor(release.slug)}">v${release.version}`)
+      .replace(`<time datetime="${release.date}">${release.date}</time>`, `$& <a href="${release.route}">Open this release</a>`);
+  }
+  return html
+    .replace(/<time datetime="([^"]+)">\1<\/time>( <a [^>]*>[^<]*<\/a>)?(?: UTC)?/g, (_, iso, link = "") => `<time datetime="${iso}">${humanDate(iso)}</time>${link}`)
+    .replace(/<p class="standfirst">[\s\S]*?<\/p>/, '$&<p><a href="#earlier-releases">See earlier releases</a></p>');
+}
+
+const earlierHtml = `
+<section class="section" id="earlier-releases"><div class="container"><div class="doc">
+<div class="doc-head"><h2 class="display-l">Earlier releases</h2></div>
+<ul class="doc-list linked">${earlier.map(release => `<li id="${anchor(release.slug)}"><a class="doc-row" style="padding:14px 0 16px" href="${release.route}"><h3>${release.heading.replace(/^Uoink /, "")}</h3><span class="doc-meta">${release.date ? `<time datetime="${release.date}">${humanDate(release.date)}</time>` : "Release date not recorded"}</span></a></li>`).join("")}</ul>
+<p class="doc-links"><a class="arr-link" href="/facts">Uoink facts</a> <a class="arr-link" href="/">Uoink home</a></p>
+</div></div></section>`;
+
+const page = { ...pages.changelog, html: changelogHtml() + earlierHtml };
 
 export const metadata: Metadata = {
-  title: page.title,
+  title: pageTitle(page.title),
   description: page.description,
   alternates: { canonical: page.route },
-  openGraph: { title: page.title, description: page.description, url: page.route, images: [{ url: "/og-cover.png", width: 1200, height: 630, alt: "The Uoink dashboard: a populated local corpus of saved videos ready to hand to your AI." }] },
-  twitter: { title: page.title, description: page.description, images: ["/og-cover.png"] },
+  ...pageSocials(page),
 };
 
 export default function Page() {

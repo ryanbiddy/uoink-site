@@ -1,0 +1,914 @@
+{
+  "/": {
+    "date": "2026-12-23",
+    "digest": "19782d5e2f66f0ce2e92d0d848e8d7f3aa4b07b2670d979d5f753d07bf0a832f"
+  },
+  "/about": {
+    "date": "2026-12-23",
+    "digest": "5dd81f93d6ef1d40bef6bae90982cf27d3c6e0cefae047f847542b160d369b3d"
+  },
+  "/blog": {
+    "date": "2026-12-23",
+    "digest": "ff3af6ed7b87eddbe5aeffedca9d7045132d80910900b23a778d53c271a9c5cc"
+  },
+  "/blog/9-hook-types-every-creator-should-recognize": {
+    "date": "2026-12-13",
+    "digest": "745694164ff2190c18c6b0b07d33b62c68d2d511c0310810b53eb81db4171bc6"
+  },
+  "/blog/best-youtube-mcp-servers": {
+    "date": "2026-12-13",
+    "digest": "65cb46fab999a652969e6d24cd893b0aafd3d824b362722617c4164879137944"
+  },
+  "/blog/how-to-find-your-channels-overperformer-pattern": {
+    "date": "2026-12-13",
+    "digest": "73f0fad153eaf63ad12dcb8d73fded82f535aaeae5f3a892c0099e2406758f98"
+  },
+  "/blog/how-to-write-a-script-grounded-in-your-corpus": {
+    "date": "2026-12-13",
+    "digest": "40b0621f1995d540724db16c1bc97fda8d2fb333a11574025f7bd35812f3b315"
+  },
+  "/blog/local-first-no-uoink-cloud-what-it-costs-us": {
+    "date": "2026-12-13",
+    "digest": "300e17cbd117cada52dbc8efa5f25d63d066a5e284fe090fecca2e32325cb6f5"
+  },
+  "/blog/loop-engineering": {
+    "date": "2026-12-13",
+    "digest": "14d3b1ebeb2fe9ae20c60fa4fde196dd32d9401e148d3dcc9622dcfaf8d69f62"
+  },
+  "/blog/rss.xml": {
+    "date": "2026-12-13",
+    "digest": "ee500eb07c245421b98489938f7b185cd42230a2b166949628ab781806d6161b"
+  },
+  "/blog/tweet-what-you-learned-from-a-youtube-video": {
+    "date": "2026-12-13",
+    "digest": "3cb87b8b91625b1cc22657c644612a75b32b33d8ede3ce28f7878e4de73d2556"
+  },
+  "/blog/uoink-any-page-crawl4ai-fork": {
+    "date": "2026-12-13",
+    "digest": "6b5cac35a3165dab92fe97df56bbfb2eb02e4ee839df12ce3ee2f43fe9ff0c47"
+  },
+  "/blog/voice-dna-how-uoink-writes": {
+    "date": "2026-12-13",
+    "digest": "9f2d3e1b2cb4272c12c81735eb32a82af7b8921f683244380b496653ea76130d"
+  },
+  "/blog/why-your-ai-agent-should-have-a-corpus": {
+    "date": "2026-12-13",
+    "digest": "6753885caff0bd50c0fc420c76b5b4cca9b2611dcc245097cb24dc7611d9f105"
+  },
+  "/changelog": {
+    "date": "2026-12-23",
+    "digest": "0e1f21922b72bfcc78420b5f16033edbfdfb4aa0923a13425c2f318d8d07c3e7"
+  },
+  "/changelog/3-10-0": {
+    "date": "2026-12-23",
+    "digest": "9aa742e42296aac6f5f2bc0550017f278481851a9d2ef32fdb45ce62780a07a5"
+  },
+  "/changelog/3-11-0": {
+    "date": "2026-12-23",
+    "digest": "cafe9acf902610bac3117b23c2371ae67596f2bbaca907bf6cf6908fb93ef432"
+  },
+  "/changelog/3-11-1": {
+    "date": "2026-12-23",
+    "digest": "1e74703b05457e0bbe1af84a41dc3655ba1dfd56f9106c7238a11283effff376"
+  },
+  "/changelog/3-11-2": {
+    "date": "2026-12-23",
+    "digest": "96144b716c7a94d49fa723259126bd08e37084a2cbfdb695b51be9d83da78960"
+  },
+  "/changelog/3-12-0": {
+    "date": "2026-12-23",
+    "digest": "9f091ed9ddef214517dcbefd2a888b1bf81079a552294cf3c6c67da49106ad6a"
+  },
+  "/changelog/3-12-1": {
+    "date": "2026-12-23",
+    "digest": "9d9a818067068d6d1c2181604a358f53c9acb1026a467937cde324f2db9fae00"
+  },
+  "/changelog/3-13-0": {
+    "date": "2026-12-23",
+    "digest": "75aea02018c88e7560fe57b607a2a2ab868b271481c9cf949af4128a684fc5ef"
+  },
+  "/changelog/3-14-0": {
+    "date": "2026-12-23",
+    "digest": "6c29ac34703c8c1e1f3a1c487602399a9991a58a9b982051c2b4a62027a8a034"
+  },
+  "/changelog/3-14-1": {
+    "date": "2026-12-23",
+    "digest": "1fe1ec38f656986e856d6d7e691becc8709a3883bf9ff3e558cf372bb55d7a2c"
+  },
+  "/changelog/3-15-0": {
+    "date": "2026-12-23",
+    "digest": "edec3b62b3111d3b3a1ea10ad3212ef17804f7ade9dc0c1c31f17a52d9846dee"
+  },
+  "/changelog/3-15-1": {
+    "date": "2026-12-23",
+    "digest": "91682ead16b3abfdcba9f6a60fa9f7ab8ca72603aae23aead235624b05ad3bf0"
+  },
+  "/changelog/3-16-0": {
+    "date": "2026-12-23",
+    "digest": "07cc15ba0580c1c2d7a56bfeb559878852141b4a719d6f60db18be82432cc467"
+  },
+  "/changelog/3-16-1": {
+    "date": "2026-12-23",
+    "digest": "08936c22ca89fe1fabca4975ee5efb20c4bf3264248bff5bd0faa820e7c5904b"
+  },
+  "/changelog/3-16-2": {
+    "date": "2026-12-23",
+    "digest": "4ac96b0be48fb67665cc94a838a9d56a8dbddeb22061f7f8aba1ba55d7b587a0"
+  },
+  "/changelog/3-16-3": {
+    "date": "2026-12-23",
+    "digest": "550ad14e54b00e39a38862e83c257ac23020d3454e84252b2675df4618f4c026"
+  },
+  "/changelog/3-17-0": {
+    "date": "2026-12-23",
+    "digest": "b23825845bf34a427b2c25a323ada745e4d0760b0a0f0c41f75e1fbc29846fe4"
+  },
+  "/changelog/3-18-0": {
+    "date": "2026-12-23",
+    "digest": "3149de52c974857c0bfc14907438080bbbfafe2720a839a10b48620a3d867273"
+  },
+  "/changelog/3-18-1": {
+    "date": "2026-12-23",
+    "digest": "bd1a3711c70ba0e3b78128d152967aa3af52d93068f99fa99557632c86154bad"
+  },
+  "/changelog/3-19-0": {
+    "date": "2026-12-23",
+    "digest": "06b31b8fd08b614ce7e9ff073cecefa90d1e0d22d66ea255cb749bab156040fa"
+  },
+  "/changelog/3-20-0": {
+    "date": "2026-12-23",
+    "digest": "6722cae45ae315ccf5337fbfabe6d7e92dfc9df8255c6b16e3235484b22754bf"
+  },
+  "/changelog/3-21-0": {
+    "date": "2026-12-23",
+    "digest": "bbe4345fce50d8b613030745c4731d6a0cb2f857d4682f9316122bd691380091"
+  },
+  "/changelog/3-4-0": {
+    "date": "2026-12-23",
+    "digest": "7c061ade6d449d6616ece2ecdaec651d5c4dfd9f4ff2efc132107a8be09a7bee"
+  },
+  "/changelog/3-4-1": {
+    "date": "2026-12-23",
+    "digest": "ff3fc72c2f51e70504b53ffadd8ed904ae1980e36f984468bba65df9b18db927"
+  },
+  "/changelog/3-5-0": {
+    "date": "2026-12-23",
+    "digest": "de76821462d28ae925eaefa76a49ee2f400bd3109ba17e08b4f8c4a8af2d13e0"
+  },
+  "/changelog/3-6-0": {
+    "date": "2026-12-23",
+    "digest": "630be76685923f692e5aab00dab685af147a3494d3c1df194955ae168c49630a"
+  },
+  "/changelog/3-7-0": {
+    "date": "2026-12-23",
+    "digest": "7a9b3af6af3c394976a459d5ed4799ebfe515bfd28bebeec4b2eb4a69a5956a0"
+  },
+  "/changelog/3-9-0": {
+    "date": "2026-12-13",
+    "digest": "7d3b4aff1d3f164f48044e8f5afbdd01605083049a7628194a87a40a65bf9840"
+  },
+  "/changelog/3-9-1": {
+    "date": "2026-12-23",
+    "digest": "fe283a310989783053cd9c1742662093df30b928cb06b72fd3b10afe22589b86"
+  },
+  "/changelog/3-9-2": {
+    "date": "2026-12-23",
+    "digest": "746e9127b3485ae172c6c4c3f6f2a5b3fbf83d6ce1e46d19818b8e70e6072039"
+  },
+  "/changelog/3-9-3": {
+    "date": "2026-12-23",
+    "digest": "b6d8afad7db4fedea3bc0a3c5d5869b04062ae8edfc43005c9d8f5d78984c8b8"
+  },
+  "/compare": {
+    "date": "2026-12-23",
+    "digest": "06d96a18818bb4a9c4e51104ce939171e928087e1a7cebabc4ddadad139b0cd9"
+  },
+  "/compare/notebooklm": {
+    "date": "2026-12-23",
+    "digest": "9dc3aea8aa18cec92b3df7882471570de051ba96b826f4580af52b4ade03277a"
+  },
+  "/compare/obsidian-web-clipper": {
+    "date": "2026-12-15",
+    "digest": "28580bfcc42074884fd3268ae4e7ba315d0c9d1708fe276e42d33ceae278aea0"
+  },
+  "/compare/pocket": {
+    "date": "2026-12-15",
+    "digest": "a41717190d3eb90395f7cc35a1d2ab9e4fcfcfaa1bae165a742b4cb7a57d4e31"
+  },
+  "/compare/readwise-reader": {
+    "date": "2026-12-15",
+    "digest": "1ea2dd6246d1e9c792fab6e169623c3d28d69fb3b21b382a64ca4b378a73a8df"
+  },
+  "/compare/recall": {
+    "date": "2026-12-15",
+    "digest": "cf834cca2104face1ad993c75efea13ae6f01f1362b14eb3d5d113430bd8234d"
+  },
+  "/compare/snipd": {
+    "date": "2026-12-15",
+    "digest": "ce06ef74dfeb33c74b30af6e3f005e3a0f0c3f3cc6e803f46457bff4f3f6a03d"
+  },
+  "/compare/youtube-transcript-mcp": {
+    "date": "2026-12-15",
+    "digest": "64b0ebdb3f3b720c8cceac9c6fec813bfc87a18d2f197a87140e5f5fcc2b3977"
+  },
+  "/cookbook/openrouter": {
+    "date": "2026-12-15",
+    "digest": "f4c5e539c9e81dc1a92733bb98ddfca580920a179b3b893d6bcc8eae34606e8c"
+  },
+  "/creators": {
+    "date": "2026-12-23",
+    "digest": "dc8f411d9874a317b035b40e77932bdb9b8645fd43e69fb22352ff7a6a622848"
+  },
+  "/developers": {
+    "date": "2026-12-23",
+    "digest": "702818bf04aa291793c393e60e56779bf87f2c2ca4b4985f31aaceb1f2f2a879"
+  },
+  "/facts": {
+    "date": "2026-12-15",
+    "digest": "52f289367b26b47404f3808ab5226db423a78134c6c4616a3dddf38fb7b0a1cc"
+  },
+  "/features": {
+    "date": "2026-12-23",
+    "digest": "ad09b6759df609b6a71ef28f6e82cebaadb3c33bac404305daa87e339c741c34"
+  },
+  "/features/build-workspace": {
+    "date": "2026-12-23",
+    "digest": "50c7f573c36de23f5bb180e8097e919c4f2a1a8c69bc845ba5d5a7a2f233f68d"
+  },
+  "/features/byo-anthropic-key": {
+    "date": "2026-12-23",
+    "digest": "ae1650a01d9818b5d12734ff4e61b0e66c3b4716ac7999c801b09a5488de571e"
+  },
+  "/features/check-research-coverage": {
+    "date": "2026-12-23",
+    "digest": "03c5cfafecb35ccdfaa170bb365ddb2c030744855d7c93774016a3fb259e8878"
+  },
+  "/features/check-video-quotes": {
+    "date": "2026-12-23",
+    "digest": "2db5ba77e5658a9e2565b510317050c47414721c0c69f53d78018daede76b854"
+  },
+  "/features/claim-extraction": {
+    "date": "2026-12-23",
+    "digest": "7da412f364bd82035c3b97f93329925099e88790e7244639afd9aa14b776929d"
+  },
+  "/features/claude-desktop-integration": {
+    "date": "2026-12-23",
+    "digest": "da5a9d634bb2f7a471d27e4e3d7891d24b35731286b0ac21cec3e90cd091fc2a"
+  },
+  "/features/cleaner-transcripts": {
+    "date": "2026-12-23",
+    "digest": "f79da62ee727a22af89eb44f4d0568e144aa1e32b4d863772ba6f7fb0b45bcab"
+  },
+  "/features/compare-youtube-channels": {
+    "date": "2026-12-23",
+    "digest": "b13e674da41c9bd9ef96f73ca54429558d653fb5e8f451cae308844685ac8bd4"
+  },
+  "/features/connected-library": {
+    "date": "2026-12-23",
+    "digest": "b5dae21e7c2554a6d0bc8b99df2c74b4d48287fd20243565534d049b9f4554b1"
+  },
+  "/features/critique-corpus": {
+    "date": "2026-12-23",
+    "digest": "07e1e28c57dae646c842a8c6015f7e0de18d7079d92730b863edefdb17bc9987"
+  },
+  "/features/cursor-integration": {
+    "date": "2026-12-23",
+    "digest": "9d458507b079fa62054115101a89569e6f3c2ffc61ecee9eaeba8147617a8e90"
+  },
+  "/features/deep-research": {
+    "date": "2026-12-23",
+    "digest": "60a6f10d6aca99b98543b20f4b84ac085862d85a53177d7bdf2483da7c8ef7da"
+  },
+  "/features/engagement-memory": {
+    "date": "2026-12-23",
+    "digest": "0b4374767e8347c10273a2e73df998bf805c95421ebb7c0a0ca5458a0423bf47"
+  },
+  "/features/evidence-panel": {
+    "date": "2026-12-23",
+    "digest": "c68e7f2b6ed5e8e44d33476c0e28b586960ed6de2fe2f47306182d177fde1b7d"
+  },
+  "/features/faceted-classification": {
+    "date": "2026-12-23",
+    "digest": "e07b75ec9903fa12e8bb8547a9031b7a5d344e5f08c533e7a4a2d6d95e362572"
+  },
+  "/features/finish-old-saves": {
+    "date": "2026-12-23",
+    "digest": "c75a4d58bae7ed50acb5667ffd1a27c1ad5391a0658fafb0ebbb0c9f0568197f"
+  },
+  "/features/get-transcript": {
+    "date": "2026-12-23",
+    "digest": "5ac1a3005b46fc9af5e4ca4b8833b0ea3080797b44a5eda0ca8086bfa9fd696e"
+  },
+  "/features/hacker-news": {
+    "date": "2026-12-23",
+    "digest": "9e447aeb981a1fcf32a1ea4ef35a26832e54fde3084a9e0424d551bec71b83f0"
+  },
+  "/features/headless-linux": {
+    "date": "2026-12-23",
+    "digest": "a8cadbe81c16f532add6193aa206097bcc7f684fcd145b25242f11020a1f69c8"
+  },
+  "/features/idea-starters": {
+    "date": "2026-12-23",
+    "digest": "e6cd1a844918373d00df649333a81bc70022357d853beb3d03fad7aa40669188"
+  },
+  "/features/import-saves": {
+    "date": "2026-12-23",
+    "digest": "de78b3addd1466cb903e898c68052ac56a0990163ebb70a169ef1f0fbc2cf6bd"
+  },
+  "/features/in-page-button": {
+    "date": "2026-12-23",
+    "digest": "87042fb83954f0af548fddaa234abbf7c071f862c9b8f8c9cc1ccba0f2bfbc34"
+  },
+  "/features/keyboard-shortcut": {
+    "date": "2026-12-23",
+    "digest": "e351d2cedf10b955d10803919552736516dda46bb84503745a937f3248ea341d"
+  },
+  "/features/local-first": {
+    "date": "2026-12-23",
+    "digest": "4e88af8e18ce425445725e4a0a92bc6de1260ed365e054f8492e7352b2cfd65c"
+  },
+  "/features/make-a-short-with-zing": {
+    "date": "2026-12-23",
+    "digest": "c4155dfcca2048656832af35708c949db18f6cd73fb77ea3450238a042d2de32"
+  },
+  "/features/mcp-server": {
+    "date": "2026-12-23",
+    "digest": "5fac1d2fdc8ccb621e5684b9ae18cf7488aadcb8c5715cd425740c17398b0cf9"
+  },
+  "/features/memory-search": {
+    "date": "2026-12-23",
+    "digest": "0ebd642e10837aad424fb60d934118ef2799a557272d744ac1d486a9e723c4fd"
+  },
+  "/features/mobile-playlist-bridge": {
+    "date": "2026-12-23",
+    "digest": "752a3e4ede45a96cfa0874ad41af235d6434da9ce9148d4915f803bbb22f568a"
+  },
+  "/features/moment-pins": {
+    "date": "2026-12-23",
+    "digest": "8c5750ebebe5800985e46fea2a18d3c893b0a813c1717a66369f478bd0c8c4bb"
+  },
+  "/features/no-cloud": {
+    "date": "2026-12-23",
+    "digest": "483a02b2adc5275a922de574c609de96e6d1ebe82b2b4c47304d244e9738391e"
+  },
+  "/features/playlist-mode": {
+    "date": "2026-12-23",
+    "digest": "45492b7af78248929ec1445bba5da678682d5c6ebde2441257b54ca3a149c5d2"
+  },
+  "/features/podcast-feeds": {
+    "date": "2026-12-23",
+    "digest": "31322b8ba1ab587a7078959fcacb3b5e80a536f7ebce52c0c85c7243ba3cecf0"
+  },
+  "/features/reddit-threads": {
+    "date": "2026-12-23",
+    "digest": "ecffcd6f1efe55d92e92d02a831850084c5dfa4200bfadf50db568a09bf62c4b"
+  },
+  "/features/rediscover": {
+    "date": "2026-12-23",
+    "digest": "9d81a647f357e27ed39bfb7cf19ab0dc31c913a46691c71035b250242da57305"
+  },
+  "/features/resurface-for-you": {
+    "date": "2026-12-23",
+    "digest": "63e92de79583a4f43ac17d6d048177b967a157a29b214626a3680b49dcee6794"
+  },
+  "/features/right-click-any-link": {
+    "date": "2026-12-23",
+    "digest": "145113526a439b19c96e9e00f0794d3709a23a512aa65d9ab4b9f73be844f0b5"
+  },
+  "/features/save-a-whole-show": {
+    "date": "2026-12-23",
+    "digest": "b3645ef67354e424ad2e361ffc48b7a51c61c14a8f98aa4da286a7e7f7db0062"
+  },
+  "/features/script-studio": {
+    "date": "2026-12-23",
+    "digest": "6ee0099e078b389a5923de17f912d7e5a3122202ed42ba1b040fafc03159c7f3"
+  },
+  "/features/shelves": {
+    "date": "2026-12-23",
+    "digest": "3c75545b2452340fe33c0f38a458a870ddc6402ac4fc00c3ce8339d4ad847746"
+  },
+  "/features/skip-sponsor-reads": {
+    "date": "2026-12-23",
+    "digest": "ce03f2ff1907f2e7ae14b843d61ef3d431329328527ce46a495e7ef2356d7719"
+  },
+  "/features/source-availability": {
+    "date": "2026-12-23",
+    "digest": "9fd1084430849ec7355c69f6ea8177feb61bed7e4ac0f5311c7445afe24b53b7"
+  },
+  "/features/style-anchors": {
+    "date": "2026-12-23",
+    "digest": "c8bbef528fea9d4f002b936f463ca7e1ca2ea4bd8f409d5bb03881694aed004e"
+  },
+  "/features/substack": {
+    "date": "2026-12-15",
+    "digest": "067fdd9aec9a6797b9d9766c9ed63c0ec9b3683d5a8a11afab1a55580d9d2093"
+  },
+  "/features/taste-anchors": {
+    "date": "2026-12-23",
+    "digest": "b977520cc16c537d1fdd82db8407029da2d23bc3498e473b37082bc3d0780167"
+  },
+  "/features/thesis-check": {
+    "date": "2026-12-23",
+    "digest": "a9cbe1959f615151e2729c358eade9516eeef9a79c56a70909379062c3bfee26"
+  },
+  "/features/transcription-models": {
+    "date": "2026-12-23",
+    "digest": "348c7e67d378e0f4e28eef9ffe3f9ceb7635066eab4572efc3a7ddbc3102386a"
+  },
+  "/features/twitter-video": {
+    "date": "2026-12-23",
+    "digest": "fb76129153b07034649722872eec21a4db9acfff757cfbf623e5e0aea761a0d9"
+  },
+  "/features/universal-page-uoink": {
+    "date": "2026-12-23",
+    "digest": "06d360f6272b6f3b7e2213b983235f8b9fafca15de6fabff2f25ea148d786d66"
+  },
+  "/features/writing-studio": {
+    "date": "2026-12-23",
+    "digest": "46a12fad3137851f3e8ea674014e5d7ec5aade47148405b158f04584b45c61a9"
+  },
+  "/features/your-channel": {
+    "date": "2026-12-23",
+    "digest": "c50763c93406ba4abca720ae15b6aa08b9afc33dfecca2afb122729efa926626"
+  },
+  "/features/youtube-shorts": {
+    "date": "2026-12-23",
+    "digest": "48101470bbbd87bf856ec02f60183bbd1af58ea711462df31db482ba9aefce07"
+  },
+  "/get": {
+    "date": "2026-12-16",
+    "digest": "f66de0f5124755bf6c4ab51d2fdc7e2820d94f1b43ff0afde9881c9db3f99904"
+  },
+  "/how-it-works": {
+    "date": "2026-12-15",
+    "digest": "13b6c164c13ea93d74249f3841a2a9f48ef0ba1d1fe67cb9c315f2693e5a40da"
+  },
+  "/install": {
+    "date": "2026-12-23",
+    "digest": "73bae46b122cd5eacdcd8e1ecabcb01f26dbfaeb5f7767ee8b63038fb8b494ec"
+  },
+  "/mcp": {
+    "date": "2026-12-23",
+    "digest": "b2722149b9997a692282f351bdcd1dbf636d03d95256b1ce95bdaf3d9b691a8d"
+  },
+  "/mcp/tools/add_allowed_site": {
+    "date": "2026-12-15",
+    "digest": "bf5940fbccfc50897eb8a7834fdfdad1fdf5bb453bc6affd59331c6a9631a2fc"
+  },
+  "/mcp/tools/add_monitored_playlist": {
+    "date": "2026-12-15",
+    "digest": "cbfd317d6e04a363d669975218a5ce60f72b9d955377165f8752c1ddc9e4d264"
+  },
+  "/mcp/tools/add_podcast_feed": {
+    "date": "2026-12-15",
+    "digest": "866b620e83fe81c88894d8c9d3c19ec585da0a402a6a24d4faa828e25dacdaae"
+  },
+  "/mcp/tools/add_style_anchor": {
+    "date": "2026-12-23",
+    "digest": "d35b4cbdc83a36cbf0aa9dd11c998578e8adbcf9139786b817a2646fb0ce8cee"
+  },
+  "/mcp/tools/analyze_comments": {
+    "date": "2026-12-15",
+    "digest": "817a1a34f128b9631368103386a5b26ddbacd5c08da5e072fb59106a732c216d"
+  },
+  "/mcp/tools/analyze_self_channel": {
+    "date": "2026-12-15",
+    "digest": "96e84f7bf15ff66582d7ab57526d4cd9ed8c8a9e1834e20ad7955513ef62ac9d"
+  },
+  "/mcp/tools/apply_reshelving": {
+    "date": "2026-12-15",
+    "digest": "b355f6d6088b8f8c3e1c32e0e445d675c3c126715d8097754ddfdb86975faaf3"
+  },
+  "/mcp/tools/assemble_workspace": {
+    "date": "2026-12-15",
+    "digest": "973bf6109ef602d75a6d5cb88903f2f5167dbee1558e220010a67c80e510ea14"
+  },
+  "/mcp/tools/cancel_job": {
+    "date": "2026-12-15",
+    "digest": "fc2e2cfadbe70c846337c1218a28fa069e1523f6808c9f1bd81b869b0e84c341"
+  },
+  "/mcp/tools/check_live_status": {
+    "date": "2026-12-15",
+    "digest": "acbfd71aaf8840f1884058be60e3baf6f63d424feed9a58fdebb28629ba1ce75"
+  },
+  "/mcp/tools/claim_library_work": {
+    "date": "2026-12-15",
+    "digest": "4f9c8c7d47047c1f460e4a3ba47c7cee0136885a1ca72132b15e7b068e371364"
+  },
+  "/mcp/tools/classify_facets": {
+    "date": "2026-12-15",
+    "digest": "48e546a4f5763c443491980f3da4290c2643b61caaf2185cc96cd68fb76523fc"
+  },
+  "/mcp/tools/classify_hook": {
+    "date": "2026-12-15",
+    "digest": "da915ffecaa302064af887c6bb27c6950badc9903339040a638e4deb06be7876"
+  },
+  "/mcp/tools/critique_against_corpus": {
+    "date": "2026-12-23",
+    "digest": "39925891dfb237337ccff4bf65346d57414b3137a3f75a3da587febbc3556e4a"
+  },
+  "/mcp/tools/discover_candidates": {
+    "date": "2026-12-15",
+    "digest": "935e2e5daf27d6e093db9a91d4a871f1a68881058aa9cb4ab36522e03ae18f2e"
+  },
+  "/mcp/tools/download_podcast_episode": {
+    "date": "2026-12-15",
+    "digest": "3d521958f890727aecbcb813bb101bee4f4f4f56a11755668b71c213d3aa04f9"
+  },
+  "/mcp/tools/episode_to_corpus": {
+    "date": "2026-12-15",
+    "digest": "ffcb1b886ad1f4c7c69f6ef92159d709766ef40445e82c3a44fdf1731d0eb285"
+  },
+  "/mcp/tools/export_cited_range": {
+    "date": "2026-12-15",
+    "digest": "8eb3e61ca6c70adcaf30231f01bbcf19fd536c834faac3a8672aa459ff7027bb"
+  },
+  "/mcp/tools/extract_claims": {
+    "date": "2026-12-23",
+    "digest": "0237cdef03c4f71f0560972cffb1685e33e526ebca19ab803c48419f9acc5e4c"
+  },
+  "/mcp/tools/find_mentions": {
+    "date": "2026-12-15",
+    "digest": "cfa802ab724145ccada358f18ff15e813e4b44c45e24a301845f4201c3c2cb8e"
+  },
+  "/mcp/tools/generate_script": {
+    "date": "2026-12-23",
+    "digest": "30a46553a7755e68b9d004d0f77305e769d1529269e2ad59c1698378d8286fa1"
+  },
+  "/mcp/tools/get_citation_map": {
+    "date": "2026-12-23",
+    "digest": "f59cf39e93ea5c288ed2d94cf199b99892317a7f59d8413eda6b80d3065b3cc8"
+  },
+  "/mcp/tools/get_claim": {
+    "date": "2026-12-15",
+    "digest": "5b25fb34ba6fb83f1a2974d2c89b2b4cb8171d292c917e8a390c59d65fb1b9df"
+  },
+  "/mcp/tools/get_engagement_signal": {
+    "date": "2026-12-15",
+    "digest": "779f9b08d4fcaa2b6dab573d7e09504823affb5dec73d70dbbdf7349ab368977"
+  },
+  "/mcp/tools/get_evidence_card": {
+    "date": "2026-12-15",
+    "digest": "689dc4f9c8fd7d8328169cbaf3aa5c098410e94bfff8b84c819949c392bac05a"
+  },
+  "/mcp/tools/get_facet_taxonomy": {
+    "date": "2026-12-15",
+    "digest": "05df32bba32443d8545a43cf889e5bae64363bbd8d8318f9affaaec066921962"
+  },
+  "/mcp/tools/get_job_status": {
+    "date": "2026-12-15",
+    "digest": "5c36dd579ee4d1d3bec110da4251e7a2131c9932672c249ab8b333ddfd1aa49b"
+  },
+  "/mcp/tools/get_library_activity": {
+    "date": "2026-12-15",
+    "digest": "76782f70cfedef0ffea43e7f2b8daa179de7bd6546d8f635e97d921b0e8d7748"
+  },
+  "/mcp/tools/get_library_brief_input": {
+    "date": "2026-12-15",
+    "digest": "137c00d51d3b5446a7296b1c7cf6e113f5a30534f99bcf5b76adbfdb5b5b926d"
+  },
+  "/mcp/tools/get_library_item": {
+    "date": "2026-12-15",
+    "digest": "522124c5366931f766d9773ec485d0ea40df8891b1665574a3f63b2ca5b76b9b"
+  },
+  "/mcp/tools/get_playbook_input": {
+    "date": "2026-12-15",
+    "digest": "f5da0336d763451b15aba71797bd8fe9a9d1ae308fe0fc59019393e5b9d9636f"
+  },
+  "/mcp/tools/get_schema_version": {
+    "date": "2026-12-15",
+    "digest": "8e083a26ec1e6b8d6ad63486a03bd49e4d7d2a0996d1dcee0a27607567edcd8e"
+  },
+  "/mcp/tools/get_script": {
+    "date": "2026-12-15",
+    "digest": "a9b92b7c500ebf5a441973b16519c897b923dda6631ba3b87b5870573ba1ff5f"
+  },
+  "/mcp/tools/get_shot_list": {
+    "date": "2026-12-23",
+    "digest": "c576cc0b5a428839a3dcd153d511d5c6c6dd0f4aa65a4a593bd0a1cf016e8621"
+  },
+  "/mcp/tools/get_taxonomy": {
+    "date": "2026-12-15",
+    "digest": "eaddd9d71918fe7dd10ee0c39f6ec89cefe37aabb6e1bf8ad02c9e4a2d2300dc"
+  },
+  "/mcp/tools/get_transcript": {
+    "date": "2026-12-15",
+    "digest": "b659edcf92f884c4888d5152c5d1cbd9f4f18795e3f5d6fa448309b125ff0ad9"
+  },
+  "/mcp/tools/get_transcript_reliability": {
+    "date": "2026-12-15",
+    "digest": "08c6f4a5a4832d379b903ad98ecdcd2cdc38ac2f776eacfd20655563c17976e1"
+  },
+  "/mcp/tools/get_uoink_corpus": {
+    "date": "2026-12-23",
+    "digest": "b213858307f5bd78058031378a8ad9c89dff505b07d5e9a022f251d7dab5af9d"
+  },
+  "/mcp/tools/get_uoink_health": {
+    "date": "2026-12-15",
+    "digest": "4f51672764866cb9781854a79caa15622578e3665f12f3e152ae926835fcd831"
+  },
+  "/mcp/tools/get_user_memory": {
+    "date": "2026-12-15",
+    "digest": "8377271bf6601eb3eaedf57a6d5a771d19599a6642e33eac8c7f22b6924ce4f4"
+  },
+  "/mcp/tools/get_user_role": {
+    "date": "2026-12-15",
+    "digest": "508370fb7e4930e49f56f5ef1c494e6d3272097e5a674274f1f139787e627ac4"
+  },
+  "/mcp/tools/get_user_taste": {
+    "date": "2026-12-23",
+    "digest": "5c3319bed86ab3a92f9572785b4a53c2f011ffd10c9030d1550d6b07aabda098"
+  },
+  "/mcp/tools/get_whisperx_status": {
+    "date": "2026-12-15",
+    "digest": "13612880d0c24b9b1219b012325dcf1ddf13bff6a002882ff8dfeb1eeda05fcb"
+  },
+  "/mcp/tools/get_workspace": {
+    "date": "2026-12-23",
+    "digest": "d338e279284a462649a8f2a004e7ecef015d0f3a799ac6c23393457143261505"
+  },
+  "/mcp/tools/get_writing_piece": {
+    "date": "2026-12-15",
+    "digest": "5f8c75df6ef23e2660aad9e3c774b6889e2abee09c0179aa5684187104216610"
+  },
+  "/mcp/tools/import_list": {
+    "date": "2026-12-15",
+    "digest": "6abc047653aed982b65fdb54cbce7667727cd724812aca5d4fa144ff4062dd10"
+  },
+  "/mcp/tools/list_allowed_sites": {
+    "date": "2026-12-15",
+    "digest": "20400cd745ca1e026e30796fd92086c399bc208b8fa414d76337721631076f9f"
+  },
+  "/mcp/tools/list_claims": {
+    "date": "2026-12-23",
+    "digest": "7b35ab7746f438d5b254a09a12b3227f59c5b229974a8b9f2a96883602054499"
+  },
+  "/mcp/tools/list_library_work": {
+    "date": "2026-12-15",
+    "digest": "37f20cd7f39c5ce82df8f4cfd26fd62e6d253b09f574a2ead1b82d16729737d8"
+  },
+  "/mcp/tools/list_monitored_playlist_events": {
+    "date": "2026-12-15",
+    "digest": "c77f5836510e70cc672a66702af22ef1cefaa926bcbd61f02e6dae009fbbe0dc"
+  },
+  "/mcp/tools/list_monitored_playlists": {
+    "date": "2026-12-15",
+    "digest": "979cf3be64a48c21c7a6fbe7bbccedd75f5ca89c9e715f4aac2fc7242b6a8497"
+  },
+  "/mcp/tools/list_podcast_episodes": {
+    "date": "2026-12-15",
+    "digest": "c78a3613d0adcc3412fbd49f65ed43923ea8fbfc60cda4b7c39e9a67a67a5070"
+  },
+  "/mcp/tools/list_podcast_feeds": {
+    "date": "2026-12-15",
+    "digest": "bd86bd7861376fd00e88dd007a69e8d8383c0bfaa30d988da6d7ea5758ea3054"
+  },
+  "/mcp/tools/list_recent_uoinks": {
+    "date": "2026-12-15",
+    "digest": "835d6d62bf8c659dfbee1dfa7733fd16a3a470c3636dad48770811fc773d5486"
+  },
+  "/mcp/tools/list_scripts": {
+    "date": "2026-12-15",
+    "digest": "d7234187c082521db476d01bb5ee3bcde3c84bab8bd4a52d5589bc6c4d09d32a"
+  },
+  "/mcp/tools/list_sources": {
+    "date": "2026-12-15",
+    "digest": "2ca00e1e69314b9c7c67a53a65c3738a77269becdbb843464d64c04b8c027f38"
+  },
+  "/mcp/tools/list_style_anchors": {
+    "date": "2026-12-23",
+    "digest": "ae5e8f334c70bbce7913a8d38f7209d37f145a2ba211a97b9daacc29630ad312"
+  },
+  "/mcp/tools/list_workspaces": {
+    "date": "2026-12-23",
+    "digest": "41f2a63bac35e856dd67d6c6e216bea985c5e7f35f5ae23a96a2b9cafebb4e02"
+  },
+  "/mcp/tools/list_writing_pieces": {
+    "date": "2026-12-15",
+    "digest": "8823c204feb04661b138aa814f682343a350430c171f81291f0e7d956ae38d5d"
+  },
+  "/mcp/tools/pin_shelf": {
+    "date": "2026-12-15",
+    "digest": "f04e57e2c74c9c01c91dfd5c7bd6c37d88527ed187417d2288bfa33b3cb6ada4"
+  },
+  "/mcp/tools/poll_monitored_playlist": {
+    "date": "2026-12-15",
+    "digest": "c35dfe4fb6d26c5beccda07ff3c892dab257b26e864401d74ae9c9bda3249094"
+  },
+  "/mcp/tools/poll_podcast_feed": {
+    "date": "2026-12-15",
+    "digest": "3a9453cbbcc50d4b7866b55fd71d3221de88e0783f8d2c4ce25e38b356bf2203"
+  },
+  "/mcp/tools/publish_library_brief": {
+    "date": "2026-12-15",
+    "digest": "414cb4bb4532cc5be8f4370e1a75256330419a23111676028ab2367bbf2e3f3a"
+  },
+  "/mcp/tools/query_by_facets": {
+    "date": "2026-12-15",
+    "digest": "aea58c0553ff8a8fc99f06e3c507ca533649546931f6fdc399a544f5fd95071d"
+  },
+  "/mcp/tools/queue_discovered": {
+    "date": "2026-12-15",
+    "digest": "cbafa8c3d7f96908b5bcb1227bcb64d275e3da6c252527c64c83a9c580e25b34"
+  },
+  "/mcp/tools/read_library_resource": {
+    "date": "2026-12-15",
+    "digest": "c786158edb3cee03387767ed5b785091b1a77630b5d147579ebc45e4527953c1"
+  },
+  "/mcp/tools/register_source": {
+    "date": "2026-12-15",
+    "digest": "3e63e1555a993e173117faa1e9742273405c2f82d95b1365ee17bde188b61120"
+  },
+  "/mcp/tools/remove_allowed_site": {
+    "date": "2026-12-15",
+    "digest": "26a5c9243ef66d6a5691d1ba14fe082f2d08c8871ba2bd51bd30d69c66d7ffc1"
+  },
+  "/mcp/tools/remove_monitored_playlist": {
+    "date": "2026-12-15",
+    "digest": "0d2e1a9886710c86ba02c3dff916c6c9fe9e8c4226269888177ec45794829e09"
+  },
+  "/mcp/tools/remove_podcast_feed": {
+    "date": "2026-12-15",
+    "digest": "7352149e24f18ce1d078834e45916dcc170d089be7fde242126ddb3ac8e50de3"
+  },
+  "/mcp/tools/remove_style_anchor": {
+    "date": "2026-12-23",
+    "digest": "2275ad902f0ba0f89e7402b1281e9d4d2d561398b047d32562e1f30309291c24"
+  },
+  "/mcp/tools/research_capture": {
+    "date": "2026-12-15",
+    "digest": "d23137e2b96452476cc0bf1d02dbfca0a6fd42ec552b24f35e59e6d882f49058"
+  },
+  "/mcp/tools/research_discover": {
+    "date": "2026-12-15",
+    "digest": "67363d077ede41a7ffdb808b4965ab204c29ba1b26f5cfb422af2567fb387822"
+  },
+  "/mcp/tools/research_evidence": {
+    "date": "2026-12-15",
+    "digest": "0cdcd16487540d2ba6ae66bbed1b9764d9cc33f1fc0d548304b830963a19a37f"
+  },
+  "/mcp/tools/research_publish": {
+    "date": "2026-12-15",
+    "digest": "fbdd192aea9549eb840e6e2ffab41a863a392857782b7b44a217c8a87e8d845f"
+  },
+  "/mcp/tools/research_start": {
+    "date": "2026-12-15",
+    "digest": "3528a1b97cb2466ee557e30a22ad588ece85f06c76054d68331453a238d1165f"
+  },
+  "/mcp/tools/research_status": {
+    "date": "2026-12-15",
+    "digest": "009da012755b873e4d5810a393e8cf9987256af158b867a50b49568267f19fcc"
+  },
+  "/mcp/tools/revise_script": {
+    "date": "2026-12-23",
+    "digest": "224c5042186ba100ff5cec83089de5403caad7c8324dcc69c7aba2ba29223c1f"
+  },
+  "/mcp/tools/search_clips": {
+    "date": "2026-12-15",
+    "digest": "6e541bcc135c38585b05523644c55d8e69a1de9342d1a85406ce7c507acd6a49"
+  },
+  "/mcp/tools/search_library": {
+    "date": "2026-12-15",
+    "digest": "acb6e7b9856c84e66dcd9ab4a1277c1678a1c378096212d60356cf361932276e"
+  },
+  "/mcp/tools/search_uoinks": {
+    "date": "2026-12-15",
+    "digest": "50c379a318743559e44b9343bc23f6313ba138770989406c7b6dd091c66fee0c"
+  },
+  "/mcp/tools/set_source_consent": {
+    "date": "2026-12-15",
+    "digest": "3d51dccb0cd18bb9e10280d37f8f0304002a3ed2eb0b90f495194aa253281815"
+  },
+  "/mcp/tools/set_user_role": {
+    "date": "2026-12-15",
+    "digest": "5cf66e974253a035d09f1263c56233c718fec47f5eeed76f09c3de8187eaa74c"
+  },
+  "/mcp/tools/source_status": {
+    "date": "2026-12-15",
+    "digest": "8760927dc531eb7dae99ff133b4b4344b68085edeebac7ab2372396828a71f9f"
+  },
+  "/mcp/tools/submit_library_result": {
+    "date": "2026-12-15",
+    "digest": "52e817d9f47704d9816a8bb87d940ac0be1a697c66c2ab423fa6a0230ac32677"
+  },
+  "/mcp/tools/transcribe_podcast_episode": {
+    "date": "2026-12-15",
+    "digest": "73f50399e74926b1a7571049e8d1018d219bc26ec751c5125db58d702d49ae54"
+  },
+  "/mcp/tools/undo_library_apply": {
+    "date": "2026-12-15",
+    "digest": "46a4fb5b631311fea953607fc34bac5ec3d7c7a7473fa887612c4d44f1e2fc02"
+  },
+  "/mcp/tools/uoink_has": {
+    "date": "2026-12-15",
+    "digest": "453fdc5b26b33893f75dbb3feeb1b4435da5eec00d7b64f9e4b07d36b7dc0786"
+  },
+  "/mcp/tools/uoink_image": {
+    "date": "2026-12-15",
+    "digest": "6897a4c615147e15f1b634e3c650a62bbc25f7be7d3571a163aa772bb1a4b607"
+  },
+  "/mcp/tools/uoink_note": {
+    "date": "2026-12-15",
+    "digest": "3a019272066dfebe9fda96fdb546e398e1377eb0056335bb94963df1cc8cb3e0"
+  },
+  "/mcp/tools/uoink_page": {
+    "date": "2026-12-15",
+    "digest": "2ea41ad46e38551ba66e4cf00ffad39d593a889f98e73c54e821745c27875c99"
+  },
+  "/mcp/tools/uoink_playlist": {
+    "date": "2026-12-15",
+    "digest": "1ccfa3ff39a7ebb798f9e8d1681da2e7d16c653d95a6109c8e8f490eb2d05186"
+  },
+  "/mcp/tools/uoink_reddit_thread": {
+    "date": "2026-12-15",
+    "digest": "501b1a2cb9383f86448b2927194ffc63f9037f610dce45603b33a7b53a29e71b"
+  },
+  "/mcp/tools/uoink_url": {
+    "date": "2026-12-15",
+    "digest": "8098f91afe804885115e882726a2e1ad6023c022415b729f777eeee12a64e161"
+  },
+  "/mcp/tools/uoink_video": {
+    "date": "2026-12-15",
+    "digest": "99a27a3961fa4d73cecd50758244f05e8f3afd45c4e3d241b7387cbcc7aa75fd"
+  },
+  "/mcp/tools/uoink_x": {
+    "date": "2026-12-15",
+    "digest": "861bc8ad0bb78491e6493e75f28b9f7e1290e31eb149ac4875a9034acaeec622"
+  },
+  "/mcp/tools/update_user_taste": {
+    "date": "2026-12-23",
+    "digest": "d9927d1384648806cf7201a223e0fff69e485ed3b09e69293f88d1f194e3972a"
+  },
+  "/mcp/tools/verify_claim": {
+    "date": "2026-12-23",
+    "digest": "936e4be56dd0f6e54e8942f1e25286040e36b1c18cd14023256ccb4475d632c2"
+  },
+  "/mcp/tools/write_blog": {
+    "date": "2026-12-15",
+    "digest": "2b4117bf5290e5f58f1233905b4895f45120d21499a20a10673a87920a8c6727"
+  },
+  "/mcp/tools/write_tweet": {
+    "date": "2026-12-15",
+    "digest": "fe8b3e25d7e432d8c6175467950ad44b9a5b1974d4be9cfbe428c12d2fa4e0f8"
+  },
+  "/privacy": {
+    "date": "2026-12-23",
+    "digest": "21bc6adc3b3545b64d2000289dfa2cc8e9ca99bf5c8c13955eccd676ca7c74b1"
+  },
+  "/sample": {
+    "date": "2026-12-15",
+    "digest": "f23c39bfbf3e36980392af1dc3d9e5e23aab822f993bd6c53083155cb20b7bfc"
+  },
+  "/sources": {
+    "date": "2026-12-23",
+    "digest": "cb25f792a70fa6ceb8a05d6d789bc436bc58bcd9afa8fdceee456b6cf3ea73a6"
+  },
+  "/sources/podcasts": {
+    "date": "2026-12-23",
+    "digest": "7ab7b89ae2d72b95770afa7133b5bcdc912e4151aa730cc15efc51e216ba7578"
+  },
+  "/sources/youtube": {
+    "date": "2026-12-13",
+    "digest": "e5627d8a4ed6c509a14109cdaf471247c3d593ccc4cf609507203c471613b438"
+  },
+  "/terms": {
+    "date": "2026-12-23",
+    "digest": "3cd961b720971947e2e99169d3988e17f96105662d5c6954de1368803f2eaa4d"
+  },
+  "/twitter": {
+    "date": "2026-12-23",
+    "digest": "c897fcd8ff271361f6d3f6afb31ca95cb9353789c521f64eb1934becdf45e5e8"
+  },
+  "/use-cases/cite-youtube-timestamps-in-claude": {
+    "date": "2026-12-15",
+    "digest": "7445890300152b22abb76ab583219550316725dca2a2e6d7b129cacab8a38344"
+  },
+  "/use-cases/search-podcasts-with-ai": {
+    "date": "2026-12-15",
+    "digest": "96804e0844a815beac9f27b3e7fc258b65b8802f5f4b9df5bda8223fe7cb21be"
+  },
+  "/use-cases/youtube-transcript-mcp-server": {
+    "date": "2026-12-15",
+    "digest": "78194adc3430d13e28bf3e0e2c1c36b5057a5c02533f69fda3ea4f13f404b5cd"
+  },
+  "/youtube-summarizer": {
+    "date": "2026-12-15",
+    "digest": "204c93dcc6ac67099321a4f17d8ab197645595ac24ed7ad3b91827138dcc2502"
+  },
+  "/youtube-summarizer/how-to-get-your-ideas-to-spread": {
+    "date": "2026-12-15",
+    "digest": "0d8e44e74d10c69ea1485b7e5891d6d019c02fc5c8630a3fe747c6ef00f8a9fa"
+  },
+  "/youtube-summarizer/how-to-practice-effectively": {
+    "date": "2026-12-15",
+    "digest": "31773f549be5f3f2aa2c3bb34648b5fb474f1d0febe257a68c3275a79921c6d8"
+  },
+  "/youtube-summarizer/intro-to-large-language-models": {
+    "date": "2026-12-15",
+    "digest": "78c9bf2fa6d3e945c1820a748ae10bf637cf87aa50b5e9dc040965339db8ade4"
+  },
+  "/youtube-summarizer/what-is-a-neural-network": {
+    "date": "2026-12-15",
+    "digest": "4edb781edfe68ba4c34d9a1bef2fa1094d1f522c39d3ad7ea126713dd05067ba"
+  }
+}

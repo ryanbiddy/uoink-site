@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { pageSocials, pageTitle } from "../lib/structured-data";
 import Link from "next/link";
 import { PageShell } from "../components/PageShell";
-import { getFeatureLogoKeys, PlatformLogoStrip } from "../components/PlatformLogoStrip";
 import { CANONICAL_URL, SitePage, pages } from "../content/pages";
-import { featureCategories, features, featuresByCategory } from "./feature-data";
+import { Feature, featureCategories, features, featuresByCategory } from "./feature-data";
+import "./row-list.css";
 
 const page: SitePage = {
   ...pages.features,
@@ -11,7 +12,7 @@ const page: SitePage = {
   mode: "mode-light",
   title: "Uoink Features: Capture, Library, Writing and MCP",
   description:
-    "Every Uoink feature, grouped by capture, library, workspace, verification, distribution, and identity surfaces.",
+    "Learn how to save YouTube videos and podcasts, find a quote by timestamp and search your local library with an AI assistant.",
   keywords: [
     "youtube transcript tool features",
     "local video corpus database",
@@ -22,14 +23,14 @@ const page: SitePage = {
 <section class="hero" data-screen-label="features / hero">
   <div class="container">
     <div class="doc">
-      <span class="eyebrow">feature inventory</span>
+      <span class="eyebrow">features</span>
       <h1 class="display-xl">Everything Uoink does.</h1>
-      <p class="lede">Capture the source, build the library, assemble workspaces, verify claims, then hand the evidence to Claude, ChatGPT, Cursor, or an MCP agent.</p>
-      <div class="ctas"><a class="btn primary large" href="/install">Install Uoink</a><a class="btn ghost large" href="/api/features-manifest">Manifest JSON</a></div>
+      <p class="lede">Save a video, podcast or page. Find the line you remember and check the quote. Then use it in a draft, or ask Claude, ChatGPT or Cursor about it.</p>
+      <div class="ctas"><a class="btn primary large" href="/install">Install Uoink</a><a class="btn ghost large" href="/how-it-works">See how it works</a></div>
     </div>
-    <figure class="figure">
+    <figure class="figure features-shot">
       <div class="figure-label"><span>topics</span><span>local library</span></div>
-      <img src="/product/topics-overview.webp" width="1280" height="800" loading="lazy" decoding="async" alt="The Library shows eight saves. The two topics in the sidebar are “Moon and tides” and “Photosynthesis”." />
+      <picture><source media="(max-width: 600px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" /><img src="/product/topics-overview.webp" width="1280" height="800" loading="eager" fetchpriority="high" decoding="async" alt="The Library shows eight saves. The two topics in the sidebar are “Moon and tides” and “Photosynthesis”." /></picture>
       <figcaption>Browse the sources saved in your local library. New saves land on a shelf, and you can move them.</figcaption>
     </figure>
   </div>
@@ -37,18 +38,32 @@ const page: SitePage = {
 };
 
 export const metadata: Metadata = {
-  title: page.title,
+  title: pageTitle(page.title),
   description: page.description,
   keywords: page.keywords,
   alternates: { canonical: "/features" },
-  openGraph: {
-    title: page.title,
-    description: page.description,
-    url: "/features",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Uoink feature inventory" }],
-  },
-  twitter: { title: page.title, description: page.description, images: ["/og-image.png"] },
+  ...pageSocials(page),
 };
+
+// The list follows each feature's status, and the section goes away when everything has shipped.
+const comingNext = features.filter((feature) => feature.status !== "shipped");
+
+function FeatureRows({ items }: { items: Feature[] }) {
+  return (
+    <ul className="doc-list row-list compact">
+      {items.map((feature) => (
+        <li key={feature.slug}>
+          <h3>
+            <Link href={`/features/${feature.slug}`} className="row-link">
+              {feature.title} <span aria-hidden="true">→</span>
+            </Link>
+          </h3>
+          <p>{feature.summary}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function Page() {
   return (
@@ -62,36 +77,31 @@ export default function Page() {
                   {category.name}
                 </a>
               ))}
+              {comingNext.length > 0 && <a className="arr-link" href="#coming-next">Coming next</a>}
             </nav>
             {featureCategories.map((category) => {
-              const categoryFeatures = featuresByCategory(category.name);
+              const categoryFeatures = featuresByCategory(category.name).filter((feature) => feature.status === "shipped");
               const id = category.name.toLowerCase().replaceAll(" ", "-").replaceAll("&", "and");
 
               return (
                 <section key={category.name} id={id} className="feature-category" data-screen-label={`features / ${id}`}>
                   <div className="doc-head">
-                    <span className="eyebrow">{category.name}</span>
                     <h2 className="display-l">{category.name}</h2>
                     <p className="lede">{category.deck}</p>
                   </div>
-                  <ul className="doc-list linked">
-                    {categoryFeatures.map((feature) => (
-                      <li key={feature.slug}>
-                        <Link href={`/features/${feature.slug}`} className="doc-row">
-                          <span className="row-meta">
-                            <PlatformLogoStrip logos={getFeatureLogoKeys(feature)} compact />
-                            <span className={`feature-status ${feature.status.replaceAll(" ", "-")}`}>{feature.status}</span>
-                          </span>
-                          <h3>{feature.title}</h3>
-                          <p>{feature.summary}</p>
-                          <span className="arr-link">Open feature -&gt;</span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
+                  <FeatureRows items={categoryFeatures} />
                 </section>
               );
             })}
+            {comingNext.length > 0 && (
+              <section id="coming-next" className="feature-category" data-screen-label="features / coming-next">
+                <div className="doc-head">
+                  <h2 className="display-l">Coming next</h2>
+                  <p className="lede">On the way, but not finished yet.</p>
+                </div>
+                <FeatureRows items={comingNext} />
+              </section>
+            )}
           </div>
         </div>
       </section>

@@ -2,7 +2,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
-const { pages } = require('../app/content/use-cases.generated.json');
+const { pages, flow, searchCard } = require('../app/content/use-cases.generated.json');
 const root = path.resolve(__dirname, '..');
 const out = path.join(root, 'out');
 const shots = path.join(root, '_scratch/shots-seo');
@@ -17,6 +17,8 @@ const titles = htmlFiles.map(file => ({ file, title: read(file).match(/<title>(.
 const sitemap = read(path.join(out, 'sitemap.xml'));
 const dates = JSON.parse(read(path.join(root, '_scratch/shots-hero/sitemap-dates.json')));
 const report = [];
+assert.equal(new Set(pages.map(item => item.intro)).size, pages.length, 'Each task has its own introduction');
+assert.deepEqual(flow.map(call => call.name), ['search_clips', 'get_evidence_card']);
 for (const page of pages) {
   const file = resolve(page.route);
   assert(file, `Missing built route: ${page.route}`);
@@ -46,6 +48,16 @@ for (const page of pages) {
   const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
   assert(!main.includes('\u2014'), 'No em dashes');
   assert(main.indexOf('search_clips') < main.indexOf('get_evidence_card'));
+  for (const call of flow) {
+    assert(main.includes(`href="/mcp/tools/${call.name}"`), `${page.route}: reference for ${call.name}`);
+  }
+  assert.equal(searchCard?.name, 'get_library_item');
+  assert.deepEqual(searchCard.arguments, { video_id: 'VIDEO_ID_FROM_SEARCH' });
+  assert(main.includes('href="/mcp/tools/get_library_item"') && main.includes('search toolset'), `${page.route}: search client option`);
+  for (const term of ['passage_verified', 'passage.text', 'citation_reason']) assert(main.includes(term), `${page.route}: ${term}`);
+  assert(main.includes(`href="/features/${page.guide}"`), `${page.route}: setup guide`);
+  const guide = read(resolve(`/features/${page.guide}`)).replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '');
+  assert(guide.includes(`href="${page.route}"`), `${page.route}: link from setup guide`);
   assert(main.match(/<a\b[^>]*href="\/install"[^>]*>Install Uoink<\/a>/));
   report.push({ route: page.route, title, lastmod: date, internalLinks, status: 'passed' });
 }
@@ -79,6 +91,6 @@ if (process.argv.includes('--screenshots')) (async () => {
       assert.equal(await tab.evaluate(() => document.documentElement.scrollWidth), 390, 'No mobile overflow');
       await tab.screenshot({ path: path.join(shots, `${page.slug}-390.png`), fullPage: true });
     }
-    console.log('use-cases: saved both 390px screenshots; no horizontal overflow');
+    console.log(`use-cases: saved ${pages.length} screenshots at 390px with no horizontal overflow`);
   } finally { await browser?.close(); server.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

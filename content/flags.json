@@ -1,8 +1,9 @@
 {
-  "_comment": "Switches the owner flips after publishing. All default to off. See scripts/check-flags.cjs for the rules.",
+  "_comment": "Enable each install option once it is available. See scripts/check-flags.cjs for the rules.",
   "addToChrome": {
-    "enabled": false,
-    "url": ""
+    "verifiedVersion": "3.21.0",
+    "enabled": true,
+    "url": "https://chromewebstore.google.com/detail/uoink/jfboebelijdejhffkiklkfpikonmkfhi"
   },
   "npx": {
     "enabled": false,
@@ -10,5 +11,9 @@
   },
   "phoneInbox": {
     "enabled": true
+  },
+  "tryApi": {
+    "enabled": false,
+    "url": ""
   }
 }

@@ -1,6 +1,6 @@
 /* WEB-2 reference lock: outlined marks, cream header, ink family strip.
    Measurements and colors are shared with the reviewed pick.css. */
-:root { --nav-h: 120px; --family-focus: var(--rust); }
+:root { --nav-h: 72px; --family-focus: var(--rust); }
 .family-wordmark { display: block; flex: none; overflow: visible; }
 .family-wordmark .yellow-detail { fill: #FFD23F; }
 
@@ -32,13 +32,13 @@
   .site-root :is(.btn.ghost, .nav-burger, .mobile-menu .close):hover { background: #EAD9CC; }
 }
 
-.family-header { height: 120px; border-bottom: 1px solid var(--line); background: #FFF4EC; color: #0A0A0A; }
+.family-header { height: var(--nav-h); border-bottom: 1px solid var(--line); background: #FFF4EC; color: #0A0A0A; }
 .family-header > .container { padding-inline: 20px; }
 .site-header-top { height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .brand-link { display: flex; align-items: center; min-height: 44px; }
-.family-nav-row { height: 48px; display: flex; align-items: center; justify-content: space-between; }
-.family-nav { height: 48px; display: flex; gap: 22px; align-items: center; }
-.family-nav a { display: flex; align-items: center; min-height: 44px; font-size: 12px; line-height: 18px; font-weight: 600; }
+.family-nav-row { display: none; }
+.family-nav { display: flex; gap: 28px; align-items: center; margin-inline: auto 24px; }
+.family-nav a { display: flex; align-items: center; min-height: 44px; font-size: 14px; line-height: 20px; font-weight: 600; }
 .family-nav a:hover, .family-nav a.active { text-decoration: underline; text-underline-offset: 4px; }
 .family-nav-row .nav-burger, .mobile-menu .close { width: 54px; flex: none; }
 .family-nav-row .nav-burger svg, .mobile-menu .close svg { flex: none; }
@@ -52,11 +52,12 @@
 
 .site-footer { padding-top: 0; }
 .site-footer > .footer-grid { padding-top: 56px; }
+@media (max-width: 768px) { .site-footer > .footer-grid { padding-top: 36px; } }
 .family-footer { background: #0A0A0A; color: #FFF4EC; padding: 28px 0 24px; line-height: 1.5; --family-focus: var(--rust); }
-.family-footer > .container { padding-inline: 20px; }
+.family-footer > .container { padding-inline: var(--gutter); }
 .family-strip { width: 350px; max-width: 100%; }
 .family-footer p { margin: 0; }
-.family-caption { font-size: 24px; line-height: 28px; letter-spacing: -.035em; font-weight: 700; }
+.family-caption { font-size: 24px; line-height: 28px; letter-spacing: -.02em; font-weight: 700; }
 .family-stage { height: 84px; position: relative; margin-top: 20px; }
 .family-wordmarks { display: flex; align-items: center; gap: 0; padding-top: 23px; }
 .family-dot { width: 27.2px; flex: none; text-align: center; font-size: 24px; line-height: 34px; color: var(--text-2); }
@@ -74,18 +75,19 @@
 }
 .charge-status { font-size: 11px; color: #B8ADA6; }
 .family-credit { font-size: 11px; line-height: 18px; border-top: 1px solid #48413D; padding-top: 18px; }
-.family-footer .maker-credit { font-size: 10px; line-height: 15px; color: #B8ADA6; margin-top: 7px; }
-.maker-credit a { text-decoration: none; }
-/* Phones and tablets: the row links live in the menu, so the header is one
-   72px row with the menu button beside Get Uoink. Desktop keeps 72 + 48. */
+.family-footer .maker-credit { font-size: 12px; line-height: 18px; color: #B8ADA6; margin-top: 7px; }
+/* padding on the inline link makes a 44px target without moving the line */
+.maker-credit a { text-decoration: none; padding-block: 14px; }
+/* Keep the same row height as the primary links move into the menu. */
 @media (max-width: 1000px) {
-  .family-header { height: 72px; }
   .family-header > .container { display: flex; align-items: center; gap: 8px; height: 72px; }
   .family-header .site-header-top { flex: 1 1 auto; min-width: 0; }
-  .family-header .family-nav-row { flex: none; height: 72px; }
+  .family-header .family-nav-row { display: flex; align-items: center; flex: none; height: 72px; }
 }
 @media (max-width: 389px) {
-  .family-wordmarks { transform: scale(.93); transform-origin: left center; }
+  /* keep both marks whole with the dot between them, and still 44px tall once scaled */
+  .family-wordmarks { transform: scale(.9); transform-origin: left center; padding-top: 20px; }
+  .family-product { flex: none; padding-block: 8px; }
   .family-header > .container { padding-inline: 16px; }
   .family-nav { gap: 16px; }
 }

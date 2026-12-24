@@ -1,3 +1,4 @@
+import { pageSocials } from "../../lib/structured-data";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DocRule, FaqList } from "../../components/Doc";
@@ -86,13 +87,7 @@ export const metadata: Metadata = {
   description: page.description,
   keywords: page.keywords,
   alternates: { canonical: page.route },
-  openGraph: {
-    title: page.title,
-    description: page.description,
-    url: page.route,
-    images: [{ url: "/og-cover.png", width: 1200, height: 630, alt: "A YouTube video saved as a local Uoink corpus: transcript, screenshots, and comments ready for your AI." }],
-  },
-  twitter: { title: page.title, description: page.description, images: ["/og-cover.png"] },
+  ...pageSocials(page),
 };
 
 export default function Page() {

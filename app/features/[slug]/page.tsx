@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
+import { pageSocials, pageTitle } from "../../lib/structured-data";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageShell } from "../../components/PageShell";
 import { getFeatureLogoKeys, PlatformLogoStrip } from "../../components/PlatformLogoStrip";
-import { CANONICAL_URL, GITHUB_URL, SitePage } from "../../content/pages";
+import { CANONICAL_URL, GITHUB_URL, SitePage, VERSION } from "../../content/pages";
 import { Feature, featureBySlug, features, getRelatedFeatures } from "../feature-data";
+import { toolPath } from "../../content/mcp-tool-pages";
+import useCases from "../../content/use-cases.generated.json";
 import { EmbedMode } from "./EmbedMode";
 
 type Props = {
@@ -21,21 +24,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const feature = featureBySlug.get(slug);
   if (!feature) return {};
 
-  const title = feature.metaTitle ?? `${feature.title}: Uoink feature`;
+  const title = feature.metaTitle ?? feature.title;
   const description = feature.description ?? feature.summary;
 
   return {
-    title,
+    title: pageTitle(title),
     description,
     keywords: feature.keywords,
     alternates: { canonical: `/features/${feature.slug}` },
-    openGraph: {
-      title,
-      description,
-      url: `/features/${feature.slug}`,
-      images: [{ url: "/og-image.png", width: 1200, height: 630, alt: `${feature.title} in Uoink` }],
-    },
-    twitter: { title, description, images: ["/og-image.png"] },
+    ...pageSocials({ route: `/features/${feature.slug}`, title, description }),
   };
 }
 
@@ -45,11 +42,12 @@ export default async function FeaturePage({ params }: Props) {
   if (!feature) notFound();
   const installUrl = feature.slug === "headless-linux" ? "/install#linux" : "/install";
 
+  const mcpHeading = feature.mcpNote ? "Using an AI assistant" : "MCP tools";
   const page: SitePage = {
     id: "features",
     route: `/features/${feature.slug}`,
     mode: "mode-light",
-    title: `${feature.title}: Uoink feature`,
+    title: feature.metaTitle ?? feature.title,
     description: feature.summary,
     keywords: feature.keywords,
     html: "",
@@ -65,7 +63,9 @@ export default async function FeaturePage({ params }: Props) {
               <p className="crumb">
                 <Link href="/features">Features</Link> / {feature.category}
               </p>
-              <span className="eyebrow">{feature.status}</span>
+              {feature.status !== "shipped" && (
+                <span className="eyebrow">{feature.status === "in flight" ? "coming soon" : feature.status}</span>
+              )}
               <h1 className="display-xl">{feature.title}</h1>
               <p className="lede">{feature.summary}</p>
               <div className="ctas">
@@ -85,14 +85,12 @@ export default async function FeaturePage({ params }: Props) {
           <div className="container feature-detail-grid">
             <div className="feature-copy">
               <section id="what-it-does" data-screen-label={`feature / ${feature.slug} / what it does`}>
-                <span className="eyebrow">what it does</span>
-                <h2 className="display-m">The user-facing part.</h2>
+                <h2 className="display-m">What you can do</h2>
                 <p>{feature.whatItDoes}</p>
               </section>
 
               <section id="getting-started" data-screen-label={`feature / ${feature.slug} / getting started`}>
-                <span className="eyebrow">getting started</span>
-                <h2 className="display-m">Run the loop.</h2>
+                <h2 className="display-m">Get started</h2>
                 <ol className="feature-steps">
                   {feature.gettingStarted.map((step) => (
                     <li key={step}>{step}</li>
@@ -101,22 +99,32 @@ export default async function FeaturePage({ params }: Props) {
               </section>
 
               <section id="behind-scenes" data-screen-label={`feature / ${feature.slug} / behind scenes`}>
-                <span className="eyebrow">behind the scenes</span>
-                <h2 className="display-m">How Uoink handles it.</h2>
+                <h2 className="display-m">How it works</h2>
                 <p>{feature.behindScenes}</p>
               </section>
 
+              {feature.instructions && (
+                <section id="commands">
+                  <h2 className="display-m">From the command line</h2>
+                  <pre className="code-block"><code>{feature.instructions.command}</code></pre>
+                  <p>
+                    <a href={`${GITHUB_URL}/blob/${VERSION}/docs/${feature.instructions.guide}`}>
+                      {feature.instructions.guideText}
+                    </a>
+                  </p>
+                </section>
+              )}
+
               <section id="mcp-reference" data-screen-label={`feature / ${feature.slug} / mcp`}>
-                <span className="eyebrow">mcp reference</span>
-                <h2 className="display-m">Agent-readable surface.</h2>
+                <h2 className="display-m">{mcpHeading}</h2>
                 {feature.mcpTools.length ? (
                   <div className="feature-tool-list">
                     {feature.mcpTools.map((tool) => (
-                      <code key={tool}>{tool}</code>
+                      <Link key={tool} href={toolPath(tool)} prefetch={false}><code>{tool}</code></Link>
                     ))}
                   </div>
                 ) : (
-                  <p>This feature runs without a dedicated MCP tool. Agents can still use the local corpus it produces.</p>
+                  <p>{feature.mcpNote ?? "This feature runs without a dedicated MCP tool. Your AI can still search what it saves."}</p>
                 )}
                 {feature.mcpExample ? (
                   <pre className="code-block">
@@ -124,14 +132,13 @@ export default async function FeaturePage({ params }: Props) {
                   </pre>
                 ) : null}
                 <p>
-                  Full server metadata lives at <Link href="/mcp">/mcp</Link> and{" "}
-                  <a href="/mcp/manifest.json">/mcp/manifest.json</a>.
+                  See the <Link href="/mcp">connection guide</Link> or the{" "}
+                  <a href="/mcp/manifest.json">MCP manifest</a>.
                 </p>
               </section>
 
               <section id="try-it-now" data-screen-label={`feature / ${feature.slug} / try it`}>
-                <span className="eyebrow">try it now</span>
-                <h2 className="display-m">Run it on your next source.</h2>
+                <h2 className="display-m">Try it in Uoink</h2>
                 <p>{feature.cta}</p>
                 <div className="ctas">
                   <a className="btn primary large" href={installUrl}>
@@ -141,16 +148,24 @@ export default async function FeaturePage({ params }: Props) {
               </section>
             </div>
 
-            <aside className="feature-side">
-              {feature.screenshot.src ? <div className="side-block">
-                <span className="eyebrow">product shot</span>
-                <h3>{feature.screenshot.title}</h3>
-                <p>{feature.screenshot.alt}</p>
-                <p>Dashboard embed ready</p>
-              </div> : null}
+            <div className="feature-side">
+              <nav className="side-block feature-contents" aria-label="On this page">
+                <span className="eyebrow">on this page</span>
+                <div className="related-list">
+                  <a href="#what-it-does">What you can do</a>
+                  <a href="#getting-started">Get started</a>
+                  <a href="#behind-scenes">How it works</a>
+                  {feature.instructions && <a href="#commands">From the command line</a>}
+                  <a href="#mcp-reference">{mcpHeading}</a>
+                  <a href="#try-it-now">Try it in Uoink</a>
+                </div>
+              </nav>
               <div className="side-block">
                 <span className="eyebrow">related</span>
                 <div className="related-list">
+                  {useCases.pages.filter(item => item.guide === feature.slug).map(item => (
+                    <Link key={item.slug} href={item.route}>{item.title}</Link>
+                  ))}
                   {getRelatedFeatures(feature).map((related) => (
                     <Link key={related.slug} href={`/features/${related.slug}`}>
                       {related.title}
@@ -161,10 +176,10 @@ export default async function FeaturePage({ params }: Props) {
               <div className="side-block">
                 <span className="eyebrow">source</span>
                 <a className="arr-link" href={GITHUB_URL}>
-                  Audit the code -&gt;
+                  Read the source on GitHub →
                 </a>
               </div>
-            </aside>
+            </div>
           </div>
         </section>
       </article>
@@ -173,26 +188,74 @@ export default async function FeaturePage({ params }: Props) {
   );
 }
 
-// A real product screenshot, labelled with its category, platforms and status.
+// The release each screenshot was taken in, where we know it.
+const SCREENSHOTS_FROM_3_20 = ["deep-research", "writing-studio", "memory-search", "youtube-shorts"];
+
+// A real product screenshot, labelled with its category, version and platforms.
 // Features without a screenshot use a text-only hero.
 function FeatureVisual({ feature }: { feature: Feature }) {
-  if (!feature.screenshot.src) return null;
+  if (feature.facts) {
+    return (
+      <aside className="facts" aria-labelledby="feature-facts">
+        <p id="feature-facts" className="facts-head"><span>{feature.facts.heading}</span></p>
+        <dl className="facts-list">
+          {feature.facts.rows.map(([term, detail]) => (
+            <div key={term}><dt>{term}</dt><dd>{detail}</dd></div>
+          ))}
+        </dl>
+      </aside>
+    );
+  }
+  if (!feature.screenshot?.src) return null;
+  const { narrow } = feature.screenshot;
+  const shownIn = feature.instructions ? "3.21" : SCREENSHOTS_FROM_3_20.includes(feature.slug) ? "3.20" : null;
 
   return (
     <figure className={`figure${feature.slug === "twitter-video" ? " tweet" : ""}`}>
       <div className="figure-label">
         <span>{feature.category}</span>
+        {shownIn && <span>Screenshot from {shownIn}</span>}
         <PlatformLogoStrip logos={getFeatureLogoKeys(feature)} compact />
-        <span>{feature.status}</span>
       </div>
-      <Image
-        src={feature.screenshot.src}
-        alt={feature.screenshot.alt}
-        width={feature.screenshot.width ?? 1280}
-        height={feature.screenshot.height ?? 800}
-        priority
-      />
-      <figcaption>{feature.screenshot.title}</figcaption>
+      <div className={feature.slug === "in-page-button" ? "button-screenshot" : undefined}>
+        <picture>
+          {narrow && (
+            <source
+              media="(max-width: 700px)"
+              srcSet={narrow.src2x ? `${narrow.src} 1x, ${narrow.src2x} 2x` : narrow.src}
+              width={narrow.width}
+              height={narrow.height}
+            />
+          )}
+          <Image
+            src={feature.screenshot.src}
+            alt={feature.screenshot.alt}
+            width={feature.screenshot.width ?? 1280}
+            height={feature.screenshot.height ?? 800}
+            priority={!feature.screenshot.narrow}
+            loading={feature.screenshot.narrow ? "eager" : undefined}
+            fetchPriority={feature.screenshot.narrow ? "high" : undefined}
+          />
+        </picture>
+        {feature.slug === "in-page-button" && (
+          <span className="button-detail" aria-hidden="true">
+            <Image src={feature.screenshot.src} alt="" width={1280} height={800} />
+          </span>
+        )}
+      </div>
+      <figcaption>
+        {feature.screenshot.title}{" "}
+        {feature.slug === "in-page-button" && (
+          <> Shown with <a href="https://www.youtube.com/watch?v=V9w3Fhh9BkM">The Origin of the Moon</a> and a thumbnail for <a href="https://www.youtube.com/watch?v=Gg7QsqdoZbg">Mercury</a>, OpenStax lectures by Introduction to Astronomy (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY</a>). Impact illustration by NASA/JPL-Caltech.</>
+        )}
+        {feature.slug === "deep-research" && (
+          <> Compare the <a href="https://www.youtube.com/watch?v=noGJmYSxWd0&amp;t=44s">collision at 0:44</a> with the <a href="https://www.youtube.com/watch?v=noGJmYSxWd0&amp;t=161s">alternative at 2:41</a> in Astronomy with Mr Guerin’s <em>The Moon</em>.</>
+        )}
+        {feature.slug === "youtube-shorts" && (
+          <> The link is <a href="https://www.youtube.com/shorts/bTC5IUiFNNM">Fernando Braga’s lunar eclipse Short</a>.</>
+        )}
+        <a href={feature.screenshot.src} className="feature-full">View full size</a>
+      </figcaption>
     </figure>
   );
 }
@@ -203,7 +266,7 @@ function FeatureJsonLd({ feature }: { feature: Feature }) {
     {
       "@context": "https://schema.org",
       "@type": "HowTo",
-      name: `Use ${feature.title} in Uoink`,
+      name: feature.instructions ? feature.title : `Use ${feature.title} in Uoink`,
       description: feature.summary,
       step: feature.gettingStarted.map((step, index) => ({
         "@type": "HowToStep",
@@ -215,7 +278,7 @@ function FeatureJsonLd({ feature }: { feature: Feature }) {
     {
       "@context": "https://schema.org",
       "@type": "WebPage",
-      name: `${feature.title}: Uoink feature`,
+      name: feature.metaTitle ?? feature.title,
       description: feature.summary,
       url,
       isPartOf: { "@type": "WebSite", name: "Uoink", url: CANONICAL_URL },

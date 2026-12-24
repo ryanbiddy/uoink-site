@@ -1,9 +1,11 @@
+import { pageSocials, pageTitle } from "../lib/structured-data";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageShell } from "../components/PageShell";
 import { PlatformLogoStrip } from "../components/PlatformLogoStrip";
 import type { PlatformLogoKey } from "../components/PlatformLogoStrip";
 import { SitePage } from "../content/pages";
+import "../features/row-list.css";
 
 type SourceStatus = "shipped" | "in flight" | "planned";
 
@@ -58,7 +60,7 @@ const sources: {
     status: "shipped",
     capture: "Add an RSS feed, an episode URL or an Apple Podcasts link and transcribe with local Whisper, or save a show's back catalog.",
     corpus: "Speaker labels, transcript, episode metadata, show context, entities.",
-    output: "Interview notes, claim trails, guest research, agent search.",
+    output: "Interview notes, guest research, finding who said what.",
     logos: ["apple-podcasts", "spotify"],
     href: "/sources/podcasts",
   },
@@ -67,7 +69,7 @@ const sources: {
     status: "shipped",
     capture: "Save a thread and keep the comment tree as source material.",
     corpus: "Post body, nested comments, authors, score context, outbound links.",
-    output: "Audience language, objection mining, product research.",
+    output: "The words people use, common objections, product research.",
     logos: ["reddit"],
   },
   {
@@ -80,28 +82,21 @@ const sources: {
     href: "/features/hacker-news",
   },
   {
-    title: "Web Articles & Pages",
+    title: "Web articles and pages",
     status: "shipped",
     capture: "Universal page extraction strips navigation, headers, ads, and trackers. Uoink this page saves the page in your tab, even behind a sign-in.",
     corpus: "Clean body markdown text, author details, metadata, outbound links.",
-    output: "Writing anchors, source-backed essays, style study.",
+    output: "Essays with sources, research notes, style study.",
     logos: ["web"],
   },
 ];
 
-function statusClass(status: SourceStatus) {
-  if (status === "shipped") return "shipped";
-  if (status === "in flight") return "in-flight";
-  return "planned";
-}
-
 export const metadata: Metadata = {
-  title: page.title,
+  title: pageTitle(page.title),
   description: page.description,
   keywords: page.keywords,
   alternates: { canonical: page.route },
-  openGraph: { title: page.title, description: page.description, url: page.route, images: [{ url: "/og-cover.png", width: 1200, height: 630, alt: "The Uoink dashboard: a populated local corpus of saved videos ready to hand to your AI." }] },
-  twitter: { title: page.title, description: page.description, images: ["/og-cover.png"] },
+  ...pageSocials(page),
 };
 
 export default function Page() {
@@ -125,7 +120,7 @@ export default function Page() {
           <div className="doc">
             <span className="eyebrow">sources</span>
             <h1 className="display-xl">
-              One corpus.
+              One library.
               <br />
               Every <em>source.</em>
             </h1>
@@ -134,14 +129,14 @@ export default function Page() {
               <br />
               Articles and threads join the same local library.
               <br />
-              Same source card. Same citations.
+              Each save keeps a link back to where it came from.
             </p>
             <div className="ctas">
               <Link className="btn primary large" href="/install">
                 Get Uoink
               </Link>
               <Link className="btn ghost large" href="/how-it-works">
-                See the loop
+                See how it works
               </Link>
             </div>
           </div>
@@ -151,20 +146,30 @@ export default function Page() {
       <section className="section flush" data-screen-label="sources / source grid">
         <div className="container">
           <div className="doc">
-            <ul className="doc-list linked">
+            <ul className="doc-list row-list">
               {sources.map((source) => {
-                const body = (
-                  <>
+                return (
+                  <li key={source.title}>
                     <span className="row-meta">
                       <PlatformLogoStrip logos={source.logos} compact />
-                      <span className={`feature-status ${statusClass(source.status)}`}>{source.status}</span>
+                      {source.status !== "shipped" && (
+                        <span className={`feature-status ${source.status.replaceAll(" ", "-")}`}>
+                          {source.status === "in flight" ? "coming soon" : source.status}
+                        </span>
+                      )}
                     </span>
-                    <h2>{source.title}</h2>
+                    <h2>
+                      {source.href ? (
+                        <Link className="row-link" href={source.href}>
+                          {source.title} <span aria-hidden="true">→</span>
+                        </Link>
+                      ) : source.title}
+                    </h2>
                     <p>
-                      <b>Capture:</b> {source.capture}
+                      <b>How it works:</b> {source.capture}
                     </p>
                     <p>
-                      <b>Corpus:</b> {source.corpus}
+                      <b>What you get:</b> {source.corpus}
                     </p>
                     <p>
                       <b>Best for:</b> {source.output}
@@ -174,19 +179,6 @@ export default function Page() {
                         <b>Limits:</b> {source.limits}
                       </p>
                     ) : null}
-                    <span className="arr-link">{source.href ? "Open source page ->" : "Tracked on roadmap ->"}</span>
-                  </>
-                );
-
-                return (
-                  <li key={source.title}>
-                    {source.href ? (
-                      <Link className="doc-row" href={source.href}>
-                        {body}
-                      </Link>
-                    ) : (
-                      <div className="doc-row">{body}</div>
-                    )}
                   </li>
                 );
               })}
@@ -199,20 +191,20 @@ export default function Page() {
         <div className="container">
           <div className="doc">
             <div className="doc-head">
-              <span className="eyebrow">why source breadth matters</span>
+              <span className="eyebrow">why keep them together</span>
               <h2 className="display-l">
-                The source changes. The library <em>compounds.</em>
+                One search covers all of <em>it.</em>
               </h2>
               <p className="body-l">
                 A video, a podcast, and a newsletter issue can all mention the same person, tool, company, or idea. Uoink keeps those mentions on disk so your agent can search across the whole library later.
               </p>
             </div>
             <div className="ctas">
-              <Link className="btn primary" href="/developers">
-                See developer path
+              <Link className="btn primary" href="/features/memory-search">
+                Search your library
               </Link>
-              <Link className="btn ghost" href="/features/memory-search">
-                Local search
+              <Link className="btn ghost" href="/developers">
+                For developers
               </Link>
             </div>
           </div>

@@ -20,6 +20,16 @@ export type BlogArticle = BlogArticleMeta & {
 
 export const blogArticles: BlogArticleMeta[] = [
   {
+    slug: "best-youtube-mcp-servers",
+    title: "Best YouTube MCP servers, compared",
+    metaTitle: "Best YouTube MCP Servers Compared (Dec 2026)",
+    dek: "Ten YouTube MCP servers sorted by the job you need done: one transcript now, hosted, YouTube search, downloads, or a library your AI can search later.",
+    publishedAt: "2026-12-07",
+    readingMinutes: 7,
+    tags: ["mcp", "agent-dev", "youtube", "compare"],
+    heroTone: "agent",
+  },
+  {
     slug: "loop-engineering",
     metaTitle: "Loop Engineering with Boris Cherny and Claire Vo",
     title: "Loop engineering: what Boris Cherny and Claire Vo agree on",

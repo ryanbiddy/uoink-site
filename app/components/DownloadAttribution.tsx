@@ -4,11 +4,11 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 // Adds where a visitor came from to the tracked download links
-// (https://usage.uoink.app/get/<platform>?v=...). The values live in module scope
+// (https://uoink.app/get/<platform>?v=...). The values live in module scope
 // only: no cookies, no localStorage, no sessionStorage. Client-side navigation keeps
 // the original document.referrer, so this survives page changes.
 
-const GET_PREFIX = "https://usage.uoink.app/get/";
+const GET_PREFIX = "https://uoink.app/get/";
 const OWN_HOSTS = ["uoink.app", "www.uoink.app"];
 const TAG = /^[a-z0-9._-]{1,48}$/;
 

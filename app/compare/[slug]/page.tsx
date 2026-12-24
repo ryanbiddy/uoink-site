@@ -5,7 +5,7 @@ import { PageShell } from "../../components/PageShell";
 import type { SitePage } from "../../content/pages";
 import { comparisonSlugs, getComparison } from "../comparison-data";
 import "../compare.css";
-import { socialImages } from "../../lib/structured-data";
+import { pageTitle, socialImages } from "../../lib/structured-data";
 
 export const dynamicParams = false;
 export function generateStaticParams() { return comparisonSlugs.map(slug => ({ slug })); }
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const article = await readPage(params);
   const url = `/compare/${article.slug}`;
   return {
-    title: article.title, description: article.description, alternates: { canonical: url },
+    title: pageTitle(article.title), description: article.description, alternates: { canonical: url },
     openGraph: { ...socialImages.openGraph, title: article.title, description: article.description, url },
     twitter: { ...socialImages.twitter, title: article.title, description: article.description },
   };

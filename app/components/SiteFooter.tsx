@@ -3,8 +3,14 @@ import { FamilyStrip } from "./FamilyStrip";
 import { CONTACT_EMAIL, GITHUB_URL, X_HANDLE, X_URL, VERSION } from "../content/pages";
 
 export function SiteFooter({ home = false }: { home?: boolean }) {
-  const closing = <section className="home-end" data-final-cta data-home-part={home ? "closing" : undefined}>
-    <div className="container"><p className="display-m">Take the video. Make it usable.</p></div>
+  const closing = <section className="home-end" aria-label="About Uoink" data-home-part={home ? "closing" : undefined}>
+    <div className="container">
+      <p className="display-m" data-final-cta>Take the video. Make it usable.</p>
+      <div className="home-end-actions">
+        <Link className="btn primary" href="/install">Get Uoink</Link>
+        <Link className="arr-link" href="/sample">See a sample library</Link>
+      </div>
+    </div>
   </section>;
   return (
     <>
@@ -14,7 +20,7 @@ export function SiteFooter({ home = false }: { home?: boolean }) {
       <FamilyStrip />
       <div className="container footer-grid">
         <div className="footer-brand">
-          <p>Local video and podcast corpus software. Open source. No Uoink cloud.</p>
+          <p>Save videos and podcasts on your own computer. Open source. No Uoink cloud.</p>
         </div>
         <div>
           <h2>Product</h2>
@@ -46,10 +52,10 @@ export function SiteFooter({ home = false }: { home?: boolean }) {
           <h2>Developers</h2>
           <ul>
             <li>
-              <Link href="/developers">Developer door</Link>
+              <Link href="/developers">For developers</Link>
             </li>
             <li>
-              <Link href="/creators">Creator door</Link>
+              <Link href="/creators">For creators</Link>
             </li>
             <li>
               <Link href="/mcp">MCP manifest</Link>

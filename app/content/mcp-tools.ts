@@ -1,5 +1,5 @@
-// Generated for Uoink 3.18.1 from ryanbiddy/uoink v3.18.1 on 2026-11-29.
-// Source commit: aef1edb2513b8c2df0656b074578a590ec47ce48
+// Generated for Uoink 3.21.0 from ryanbiddy/uoink v3.21.0 on 2026-12-15.
+// Source commit: 35067f1efc79e196678d9972f870be6c59eb1893
 // HTTP: TOOL_REGISTRY; stdio: registry inventory (3.9.2+) or @mcp.tool decorators.
 // Regenerate with: python scripts/sync-mcp-from-release.py <product-checkout> [--ref <git-ref>]
 
@@ -107,13 +107,14 @@ export const mcpStdioToolNames = [
   "research_capture",
   "research_status",
   "research_evidence",
-  "research_publish"
+  "research_publish",
+  "uoink_has"
 ] as const;
 
 export const mcpTools = [
   [
     "uoink_video",
-    "Capture one YouTube video into a saved Markdown corpus with screenshots."
+    "Save one YouTube transcript in Markdown."
   ],
   [
     "uoink_playlist",
@@ -121,7 +122,7 @@ export const mcpTools = [
   ],
   [
     "get_job_status",
-    "Read progress, per-item outcomes and errors for a saved capture or transcription job."
+    "Read progress, per-item outcomes and errors for a capture or transcription job."
   ],
   [
     "cancel_job",
@@ -185,7 +186,7 @@ export const mcpTools = [
   ],
   [
     "get_uoink_corpus",
-    "Read a saved item's complete Markdown corpus, citation rows and available source or image pointers by slug."
+    "Read a saved item's Markdown, citations and source or image pointers by slug."
   ],
   [
     "analyze_comments",
@@ -201,7 +202,7 @@ export const mcpTools = [
   ],
   [
     "get_citation_map",
-    "Read all stored transcript and screenshot citations for one saved capture."
+    "Read a saved item's transcript and screenshot citations with timing and source links."
   ],
   [
     "get_uoink_health",
@@ -437,7 +438,7 @@ export const mcpTools = [
   ],
   [
     "remove_allowed_site",
-    "Remove a hostname pattern from the webpage-capture allowlist."
+    "Request removal of a webpage-capture hostname pattern."
   ],
   [
     "get_library_activity",
@@ -506,6 +507,10 @@ export const mcpTools = [
   [
     "research_publish",
     "Verify research claims against this run's stored excerpts and current transcript revisions, then write a local Markdown report, escaped HTML report and verification ledger."
+  ],
+  [
+    "uoink_has",
+    "Check whether links are already in the library before saving a batch."
   ]
 ] as const;
 

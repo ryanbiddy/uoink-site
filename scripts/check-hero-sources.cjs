@@ -10,7 +10,7 @@ function check(home) {
   assert(!/ThursdAI/i.test(home), 'Removed source must not appear in exported home');
   assert(!/who to contact when it breaks|escalation path/i.test(home), 'No unsupported escalation claim');
   const html = home.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '');
-  for (const property of ['og:image:alt','twitter:image:alt']) assert(html.includes(`${property}" content="Uoink: Save what you watch. Your AI writes from it, with receipts."`), `Exported ${property}`);
+  for (const property of ['og:image:alt','twitter:image:alt']) assert(html.includes(`${property}" content="Uoink finds “verify the output” at 22:43 in a saved talk. A Copy quote button sits below the highlighted passage."`), `Exported ${property}`);
   for (const [property,value] of [['og:image:width','1200'],['og:image:height','630']]) assert(html.includes(`${property}" content="${value}"`), `Exported ${property}`);
   const receipts = [...final.sources[0].receipts, ...Object.values(podcast).map(r => ({quote:r.verbatim, link:r.deep_link}))];
   const byLink = new Map(receipts.map(r => [r.link, r.quote]));

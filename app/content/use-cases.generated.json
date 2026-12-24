@@ -2,10 +2,9 @@
   "facts": {
     "opening": "Let your AI search the library and cite timestamps.",
     "youtube": "Capture YouTube videos with transcripts, frames, and comments, and pin the moment you were watching.",
-    "podcasts": "Save X posts and videos, podcasts (including Apple Podcasts links), articles, Reddit threads and Hacker News discussions.",
+    "podcasts": "Paste an Apple Podcasts episode link to save one episode, or add the feed to follow the show.",
     "storage": "Keep everything on your disk as Markdown + JSON, with a local search index.",
-    "search": "search no longer requires every word. search_library, search_uoinks, and search_clips take optional match (\"forgiving\" by default, \"strict\" to require every word) and mode (\"auto\" by default, \"keyword\", \"semantic\", \"hybrid\"); find_mentions takes match. Auto uses hybrid when semantic search is ready, otherwise keyword; each response says which mode ran. Quote a passage only when passage_verified is true.",
-    "browser": "ChatGPT and claude.ai: copy and paste only; Uoink does not connect to the ChatGPT app over MCP.",
+    "search": "Quote a passage only when passage_verified is true. Use passage.text for the words. A clip timestamp can precede the line you want.",
     "platform": "Windows 10/11, a Mac preview for Apple Silicon (macOS 15 or later), and headless Linux for agents."
   },
   "flow": [
@@ -22,32 +21,47 @@
       }
     }
   ],
+  "searchCard": {
+    "name": "get_library_item",
+    "arguments": {
+      "video_id": "VIDEO_ID_FROM_SEARCH"
+    }
+  },
   "pages": [
     {
       "slug": "youtube-transcript-mcp-server",
       "title": "YouTube Transcript MCP for Claude, Cursor and Codex",
       "sourceFact": "Capture YouTube videos with transcripts, frames, and comments, and pin the moment you were watching.",
-      "description": "Uoink is a YouTube transcript MCP server that runs on your own computer. Let your AI search the library and cite timestamps.",
-      "setup": "Save a YouTube video, then run uoink connect claude-code, uoink connect cursor or uoink connect codex and add the printed entry to your client.",
-      "prompt": "Search my saved YouTube videos for YOUR_TOPIC. Get an evidence card for the video I choose and cite its transcript timestamps.",
+      "description": "Connect Claude Code, Cursor or Codex to Uoink. Get one YouTube transcript with timestamps or search across the videos you’ve saved.",
+      "intro": "Start with a YouTube link if you know the video. If you only remember a phrase, search the transcripts on your computer to find the video and the moment.",
+      "guide": "get-transcript",
+      "guideText": "Get a transcript from one YouTube link",
+      "setup": "Save a YouTube video in Uoink. Run uoink connect claude-code, uoink connect cursor or uoink connect codex. Follow the printed steps for your client.",
+      "prompt": "Search my saved YouTube transcripts for YOUR_TOPIC. Show the titles and timestamps. Once I choose a video, get its evidence card and show me the passage that matched.",
       "route": "/use-cases/youtube-transcript-mcp-server"
     },
     {
       "slug": "cite-youtube-timestamps-in-claude",
       "title": "Cite YouTube timestamps in Claude",
       "sourceFact": "Capture YouTube videos with transcripts, frames, and comments, and pin the moment you were watching.",
-      "description": "Cite YouTube timestamps in Claude with Uoink. Let your AI search the library and cite timestamps.",
-      "setup": "Save a YouTube video, then connect Claude Desktop or Claude Code to Uoink.",
-      "prompt": "Find passages about YOUR_TOPIC in my saved YouTube videos. Get an evidence card for the source I choose and cite its timestamps.",
+      "description": "Ask Claude to find a line in a saved YouTube transcript. Check the words against the video and cite the title, timestamp and source link.",
+      "intro": "Ask Claude for the speaker’s words, the video title and a link to the clip. Open the link and listen before you put the quote in a draft.",
+      "guide": "claude-desktop-integration",
+      "guideText": "Connect Claude Desktop to Uoink",
+      "setup": "Save the video in Uoink and connect Claude Desktop or Claude Code. In a new chat, check that Claude can see the search_clips tool.",
+      "prompt": "Find what the speaker said about YOUR_TOPIC. Give me the title, time and source link for each match. Quote only verified transcript text. Tell me if you found only a title match.",
       "route": "/use-cases/cite-youtube-timestamps-in-claude"
     },
     {
       "slug": "search-podcasts-with-ai",
       "title": "Search podcasts with AI",
-      "sourceFact": "Save X posts and videos, podcasts (including Apple Podcasts links), articles, Reddit threads and Hacker News discussions.",
-      "description": "Search saved podcasts with Uoink and your AI. Let your AI search the library and cite timestamps.",
-      "setup": "Save a podcast, then connect your AI to Uoink.",
-      "prompt": "Search my saved podcasts for YOUR_TOPIC. Get an evidence card for the source I choose. Quote a passage only when passage_verified is true.",
+      "sourceFact": "Paste an Apple Podcasts episode link to save one episode, or add the feed to follow the show.",
+      "description": "Find a conversation in your saved podcast transcripts. Search by phrase, narrow the results to one episode and check the words against the audio.",
+      "intro": "Remember a phrase but forgot which episode it came from? Search your transcribed episodes, then use the show, episode title and time to check the conversation.",
+      "guide": "podcast-feeds",
+      "guideText": "Add a podcast and transcribe episodes",
+      "setup": "Open the episode in Uoink and check that you can read its transcript. Connect your AI to Uoink. To search just one episode, pass its video_id to search_clips.",
+      "prompt": "Search my saved podcast transcripts for YOUR_TOPIC. List the show, episode title and time for each match. When I choose an episode, show me the surrounding words and flag any gaps.",
       "route": "/use-cases/search-podcasts-with-ai"
     }
   ]

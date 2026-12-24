@@ -1,15 +1,17 @@
+import { pageSocials, pageTitle } from "../../lib/structured-data";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { DocRule, FaqList } from "../../components/Doc";
+import { FaqList } from "../../components/Doc";
 import { PageShell } from "../../components/PageShell";
 import { SitePage, FaqItem } from "../../content/pages";
 import { PRODUCT_STATUS } from "../../content/product-status";
+import "../compare.css";
 
 const faq: FaqItem[] = [
   {
     question: "Is Uoink a local NotebookLM alternative?",
     answer:
-      "Yes, for the video-and-research use case. Both let you ask questions grounded in sources instead of a model's guesses. The difference: NotebookLM runs in Google's cloud on your Google account; Uoink runs on your machine, saves sources to your own disk, needs no account, and is open source (MIT). Captures are stored locally. AI features, connected agents, exports and synced mirror folders can share content.",
+      "Yes, for the video-and-research use case. Both let you ask questions grounded in sources instead of a model's guesses. The difference: NotebookLM runs in Google's cloud on your Google account; Uoink runs on your machine, saves sources to your own disk, needs no account, and is open source (MIT). Captures are stored locally. AI features, connected agents, exports and synced mirror folders can share content. If you pair computers over Tailscale, each receives a text copy of the other’s saves.",
   },
   {
     question: "What does NotebookLM do that Uoink doesn't?",
@@ -58,17 +60,11 @@ const page: SitePage = {
 };
 
 export const metadata: Metadata = {
-  title: page.title,
+  title: pageTitle(page.title),
   description: page.description,
   keywords: page.keywords,
   alternates: { canonical: page.route },
-  openGraph: {
-    title: page.title,
-    description: page.description,
-    url: page.route,
-    images: [{ url: "/og-cover.png", width: 1200, height: 630, alt: "Uoink vs NotebookLM: a local, video-native, MCP-connected corpus you own." }],
-  },
-  twitter: { title: page.title, description: page.description, images: ["/og-cover.png"] },
+  ...pageSocials(page),
 };
 
 const rows: { feature: string; uoink: string; notebooklm: string }[] = [
@@ -87,79 +83,73 @@ const rows: { feature: string; uoink: string; notebooklm: string }[] = [
 export default function Page() {
   return (
     <PageShell page={page}>
-      <section className="hero" data-screen-label="compare notebooklm / hero">
-        <div className="container">
-          <div className="doc">
-            <Link className="eyebrow" href="/compare">All comparisons</Link>
-            <h1 className="display-xl">
-              A NotebookLM you <em>own.</em>
-            </h1>
-            <p className="lede">
-              NotebookLM is a great cloud notebook. Uoink is the local, open-source alternative: it saves your videos, podcasts, and articles to your own disk and hands them to Claude, Cursor, or any MCP agent; no account, no cloud.
-            </p>
-            <div className="ctas">
-              <Link className="btn primary large" href="/install">
-                Get Uoink
-              </Link>
-              <Link className="btn ghost large" href="/sources/youtube">
-                YouTube capture
-              </Link>
+      <article className="comparison-page">
+        <section className="hero" data-screen-label="compare notebooklm / hero">
+          <div className="container">
+            <div className="doc">
+              <Link className="eyebrow" href="/compare">All comparisons</Link>
+              <h1 className="display-xl">Uoink vs NotebookLM</h1>
+              <p className="lede">
+                NotebookLM is a great cloud notebook. Uoink is the local, open-source alternative: it saves your videos, podcasts and articles to your own disk and hands them to Claude, Cursor or any MCP agent, with no account and no cloud.
+              </p>
+              <div className="ctas">
+                <Link className="btn primary large" href="/install">
+                  Get Uoink
+                </Link>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="section flush" data-screen-label="compare notebooklm / table">
-        <div className="container">
-          <div className="doc">
-            <div className="doc-head">
-              <span className="eyebrow">honest comparison</span>
-              <h2 className="display-l">
-                Uoink vs <em>NotebookLM.</em>
-              </h2>
-            </div>
-            <div className="table-wrap" role="region" aria-label="Uoink vs NotebookLM comparison" tabIndex={0}>
-              <table className="data-table">
-                <thead>
-                  <tr>
-                    <th scope="col">Feature</th>
-                    <th scope="col">Uoink</th>
-                    <th scope="col">NotebookLM</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {rows.map((row) => (
-                    <tr key={row.feature}>
-                      <th scope="row">{row.feature}</th>
-                      <td>{row.uoink}</td>
-                      <td>{row.notebooklm}</td>
+        <section className="section flush" data-screen-label="compare notebooklm / table">
+          <div className="container">
+            <div className="doc comparison-prose">
+              <section>
+                <h2>Pick NotebookLM if</h2>
+                <ul>
+                  <li>You want zero setup. It’s a hosted notebook that works in a browser on any OS.</li>
+                  <li>You want Audio Overviews, which are generated podcast-style summaries.</li>
+                  <li>You want a polished cloud app with a hosted chat, running on Gemini.</li>
+                </ul>
+              </section>
+              <h2>Pick Uoink if</h2>
+              <ul>
+                <li>You want to own your sources on disk, as Markdown, without an account.</li>
+                <li>You want more than the transcript from a YouTube video: timestamped screenshots, top comments and channel context too.</li>
+                <li>You want to feed your sources to your own AI agents over MCP.</li>
+              </ul>
+              <h2>Feature comparison</h2>
+              <div className="table-wrap" role="region" aria-label="Uoink vs NotebookLM comparison" tabIndex={0}>
+                <table className="data-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Feature</th>
+                      <th scope="col">Uoink</th>
+                      <th scope="col">NotebookLM</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {rows.map((row) => (
+                      <tr key={row.feature}>
+                        <th scope="row">{row.feature}</th>
+                        <td>{row.uoink}</td>
+                        <td>{row.notebooklm}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <h2>Common questions</h2>
+              <FaqList items={faq} />
             </div>
-            <p className="body-l">
-              Pick NotebookLM for a hosted, cross-platform notebook with audio summaries and zero setup. Pick Uoink to own your sources on disk, feed them to your own AI agents over MCP, and keep a local copy of your sources.
-            </p>
           </div>
-        </div>
-      </section>
-
-      <DocRule />
-
-      <section className="section" data-screen-label="compare notebooklm / faq">
+        </section>
         <div className="container">
           <div className="doc">
-            <div className="doc-head">
-              <span className="eyebrow">NotebookLM alternative FAQ</span>
-              <h2 className="display-l">
-                Common <em>questions.</em>
-              </h2>
-            </div>
-            <FaqList items={faq} />
+            <Link className="btn ghost" href="/compare">All comparisons</Link>
           </div>
         </div>
-      </section>
+      </article>
     </PageShell>
   );
 }

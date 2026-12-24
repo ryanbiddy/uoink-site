@@ -9,7 +9,7 @@ date: 2026-11-04
 
 Pick a YouTube transcript MCP server if you want your AI to read one video's captions right now, set up with a single config entry and nothing heavier than Node.js, uv or yt-dlp. Pick Uoink if you are on Windows or an Apple Silicon Mac (preview) and want every video you study kept in a library on your disk, transcribed with Whisper when there are no captions, and searchable and citable by your AI weeks later.
 
-Servers such as mcp-server-youtube-transcript, mcp-youtube and mcp-youtube-transcript are free, MIT-licensed and quick to add. Their READMEs describe tools that fetch the transcript of the video you name; none of them describes keeping a library of what it fetched. Uoink is a desktop app with a capture pipeline and a local library behind its MCP server. If you want the small version of that idea, uoink-lite, from the same project, is a one-line MCP server that fetches YouTube captions and keeps every transcript on your computer for later searches. [U3]
+Servers such as mcp-server-youtube-transcript, mcp-youtube and mcp-youtube-transcript are free, MIT-licensed and quick to add. Their READMEs describe tools that fetch the transcript of the video you name; none of them describes keeping a library of what it fetched. Uoink is a desktop app with a capture pipeline and a local library behind its MCP server. If you want the small version of that idea, uoink-lite, from the same project, is a one-line MCP server that fetches YouTube captions and keeps every transcript on your computer for later searches. [U3] For a wider list that includes hosted servers and YouTube Data API servers, see https://uoink.app/blog/best-youtube-mcp-servers
 
 ## Pick a transcript MCP server if
 
@@ -18,7 +18,7 @@ Servers such as mcp-server-youtube-transcript, mcp-youtube and mcp-youtube-trans
 - You need one transcript for one question and do not need it again.
 - You want ad and sponsor filtering by chapter markers (mcp-server-youtube-transcript), or automatic paging through long transcripts and proxy support for rate limits (mcp-youtube-transcript). [1][3]
 - You want video analysis of what is shown on screen through TwelveLabs, with your own key (mcp-server-youtube-transcript). [1]
-- You would rather not install a desktop app of about 578 MB.
+- You prefer a command-line tool to a desktop app.
 
 ## Pick Uoink if
 
@@ -33,8 +33,8 @@ Servers such as mcp-server-youtube-transcript, mcp-youtube and mcp-youtube-trans
 
 | Feature | Uoink | YouTube transcript MCP servers |
 |---|---|---|
-| What it is | A desktop app with capture, a local library and an MCP server with 99 tools | Small MCP servers built around fetching a video's transcript, with tools such as get_transcript, get_timed_transcript and get_video_info [1][3] |
-| Install | Unsigned Windows installer, about 578 MB, no admin rights needed; on a Mac, a DMG signed with a Developer ID and notarized by Apple | One MCP config entry run through `npx` or `uvx` [1][3]; mcp-youtube needs yt-dlp installed first [2] |
+| What it is | A desktop app with capture, a local library and an MCP server with 100 tools | Small MCP servers built around fetching a video's transcript, with tools such as get_transcript, get_timed_transcript and get_video_info [1][3] |
+| Install | The Windows installer is unsigned and needs no admin rights. The Mac disk image is signed and notarized. See download sizes at https://uoink.app/install | One MCP config entry run through `npx` or `uvx` [1][3]; mcp-youtube needs yt-dlp installed first [2] |
 | Platforms | Windows 10/11, a Mac preview for Apple Silicon (macOS 15 or later), and headless Linux for agents | Wherever their runtime runs: Node.js, uv or yt-dlp [1][2][3] |
 | Where transcripts come from | get_transcript tries the saved copy, then YouTube captions, then local Whisper; every result names its source and explains any fallback | The captions and subtitles YouTube already has; mcp-youtube downloads subtitles with yt-dlp [1][2][3] |
 | Memory | Every capture saved as Markdown plus a JSON sidecar and indexed in one library | Not described in their READMEs |
@@ -58,10 +58,10 @@ Add it to Claude Code with `claude mcp add uoink-lite -- uvx --from git+https://
 
 ## Uoink's honest limits
 
-- **Windows 10 and 11, plus a Mac preview for Apple Silicon (macOS 15 or later).** Intel Macs and Linux are not supported. The transcript servers run wherever their runtime does.
-- **A heavier install.** The Windows installer is unsigned and about 578 MB, so Windows SmartScreen may warn you (choose More info, then Run anyway). A transcript server is one line of config.
+- **Windows 10 and 11, plus a Mac preview for Apple Silicon (macOS 15 or later).** Linux runs headless through the CLI or MCP. Intel Macs are unsupported. The transcript servers run wherever their runtime does.
+- **A heavier install.** The Windows installer is unsigned, so Windows SmartScreen may warn you (choose More info, then Run anyway). A transcript server is one line of config.
 - **More than you may need.** If you ask about one video and move on, a transcript server or uoink-lite does that with less to set up.
-- **Agents must run on the same computer.** An agent has to be able to run Uoink on the computer that holds the library. The ChatGPT app does not connect over MCP; use copy and paste.
+- **Agents must run on the same computer.** An agent has to be able to run Uoink on the computer that holds the library. Choose Connect beside ChatGPT desktop in setup. ChatGPT Classic and browser chats use copy and paste.
 - **Reshelving waits for you.** Uoink picks a shelf for each new save, and Tidy Uncategorized suggests moves you approve. The Librarian only proposes changes, and applying them is off by default because its quality gate has not passed.
 - **A side project.** Uoink is a personal side project by one maker, Ryan Biddy.
 
@@ -75,6 +75,6 @@ Competitor pages were opened and read on 2026-11-03.
 
 Uoink facts:
 
-- U1. Uoink 3.18.1 summary (updated 2026-11-27): https://uoink.app/llms.txt
-- U2. Uoink 3.18.1 full disclosures (updated 2026-11-27): https://uoink.app/llms-full.txt
+- U1. Uoink product summary https://uoink.app/llms.txt
+- U2. Uoink setup and data disclosures https://uoink.app/llms-full.txt
 - U3. uoink-lite README: https://github.com/ryanbiddy/uoink-lite

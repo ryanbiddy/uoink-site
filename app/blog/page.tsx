@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageSocials } from "../lib/structured-data";
 import Link from "next/link";
 import { DocRule } from "../components/Doc";
 import { PageShell } from "../components/PageShell";
@@ -12,7 +13,7 @@ const page: SitePage = {
   mode: "mode-light",
   title: "YouTube Research and AI Agents: Field Notes",
   description:
-    "Launch essays and how-to guides on YouTube hook types, local-first research, MCP agents, Writing Studio, and universal page capture.",
+    "Study how creators open YouTube videos, check an AI quote against the transcript, and search saved sources from your editor with MCP.",
   keywords: [
     "youtube hook types",
     "youtube research workflow",
@@ -26,13 +27,9 @@ const page: SitePage = {
     <div class="doc">
       <span class="eyebrow">field notes</span>
       <h1 class="display-xl">The working notes behind Uoink.</h1>
-      <p class="lede">Hooks, corpus workflows, agent memory, local-first tradeoffs, and the product decisions underneath the launch.</p>
-      <div class="ctas"><a class="btn primary large" href="/install">Install Uoink</a><a class="btn ghost large" href="/blog/rss.xml">RSS feed</a></div>
-      <aside class="callout" aria-label="Blog publishing model">
-        <span class="eyebrow">agent-readable</span>
-        <p>Every article ships with canonical metadata, schema, RSS, and clean text for crawlers. Humans get the readable version. Agents get the same facts without guessing.</p>
-        <a class="arr-link" href="${CANONICAL_URL}/llms.txt">Read llms.txt -&gt;</a>
-      </aside>
+      <p class="lede">See how creators open a video, how to find a quote you half remember and how to check what an AI agent wrote against the source.</p>
+      <div class="ctas"><a class="btn primary large" href="/install">Get Uoink</a></div>
+      <p class="doc-links"><a class="arr-link" href="/blog/rss.xml">Follow by RSS</a></p>
     </div>
   </div>
 </section>`,
@@ -46,13 +43,7 @@ export const metadata: Metadata = {
     canonical: "/blog",
     types: { "application/rss+xml": "/blog/rss.xml" },
   },
-  openGraph: {
-    title: page.title,
-    description: page.description,
-    url: "/blog",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Uoink field notes" }],
-  },
-  twitter: { title: page.title, description: page.description, images: ["/og-image.png"] },
+  ...pageSocials(page),
 };
 
 export default function BlogPage() {
@@ -64,14 +55,14 @@ export default function BlogPage() {
         <div className="container">
           <div className="doc">
             <div className="doc-head">
-              <span className="eyebrow">crawl this first</span>
-              <h2 className="display-m">Canonical paths for people and agents.</h2>
+              <span className="eyebrow">keep going</span>
+              <h2 className="display-m">More about Uoink.</h2>
             </div>
-            <nav className="doc-links" aria-label="Canonical paths">
-              <Link className="arr-link" href="/features">Feature index</Link>
-              <Link className="arr-link" href="/mcp">MCP manifest</Link>
-              <a className="arr-link" href="/llms-full.txt">llms-full.txt</a>
-              <a className="arr-link" href="/blog/rss.xml">RSS</a>
+            <nav className="doc-links" aria-label="More about Uoink">
+              <Link className="arr-link" href="/features">Features</Link>
+              <Link className="arr-link" href="/mcp">For AI agents</Link>
+              <a className="arr-link" href="/llms-full.txt">Plain text for AI (llms-full.txt)</a>
+              <a className="arr-link" href="/blog/rss.xml">RSS feed</a>
             </nav>
           </div>
         </div>

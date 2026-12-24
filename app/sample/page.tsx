@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageSocials } from "../lib/structured-data";
 import Link from "next/link";
 import { PageShell } from "../components/PageShell";
 import type { SitePage } from "../content/pages";
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
   title: page.title,
   description: page.description,
   alternates: { canonical: page.route },
-  openGraph: { title: page.title, description: page.description, url: page.route },
+  ...pageSocials(page),
 };
 
 const videos = list.videos as SampleVideo[];
@@ -55,6 +56,7 @@ export default function Page() {
           </p>
           <div className="sl-cta">
             <Link className="btn primary large" href="/install">Get Uoink to build your own</Link>
+            <Link className="btn ghost large" href="/youtube-summarizer">Try the YouTube summarizer</Link>
           </div>
           <p className="sl-import">
             <b>{IMPORT_LINE.label}</b> {IMPORT_LINE.text}{" "}

@@ -1,0 +1,67 @@
+{
+  "videoId": "zjkBMFhNj_g",
+  "title": "[1hr Talk] Intro to Large Language Models",
+  "channel": "Andrej Karpathy",
+  "durationSec": 3588,
+  "tldr": "Andrej Karpathy starts with the files behind a language model. He explains how training teaches a network to predict the next word, why fine-tuning uses carefully chosen examples and how a web page can slip instructions into a model’s input.",
+  "keyPoints": [
+    {
+      "point": "Karpathy introduces a language model through two files, the weights and the code that runs them.",
+      "quote": "a large language model is just two files right",
+      "start": 0.16,
+      "verified": true
+    },
+    {
+      "point": "In Karpathy’s example, each parameter takes 2 bytes of storage.",
+      "quote": "every one of those parameters is stored as 2 bytes",
+      "start": 92.399,
+      "verified": true
+    },
+    {
+      "point": "He compares the result of training on internet text to a zip file of the internet.",
+      "quote": "best kind of thought of as like a zip file of the internet",
+      "start": 309.919,
+      "verified": true
+    },
+    {
+      "point": "The network learns to predict the next word in a sequence.",
+      "quote": "this neural network basically is just trying to predict the next word in a sequence",
+      "start": 404.96,
+      "verified": true
+    },
+    {
+      "point": "When choosing fine-tuning examples, Karpathy values quality over sheer volume.",
+      "quote": "we prefer quality over quantity",
+      "start": 969.68,
+      "verified": true
+    },
+    {
+      "point": "Karpathy shows a scaling curve that changes predictably as he varies the size of the model and its training data.",
+      "quote": "a remarkably smooth well behaved and predictable function of only two variables",
+      "start": 1533.24,
+      "verified": true
+    },
+    {
+      "point": "Karpathy compares the models available at the time of the talk to fast, intuitive thinking.",
+      "quote": "large language models currently only have a system one",
+      "start": 2183.68,
+      "verified": true
+    },
+    {
+      "point": "He shows how Bing picked up a prompt injection from a web page.",
+      "quote": "one of the web pages that Bing was uh accessing contains a prompt injection attack",
+      "start": 3174.52,
+      "verified": true
+    }
+  ],
+  "topics": [
+    "What an LLM is: two files",
+    "Pre-training vs fine-tuning",
+    "Scaling and tool use",
+    "Future directions: System 2 and self-improvement",
+    "Security: jailbreaks, prompt injection, data poisoning"
+  ],
+  "transcriptSource": "youtube",
+  "model": "anthropic/claude-haiku-5.5",
+  "generatedAt": "2026-12-08T17:21:49.765Z"
+}

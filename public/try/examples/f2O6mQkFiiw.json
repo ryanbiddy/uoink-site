@@ -1,0 +1,60 @@
+{
+  "videoId": "f2O6mQkFiiw",
+  "title": "How to practice effectively...for just about anything - Annie Bosler and Don Greene",
+  "channel": "TED-Ed",
+  "durationSec": 289,
+  "tldr": "Practice works best when you decide what needs work and give it your full attention. Annie Bosler and Don Greene explain how repeated movements change nerve pathways, how to split a day’s practice into sessions and what basketball players gained from rehearsing free throws in their heads.",
+  "keyPoints": [
+    {
+      "point": "Practice means repeating an action with a specific improvement in mind.",
+      "quote": "Practice is the repetition of an action with the goal of improvement",
+      "start": 7.99,
+      "verified": true
+    },
+    {
+      "point": "Myelin helps electrical signals travel along nerve fibers without losing energy.",
+      "quote": "It prevents energy loss from electrical signals that the brain uses",
+      "start": 74.721,
+      "verified": true
+    },
+    {
+      "point": "Counting practice hours alone tells you little about mastery.",
+      "quote": "mastery isn't simply about the amount of hours of practice",
+      "start": 106.163,
+      "verified": true
+    },
+    {
+      "point": "Pick a weakness and work on it regularly with your full attention.",
+      "quote": "Effective practice is consistent, intensely focused, and targets content or weaknesses",
+      "start": 140.368,
+      "verified": true
+    },
+    {
+      "point": "Turn off the computer or TV if it breaks your concentration.",
+      "quote": "Minimize potential distractions by turning off the computer or TV",
+      "start": 140.368,
+      "verified": true
+    },
+    {
+      "point": "Many performers divide a day’s practice into shorter sessions.",
+      "quote": "Many divide their time used for effective practice into multiple daily practice sessions",
+      "start": 206.186,
+      "verified": true
+    },
+    {
+      "point": "In the free-throw study, intermediate and experienced players improved by similar amounts in the mental and physical practice groups.",
+      "quote": "the intermediate and experienced players in both groups had improved by nearly the same amount",
+      "start": 239.917,
+      "verified": true
+    }
+  ],
+  "topics": [
+    "How practice changes the brain",
+    "Myelin and neural pathways",
+    "Effective practice versus hours",
+    "Practice tips and mental rehearsal"
+  ],
+  "transcriptSource": "youtube",
+  "model": "anthropic/claude-haiku-5.5",
+  "generatedAt": "2026-12-08T17:21:48.972Z"
+}

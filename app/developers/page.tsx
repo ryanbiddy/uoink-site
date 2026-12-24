@@ -1,9 +1,10 @@
+import { pageSocials, pageTitle } from "../lib/structured-data";
 import { AGENT_SETUP_HTML } from "../content/agent-setup";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DocRule } from "../components/Doc";
 import { PageShell } from "../components/PageShell";
-import { GITHUB_URL, VERSION, VERSION_NUMBER, WINDOWS_MCPB_GET_URL, SitePage } from "../content/pages";
+import { GITHUB_URL, VERSION_NUMBER, WINDOWS_MCPB_GET_URL, SitePage } from "../content/pages";
 import { CLAUDE_CODE_COMMAND, MCP_CURSOR_CONFIG, MCP_STDIO_CONFIG } from "../content/mcp-config";
 import { mcpStdioToolNames, mcpTools, MCP_TOOL_COUNT, MCP_STDIO_TOOL_COUNT } from "../content/mcp-tools";
 
@@ -38,12 +39,11 @@ const toolGroups = [
 ];
 
 export const metadata: Metadata = {
-  title: page.title,
+  title: pageTitle(page.title),
   description: page.description,
   keywords: page.keywords,
   alternates: { canonical: page.route },
-  openGraph: { title: page.title, description: page.description, url: page.route, images: [{ url: "/og-cover.png", width: 1200, height: 630, alt: "The Uoink dashboard: a populated local corpus of saved videos ready to hand to your AI." }] },
-  twitter: { title: page.title, description: page.description, images: ["/og-cover.png"] },
+  ...pageSocials(page),
   other: {
     "mcp-manifest": "https://uoink.app/mcp/manifest.json",
   },
@@ -91,22 +91,25 @@ export default function Page() {
               </div>
               <div className="brand-strip" aria-label="Developer clients">
                 {/* Claude logo source: https://www.anthropic.com/ and https://claude.ai/favicon.svg; official Claude site mark, unmodified integration callout. */}
-                <span className="logo-chip brand-mark-pill logo-mark" aria-label="Claude">
-                  <img src="/assets/brand-logos/claude.svg" alt="Claude" width="30" height="30" loading="lazy" decoding="async" />
+                <span className="logo-chip brand-mark-pill logo-mark">
+                  <img src="/assets/brand-logos/claude.svg" alt="" width="30" height="30" loading="lazy" decoding="async" />
+                  Claude
                 </span>
                 {/* Cursor logo source: https://cursor.com/; official Cursor site asset, unmodified integration callout. */}
-                <span className="logo-chip brand-mark-pill logo-mark" aria-label="Cursor">
-                  <img src="/assets/brand-logos/cursor.svg" alt="Cursor" width="30" height="30" loading="lazy" decoding="async" />
+                <span className="logo-chip brand-mark-pill logo-mark">
+                  <img src="/assets/brand-logos/cursor.svg" alt="" width="30" height="30" loading="lazy" decoding="async" />
+                  Cursor
                 </span>
                 {/* GitHub logo source: https://github.com/logos; official GitHub mark, unmodified integration callout under GitHub logo guidelines. */}
-                <span className="logo-chip brand-mark-pill logo-mark" aria-label="GitHub">
-                  <img src="/assets/brand-logos/github.svg" alt="GitHub" width="30" height="30" loading="lazy" decoding="async" />
+                <span className="logo-chip brand-mark-pill logo-mark">
+                  <img src="/assets/brand-logos/github.svg" alt="" width="30" height="30" loading="lazy" decoding="async" />
+                  GitHub
                 </span>
               </div>
             </div>
             <aside className="facts" aria-label="Local MCP trace">
               <p className="facts-head">
-                <span>local mcp trace</span>
+                <span>local MCP trace</span>
                 <span>stdio</span>
               </p>
               <ol className="facts-list">
@@ -152,14 +155,14 @@ export default function Page() {
             </div>
             <div className="docs-main">
               <h3>One-click Claude Desktop setup</h3>
-              <p>Download and open <a href={WINDOWS_MCPB_GET_URL}>uoink-{VERSION_NUMBER}.mcpb</a>. Claude Desktop installs it as an extension and asks for the Uoink folder. Enter the full path to <code>%LOCALAPPDATA%\Uoink</code>; Desktop does not expand that variable. After updating, reinstall the bundle and restart Desktop.</p>
+              <p>Download and open <a href={WINDOWS_MCPB_GET_URL}>uoink-{VERSION_NUMBER}.mcpb</a>. Claude Desktop installs it as an extension and asks for the Uoink folder. Enter the full path to <code>%LOCALAPPDATA%\Uoink</code>; Desktop does not expand that variable. The Claude Desktop bundle starts with the 36 core tools. Restart Claude Desktop after installing it. After a Uoink update, reopen the apps listed in the dashboard.</p>
               <h3>Claude Code</h3>
               <p>Run this in PowerShell. It expands the paths to your local install. Verified with Claude Code 2.1.302, including tool listing, saving a note, and reading recent captures.</p>
               <pre className="code-block">{CLAUDE_CODE_COMMAND}</pre>
               <h3>Cursor and other stdio clients</h3>
               <p>Cursor is reported to send only the first 40 tools to its agent. Add <code>UOINK_MCP_TOOLSET=core</code> to the server environment to keep the 36-tool core set and stay under that cap. The Cursor config below includes it. Omit that setting for the full toolset.</p>
               <p>For manual setup, use the README JSON below. Claude Desktop does not expand <code>%LOCALAPPDATA%</code>: replace it in both paths with your full app-data directory, or copy the generated config from the extension’s Settings page. Restart the client after saving.</p>
-              <p>Cline and Continue are standard-stdio compatibility paths; they were not individually smoke-tested. ChatGPT and claude.ai use copy and paste. Uoink does not connect to the ChatGPT app over MCP.</p>
+              <p>Cline and Continue are standard-stdio compatibility paths; they were not individually smoke-tested. Choose Connect beside ChatGPT desktop in setup. ChatGPT Classic and browser chats use copy and paste.</p>
               {configs.map((config) => (
                 <section key={config.name}>
                   <h3>
@@ -275,7 +278,16 @@ get_evidence_card({ video_id })`}</pre>
                 Saves now keep the original publish date apart from the day you saved them. Pass <code>published_from</code> and <code>published_to</code> to <code>/memory/search</code> to search by publish date. Library rows include <code>published_at</code>. No MCP tools were added, and corpus read v1 is unchanged.
               </p>
               <p>
-                New terminal commands: <code>uoink backfill status|start|pause|resume</code> for saves with no words, <code>uoink shelves tidy|apply|move|undo</code> and <code>uoink capture --shelf NAME</code> for shelves, <code>uoink models list|download|delete|use</code> for transcription models, and <code>uoink --text get &lt;id&gt;</code> to print a save, its shelf and any transcript. See <a href={`${GITHUB_URL}/blob/v3.18.1/docs/integrations/timed-cues.md`}>the timed cues guide</a>.
+                Check the sources in a report with <code>uoink coverage</code>. Compare quotes with timed text using <code>uoink verify-script draft.md</code>. To save YouTube captions without downloading audio or video, use <code>uoink capture URL --captions-only</code>. That save stops if captions are unavailable.
+              </p>
+              <p>
+                With no saved preference, agents and the CLI use light video saves. An existing full setting still applies. Use <code>detail=&quot;captions&quot;</code> with <code>uoink_video</code> or <code>uoink_url</code> for a captions-only YouTube save. Set <code>skip_sponsors</code> on a supported search to omit tagged passages. The corpus API keeps its default fields. Add <code>search_details=true</code> for completeness and passage details.
+              </p>
+              <p>
+                If <code>get_uoink_corpus</code> or <code>get_citation_map</code> reports <code>full_required</code>, read a passage first. For a whole read over 48 KiB, pass <code>full=true</code>. A job with a large combined Markdown result may also need this option on <code>get_job_status</code>. The stdio reply limit is 60 KiB. A shortened reply does not require another capture.
+              </p>
+              <p>
+                Other terminal commands include <code>uoink backfill status|start|pause|resume</code> for saves with no words, <code>uoink shelves tidy|apply|move|undo</code> and <code>uoink capture --shelf NAME</code> for shelves, <code>uoink models list|download|delete|use</code> for transcription models, and <code>uoink --text get &lt;id&gt;</code> to print a save, its shelf and any transcript. See <a href={`${GITHUB_URL}/blob/v${VERSION_NUMBER}/docs/integrations/timed-cues.md`}>the timed cues guide</a>.
               </p>
             </div>
           </div>
@@ -369,6 +381,14 @@ get_evidence_card({ video_id })`}</pre>
                   <p>Short product summary, install links, source pages, and agent docs in crawler-friendly text.</p>
                   <span className="arr-link">Open llms.txt {"->"}</span>
                 </a>
+              </li>
+              <li>
+                <Link className="doc-row" href="/cookbook/openrouter">
+                  <span className="num">04</span>
+                  <h3>Image editing costs on OpenRouter</h3>
+                  <p>Compare MAI-Image-2.7 and GPT Image on the same prompts and source images.</p>
+                  <span className="arr-link">See the results {"→"}</span>
+                </Link>
               </li>
             </ol>
           </div>

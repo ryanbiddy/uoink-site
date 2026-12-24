@@ -43,6 +43,17 @@ curl -X POST "https://api.indexnow.org/indexnow" \
   }'
 ```
 
+## Keep page dates stable
+
+Run `npm run build` before committing a page change. Include the changes to
+`public/sitemap.xml` and `content/sitemap-history.json` together. The build
+compares each page’s title, description, main text, links, media and page
+schema with the previous export. It keeps the recorded date when those
+match. The registry sync date also sets the earliest date for tool pages.
+
+Run `node --test scripts/sitemap-content.test.mjs` to check how the build
+handles shared layout edits, new pages and RSS rebuilds.
+
 ## Automatic ping after each production deploy
 
 `.github/workflows/indexnow.yml` runs when Vercel reports a successful

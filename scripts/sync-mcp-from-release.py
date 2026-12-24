@@ -34,7 +34,16 @@ def literal(node):
     if isinstance(node, ast.Subscript):
         return literal(node.value)[literal(node.slice)]
     if isinstance(node, ast.Dict):
-        return {literal(key): literal(value) for key, value in zip(node.keys, node.values)}
+        result = {}
+        for key, value in zip(node.keys, node.values):
+            if key is None:  # Python encodes **shared_properties with a missing key.
+                properties = literal(value)
+                if not isinstance(properties, dict):
+                    raise ValueError("Expected a schema mapping for ** expansion")
+                result.update(properties)
+            else:
+                result[literal(key)] = literal(value)
+        return result
     if isinstance(node, (ast.List, ast.Tuple)):
         return [literal(item) for item in node.elts]
     if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "_library_schema":
@@ -60,10 +69,29 @@ for node in tree.body:
                 if name in imported:
                     constants[imported[name]] = literal(definition.value)
 
+def apply_description_suffix(loop):
+    # The registry appends a shared line to several saved-search tools.
+    # Accept only the literal names and string in DESCRIPTIONS[key] += "...".
+    if not isinstance(loop.target, ast.Name) or len(loop.body) != 1 or loop.orelse:
+        return
+    change = loop.body[0]
+    if not (isinstance(change, ast.AugAssign) and isinstance(change.op, ast.Add)
+            and isinstance(change.target, ast.Subscript)
+            and isinstance(change.target.value, ast.Name) and change.target.value.id == "DESCRIPTIONS"
+            and isinstance(change.target.slice, ast.Name) and change.target.slice.id == loop.target.id):
+        return
+    keys, suffix = ast.literal_eval(loop.iter), ast.literal_eval(change.value)
+    assert isinstance(keys, (tuple, list)) and isinstance(suffix, str)
+    for key in keys:
+        constants["DESCRIPTIONS"][key] += suffix
+
+
 registry = None
 source_tree = ast.parse(source("source_subscriptions.py"))
 for node in [*source_tree.body, *tree.body]:
-    if isinstance(node, (ast.Assign, ast.AnnAssign)):
+    if isinstance(node, ast.For):
+        apply_description_suffix(node)
+    elif isinstance(node, (ast.Assign, ast.AnnAssign)):
         target = node.targets[0] if isinstance(node, ast.Assign) else node.target
         if not isinstance(target, ast.Name):
             continue
@@ -117,9 +145,21 @@ if not stdio:
     stdio = core + [tool["name"] for tool in tools if tool["name"] not in core]
 assert len(stdio) == len(set(stdio)) > 0
 assert set(stdio) <= {tool["name"] for tool in tools}
-bundle_tools = json.loads(source(".mcpb/manifest.json"))["tools"]
-assert len(bundle_tools) == len(stdio)
-assert {tool["name"] for tool in bundle_tools} == set(stdio)
+# The frozen client view documents fields and flattens variants. Only compare
+# names, order and descriptions here. Keep exact registry validation schemas.
+if tuple(map(int, version.split(".")[:2])) >= (3, 21):
+    advertised = json.loads(source("tests/fixtures/mcp_wire/sdk1.json"))["tools"]
+    descriptions = {tool["name"]: tool["description"] for tool in tools}
+    assert [(tool["name"], tool["description"]) for tool in advertised] == [
+        (name, descriptions[name]) for name in stdio
+    ], "Released tool names, order or descriptions differ from the stdio fixture"
+bundle = json.loads(source(".mcpb/manifest.json"))
+bundle_mode = bundle["server"]["mcp_config"].get("env", {}).get("UOINK_MCP_TOOLSET", "full")
+bundle_names = [tool["name"] for tool in bundle["tools"]]
+if bundle_mode == "core":
+    assert bundle_names == list(constants["CORE_STDIO_TOOLS"])
+else:
+    assert bundle_mode == "full" and sorted(bundle_names) == sorted(stdio)
 
 release["stdioToolCount"] = len(stdio)
 release["httpToolCount"] = len(tools)

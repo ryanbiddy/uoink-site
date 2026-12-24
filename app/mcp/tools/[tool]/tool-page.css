@@ -23,3 +23,7 @@
 .mcp-tool-page summary { cursor: pointer; padding-block: 16px; font-weight: 600; }
 .mcp-tool-page :is(a, summary):focus-visible { outline: 2px solid var(--family-focus); outline-offset: 2px; }
 .mcp-tool-page .ctas { flex-wrap: wrap; }
+.mcp-related-tools, .mcp-related-guides { list-style: none; margin: 0; padding: 0; }
+.mcp-related-tools a, .mcp-related-guides a { display: inline-block; padding-block: 8px; color: var(--rust); font-weight: 650; overflow-wrap: anywhere; }
+.mcp-related-tools a { font-family: var(--mono); }
+.mcp-related-tools p { margin: 0 0 12px; }
