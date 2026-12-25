@@ -200,9 +200,13 @@ async function checkGetAction(browser, origin, phone) {
 // A plain href check misses navigation when the router prefetches several
 // fragments of /install and reuses the first destination for all of them.
 async function checkGetLinks(page, origin) {
+  // [panel, link target, the section that has to open]. Each panel links to
+  // both the steps and the checksum, so name the target.
   const destinations = [
-    ['#mac', 'mac-steps'],
-    ['#windows', 'windows-steps'],
+    ['#mac', 'mac-instructions'],
+    ['#mac', 'mac-checksum'],
+    ['#windows', 'windows-instructions'],
+    ['#windows', 'windows-checksum'],
     ['.gp-next', 'extension'],
   ];
   if (!require('../content/flags.json').addToChrome.enabled) destinations.push(['.gp-next', 'chrome-instructions']);
@@ -212,8 +216,7 @@ async function checkGetLinks(page, origin) {
       const tab = page.locator('#gp-tab-' + panel.slice(1));
       if (await tab.isVisible()) await tab.click();
     }
-    const link = page.locator(panel + ' a[href^="/install#"]' +
-      (panel === '.gp-next' ? '[href$="#' + id + '"]' : ''));
+    const link = page.locator(panel + ' a[href="/install#' + id + '"]');
     const href = await link.getAttribute('href');
     await link.click();
     await page.waitForURL(origin + href, {timeout: 5000});
