@@ -42,13 +42,26 @@ Restart Claude Code, paste the lecture's link and ask: "Read this video and tell
 
 We ran that second search on the saved lecture. It came back with [the line at 3:50](https://www.youtube.com/watch?v=V9w3Fhh9BkM&t=230s): "about the size of Mars crashed into the very early Earth."
 
-In Cursor or Claude Desktop, add the same `uvx` command to the app's MCP settings.
+In Claude Desktop, open Settings, then Developer, then Edit Config. In Cursor, open the file `.cursor/mcp.json` in your home folder. Add this, save the file and restart the app:
+
+```json
+{
+  "mcpServers": {
+    "uoink-lite": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/ryanbiddy/uoink-lite", "uoink-lite"]
+    }
+  }
+}
+```
+
+If the file already has an `mcpServers` section, add only the `uoink-lite` part inside it. If the app says it can't find `uvx`, replace `uvx` with its full path. Run `where uvx` on Windows or `which uvx` on a Mac to see it. On Windows, write each backslash in the path twice.
 
 It matches words, not meaning, so ask with words that were said in the video. It can't transcribe a video that has no captions. The files are in `.uoink-lite/transcripts` in your home folder.
 
 ## 3. Uoink: a library you can search without an AI
 
-[Uoink](https://uoink.app/get) is a free desktop app. Open Library, paste the lecture's link into the search box and press Enter. When the save finishes, search for "size of Mars" and open the result. Uoink keeps the transcript as a Markdown file on your computer, with timestamps, and can add screenshots.
+[Uoink](https://uoink.app/get) is a free desktop app. Install it and go through its short setup. In the dashboard, open Library, paste the lecture's link into the search box and press Enter. When the save finishes, search for "size of Mars" and open the result. Uoink keeps the transcript as a Markdown file on your computer, with timestamps, and can add screenshots.
 
 You can also [connect Claude, Cursor or Codex](https://uoink.app/developers), so the AI searches the same library and links to the moment it's quoting. If a video has no captions, a full save can transcribe the audio on your computer, as long as YouTube lets the audio download.
 
