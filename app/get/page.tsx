@@ -167,7 +167,7 @@ export default function Page() {
               </p>
             </div>
             <p className="gp-note">
-              The installer is unsigned. <a href="/install#windows-checksum">Check its SHA-256</a> before opening it. No admin rights needed.
+              No admin rights needed. The installer is unsigned, so Windows may show a blue warning. Click <b>More info</b>, then <b>Run anyway</b>. You can <a href="/install#windows-checksum">check its SHA-256</a> first.
             </p>
           </div>
 

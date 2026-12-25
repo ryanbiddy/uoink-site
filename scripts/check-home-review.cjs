@@ -92,7 +92,7 @@ async function checkStructure(page) {
   }
   // Hero visual: the real flow, in order, starting above the fold.
   assert.deepEqual(structure.steps.map(s => s.tag), ['LI', 'LI', 'LI'], 'Three flow steps');
-  assert.deepEqual(structure.steps.map(s => [s.number, s.caption]), [['1', 'Save with the Chrome button'], ['2', 'Open this talk’s transcript'], ['3', 'Your AI quotes it, with the minute']]);
+  assert.deepEqual(structure.steps.map(s => [s.number, s.caption]), [['1', 'Paste a link, or click Uoink'], ['2', 'Open this talk’s transcript'], ['3', 'Connect Claude and ask for the quote']]);
   assert(structure.flowTop < structure.viewport.height, 'The product flow starts above the fold');
   assert(structure.video, 'Step 1: the saved video with the Uoink button');
   assert(structure.savedRow, 'Step 2: a saved Library row');
@@ -200,9 +200,13 @@ async function checkGetAction(browser, origin, phone) {
 // A plain href check misses navigation when the router prefetches several
 // fragments of /install and reuses the first destination for all of them.
 async function checkGetLinks(page, origin) {
+  // [panel, link target, the section that has to open]. Each panel links to
+  // both the steps and the checksum, so name the target.
   const destinations = [
-    ['#mac', 'mac-steps'],
-    ['#windows', 'windows-steps'],
+    ['#mac', 'mac-instructions'],
+    ['#mac', 'mac-checksum'],
+    ['#windows', 'windows-instructions'],
+    ['#windows', 'windows-checksum'],
     ['.gp-next', 'extension'],
   ];
   if (!require('../content/flags.json').addToChrome.enabled) destinations.push(['.gp-next', 'chrome-instructions']);
@@ -212,8 +216,7 @@ async function checkGetLinks(page, origin) {
       const tab = page.locator('#gp-tab-' + panel.slice(1));
       if (await tab.isVisible()) await tab.click();
     }
-    const link = page.locator(panel + ' a[href^="/install#"]' +
-      (panel === '.gp-next' ? '[href$="#' + id + '"]' : ''));
+    const link = page.locator(panel + ' a[href="/install#' + id + '"]');
     const href = await link.getAttribute('href');
     await link.click();
     await page.waitForURL(origin + href, {timeout: 5000});
@@ -221,6 +224,44 @@ async function checkGetLinks(page, origin) {
     await section.waitFor({state: 'visible'});
     assert(await section.evaluate(el => el.closest('details').open), href + ' opens its instructions');
   }
+}
+
+// Starting an app download shows the next steps without holding up the file.
+async function checkAfterDownload(page, origin) {
+  const dialog = page.locator('dialog.ad');
+  for (const [route, os, words] of [
+    ['/', 'windows', ['More info', 'Run anyway', 'paste a YouTube link']],
+    ['/get', 'windows', ['More info', 'Run anyway', 'paste a YouTube link']],
+    ['/get', 'mac', ['drag Uoink to Applications', 'Paste a YouTube link']],
+  ]) {
+    await page.goto(origin + route);
+    const tab = page.locator('#gp-tab-' + os);
+    if (await tab.count() && await tab.isVisible()) await tab.click();
+    assert(!await dialog.isVisible(), `${route}: no steps before a download`);
+    await page.evaluate(() => addEventListener('click', event => {
+      window.downloadHeld = event.defaultPrevented;
+      event.preventDefault();
+    }));
+    await page.locator(`a[href^="https://uoink.app/get/${os}?"]:visible`).first().click();
+    await dialog.waitFor({state: 'visible', timeout: 5000});
+    assert.equal(await page.evaluate(() => window.downloadHeld), false, `${route} ${os}: the download still starts`);
+    const text = (await dialog.textContent()).replace(/\s+/g, ' ');
+    for (const word of words) assert(text.includes(word), `${route} ${os}: ${word}`);
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'ad-title', `${route} ${os}: focus starts at the heading`);
+    assert.equal(await dialog.evaluate(el => el.scrollWidth - el.clientWidth), 0, `${route} ${os}: no sideways scroll`);
+    await page.keyboard.press('Escape');
+    assert(!await dialog.isVisible(), `${route} ${os}: Escape closes the steps`);
+  }
+  await page.goto(origin + '/get');
+  await page.evaluate(() => {
+    document.documentElement.classList.add('is-phone');
+    const link = document.createElement('a');
+    link.href = 'https://uoink.app/get/windows';
+    addEventListener('click', event => event.preventDefault());
+    document.body.append(link);
+    link.click();
+  });
+  assert(!await dialog.isVisible(), 'phones get no install steps');
 }
 
 module.exports={checkStructure,checkMoves,checkStill,checkFooterOrder};
@@ -282,8 +323,9 @@ if (require.main === module) (async () => {
       try {
         await context.route('**/*', route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
         await checkGetLinks(await context.newPage(), origin);
+        if (javaScriptEnabled) await checkAfterDownload(await context.newPage(), origin);
       } finally { await context.close(); }
     }
-    console.log(`PASS: visible download and share actions, installation links with and without JavaScript, footer DOM and visual order on ${routes.length} routes at 390/1440 in light/dark; home parts ${HOME_PARTS.length}, two downloads above the fold, three-step product flow on one minute, three sections, Connect, Zing card, height ${JSON.stringify(heights)}; moved content; no looping motion; mobile screenshots refreshed.`);
+    console.log(`PASS: visible download and share actions, installation links with and without JavaScript, next steps after a download, footer DOM and visual order on ${routes.length} routes at 390/1440 in light/dark; home parts ${HOME_PARTS.length}, two downloads above the fold, three-step product flow on one minute, three sections, Connect, Zing card, height ${JSON.stringify(heights)}; moved content; no looping motion; mobile screenshots refreshed.`);
   } finally { if (browser) await browser.close(); server.close(); }
 })().catch(error => {console.error(error); process.exitCode = 1;});
