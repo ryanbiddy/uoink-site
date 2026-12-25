@@ -5,6 +5,7 @@ import Link from "next/link";
 import { DocRule } from "../components/Doc";
 import { PageShell } from "../components/PageShell";
 import { XSavesNotice } from "../components/XSavesNotice";
+import { X_SAVES_WORK } from "../content/known-issues";
 import { CANONICAL_URL, SitePage } from "../content/pages";
 
 const page: SitePage = {
@@ -12,8 +13,9 @@ const page: SitePage = {
   route: "/twitter",
   mode: "mode-light",
   title: "Twitter Video Transcripts: Save X Videos for AI",
-  description:
-    "Save an X video as a transcript you can search on your computer, with the creator’s handle and a link back to the post. Uoink is free and open source.",
+  description: X_SAVES_WORK
+    ? "Save an X video as a transcript you can search on your computer, with the creator’s handle and a link back to the post. Uoink is free and open source."
+    : "Saving X posts and videos with Uoink isn’t working right now, because X blocked public lookups. See what still saves, including X Articles from their open tab.",
   keywords: [
     "twitter video to ai",
     "x video transcript",
@@ -177,7 +179,7 @@ function TwitterJsonLd() {
       isPartOf: { "@type": "WebSite", name: "Uoink", url: CANONICAL_URL },
       about: ["Twitter video", "X video", "local corpus", "MCP", "creator credit"],
     },
-    {
+    ...(!X_SAVES_WORK ? [] : [{
       "@context": "https://schema.org",
       "@type": "HowTo",
       name: "Capture a Twitter video with Uoink",
@@ -186,7 +188,7 @@ function TwitterJsonLd() {
         { "@type": "HowToStep", name: "Capture", text: "Uoink sends the URL to the local helper and saves a corpus." },
         { "@type": "HowToStep", name: "Write", text: "Use Writing Studio or MCP to draft with creator credit attached." },
       ],
-    },
+    }]),
   ];
 
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />;

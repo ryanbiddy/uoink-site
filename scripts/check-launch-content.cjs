@@ -208,8 +208,9 @@ for (const id of ["windows", "mac", "extension"]) assert.equal(count(installHtml
 assert(installHtml.includes("No command line needed.") && installHtml.includes("Optional: check from a terminal</summary>"), "install: no command line, optional terminal check");
 assert.equal(count(installHtml, "uoink status"), 1, "install: uoink status only in the optional check");
 assert(installHtml.indexOf("uoink status") > installHtml.indexOf("Optional: check from a terminal"), "install: uoink status sits in the optional check");
-// Supported sources match /sources: YouTube, X posts and video, podcasts, Reddit threads, web articles.
-assert(installHtml.includes("X posts and videos, podcasts, Reddit threads and web articles") && !/YouTube (?:and|or) Reddit/.test(installHtml), "install: full source list");
+// Supported sources match /sources: YouTube, podcasts, Reddit threads, web articles, and X only while X saves work.
+const xSavesWork = /X_SAVES_WORK = true;/.test(fs.readFileSync("app/content/known-issues.ts", "utf8"));
+assert(installHtml.includes("podcasts, Reddit threads and web articles") && installHtml.includes("X posts and videos, ") === xSavesWork && !/YouTube (?:and|or) Reddit/.test(installHtml), "install: full source list");
 assert(pages.home.html.includes("<li>YouTube, podcasts, X posts and videos, Reddit threads and web articles</li>"), "home: Save it lists every shipped source");
 // The home hero offers both downloads: this release's Windows installer and the Mac preview DMG.
 for (const [kind, href, label] of [["windows", WINDOWS_GET_URL, "Download for Windows"], ["mac", MAC_DMG_GET_URL, "Download for Mac (preview)"]]) {
