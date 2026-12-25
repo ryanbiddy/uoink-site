@@ -50,6 +50,13 @@ export const metadata: Metadata = {
   },
 };
 
+// uoink_x stays in the tool list, so it has to say that it fails for now.
+function toolDescription(name: string, description: string) {
+  return name === "uoink_x" && !X_SAVES_WORK
+    ? `${description} Not working right now: X blocked the way Uoink reads public posts.`
+    : description;
+}
+
 export default function Page() {
   const itemList = {
     "@context": "https://schema.org",
@@ -59,7 +66,7 @@ export default function Page() {
       "@type": "ListItem",
       position: index + 1,
       name,
-      description: name === "uoink_x" && !X_SAVES_WORK ? `${description} Not working right now: X blocked the way Uoink reads public posts.` : description,
+      description: toolDescription(name, description),
     })),
   };
 
@@ -425,7 +432,7 @@ function ToolGroup({ group }: { group: (typeof toolGroups)[number] }) {
               <span className="args">local MCP tool</span>
             </div>
             <div className="desc">
-              {description}
+              {toolDescription(name, description)}
               <span className="ex">Schema lives in /mcp/manifest.json.</span>
             </div>
           </div>
