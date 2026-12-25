@@ -92,7 +92,7 @@ async function checkStructure(page) {
   }
   // Hero visual: the real flow, in order, starting above the fold.
   assert.deepEqual(structure.steps.map(s => s.tag), ['LI', 'LI', 'LI'], 'Three flow steps');
-  assert.deepEqual(structure.steps.map(s => [s.number, s.caption]), [['1', 'Paste a link, or click Uoink'], ['2', 'Open this talk’s transcript'], ['3', 'Connect Claude and ask for the quote']]);
+  assert.deepEqual(structure.steps.map(s => [s.number, s.caption]), [['1', 'Paste a link into Uoink'], ['2', 'Open this talk’s transcript'], ['3', 'Connect Claude and ask for the quote']]);
   assert(structure.flowTop < structure.viewport.height, 'The product flow starts above the fold');
   assert(structure.video, 'Step 1: the saved video with the Uoink button');
   assert(structure.savedRow, 'Step 2: a saved Library row');

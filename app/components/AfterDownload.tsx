@@ -63,7 +63,7 @@ export function AfterDownload() {
               <li>
                 <strong>Get past the blue Windows box.</strong> It says “Windows protected your PC” because the
                 installer isn’t code-signed. Click <b>More info</b>, then <b>Run anyway</b>.{" "}
-                <a href="/install#windows-checksum">Check the file first</a> if you like. Stop if Windows names a virus.
+                <a href="/install#windows-checksum">Check the file first</a> if you like. If Windows shows a different warning, stop.
               </li>
             </>
           ) : (
