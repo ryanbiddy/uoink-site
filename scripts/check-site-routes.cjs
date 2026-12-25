@@ -37,7 +37,7 @@ const homeDescription = 'Save YouTube videos, podcasts and articles to your own 
 assert(home.includes(`<title>${homeTitle}</title>`), 'Homepage must preserve the #48 search title');
 for (const name of ['description', 'og:description', 'twitter:description']) assert(home.includes(`${name}" content="${homeDescription}"`), `Homepage ${name}`);
 for (const name of ['og:title', 'twitter:title']) assert(home.includes(`${name}" content="${homeTitle}"`), `Homepage ${name}`);
-assert(read(path.join(root, 'public/llms.txt')).includes('> Uoink is a free, open-source local library of the YouTube videos, podcasts, X posts and articles you study, saved on your own computer (Windows, plus a Mac preview), that your AI can search and cite with timestamps.'), 'llms.txt summary blockquote (llmstxt.org format)');
+assert(read(path.join(root, 'public/llms.txt')).includes('> Uoink is a free, open-source local library of the YouTube videos, podcasts and articles you study, saved on your own computer (Windows, plus a Mac preview), that your AI can search and cite with timestamps.'), 'llms.txt summary blockquote (llmstxt.org format)');
 const pages = new Set(actual.filter(route => !route.endsWith('.xml')));
 const outgoing = new Map();
 const titles = new Set(), descriptions = new Set();

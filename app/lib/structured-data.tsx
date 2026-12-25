@@ -1,3 +1,4 @@
+import { X_SAVES_WORK } from "../content/known-issues";
 import { CANONICAL_URL, DOWNLOAD_URL, GITHUB_URL, VERSION_NUMBER, X_URL } from "../content/pages";
 import { MAC_DMG_URL, PRODUCT_STATUS } from "../content/product-status";
 
@@ -36,7 +37,7 @@ export function pageSocials({ route, title, description }: { route: string; titl
 }
 
 export const UOINK_SUMMARY =
-  "Uoink is a free, open-source, local-first research library for Windows, with a Mac preview. It saves YouTube videos, podcasts, X posts, Reddit threads and web articles with their transcripts as Markdown and JSON on your own disk, and lets Claude, Cursor, Codex and other MCP clients search the library and cite the source and timestamp.";
+  `Uoink is a free, open-source, local-first research library for Windows, with a Mac preview. It saves YouTube videos, podcasts, ${X_SAVES_WORK ? "X posts, " : ""}Reddit threads and web articles with their transcripts as Markdown and JSON on your own disk, and lets Claude, Cursor, Codex and other MCP clients search the library and cite the source and timestamp.`;
 
 export const organization = {
   "@context": "https://schema.org",
@@ -74,7 +75,7 @@ export function softwareApplication(featureList?: string[]) {
     sameAs: LISTINGS.map(listing => listing.url),
     featureList: featureList ?? [
       "Save YouTube videos with timestamped transcripts, frames and comments",
-      "Save podcasts, X posts and videos, Reddit threads and web articles",
+      `Save podcasts, ${X_SAVES_WORK ? "X posts and videos, " : ""}Reddit threads and web articles`,
       "Local Whisper transcription for videos without captions",
       "Markdown and JSON files on your disk, with a local search index",
       "Model Context Protocol (MCP) server for Claude, Cursor, Codex and other clients",

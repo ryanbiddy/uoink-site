@@ -1,9 +1,13 @@
 <!-- updated: 2026-12-15 / uoink v3.21.0 -->
 # Uoink 3.21.0: Check a quote against your saved sources
 
-> Uoink is a free, open-source local library of the YouTube videos, podcasts, X posts and articles you study, saved on your own computer (Windows, plus a Mac preview), that your AI can search and cite with timestamps.
+> Uoink is a free, open-source local library of the YouTube videos, podcasts and articles you study, saved on your own computer (Windows, plus a Mac preview), that your AI can search and cite with timestamps.
 
 Free, MIT-licensed. No account or Uoink-hosted corpus. Model dependencies can send telemetry. Made by Ryan Biddy (@replayryan), a personal side project.
+
+## Known issue: X saves
+
+Saving X posts and videos is not working in the current download. X blocked the way Uoink reads public posts, so saves stop with an error such as "X returned HTTP 403." This includes videos, long posts, X bookmarks and agent calls to uoink_x. A fix is being tested and is not in the download yet. X Articles use a different route: open the Article in Chrome and click "Uoink this article".
 
 ## What's new in 3.21.0
 
@@ -69,7 +73,7 @@ Uoink 3.10.0 added the uoink command for local agents, a portable Uoink skill, a
 
 Uoink is listed in the official MCP registry as io.github.ryanbiddy/uoink. Both MCP transports advertise flattened tool schemas; the server still checks the exact schema for every call.
 
-The full Uoink server exposes 100 tools over stdio and 100 in the HTTP registry. Agents can capture pages, X posts, Reddit threads, notes, and images; use writing, script, and workspace tools; and work with sources and the Library queue. UOINK_MCP_TOOLSET=core keeps the 36-tool core set for clients that cap tool counts. Full mode keeps those tools first. Set `UOINK_MCP_TOOLSET=search` for 9 tools or `UOINK_MCP_TOOLSET=research` for the six research tools plus `uoink_url` (7 total). `uoink connect <client> --toolset search` prints a search-mode recipe. Consent gates are unchanged. Installing over the previous release keeps your library and saved captures.
+The full Uoink server exposes 100 tools over stdio and 100 in the HTTP registry. Agents can capture pages, Reddit threads, notes, and images (uoink_x is listed, but X saves fail right now); use writing, script, and workspace tools; and work with sources and the Library queue. UOINK_MCP_TOOLSET=core keeps the 36-tool core set for clients that cap tool counts. Full mode keeps those tools first. Set `UOINK_MCP_TOOLSET=search` for 9 tools or `UOINK_MCP_TOOLSET=research` for the six research tools plus `uoink_url` (7 total). `uoink connect <client> --toolset search` prints a search-mode recipe. Consent gates are unchanged. Installing over the previous release keeps your library and saved captures.
 
 ## Install
 
@@ -107,7 +111,7 @@ On a Mac, captures (including `_yoink-trash`) are in `~/Desktop/Uoink/`; the lib
 
 ## Capture and library
 
-YouTube: timestamped transcript, screenshots, top comments, channel context, metadata. Also X video, long posts and X Articles, podcast RSS/Atom feeds and Apple Podcasts links, web articles, Reddit threads and Hacker News discussions. Saving a YouTube video partway through pins the moment being watched. Save a whole show saves the back catalog of a channel, playlist or podcast feed. Capture with the YouTube button, right-click, Alt+U, or your AI agent. Files are structured Markdown plus a JSON sidecar on your own disk, indexed in one local library.
+YouTube: timestamped transcript, screenshots, top comments, channel context, metadata. Also X Articles from their open tab (X posts and videos fail right now), podcast RSS/Atom feeds and Apple Podcasts links, web articles, Reddit threads and Hacker News discussions. Saving a YouTube video partway through pins the moment being watched. Save a whole show saves the back catalog of a channel, playlist or podcast feed. Capture with the YouTube button, right-click, Alt+U, or your AI agent. Files are structured Markdown plus a JSON sidecar on your own disk, indexed in one local library.
 
 3.9.0 introduced the previously unpublished Living Library work: clip search and evidence cards; standing capture for YouTube channels, YouTube playlists, and podcast RSS; MCP library search, item reads, resource templates and prompts; cited range export with speaker labels, chapters and provenance; and chapter navigation where chapters exist. Podcast transcripts enter the searchable corpus and interrupted jobs resume after restart. Feed audio stays off until Auto-ingest is enabled. Captures show toast notifications that can be muted and are suppressed during fullscreen use. Entity extraction is opt-in and off by default; the usage meter shows real Anthropic usage; the recall hook is hardened against prompt injection.
 

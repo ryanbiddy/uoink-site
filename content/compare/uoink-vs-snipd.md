@@ -1,13 +1,13 @@
 ---
 title: "Snipd vs Uoink for Podcast Transcripts"
 slug: "snipd"
-description: "Snipd lets you save clips as you listen on your phone. Uoink keeps podcast transcripts on disk alongside YouTube videos, X posts and Reddit threads."
+description: "Snipd lets you save clips as you listen on your phone. Uoink keeps podcast transcripts on disk alongside YouTube videos and Reddit threads."
 date: 2026-11-04
 ---
 
 # Uoink vs Snipd
 
-Pick Snipd if you listen to podcasts on your phone and want a player that saves a moment when you tap your headphones, shows the transcript as you listen and sends your snips to Notion, Obsidian or Readwise. Pick Uoink if you are on Windows or an Apple Silicon Mac (preview) and want podcast transcripts saved as files on your own disk, next to your YouTube videos, X posts and Reddit threads, where Claude, Cursor or Codex can search and cite them.
+Pick Snipd if you listen to podcasts on your phone and want a player that saves a moment when you tap your headphones, shows the transcript as you listen and sends your snips to Notion, Obsidian or Readwise. Pick Uoink if you are on Windows or an Apple Silicon Mac (preview) and want podcast transcripts saved as files on your own disk, next to your YouTube videos and Reddit threads, where Claude, Cursor or Codex can search and cite them.
 
 These are different kinds of tools, and you could use both. Snipd is where you listen. Uoink does not play podcasts. It follows a show's RSS feed, transcribes new episodes on your computer once you turn on auto-ingest, and adds them to one library that your AI searches through a local MCP server.
 
@@ -23,7 +23,7 @@ These are different kinds of tools, and you could use both. Snipd is where you l
 ## Pick Uoink if
 
 - You want each episode's transcript made on your own computer and kept as a file, with the audio stored locally too.
-- You want podcasts, YouTube videos, X posts, Reddit threads and web articles in one searchable library.
+- You want podcasts, YouTube videos, Reddit threads and web articles in one searchable library.
 - You want Claude, Cursor or Codex to search every episode you saved and cite the timestamp through a local MCP server.
 - You want podcast feeds and YouTube channels watched in the background, with auto-ingest turned on per feed.
 - You want it free and open source (MIT), with no account.
@@ -39,7 +39,7 @@ These are different kinds of tools, and you could use both. Snipd is where you l
 | How podcasts get in | Follow a show's RSS or Atom feed; per-feed auto-ingest downloads new episodes as MP3s and transcribes them locally with WhisperX | Listen in the app. Snipd processes "the most popular shows" itself, and Premium adds 900 minutes a month of AI processing for other episodes [2] |
 | Transcripts | Saved as files and added to the searchable library | "Read along and search full episode transcripts with speaker identification." [1] |
 | Highlights | Not a feature | Snips by tapping your headphones, each with audio, transcript and summary [1] |
-| Other sources | YouTube, X posts and video, web articles, Reddit threads | Your own audio files and YouTube videos, on Premium [2][3] |
+| Other sources | YouTube, web articles, Reddit threads | Your own audio files and YouTube videos, on Premium [2][3] |
 | AI assistant access | Local MCP server with 100 tools over stdio, a CLI and an OpenAPI bridge. ChatGPT desktop connects with the 36 core tools. | Chat inside the app ("Chat with episode," Premium) [2] |
 | Export | The files are already on your disk; cited range export with speaker labels and chapters | Snips to Readwise, Notion, Obsidian, Glasp and more, or Markdown files for Obsidian, Bear and Logseq [2][3] |
 | Price | Free, open source (MIT) | Free plan; Premium listed at $6.99 a month with a one-week free trial [2] |

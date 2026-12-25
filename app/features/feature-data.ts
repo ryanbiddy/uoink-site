@@ -1,3 +1,4 @@
+import { withKnownIssues, X_SAVES_WORK } from "../content/known-issues";
 import { MCP_TOOL_COUNT, MCP_STDIO_TOOL_COUNT } from "../content/mcp-tools";
 
 export type FeatureCategory =
@@ -44,7 +45,7 @@ export type Feature = {
 export const featureCategories: { name: FeatureCategory; deck: string }[] = [
   {
     "name": "Capture",
-    "deck": "Get source material into Uoink: YouTube pages, playlists, Shorts, podcasts, Twitter video, and approved web pages."
+    "deck": `Get source material into Uoink: YouTube pages, playlists, Shorts, podcasts, ${X_SAVES_WORK ? "Twitter video" : "X Articles"}, and approved web pages.`
   },
   {
     "name": "Library",
@@ -68,7 +69,7 @@ export const featureCategories: { name: FeatureCategory; deck: string }[] = [
   }
 ];
 
-export const features: Feature[] = [
+const allFeatures: Feature[] = [
   {
     slug: "deep-research",
     title: "Deep research",
@@ -535,7 +536,7 @@ export const features: Feature[] = [
     status: "shipped",
     summary: "New saves land on a shelf, picked on your computer. Tidy Uncategorized suggests the rest.",
     keywords: ["library shelves", "tidy uncategorized", "auto organize saves", "bookmark folders"],
-    whatItDoes: "Uoink picks a shelf for each new save from its text, quotes, author, transcript, source and the shelves you already use. Short videos with little text go to Clips. When there isn't enough to go on, a save waits in Uncategorized. Imported X bookmark folders and YouTube playlists become shelves. Tidy Uncategorized groups suggested moves by shelf and gives a reason for each. Pick a whole group or single saves, or leave them where they are. A shelf you pick stays put through a recapture, a late transcript or an index rebuild.",
+    whatItDoes: "Uoink picks a shelf for each new save from its text, quotes, author, transcript, source and the shelves you already use. Short videos with little text go to Clips. When there isn't enough to go on, a save waits in Uncategorized. Imported YouTube playlists become shelves. Tidy Uncategorized groups suggested moves by shelf and gives a reason for each. Pick a whole group or single saves, or leave them where they are. A shelf you pick stays put through a recapture, a late transcript or an index rebuild.",
     gettingStarted: [
       "Save as usual. New saves land on a shelf.",
       "Open Tidy Uncategorized to see suggested moves and the reason for each.",
@@ -1880,6 +1881,8 @@ export const features: Feature[] = [
     }
   }
 ];
+
+export const features: Feature[] = allFeatures.map(withKnownIssues);
 
 export const featureBySlug = new Map(features.map((feature) => [feature.slug, feature]));
 

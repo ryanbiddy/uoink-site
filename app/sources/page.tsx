@@ -5,6 +5,7 @@ import { PageShell } from "../components/PageShell";
 import { PlatformLogoStrip } from "../components/PlatformLogoStrip";
 import type { PlatformLogoKey } from "../components/PlatformLogoStrip";
 import { SitePage } from "../content/pages";
+import { X_SAVES_ISSUE, X_SAVES_WORK } from "../content/known-issues";
 import "../features/row-list.css";
 
 type SourceStatus = "shipped" | "in flight" | "planned";
@@ -15,7 +16,7 @@ const page: SitePage = {
   mode: "mode-light",
   title: "Uoink Sources: Video, Podcasts, Articles, Threads",
   description:
-    "Browse the source types Uoink captures into a local corpus: YouTube, X posts and video, podcasts, Reddit threads, and web articles.",
+    `Browse the source types Uoink captures into a local corpus: YouTube, ${X_SAVES_WORK ? "X posts and video, " : ""}podcasts, Reddit threads, and web articles.`,
   keywords: [
     "uoink sources",
     "youtube podcast article corpus",
@@ -46,12 +47,21 @@ const sources: {
     logos: ["youtube"],
     href: "/sources/youtube",
   },
-  {
+  X_SAVES_WORK ? {
     title: "X posts and video",
     status: "shipped",
     capture: "Right-click video posts, save long posts from the open tab, and save X Articles with Uoink this article.",
     corpus: "Transcript, full post text, quoted posts, post URL, author handle, media metadata, local citation.",
     output: "Credited threads, clip research, launch swipe files.",
+    logos: ["x"],
+    href: "/twitter",
+  } : {
+    title: "X Articles",
+    status: "shipped",
+    capture: "Open the Article in Chrome and click “Uoink this article.”",
+    corpus: "The Article's text, headings, links, code and images.",
+    output: "Long reads you want to search or cite later.",
+    limits: `${X_SAVES_ISSUE.title}. X blocked the way Uoink reads public posts, and a fix isn't in the download yet.`,
     logos: ["x"],
     href: "/twitter",
   },
@@ -108,7 +118,7 @@ export default function Page() {
       "@type": "ListItem",
       position: index + 1,
       name: source.title,
-      description: `${source.capture} ${source.corpus}`,
+      description: `${source.capture} ${source.corpus}${source.href === "/twitter" && source.limits ? ` ${source.limits}` : ""}`,
       url: source.href ? `https://uoink.app${source.href}` : "https://uoink.app/sources",
     })),
   };

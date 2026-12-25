@@ -4,16 +4,18 @@ import Image from "next/image";
 import Link from "next/link";
 import { DocRule } from "../components/Doc";
 import { PageShell } from "../components/PageShell";
+import { X_ARTICLE_STEPS, X_SAVES_WORK } from "../content/known-issues";
 import { CANONICAL_URL, SitePage } from "../content/pages";
 
 const page: SitePage = {
   id: "twitter",
   route: "/twitter",
   mode: "mode-light",
-  title: "Twitter Video Transcripts: Save X Videos for AI",
-  description:
-    "Capture X and Twitter videos into Uoink, keep creator credit attached, and turn what you learned into grounded drafts.",
-  keywords: [
+  title: X_SAVES_WORK ? "Twitter Video Transcripts: Save X Videos for AI" : "Saving X Posts and Videos: Not Working Right Now",
+  description: X_SAVES_WORK
+    ? "Capture X and Twitter videos into Uoink, keep creator credit attached, and turn what you learned into grounded drafts."
+    : "Uoink can’t save X posts or videos right now, because X blocked public lookups. See how to save an X Article from its open tab, and what else still saves.",
+  keywords: !X_SAVES_WORK ? ["save x article", "uoink x saves"] : [
     "twitter video to ai",
     "x video transcript",
     "save twitter video context",
@@ -32,6 +34,64 @@ export const metadata: Metadata = {
 };
 
 export default function TwitterPage() {
+  return X_SAVES_WORK ? <SavingFromX /> : <SavingFromXIsDown />;
+}
+
+// Shown while X_SAVES_WORK is false.
+function SavingFromXIsDown() {
+  return (
+    <PageShell page={page}>
+      <section className="hero" data-screen-label="twitter / known issue">
+        <div className="container">
+          <div className="doc" data-known-issue="x-saves">
+            <span className="eyebrow">saving from X</span>
+            <h1 className="display-xl">Saving X posts and videos isn’t working right now.</h1>
+            <p className="lede">
+              X blocked the way Uoink reads public posts, so saving one stops with an error such as “X returned HTTP 403.” A fix is being tested and isn’t in the download yet.
+            </p>
+            <p className="body-l">
+              The same block stops long posts saved from an open tab, posts saved through FxTwitter, <strong>Fix cut-off X posts</strong>, imported X bookmarks, and X links your AI tries to save.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" data-screen-label="twitter / still works">
+        <div className="container">
+          <div className="doc">
+            <div className="doc-head">
+              <span className="eyebrow">what you can still do</span>
+              <h2 className="display-l">Save an X Article from its open tab.</h2>
+              <p className="lede">Articles are X’s long-form pages. The Uoink button reads the one you have open, so it doesn’t need X’s blocked lookup.</p>
+            </div>
+            <ol className="doc-list numbered">
+              {X_ARTICLE_STEPS.map((step, index) => (
+                <li key={step}>
+                  <span className="num">{`0${index + 1}`}</span>
+                  <p>{step}</p>
+                </li>
+              ))}
+            </ol>
+            <p className="body-l">
+              X posts and videos you saved earlier stay in your library, and you can still search them. Saving YouTube videos, podcasts, Reddit threads and web pages doesn’t depend on X.
+            </p>
+            <div className="ctas">
+              <Link className="btn primary large" href="/sources">
+                See what Uoink saves
+              </Link>
+              <Link className="btn ghost large" href="/install">
+                Get Uoink
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+      <TwitterJsonLd />
+    </PageShell>
+  );
+}
+
+function SavingFromX() {
   return (
     <PageShell page={page}>
       <section className="hero" data-screen-label="twitter / hero">
@@ -173,9 +233,9 @@ function TwitterJsonLd() {
       description: page.description,
       url: `${CANONICAL_URL}/twitter`,
       isPartOf: { "@type": "WebSite", name: "Uoink", url: CANONICAL_URL },
-      about: ["Twitter video", "X video", "local corpus", "MCP", "creator credit"],
+      about: X_SAVES_WORK ? ["Twitter video", "X video", "local corpus", "MCP", "creator credit"] : ["X Articles"],
     },
-    {
+    ...(!X_SAVES_WORK ? [] : [{
       "@context": "https://schema.org",
       "@type": "HowTo",
       name: "Capture a Twitter video with Uoink",
@@ -184,7 +244,7 @@ function TwitterJsonLd() {
         { "@type": "HowToStep", name: "Capture", text: "Uoink sends the URL to the local helper and saves a corpus." },
         { "@type": "HowToStep", name: "Write", text: "Use Writing Studio or MCP to draft with creator credit attached." },
       ],
-    },
+    }]),
   ];
 
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />;
