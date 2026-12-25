@@ -41,7 +41,7 @@ That is the reason those names are on this page. It is a small sample, and answe
 | TranscriptAPI | Hosted | An account | Yes | YouTube search, channel and playlist listings | Not described | 100 free credits, then from $5 a month |
 | youtube-transcript.ai | Hosted | A Google sign-in or a key | Yes, single, batch or by section | YouTube search, comments, channel listings, and search inside its own index of spoken sentences | Its own index. Not your library. | 10 free requests a day, then from $120 a year |
 | TubeAlfred | Hosted, or a local bridge | An account | Yes, with timestamps | Comments, channels, search, trending | Not described | 50 free credits a month, then from $15 a month |
-| Uoink | Your computer | The desktop app | Yes, and Whisper when a video has no captions | Podcasts, X posts, Reddit threads, web articles | Yes. One library on your disk that your AI can search. | Free, MIT |
+| Uoink | Your computer | The desktop app | Yes, and Whisper when a video has no captions | Podcasts, Reddit threads, web articles | Yes. One library on your disk that your AI can search. | Free, MIT |
 
 "Not described" means the project's own page does not say it. It does not mean the project cannot do it.
 
@@ -81,7 +81,7 @@ Pick one of these if the question is about YouTube itself, such as which videos 
 
 None of the servers above describes a library of your own transcripts that you can search later. yt-dlp-mcp saves the files it downloads, kirbah can cache repeat API calls, and youtube-transcript.ai searches its own index of other people's videos. That is fine until you want to ask "which of the forty videos I watched this month said that?"
 
-**Uoink** is a desktop app for Windows, with a Mac preview for Apple Silicon, and an MCP server with 100 tools in full mode. Each video you save becomes a Markdown file and a JSON file in one library on your disk. Your AI searches that library and cites the exact timestamp. For a full save, Uoink can use Whisper on your computer when captions are missing. It also saves podcasts, X posts, Reddit threads and web articles into the same library. There is no account and no Uoink cloud. It is free and MIT licensed.
+**Uoink** is a desktop app for Windows, with a Mac preview for Apple Silicon, and an MCP server with 100 tools in full mode. Each video you save becomes a Markdown file and a JSON file in one library on your disk. Your AI searches that library and cites the exact timestamp. For a full save, Uoink can use Whisper on your computer when captions are missing. It also saves podcasts, Reddit threads and web articles into the same library. There is no account and no Uoink cloud. It is free and MIT licensed.
 
 **uoink-lite** is the small version from the same project. It needs uv and nothing else, fetches YouTube captions and saves each transcript on your computer, so its `search_saved` tool can find a line from a video you looked at last week. Add it to Claude Code with `claude mcp add uoink-lite -- uvx --from git+https://github.com/ryanbiddy/uoink-lite uoink-lite`
 
@@ -93,7 +93,7 @@ None of the servers above describes a library of your own transcripts that you c
 - **You cannot install software.** Use a hosted server.
 - **You want a project with a crowd behind it.** Uoink is a side project by one maker, Ryan Biddy, with 2 stars on GitHub. The transcript servers above have hundreds. The Windows installer is unsigned. If SmartScreen warns you, choose More info, then Run anyway.
 
-There is a longer head to head at [Uoink vs YouTube transcript MCP servers](https://uoink.app/compare/youtube-transcript-mcp).
+Only want the transcripts as files? See [How to save YouTube transcripts on your own computer](https://uoink.app/blog/save-youtube-transcripts-on-your-computer). There is a longer head to head at [Uoink vs YouTube transcript MCP servers](https://uoink.app/compare/youtube-transcript-mcp).
 
 ## How this page was put together
 
