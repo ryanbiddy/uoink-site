@@ -2,7 +2,7 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "How to save YouTube transcripts on your own computer so your AI can search them",
-  "description": "Three free ways to keep YouTube transcripts as files on your computer: yt-dlp, a small MCP server, or a desktop app. With the exact commands and the catch for each.",
+  "description": "Three free ways to keep YouTube transcripts as files on your computer: yt-dlp, a small MCP server, or a desktop app. Which one to pick, and the exact commands.",
   "datePublished": "2026-12-25",
   "dateModified": "2026-12-25",
   "url": "https://uoink.app/blog/save-youtube-transcripts-on-your-computer",

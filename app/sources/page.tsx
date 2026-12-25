@@ -14,9 +14,9 @@ const page: SitePage = {
   id: "features",
   route: "/sources",
   mode: "mode-light",
-  title: "What Uoink Saves: YouTube, Podcasts, X, Reddit, Articles",
+  title: "What Uoink Saves: YouTube, Podcasts, Reddit, Articles",
   description:
-    "Keep YouTube videos, podcasts, Reddit threads and web articles in one searchable library, as Markdown and JSON files on your own computer.",
+    `Browse the source types Uoink captures into a local corpus: YouTube, ${X_SAVES_WORK ? "X posts and video, " : ""}podcasts, Reddit threads, and web articles.`,
   keywords: [
     "uoink sources",
     "youtube podcast article corpus",
@@ -43,27 +43,35 @@ const sources: {
     capture: "Button, right-click, playlist queue, Shorts, and Save a whole show for a channel or playlist.",
     corpus: "Transcript, frames, comments, metadata, channel context.",
     output: "Creator research, hook study, lecture notes, agent citations.",
-    limits: "Uoink never signs in to YouTube or uses browser cookies, so private and age-gated videos can't be captured. When YouTube's bot check blocks captions, the capture still finishes with local Whisper and says so.",
+    limits: "Uoink never signs in to YouTube or uses browser cookies, so private and age-gated videos can't be captured. When YouTube's bot check blocks captions, Uoink tries local Whisper. If the audio is blocked too, the save waits in the queue or is refused.",
     logos: ["youtube"],
     href: "/sources/youtube",
   },
-  {
+  X_SAVES_WORK ? {
     title: "X posts and video",
     status: "shipped",
     capture: "Right-click video posts, save long posts from the open tab, and save X Articles with Uoink this article.",
     corpus: "Transcript, full post text, quoted posts, post URL, author handle, media metadata, local citation.",
     output: "Credited threads, clip research, launch swipe files.",
-    limits: X_SAVES_WORK ? undefined : `${X_SAVES_ISSUE.title}. ${X_SAVES_ISSUE.body}`,
+    logos: ["x"],
+    href: "/twitter",
+  } : {
+    title: "X Articles",
+    status: "shipped",
+    capture: "Open the Article in Chrome and click “Uoink this article.”",
+    corpus: "The Article's text, headings, links, code and images.",
+    output: "Long reads you want to search or cite later.",
+    limits: `${X_SAVES_ISSUE.title}. X blocked the way Uoink reads public posts, and a fix isn't in the download yet.`,
     logos: ["x"],
     href: "/twitter",
   },
   {
     title: "Podcasts",
     status: "shipped",
-    capture: "Add an RSS feed, an episode URL or an Apple Podcasts link and transcribe with local Whisper, or save a show's back catalog.",
-    corpus: "Speaker labels, transcript, episode metadata, show context, entities.",
-    output: "Interview notes, guest research, finding who said what.",
-    logos: ["apple-podcasts", "spotify"],
+    capture: "Paste an Apple Podcasts episode link to transcribe it on your computer, or save a show's back catalog. Following a feed only lists new episodes until you turn on standing capture.",
+    corpus: "Timestamped transcript, episode details and show context. Speaker labels are optional.",
+    output: "Interview notes, guest research, finding a line you half remember.",
+    logos: ["apple-podcasts"],
     href: "/sources/podcasts",
   },
   {
@@ -110,7 +118,7 @@ export default function Page() {
       "@type": "ListItem",
       position: index + 1,
       name: source.title,
-      description: `${source.capture} ${source.corpus}`,
+      description: `${source.capture} ${source.corpus}${source.href === "/twitter" && source.limits ? ` ${source.limits}` : ""}`,
       url: source.href ? `https://uoink.app${source.href}` : "https://uoink.app/sources",
     })),
   };
@@ -122,9 +130,7 @@ export default function Page() {
           <div className="doc">
             <span className="eyebrow">sources</span>
             <h1 className="display-xl">
-              One library.
-              <br />
-              Every <em>source.</em>
+              What Uoink can <em>save.</em>
             </h1>
             <p className="lede">
               Uoink is a free desktop app that saves what you watch, hear and read as text files on your own computer. YouTube videos and podcasts sit next to articles and threads, and each save keeps a link back to where it came from.

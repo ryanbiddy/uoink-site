@@ -190,7 +190,7 @@ export default function Page() {
                 Writing Studio
               </Link>
               <Link className="btn ghost" href="/twitter">
-                X video capture
+                Saving from X
               </Link>
             </div>
           </div>

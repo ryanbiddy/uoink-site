@@ -25,7 +25,7 @@ Both tools now connect to AI assistants over MCP, so that is not the dividing li
 - You want the full timestamped transcript of each YouTube video kept, plus screenshots, top comments, channel context and metadata.
 - You want YouTube channels, playlists and podcast RSS feeds followed, with new podcast episodes transcribed on your own computer once you turn on auto-ingest.
 - You study videos without captions. Uoink ships Whisper's base model and transcribes them on your computer from the first capture.
-- You want X posts and videos and Reddit threads in the same library.
+- You want Reddit threads and web articles in the same library.
 - You want your library as plain Markdown and JSON files on your disk, with no account and no subscription.
 - You use Windows 10 or 11, or an Apple Silicon Mac with macOS 15 or later (preview).
 
@@ -37,7 +37,7 @@ Both tools now connect to AI assistants over MCP, so that is not the dividing li
 | Where the library lives | Markdown and JSON files on your disk, with a local search index | "your knowledge base is stored safely in the cloud" [1] |
 | Account | None | Recall account; free sign-up with no credit card [2] |
 | Platforms | Windows 10/11, a Mac preview for Apple Silicon (macOS 15 or later), and headless Linux for agents | Web app; Chrome, Firefox, Edge and Safari extensions; iOS and Android [2] |
-| What it saves | YouTube, podcast RSS and Atom feeds, X posts and video, web articles, Reddit threads | Articles, YouTube videos, podcasts and PDFs, plus your own notes [2] |
+| What it saves | YouTube, podcast RSS and Atom feeds, web articles, Reddit threads | Articles, YouTube videos, podcasts and PDFs, plus your own notes [2] |
 | YouTube | Timestamped transcript, screenshots, top comments, channel context and metadata | Summaries with timestamps; 10 AI summaries a month on Free, unlimited on Plus [2] |
 | Videos without captions | Transcribed on your computer with the Whisper base model that ships with Uoink | Not covered in the Recall pages we read |
 | Summaries | Your AI writes them from the saved transcript; optional built-in AI features use your own Anthropic key | Built in [2] |

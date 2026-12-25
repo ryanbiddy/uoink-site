@@ -86,7 +86,7 @@ export function parseFacts(source: string) {
   const registry = take(/^Official MCP registry: ([^\r\n]+)$/m, "MCP registry ID");
   const supported = [
     take(/^- (Capture YouTube [^\r\n]+)$/m, "YouTube sources"),
-    take(/^- (Save X [^\r\n]+)$/m, "other sources"),
+    take(/^- (Save (?:X|articles)[^\r\n]+)$/m, "other sources"),
   ];
   const privacy = take(/^- (Local-first: [^\r\n]+)$/m, "local data and network disclosure");
   // The llmstxt.org summary blockquote under the title.
