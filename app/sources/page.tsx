@@ -16,7 +16,7 @@ const page: SitePage = {
   mode: "mode-light",
   title: "What Uoink Saves: YouTube, Podcasts, Reddit, Articles",
   description:
-    `Browse the source types Uoink captures into a local corpus: YouTube, ${X_SAVES_WORK ? "X posts and video, " : ""}podcasts, Reddit threads, and web articles.`,
+    `Browse the source types Uoink captures into a local corpus: YouTube, ${X_SAVES_WORK ? "X posts and videos, " : ""}podcasts, Reddit threads, and web articles.`,
   keywords: [
     "uoink sources",
     "youtube podcast article corpus",
@@ -48,11 +48,12 @@ const sources: {
     href: "/sources/youtube",
   },
   X_SAVES_WORK ? {
-    title: "X posts and video",
+    title: "X posts and videos",
     status: "shipped",
-    capture: "Right-click video posts, save long posts from the open tab, and save X Articles with Uoink this article.",
-    corpus: "Transcript, full post text, quoted posts, post URL, author handle, media metadata, local citation.",
-    output: "Credited threads, clip research, launch swipe files.",
+    capture: "Paste a post's link, right-click it in Chrome, or save an X Article with “Uoink this article.”",
+    corpus: "The post's text, its author and link, and a transcript if the video has speech.",
+    output: "Quotes you can credit, clip research, launch examples.",
+    limits: "Public posts, one per link. X shortens long posts unless you save them from the open tab.",
     logos: ["x"],
     href: "/twitter",
   } : {

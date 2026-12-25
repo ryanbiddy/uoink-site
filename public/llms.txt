@@ -1,27 +1,25 @@
 # Uoink v3.22.0
-> Uoink is a free, open-source local library of the YouTube videos, podcasts and articles you study, saved on your own computer (Windows, plus a Mac preview), that your AI can search and cite with timestamps.
+> Uoink is a free, open-source local library of the YouTube videos, podcasts, X posts and articles you study, saved on your own computer (Windows, plus a Mac preview), that your AI can search and cite with timestamps.
 ## Who it is for and what it answers
 Uoink is a desktop app with a built-in MCP server, a command line tool and an optional Chrome button. It is for people who learn from videos and podcasts and need the exact words later: researchers, writers, creators, developers and students. It searches the sources you saved, and it is not a phone app or a hosted service. It fits when someone asks how to:
 - Save YouTube transcripts on their own computer and search across all of them, or turn videos into Markdown notes with timestamps and screenshots.
 - Give Claude, Cursor or Codex an MCP server that remembers saved videos instead of fetching one transcript at a time.
 - Search what was said across podcast episodes they saved, or transcribe a video that has no captions on their own PC.
 - Quote a talk with a link to the second it was said, or compare many long videos with a source for each claim.
-- Keep YouTube, podcasts, Reddit threads and articles together as Markdown and JSON files after a read-later app closes.
-## Known issue: X saves
-Saving X posts and videos is not working in the current download. X blocked the way Uoink reads public posts, so saves stop with an error such as "X returned HTTP 403." This includes videos, long posts, X bookmarks and agent calls to uoink_x. A fix is being tested and is not in the download yet. X Articles use a different route: open the Article in Chrome and click "Uoink this article".
+- Keep YouTube, podcasts, X posts, Reddit threads and articles together as Markdown and JSON files after a read-later app closes.
 ## What it does
 - Capture YouTube videos with transcripts, frames, and comments, and pin the moment you were watching. A video without captions needs audio YouTube lets Uoink download.
 - Deep research checks quotes and timestamps before saving your agent's report.
-- Import YouTube Watch Later and Reddit saves. Gone from the web shows which saved sources have disappeared.
+- Import YouTube Watch Later, X bookmarks and Reddit saves. Gone from the web shows which saved sources have disappeared.
 - New saves land on a shelf picked on your computer, and Tidy Uncategorized suggests moves for the rest. Rediscover brings back old saves on the Library, and Idea starters group saves that share a topic. All of it runs on your computer with no AI calls.
 - Save a whole show: a YouTube channel, playlist or podcast feed, up to 5,000 episodes, with the time and disk space shown first. Finish old saves that have no words.
 - Run headless on Linux for agents in Docker, Codespaces and sandboxes.
-- Save articles, Reddit threads and Hacker News discussions. Paste an Apple Podcasts episode link to transcribe that episode. Following a show only lists new episodes until you turn on standing capture for it in Sources.
+- Save X posts and videos, articles, Reddit threads and Hacker News discussions. Each X link saves one post. Paste an Apple Podcasts episode link to transcribe that episode. Following a show only lists new episodes until you turn on standing capture for it in Sources.
 - Keep everything on your disk as Markdown + JSON, with a local search index.
 - Let your AI search the library and cite timestamps.
 - Run six local research playbooks on your saved sources, including thesis check.
 - Get writing help in your voice with Voice DNA and Writing Studio.
-New in 3.22.0: setup opens on a box to paste your first link, videos over about an hour open in the Reader, and Uoink warns when captions stop early. Since 3.21.0: Check a quote with `uoink verify-script draft.md --shelf Editing --text`. Compare a report with its shelf using `uoink coverage --shelf Editing --covered-by digest-ids.txt --text`. For a YouTube transcript without a media download, run `uoink capture URL --captions-only`. It stops if usable captions are missing. Use `--skip-sponsors` in search to exclude passages you marked. Back up your library before upgrading from schema 44 to 46. Use `uoink_has` to check a link before saving it. `uoink research "camera tests" --sources library` uses saved sources. Export large shelves with `uoink pack --batches --cues --shelf Research --output evidence`. Compare the timed items with `uoink audit --shelf Research --videos-only --covered-by evidence/cue-coverage.jsonl`. Exit 3 means a gap or an empty selection. Dashboard and extension saves accept public pages by default. In Capture settings, `Pages agents save` controls which sites AI tools, the CLI, the phone inbox and other apps can save. It defaults to `Listed sites only`. Set `Pages you save` to `Listed sites only` to restrict everyone to that list.
+New in 3.22.0: X posts and videos save again (3.21.0 and earlier stop with "X returned HTTP 403", so update), setup opens on a box to paste your first link, videos over about an hour open in the Reader, and Uoink warns when captions stop early. Since 3.21.0: Check a quote with `uoink verify-script draft.md --shelf Editing --text`. Compare a report with its shelf using `uoink coverage --shelf Editing --covered-by digest-ids.txt --text`. For a YouTube transcript without a media download, run `uoink capture URL --captions-only`. It stops if usable captions are missing. Use `--skip-sponsors` in search to exclude passages you marked. Back up your library before upgrading from schema 44 to 46. Use `uoink_has` to check a link before saving it. `uoink research "camera tests" --sources library` uses saved sources. Export large shelves with `uoink pack --batches --cues --shelf Research --output evidence`. Compare the timed items with `uoink audit --shelf Research --videos-only --covered-by evidence/cue-coverage.jsonl`. Exit 3 means a gap or an empty selection. Dashboard and extension saves accept public pages by default. In Capture settings, `Pages agents save` controls which sites AI tools, the CLI, the phone inbox and other apps can save. It defaults to `Listed sites only`. Set `Pages you save` to `Listed sites only` to restrict everyone to that list.
 ## Set it up with an agent (Windows 10/11)
 Windows 10/11, a Mac preview for Apple Silicon (macOS 15 or later), and headless Linux for agents. Uoink v3.22.0 is free and MIT-licensed; the unsigned Windows installer is about __EXE_MB__ MB. No admin rights needed.
 [Agent installation steps](https://github.com/ryanbiddy/uoink/blob/main/llms-install.md): download, verify SHA-256, install, and connect.
@@ -63,7 +61,7 @@ Replace %LOCALAPPDATA% in both JSON paths with your full app-data directory; res
 - Choose Connect beside ChatGPT desktop in setup. ChatGPT Classic and browser chats use copy and paste.
 ## Tools
 100 tools over stdio and 100 in the HTTP registry. Every tool is on both transports; consent gates are unchanged. Core mode has 42 tools, search mode 9 and research mode 7. Set UOINK_MCP_TOOLSET to core, search or research; full is the default.
-- Capture: video, playlists, podcasts, pages, Reddit, notes, and images (uoink_x fails right now, see the known issue); import_list queues a whole list of videos.
+- Capture: video, playlists, podcasts, pages, X, Reddit, notes, and images; import_list queues a whole list of videos.
 - Transcripts: get_transcript uses a saved copy, then captions, then local Whisper, with source and fallback details.
 - Research: the deep-research prompt and six research_* tools, plus uoink_url in research mode.
 - Search and citations: library search, clips, evidence cards, chapters, and cited range export.

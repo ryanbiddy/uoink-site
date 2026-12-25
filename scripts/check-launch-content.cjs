@@ -289,13 +289,14 @@ const newest = entryList[0][2];
 assert(newest.includes(publishedOn ? `<time datetime="${publishedOn}">${publishedOn}</time>` : "Release date pending"), "Newest changelog entry needs its release date");
 assert(entries["3.15.1"].includes('<time datetime="2026-11-07">'), "3.15.1 keeps its release date");
 for (const fact of ["uoink_has", "--batches", "--covered-by", "Use saved", "--under-subscribers", "Read at", "Pages agents save", "100 tools", "releases/tag/v3.20.0"]) assert(entries["3.20.0"].includes(fact), "3.20.0: " + fact);
-for (const fact of ["paste a YouTube link", "19-second video", "You can skip either one", "Saving X posts and videos still", "Long videos open in the Reader", "captions stop early", "no database changes", "100 tools", "Core now has 42", "releases/tag/v3.22.0"]) assert(newest.includes(fact), "3.22.0: " + fact);
+for (const fact of ["paste a YouTube link", "19-second video", "You can skip either one", "X posts and videos save again", "Each link saves one post", "Long videos open in the Reader", "captions stop early", "schema stays at version 46", "removes saved and cancelled queue rows 30 days after", "Pair them again after a restore", "100 tools", "Core now has 42", "releases/tag/v3.22.0"]) assert(newest.includes(fact), "3.22.0: " + fact);
 for (const fact of ["Check coverage", "Compare channels", "Captions only", "Shorts", "connected library", "full=true", "44 to 46", "100 tools", "releases/tag/v3.21.0"]) assert(entries["3.21.0"].includes(fact), "3.21.0: " + fact);
 for (const slug of ["check-video-quotes", "check-research-coverage", "compare-youtube-channels", "skip-sponsor-reads", "connected-library"]) {
   assert(entries["3.21.0"].includes(`href="/features/${slug}"`), "3.21.0 guide missing from the changelog: " + slug);
 }
 assert(!/npx uoink|Chrome Web Store|Add to Chrome/.test(entries["3.20.0"]), "No unverified install claims in 3.20.0");
 assert(!/npx uoink|Chrome Web Store|Add to Chrome/.test(newest), "No unverified install claims in 3.22.0");
+assert(!/keep syncing|no database changes/i.test(newest), "3.22.0: no claims the release notes dropped");
 for (const file of ["public/llms.txt", "public/llms-full.txt"]) {
   const body = fs.readFileSync(file, "utf8");
   for (const phrase of ["--batches", "--covered-by", "Pages agents save", "--sources library", "uoink_has", "With long posts alone, FxTwitter sees", "With both switches on, every X post"]) assert(body.includes(phrase), file + " needs " + phrase);
@@ -306,7 +307,7 @@ for (const file of ["public/llms.txt", "public/llms-full.txt"]) {
 assert.equal(release.stdioToolCount, 100);
 assert.equal(release.httpToolCount, 100);
 // Placeholder commit until the tag exists: the integration build of the merged pull requests.
-assert(manifest.source.includes("@e8b60b000d2ccf7b7f38229931d4d4ce9d60d427:"), "3.22.0 source commit");
+assert(manifest.source.includes("@8b4e76b4baee59fc46a10854d764f804d9636533:"), "3.22.0 source commit");
 for (const fact of ["browser button", "Skip for now", "ChatGPT desktop", "Install the uoink command", "uoink queue", "--all", "X post", "99 tools", "The Claude Desktop bundle starts with the 36 core tools.", "releases/tag/v3.19.0"]) assert(entries["3.19.0"].includes(fact), "3.19.0: " + fact);
 for (const fact of ["Pin the moment", "pins the moment you were watching", "two seconds before that moment", "up to 20 pins", "<code>uoink get</code>", "two seconds before the cited line", "Save Hacker News discussions", "nested replies, each with its own link", "puts that reply first", "<strong>Save linked story</strong>", "Cleaner transcripts", "“Thanks for watching!”", "<strong>Show them</strong>", "<code>uoink tidy-transcripts --dry-run</code>", "rolling lines", "<code>uoink repair-captions VIDEO_ID --apply</code>", "keeping the original", "Follow Apple Podcasts links", "an episode link to save just that episode", "same-titled episodes keep their own audio", "<code>uoink connect claude-code --write</code>", "through the Claude CLI", "backs up your settings before saving", "Microsoft Store", "One dashboard window on Windows", "instead of starting a second one", "Writing Studio draft", "20 newest interrupted captures", "Podcast episodes open in the dashboard reader again", "<strong>Transcribe again</strong>", "revision_unavailable", "dashboard approval for new capture sites", "HTTPX2", "Moment pins come from YouTube saves", "Update now", "Download update", "SHA256SUMS.txt", "No new tools: 99 over stdio and 99 in the HTTP registry", "36 in core mode, 9 in search mode and 7 in research mode", "0040 and 0041", "Reload the extension", "reinstall the 3.18.1 bundle", "restart Desktop", "releases/tag/v3.18.1"]) assert(entries["3.18.1"].includes(fact), `3.18.1: ${fact}`);
 assert(entries["3.18.0"].includes('<time datetime="2026-11-22">'), "3.18.0 keeps its release date");

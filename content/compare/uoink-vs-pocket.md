@@ -7,7 +7,7 @@ date: 2026-11-04
 
 # Uoink as a Pocket alternative
 
-Mozilla shut Pocket down on July 8, 2025. If you mostly saved articles to read later on your phone, a read-later app is the closer replacement. Pick Uoink if you are on Windows or an Apple Silicon Mac (preview) and what you save is mostly YouTube videos, podcasts and articles that you want your AI to search later, kept as full text and transcripts on your own disk.
+Mozilla shut Pocket down on July 8, 2025. If you mostly saved articles to read later on your phone, a read-later app is the closer replacement. Pick Uoink if you are on Windows or an Apple Silicon Mac (preview) and what you save is mostly YouTube videos, podcasts, X posts and articles that you want your AI to search later, kept as full text and transcripts on your own disk.
 
 Pocket kept your saves in an online account. When Mozilla closed it, users could export their saves until October 8, 2025, "after which their data will be permanently deleted." [1] Uoink takes the other approach: every save is a Markdown file plus a JSON sidecar on your computer, so there is no service that has to stay open for your library to exist. The trade-off is that Uoink is a desktop research library, not a reading app on every device.
 
@@ -22,7 +22,7 @@ Pocket kept your saves in an online account. When Mozilla closed it, users could
 
 - You save YouTube videos and want the timestamped transcript, screenshots, top comments, channel context and metadata kept with each one.
 - You follow podcasts and want new episodes from their RSS feeds transcribed on your own computer once you turn on auto-ingest.
-- You want web articles and Reddit threads in the same library.
+- You want web articles, X posts and videos, and Reddit threads in the same library.
 - You want your saves as plain files on your disk, so they outlive any service.
 - You want your AI to search everything you saved and cite the timestamp through a local MCP server, with no account.
 - You use Windows 10 or 11, or an Apple Silicon Mac with macOS 15 or later (preview).
@@ -34,7 +34,7 @@ Pocket kept your saves in an online account. When Mozilla closed it, users could
 | Save a link | YouTube button, right-click, Alt+U, or your AI agent |
 | Where saves live | Markdown plus a JSON sidecar on your disk, in one local library |
 | Articles | Web articles and Reddit threads; Uoink this page saves the page in your tab, even behind a sign-in |
-| Videos | Timestamped YouTube transcript, screenshots, top comments, channel context and metadata |
+| Videos | Timestamped YouTube transcript, screenshots, top comments, channel context and metadata; X videos |
 | Videos without captions | Transcribed on your computer with the Whisper base model that ships with Uoink |
 | Podcasts | Follow RSS and Atom feeds; per-feed auto-ingest downloads new episodes and transcribes them locally |
 | Search | Local keyword search, with optional local semantic search |

@@ -25,7 +25,7 @@ Both tools are free, open source under the MIT license, and save Markdown to you
 - You study YouTube videos and want the timestamped transcript plus screenshots, top comments, channel context and metadata in one capture.
 - You want YouTube channels, playlists and podcast RSS feeds watched, with optional automatic capture of new items.
 - You want podcast episodes transcribed on your own computer.
-- You want Reddit threads and web articles in the same library.
+- You want X posts and videos, Reddit threads and web articles in the same library.
 - You want an AI assistant to search the whole library and cite timestamps through a local MCP server, with no account.
 - You use Windows 10 or 11, or an Apple Silicon Mac with macOS 15 or later (preview).
 

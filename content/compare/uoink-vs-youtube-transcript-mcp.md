@@ -26,7 +26,7 @@ Servers such as mcp-server-youtube-transcript, mcp-youtube and mcp-youtube-trans
 - You study videos without captions. Uoink ships Whisper's base model and transcribes them on your computer from the first capture.
 - You want YouTube channels and playlists, and podcast RSS feeds, followed in the background, with new items captured once you turn automatic capture on.
 - You want timestamped citations. Search returns a quotable passage when the passage contains the match, and cited range export carries the source, plus chapters and speaker labels when the item has them.
-- You want screenshots, top comments, channel context and metadata alongside the transcript, plus Reddit threads and web articles in the same library.
+- You want screenshots, top comments, channel context and metadata alongside the transcript, plus X posts, Reddit threads and web articles in the same library.
 - You use Windows 10 or 11, or an Apple Silicon Mac with macOS 15 or later (preview).
 
 ## Feature comparison
@@ -41,7 +41,7 @@ Servers such as mcp-server-youtube-transcript, mcp-youtube and mcp-youtube-trans
 | Search across videos | Library search, clip search and evidence cards over everything you saved | Not described in their READMEs |
 | Timestamps | Timestamped transcripts and cited range export | Optional timestamps (mcp-server-youtube-transcript); timed segments with start times (mcp-youtube-transcript) [1][3] |
 | Long videos | The whole transcript is saved, and search finds passages anywhere in it | mcp-youtube-transcript splits transcripts over 50,000 characters into pages [3] |
-| Other sources | Podcasts, Reddit threads, web articles | YouTube |
+| Other sources | Podcasts, X posts and videos, Reddit threads, web articles | YouTube |
 | Price and license | Free, open source (MIT) | Free and MIT-licensed [1][2][3] |
 
 ## Want the small version? uoink-lite
