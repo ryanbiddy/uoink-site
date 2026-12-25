@@ -212,14 +212,25 @@ assert(installHtml.indexOf("uoink status") > installHtml.indexOf("Optional: chec
 const xSavesWork = /X_SAVES_WORK = true;/.test(fs.readFileSync("app/content/known-issues.ts", "utf8"));
 // While X saves are down, no title, description or structured data may offer them, and no HowTo may include them.
 if (!xSavesWork) {
-  const offers = /\bX (?:posts?|videos?|bookmarks|threads)\b|\bTwitter (?:videos?|posts?)\b/i;
-  const admits = /n[’']t (?:working|saving|importing|save)|not working/i;
-  const strings = value => typeof value === "string" ? [value] : value && typeof value === "object" ? Object.entries(value).filter(([key]) => !["url", "item", "sameAs", "@id"].includes(key)).flatMap(([, item]) => strings(item)) : [];
+  const offers = /\b(?:X|Twitter) (?:posts?|videos?|bookmarks|threads)\b|\b(?:posts?|videos?|threads) (?:from|on) (?:X|Twitter)\b|\bsav(?:e|ing) (?:a |the )?tweets?\b/i;
+  const admits = /\b(?:is|are)n[’']t (?:working|saving|importing)\b|\bcan[’']t save X posts\b|\bNot Working Right Now\b/i;
+  const decode = text => text.replaceAll("&#x27;", "'").replaceAll("&quot;", '"').replaceAll("&amp;", "&");
+  const strings = value => typeof value === "string" ? (/^https?:\/\//.test(value) ? [] : [value]) : value && typeof value === "object" ? Object.values(value).flatMap(strings) : [];
+  const howTos = value => value && typeof value === "object" ? [...(value["@type"] === "HowTo" ? [value] : []), ...Object.values(value).flatMap(howTos)] : [];
+  // Each sentence that offers an X save has to say in that same sentence that it is down.
+  const offered = html => {
+    const tags = [...html.matchAll(/<meta\b[^>]*>/g)].map(match => match[0]).filter(tag => /\b(?:name|property)="(?:og:|twitter:)?(?:title|description)"/.test(tag));
+    const data = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
+    const texts = [...html.matchAll(/<title>([^<]*)<\/title>/g)].map(match => match[1]).concat(tags.map(tag => (tag.match(/\bcontent="([^"]*)"/) || [])[1] || "")).map(decode).concat(data.flatMap(strings));
+    return [
+      ...texts.flatMap(text => text.split(/(?<=[.!?])\s+/)).filter(sentence => offers.test(sentence) && !admits.test(sentence)),
+      ...data.flatMap(howTos).flatMap(howTo => strings(howTo.step)).filter(text => offers.test(text)),
+    ];
+  };
+  const ld = value => `<script type="application/ld+json">${JSON.stringify(value)}</script>`;
+  for (const bad of ["<title>Save X posts</title>", '<meta content="Save videos from X" name="description"/>', '<meta name="description" content="Save X posts. Audio not working?"/>', ld({ "@type": "HowTo", step: [{ text: "Save a tweet" }] }), ld({ "@type": "ItemList", itemListElement: [{ item: { name: "Save X posts" } }] })]) assert(offered(bad).length, `the X outage check misses: ${bad}`);
   for (const file of fs.readdirSync("out", { recursive: true }).map(String).filter(name => name.endsWith(".html") && !/^(?:changelog|privacy)/.test(name))) {
-    const html = fs.readFileSync(`out/${file}`, "utf8");
-    const meta = [...html.matchAll(/<meta (?:name|property)="(?:og:|twitter:)?(?:title|description)" content="([^"]*)"/g)].map(match => match[1].replaceAll("&#x27;", "'"));
-    const data = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(match => strings(JSON.parse(match[1])));
-    for (const text of [...meta, ...data]) assert(!offers.test(text) || admits.test(text), `${file}: offers an X save while X_SAVES_WORK is false: ${text.slice(0, 160)}`);
+    assert.deepEqual(offered(fs.readFileSync(`out/${file}`, "utf8")), [], `${file}: offers an X save while X_SAVES_WORK is false`);
   }
   for (const file of ["public/llms.txt", "public/llms-full.txt"]) assert(/Known issue: X saves/.test(fs.readFileSync(file, "utf8")), `${file}: names the X outage`);
 }

@@ -292,7 +292,7 @@ Timed cues (`uoink.cues.read` v1, since 3.18): `GET /api/cues/v1/items/<id>` ret
 
 ## Podcast standing capture
 
-Watch RSS/Atom feeds. Following a feed only lists its new episodes. Turn on standing capture for a show and new episodes download as local MP3s and are transcribed on your computer with Whisper. Speaker labels are optional and off by default.
+Watch RSS/Atom feeds. Following a feed only lists its episodes. Turn on standing capture for a show and Uoink downloads up to 25 recent episodes, then new ones as they come out, and transcribes them on your computer with Whisper. It starts up to 10 a day for each show. Audio is kept as MP3 on Windows and WAV in the Mac app. Speaker labels are optional and off by default.
 
 ## Check what a research run used
 

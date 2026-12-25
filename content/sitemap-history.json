@@ -209,7 +209,7 @@
   },
   "/compare/snipd": {
     "date": "2026-12-25",
-    "digest": "595ccf4b0be882e2db4bbbfb56049585ea1c96f5d24786cd20fe2fa794d63c29"
+    "digest": "9b9d77dc82568e61056bc7129be0693d060366969b97ded38a5f9c3db1a8b171"
   },
   "/compare/youtube-transcript-mcp": {
     "date": "2026-12-25",
@@ -229,7 +229,7 @@
   },
   "/facts": {
     "date": "2026-12-25",
-    "digest": "0507bd354a7dddf133e7b2c5bae1f0e54700da2657d361b3aad402a64bf0cead"
+    "digest": "45b118dfde24d909bfc44e2481d2cf34db280b2165411f195dc6a21fd607fa4e"
   },
   "/features": {
     "date": "2026-12-25",
@@ -301,7 +301,7 @@
   },
   "/features/get-transcript": {
     "date": "2026-12-25",
-    "digest": "bfd7d72bcbec4c0b897b238c6ccbb962370c024961b57fbac010bc458eb201ad"
+    "digest": "f4c72bea7ccef537e233c58c0af1aa6fcc63b4e3f83a191b5c13febf6e51c028"
   },
   "/features/hacker-news": {
     "date": "2026-12-23",
@@ -361,7 +361,7 @@
   },
   "/features/podcast-feeds": {
     "date": "2026-12-25",
-    "digest": "730427f3d739178dbaa73a6c4af05b7cd36116d3a7218d4d1be4a9ac5682053b"
+    "digest": "208312abac27eee04f88ecca63a158b3b0872ff0bb1c8fac09f231b2ed5c21b2"
   },
   "/features/reddit-threads": {
     "date": "2026-12-23",
@@ -865,15 +865,15 @@
   },
   "/sources": {
     "date": "2026-12-25",
-    "digest": "4624f6a3224346d88391f25c8597320913ff2ae8b85d31bb4d20f8c106224e6d"
+    "digest": "628fdbd6b40098bc16fb79f45b963e9e098a196706e81d8ba39d93d3b508cfaa"
   },
   "/sources/podcasts": {
     "date": "2026-12-25",
-    "digest": "9ed12f260d7cc140282d1ceb401d2673bbef783ccd8bad8be29ae93a88b28885"
+    "digest": "289805e37a36f908fa081e6f01b9ee751a685c8ccbbbd84fd254cedf6c1e0252"
   },
   "/sources/youtube": {
     "date": "2026-12-25",
-    "digest": "66838b2cb097a5f6bfce8713e4fa5d4f78c630a91d3dea3dc15cd38406399e3e"
+    "digest": "67bc916c32c80cd45d7251192ca36865c93105a19efae5f1fb3468b6c5f06763"
   },
   "/terms": {
     "date": "2026-12-23",
@@ -889,7 +889,7 @@
   },
   "/use-cases/search-podcasts-with-ai": {
     "date": "2026-12-25",
-    "digest": "eda16288f5647f7bba3c93534ba14aad76d31aab894ac6b402d6d102e750330e"
+    "digest": "7ebb7cf4512468ef93bcfb831976487e2dd103e3411f57810e902ac4a42a1ac2"
   },
   "/use-cases/youtube-transcript-mcp-server": {
     "date": "2026-12-25",
