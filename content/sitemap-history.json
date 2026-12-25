@@ -57,7 +57,7 @@
   },
   "/changelog": {
     "date": "2026-12-25",
-    "digest": "6f22131df30a763922b371b6053d11f681c13f048c646a236f3f1b22c88f031f"
+    "digest": "6b4a3b0f7ce83cd0fdb78ae829b0c99a7f5ac49092ef3a068739bd654ceb774a"
   },
   "/changelog/3-10-0": {
     "date": "2026-12-23",
@@ -145,7 +145,7 @@
   },
   "/changelog/3-22-0": {
     "date": "2026-12-25",
-    "digest": "5761411a17b13c9c6fe6cf093fff529ca4f1b0d719f8294d236b4cd198622ece"
+    "digest": "74b985c172ecd33ba0e24fcf2444f8b226c8f0d03f4885ba8b6d3bfef7b8792a"
   },
   "/changelog/3-4-0": {
     "date": "2026-12-23",
@@ -201,7 +201,7 @@
   },
   "/compare/readwise-reader": {
     "date": "2026-12-25",
-    "digest": "08386e92a46d6b22ff768c7bebb279138ff755dc0cf91e579a4064eb35380f08"
+    "digest": "0f7adcf568d1ee9a29a8c032d5884e1901bc082609a9254b5ba743e9b2a42b5c"
   },
   "/compare/recall": {
     "date": "2026-12-25",
@@ -225,15 +225,15 @@
   },
   "/developers": {
     "date": "2026-12-25",
-    "digest": "dd550e9bdca9526461c844d6bfd85e73782a8237b8815442871a0e47397c88c6"
+    "digest": "a83306f7c8f727e18d9edb244d660fdcae363d60482b52319dd597f19a37c302"
   },
   "/facts": {
     "date": "2026-12-25",
-    "digest": "45b118dfde24d909bfc44e2481d2cf34db280b2165411f195dc6a21fd607fa4e"
+    "digest": "264c1d6ebbe53f82fb300a859cc928162e402f98e8ac00cbce9e3d76700bc351"
   },
   "/features": {
     "date": "2026-12-25",
-    "digest": "b6c32b42ebbf648c5f7178b91dcdd70f7ca8b65ef9e7bcff0433df221457c73e"
+    "digest": "016375ba59b6af492c0a8be097935b4dc2759640ab865a7c4ae803786a1a192b"
   },
   "/features/build-workspace": {
     "date": "2026-12-23",
@@ -421,7 +421,7 @@
   },
   "/features/twitter-video": {
     "date": "2026-12-25",
-    "digest": "4e0e999d8b5d17f6a1b5643b19cee1381afd38e68bb01e7253dba12b075355a6"
+    "digest": "d6427770762cc3153e62c55095106ae300f75d7d93f1b4a4b7af6c8e1f5c9f80"
   },
   "/features/universal-page-uoink": {
     "date": "2026-12-23",
@@ -449,11 +449,11 @@
   },
   "/install": {
     "date": "2026-12-25",
-    "digest": "5ab9db71b230090f3576f3c6b20e6a90b21e9574aa6b58be079de8b93118de0e"
+    "digest": "c2866e4227a2e781fc2aca4d1f710c12ba0b6d0278bd8546d1d8dc6424fb47a3"
   },
   "/mcp": {
     "date": "2026-12-25",
-    "digest": "5472e9a9215d21ef95b460dcfb464a3fe802699fbfdd08c1d1d957948e10e2fc"
+    "digest": "6d94de700ab3e9baec5d50598004d921dccf41f2a0a527a2c61f3a7f8d4f82c2"
   },
   "/mcp/tools/add_allowed_site": {
     "date": "2026-12-25",
@@ -857,7 +857,7 @@
   },
   "/privacy": {
     "date": "2026-12-25",
-    "digest": "76015a259c9bfbf8fcc88e771879e1e942dc9340eb216272cab37733fa10f1e6"
+    "digest": "20c87d506cf99801132697b925a6d8ae00c04360a1bb75152fa46970dd9eea23"
   },
   "/sample": {
     "date": "2026-12-15",
@@ -865,7 +865,7 @@
   },
   "/sources": {
     "date": "2026-12-25",
-    "digest": "628fdbd6b40098bc16fb79f45b963e9e098a196706e81d8ba39d93d3b508cfaa"
+    "digest": "fb55e5997358ab2fbad13a1a7fe9813fd557948527c42ceaddd61ccb39f6d679"
   },
   "/sources/podcasts": {
     "date": "2026-12-25",
@@ -881,7 +881,7 @@
   },
   "/twitter": {
     "date": "2026-12-25",
-    "digest": "5070ae813f4526d5ab8f5ebc6ff851c04fa5855ec7cdcdd0361ecabe3f9b2f77"
+    "digest": "df381054b1e6453c36ecd5c16c4d9a469fbe0337ab1d0aad449a12c95ed9daa2"
   },
   "/use-cases/cite-youtube-timestamps-in-claude": {
     "date": "2026-12-25",

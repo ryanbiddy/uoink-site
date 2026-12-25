@@ -871,18 +871,18 @@ const allFeatures: Feature[] = [
     "metaTitle": "Save X posts, videos and Articles as text",
     "category": "Capture",
     "status": "shipped",
-    "summary": "Save public X posts, their videos and X Articles to your library.",
-    "description": "Save public X posts, their videos and X Articles on your own computer. Uoink transcribes the video there and keeps a link to the original post.",
+    "summary": "Save public X posts, X Articles and transcripts of X videos to your library.",
+    "description": "Save public X posts, X Articles and transcripts of X videos on your own computer, each with a link to the original post.",
     "keywords": [
       "save x posts",
       "x video transcript",
       "twitter video transcript",
       "save x article"
     ],
-    "whatItDoes": "Save a public X post from its link, or right-click one in Chrome. If the post has a video, Uoink transcribes the speech on your computer. Each save keeps the author’s handle and a link to the post. One link saves one post, and the save tells you when it couldn’t check the rest of a thread or when X cut the text short. To keep a long post whole, open it in Chrome and save it from there. On an X Article, “Uoink this article” saves its headings, lists, quotes, links, code and images.",
+    "whatItDoes": "Save a public X post from its link, or right-click one in Chrome. If the post has a video, Uoink transcribes the speech on your computer. It doesn’t keep the video file unless you turn that on. Each save keeps the author’s handle and a link to the post. By default one link saves one post, and the save tells you when it couldn’t check the rest of a thread or when X cut the text short. For a long post, open it in Chrome, click the Uoink extension’s icon and save it from there, so Uoink can read the full text from the page. On an X Article, “Uoink this article” saves its headings, lists, quotes, links, code and images.",
     "gettingStarted": [
       "Install Uoink 3.22.0 or later. Earlier versions stop with “X returned HTTP 403.”",
-      "Paste the post’s link in the dashboard. In Chrome, you can right-click the post’s video or link and choose “Uoink video” or “Uoink video link.”",
+      "Paste the post’s link in the dashboard. With the Chrome extension, you can right-click a link to the post and choose “Uoink video link,” or open the post, right-click its video and choose “Uoink video.”",
       "Open Library in Uoink to read the post and, if there was speech, the transcript.",
       "Follow the saved link when you want to credit the person who posted it."
     ],

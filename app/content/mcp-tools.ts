@@ -414,7 +414,7 @@ export const mcpTools = [
   ],
   [
     "uoink_x",
-    "Capture an X post and its author's earlier chain as a local text corpus item."
+    "Save an X post as local text. With thread lookup turned on, it can include more posts by the same author."
   ],
   [
     "uoink_page",

@@ -99,7 +99,7 @@ function SavingFromX() {
             <span className="eyebrow">saving from X</span>
             <h1 className="display-xl">Save an X post or video as text you can search.</h1>
             <p className="lede">
-              Paste the link, or right-click the video in Chrome. If someone speaks in the video, Uoink writes down what they said and keeps the link to their post.
+              Paste the post&rsquo;s link into Uoink. If someone speaks in the video, Uoink writes down what they said and keeps the link to their post.
             </p>
             <div className="ctas">
               <Link className="btn primary large" href="/install">
@@ -133,7 +133,7 @@ function SavingFromX() {
             </div>
             <ol className="doc-list numbered">
               {[
-                ["01", "Save the post", "Paste its link in the Uoink dashboard. In Chrome you can right-click the video and choose Uoink video. Uoink transcribes the speech on your computer."],
+                ["01", "Save the post", "Paste its link in the Uoink dashboard. With the Chrome extension, you can also open the post, right-click its video and choose Uoink video. Uoink transcribes the speech on your computer."],
                 ["02", "Keep the credit", "The author’s handle and the link to the post are saved with the text."],
                 ["03", "Write from what they said", "Start a post, thread or blog draft from the save in Writing Studio, and credit the person who said it."],
               ].map(([num, title, body]) => (
@@ -157,10 +157,10 @@ function SavingFromX() {
               <span className="eyebrow">long posts and articles</span>
               <h2 className="display-m">Keep the whole post.</h2>
               <p className="body-l">
-                Uoink reads one public post per link from X&rsquo;s own embed service. That service shortens long posts and leaves out Article text, and the save tells you when something was cut or when the rest of a thread wasn&rsquo;t checked. To keep a long post whole, save it from its open tab and the extension expands &ldquo;Show more&rdquo;. On an X Article, click <strong>Uoink this article</strong> to save its headings, lists, quotes, links, code and images.
+                By default, Uoink reads one public post per link from X&rsquo;s own embed service, plus the post it quotes when X shows it. That service shortens long posts and leaves out Article text, and the save tells you when something was cut or when the rest of a thread wasn&rsquo;t checked. For a long post, open the post itself in Chrome, click the Uoink extension&rsquo;s icon and save it from there. Uoink then tries to read the full text from the page. Right-clicking sends the link and doesn&rsquo;t do that. On an X Article, click <strong>Uoink this article</strong> to save its headings, lists, quotes, links, code and images.
               </p>
               <p className="body-l">
-                For pasted links, <strong>Get full long posts and Articles through FxTwitter</strong> in Capture settings is off by default. When it&apos;s on, FxTwitter, a free community service, sees the post&apos;s ID and your IP address. <strong>Fix cut-off X posts</strong> in Library and export then repairs older saves, one post at a time. For some posts that quote another post, Uoink still keeps X&rsquo;s shorter text and says so. Read more on the <Link href="/privacy">privacy page</Link>.
+                For pasted links, <strong>Get full long posts and Articles through FxTwitter</strong> in Capture settings is off by default. When it&apos;s on, FxTwitter, a free community service, sees the post&apos;s ID and your IP address. A second switch looks for more posts in the author&rsquo;s thread. To repair older saves, open <strong>Settings</strong>, then <strong>Library and export</strong>, find <strong>Fix cut-off X posts</strong> and press <strong>Start</strong>. For some posts that quote another post, Uoink still keeps X&rsquo;s shorter text and says so. Read more on the <Link href="/privacy">privacy page</Link>.
               </p>
             </div>
           </div>
@@ -254,7 +254,7 @@ function TwitterJsonLd() {
       "@type": "HowTo",
       name: "Save an X post or video with Uoink",
       step: [
-        { "@type": "HowToStep", name: "Save the post", text: "Paste the post's link in the Uoink dashboard, or right-click the video in Chrome and choose Uoink video." },
+        { "@type": "HowToStep", name: "Save the post", text: "Paste the post's link in the Uoink dashboard, or open the post in Chrome with the Uoink extension installed, right-click its video and choose Uoink video." },
         { "@type": "HowToStep", name: "Read it", text: "Open Library in Uoink to read the post and the transcript of any speech." },
         { "@type": "HowToStep", name: "Credit it", text: "Use the saved handle and link to credit the person who posted it." },
       ],

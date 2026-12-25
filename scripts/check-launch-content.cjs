@@ -300,13 +300,15 @@ const newest = entryList[0][2];
 assert(newest.includes(publishedOn ? `<time datetime="${publishedOn}">${publishedOn}</time>` : "Release date pending"), "Newest changelog entry needs its release date");
 assert(entries["3.15.1"].includes('<time datetime="2026-11-07">'), "3.15.1 keeps its release date");
 for (const fact of ["uoink_has", "--batches", "--covered-by", "Use saved", "--under-subscribers", "Read at", "Pages agents save", "100 tools", "releases/tag/v3.20.0"]) assert(entries["3.20.0"].includes(fact), "3.20.0: " + fact);
-for (const fact of ["paste a YouTube link", "19-second video", "You can skip either one", "X posts and videos save again", "Each link saves one post", "Long videos open in the Reader", "captions stop early", "schema stays at version 46", "removes saved and cancelled queue rows 30 days after", "Pair them again after a restore", "100 tools", "Core now has 42", "releases/tag/v3.22.0"]) assert(newest.includes(fact), "3.22.0: " + fact);
+for (const fact of ["paste a YouTube link", "19-second video", "You can skip either one", "X posts and videos save again", "By default each link saves one post", "go back to 3.21.0", "Long videos open in the Reader", "captions stop early", "schema stays at version 46", "removes saved and cancelled queue rows 30 days after", "Pause sharing on the other computer", "100 tools", "Core now has 42", "releases/tag/v3.22.0"]) assert(newest.includes(fact), "3.22.0: " + fact);
 for (const fact of ["Check coverage", "Compare channels", "Captions only", "Shorts", "connected library", "full=true", "44 to 46", "100 tools", "releases/tag/v3.21.0"]) assert(entries["3.21.0"].includes(fact), "3.21.0: " + fact);
 for (const slug of ["check-video-quotes", "check-research-coverage", "compare-youtube-channels", "skip-sponsor-reads", "connected-library"]) {
   assert(entries["3.21.0"].includes(`href="/features/${slug}"`), "3.21.0 guide missing from the changelog: " + slug);
 }
 assert(!/npx uoink|Chrome Web Store|Add to Chrome/.test(entries["3.20.0"]), "No unverified install claims in 3.20.0");
-assert(!/npx uoink|Chrome Web Store|Add to Chrome/.test(newest), "No unverified install claims in 3.22.0");
+// The one store sentence says its copy is behind, which is not an install claim.
+const storeIsBehind = "The Chrome Web Store version gets both fixes in its next update.";
+assert(newest.includes(storeIsBehind) && !/npx uoink|Chrome Web Store|Add to Chrome/.test(newest.replace(storeIsBehind, "")), "No unverified install claims in 3.22.0");
 assert(!/keep syncing|no database changes/i.test(newest), "3.22.0: no claims the release notes dropped");
 for (const file of ["public/llms.txt", "public/llms-full.txt"]) {
   const body = fs.readFileSync(file, "utf8");

@@ -222,7 +222,7 @@ uoink mcp`}</pre>
                 </span>
               </div>
               <h3>Save a video</h3>
-              <p>Paste a YouTube link into Library. If you already have the Chrome button, click Uoink on the video instead.</p>
+              <p>Paste a YouTube link into the box that opens and choose Save it. X links go in the dashboard, after setup.</p>
             </li>
             <li className="ip-step">
               <div className="ip-art" aria-hidden="true">

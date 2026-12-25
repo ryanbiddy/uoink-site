@@ -14,7 +14,7 @@ Uoink is a desktop app with a built-in MCP server, a command line tool and an op
 - New saves land on a shelf picked on your computer, and Tidy Uncategorized suggests moves for the rest. Rediscover brings back old saves on the Library, and Idea starters group saves that share a topic. All of it runs on your computer with no AI calls.
 - Save a whole show: a YouTube channel, playlist or podcast feed, up to 5,000 episodes, with the time and disk space shown first. Finish old saves that have no words.
 - Run headless on Linux for agents in Docker, Codespaces and sandboxes.
-- Save X posts and videos, articles, Reddit threads and Hacker News discussions. Each X link saves one post. Paste an Apple Podcasts episode link to transcribe that episode, if it is among the show's latest 200. Following a show only lists episodes until you turn on standing capture for it in Sources, which starts with up to 25 recent ones.
+- Save X posts and videos, articles, Reddit threads and Hacker News discussions. Each X link saves one post by default. Paste an Apple Podcasts episode link to transcribe that episode, if it is among the show's latest 200. Following a show only lists episodes until you turn on standing capture for it in Sources, which starts with up to 25 recent ones.
 - Keep everything on your disk as Markdown + JSON, with a local search index.
 - Let your AI search the library and cite timestamps.
 - Run six local research playbooks on your saved sources, including thesis check.
