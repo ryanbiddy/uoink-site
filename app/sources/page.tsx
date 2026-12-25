@@ -43,7 +43,7 @@ const sources: {
     capture: "Button, right-click, playlist queue, Shorts, and Save a whole show for a channel or playlist.",
     corpus: "Transcript, frames, comments, metadata, channel context.",
     output: "Creator research, hook study, lecture notes, agent citations.",
-    limits: "Uoink never signs in to YouTube or uses browser cookies, so private and age-gated videos can't be captured. When YouTube's bot check blocks captions, Uoink tries local Whisper. If the audio is blocked too, the save waits in the queue or is refused.",
+    limits: "Uoink never signs in to YouTube or uses browser cookies, so private and age-gated videos can't be captured. When YouTube's bot check blocks captions, a full save tries local Whisper. If the audio is blocked too, the save waits in the queue or is refused.",
     logos: ["youtube"],
     href: "/sources/youtube",
   },
