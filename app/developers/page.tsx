@@ -6,6 +6,7 @@ import { DocRule } from "../components/Doc";
 import { PageShell } from "../components/PageShell";
 import { GITHUB_URL, VERSION_NUMBER, WINDOWS_MCPB_GET_URL, SitePage } from "../content/pages";
 import { CLAUDE_CODE_COMMAND, MCP_CURSOR_CONFIG, MCP_STDIO_CONFIG } from "../content/mcp-config";
+import { X_SAVES_WORK } from "../content/known-issues";
 import { mcpStdioToolNames, mcpTools, MCP_TOOL_COUNT, MCP_STDIO_TOOL_COUNT } from "../content/mcp-tools";
 
 const page: SitePage = {
@@ -58,7 +59,7 @@ export default function Page() {
       "@type": "ListItem",
       position: index + 1,
       name,
-      description,
+      description: name === "uoink_x" && !X_SAVES_WORK ? `${description} Not working right now: X blocked the way Uoink reads public posts.` : description,
     })),
   };
 

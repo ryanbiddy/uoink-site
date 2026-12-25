@@ -2,6 +2,7 @@ import release from "../../content/release.json";
 import { pageSocials, pageTitle } from "../lib/structured-data";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { X_SAVES_WORK } from "../content/known-issues";
 import { PageShell } from "../components/PageShell";
 import { PhoneBlock } from "../components/PhoneBlock";
 import { CHROME_STORE_URL, NPX_COMMAND, PHONE_INBOX_ENABLED } from "../content/phone";
@@ -234,7 +235,7 @@ uoink mcp`}</pre>
             </li>
           </ol>
 
-          <p className="ip-sub">Uoink also saves <Link href="/sources">X posts and videos, podcasts, Reddit threads and web articles</Link>.</p>
+          <p className="ip-sub">Uoink also saves <Link href="/sources">{X_SAVES_WORK ? "X posts and videos, " : ""}podcasts, Reddit threads and web articles</Link>.</p>
 
           <div className="ip-disclosures">
             <div className="ip-browser desktop-only">

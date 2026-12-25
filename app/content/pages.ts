@@ -3,6 +3,7 @@ import { AGENT_SETUP_HTML } from "./agent-setup";
 import { MCP_TOOL_COUNT, MCP_STDIO_TOOL_COUNT, mcpStdioToolNames, mcpTools } from "./mcp-tools";
 import { CLAUDE_CODE_COMMAND, MCP_CURSOR_CONFIG, MCP_STDIO_CONFIG } from "./mcp-config";
 import { GET_BASE, MAC_DMG_GET_URL, PRODUCT_STATUS } from "./product-status";
+import { X_SAVES_WORK } from "./known-issues";
 import release from "../../content/release.json";
 import flags from "../../content/flags.json";
 
@@ -240,7 +241,7 @@ get_evidence_card(video_id)</pre>
   </div>
 </section>`,
   "/developers": `<section class="section"><div class="container"><div class="doc"><ul class="doc-list linked"><li><a class="doc-row" href="/developers"><h3>Developers.</h3><p>Give Claude Desktop or Cursor a local library to search and cite. Start with the stdio config or the Claude Desktop bundle.</p><span class="arr-link">Open developer docs -></span></a></li></ul></div></div></section>`,
-  "/sources": `<section class="section"><div class="container"><div class="doc"><ul class="doc-list linked"><li><a class="doc-row" href="/sources"><h3>Sources.</h3><p>Capture YouTube, X video and post text, podcasts, web articles, and Reddit threads into one local library.</p><span class="arr-link">Browse supported sources -></span></a></li></ul></div></div></section>`,
+  "/sources": `<section class="section"><div class="container"><div class="doc"><ul class="doc-list linked"><li><a class="doc-row" href="/sources"><h3>Sources.</h3><p>Capture YouTube, podcasts, web articles, and Reddit threads into one local library.</p><span class="arr-link">Browse supported sources -></span></a></li></ul></div></div></section>`,
 };
 
 const liveSummaries = Boolean(flags.tryApi.enabled && flags.tryApi.url.trim());
@@ -863,7 +864,7 @@ claude plugin install uoink@uoink</pre>
     <div style="display:flex;flex-direction:column;gap:32px">
       <div>
         <h3>1. Capture any source</h3>
-        <p>Save YouTube videos, podcasts, web articles, X video and post text, and Reddit threads. Uoink structures the transcript, frames, comments, and metadata into a clean markdown document on your disk.</p>
+        <p>Save YouTube videos, podcasts, web articles${X_SAVES_WORK ? ", X video and post text," : ""} and Reddit threads. Uoink structures the transcript, frames, comments, and metadata into a clean markdown document on your disk.</p>
       </div>
 
       <div>
@@ -1100,7 +1101,7 @@ function toolRows(linkTools = false): string {
   return mcpTools
     .map(
       ([name, description]) =>
-        `<div class="tool-row"><div class="name">${linkTools ? `<a style="text-decoration:underline;text-underline-offset:3px" href="/mcp/tools/${escapeHtml(name)}">${escapeHtml(name)}</a>` : escapeHtml(name)}${mcpStdioToolNames.includes(name) ? "" : '<span class="args">HTTP only</span>'}</div><div class="desc">${escapeHtml(description)}</div></div>`,
+        `<div class="tool-row"><div class="name">${linkTools ? `<a style="text-decoration:underline;text-underline-offset:3px" href="/mcp/tools/${escapeHtml(name)}">${escapeHtml(name)}</a>` : escapeHtml(name)}${mcpStdioToolNames.includes(name) ? "" : '<span class="args">HTTP only</span>'}</div><div class="desc">${escapeHtml(description)}${name === "uoink_x" && !X_SAVES_WORK ? " <strong>Not working right now.</strong> X blocked the way Uoink reads public posts." : ""}</div></div>`,
     )
     .join("");
 }
