@@ -57,7 +57,7 @@
   },
   "/changelog": {
     "date": "2026-12-25",
-    "digest": "8813c7b3b37a86f3170041b036190873fdcfb11a2c9762db22ee3452d78626f2"
+    "digest": "d4381cd99c9cbd79c3a6ec670840d4805081bc00739a3cfed1e4463026f42733"
   },
   "/changelog/3-10-0": {
     "date": "2026-12-23",
@@ -145,7 +145,7 @@
   },
   "/changelog/3-22-0": {
     "date": "2026-12-25",
-    "digest": "c92899058efb2a082d4696642afacec1d4fe6ce7434e685db79ba94aae596135"
+    "digest": "b0ce4aaa91b4219cd085cdcc86e8507745d2bb265c0bd4635a1a39535b3176d3"
   },
   "/changelog/3-4-0": {
     "date": "2026-12-23",
