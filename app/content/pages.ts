@@ -479,13 +479,13 @@ install:
 platform: ${PRODUCT_STATUS.mac.visible}</pre>
       ${AGENT_SETUP_HTML}
       <h2>Stdio setup</h2>
-      <p>For Claude Desktop on Windows, download and open <a href="${WINDOWS_MCPB_GET_URL}">uoink-${VERSION_NUMBER}.mcpb</a> for one-click Claude Desktop setup. Enter your full Uoink folder path when asked. The Claude Desktop bundle starts with the 36 core tools. Restart Claude Desktop after installing it. After a Uoink update, reopen the apps listed in the dashboard.</p>
+      <p>For Claude Desktop on Windows, download and open <a href="${WINDOWS_MCPB_GET_URL}">uoink-${VERSION_NUMBER}.mcpb</a> for one-click Claude Desktop setup. Enter your full Uoink folder path when asked. The Claude Desktop bundle starts with the 42 core tools. Restart Claude Desktop after installing it. After a Uoink update, reopen the apps listed in the dashboard.</p>
       <p>Stdio works without the Uoink helper running. Start Uoink from the Start menu for the dashboard, browser button, and monitored-playlist polling.</p>
       <h3>Claude Code</h3>
       <p>Run this in PowerShell to use absolute paths. Verified with Claude Code 2.1.302:</p>
       <pre class="code-block">${escapeHtml(CLAUDE_CODE_COMMAND)}</pre>
       <h3>Cursor</h3>
-      <p>Cursor is reported to send only the first 40 tools to its agent. Set <code>UOINK_MCP_TOOLSET=core</code> in the server environment to keep the 36-tool core set and stay under that cap:</p>
+      <p>Set <code>UOINK_MCP_TOOLSET=core</code> in the server environment for the 42-tool core set. Cursor loads tool descriptions on demand. If an older Cursor stops at 40 tools, use <code>search</code> instead:</p>
       <pre class="code-block">${escapeHtml(MCP_CURSOR_CONFIG)}</pre>
       <h3>Other stdio clients and manual Claude Desktop config</h3>
       <pre class="code-block">${escapeHtml(MCP_STDIO_CONFIG)}</pre>
@@ -596,11 +596,19 @@ ${DOC_RULE}
     mode: "mode-dark",
     title: "Uoink release notes and desktop updates",
     description:
-      `See what changed in Uoink ${VERSION_NUMBER}, from checking a report’s sources to reading transcripts on another device. Browse earlier releases back to 3.4.`,
+      `See what changed in Uoink ${VERSION_NUMBER}: setup starts with your first save, and long videos open in the Reader. Browse earlier releases back to 3.4.`,
     keywords: ["uoink changelog", "uoink release notes", "uoink updates", "universal video uoink changelog"],
     html: `
 <section class="section" data-screen-label="changelog / main"><div class="container"><article class="article"><div class="meta"><span class="eyebrow">changelog</span></div><h1>Uoink <em>release notes.</em></h1><p class="standfirst">See what changed in each Uoink release.</p>
-<h2>${VERSION} · Which sources did the report miss?</h2><p class="meta">${release.publishedOn ? '<time datetime="' + release.publishedOn + '">' + release.publishedOn + '</time> UTC' : 'Release date pending'}</p>
+<h2>${VERSION} · Start with your first save</h2><p class="meta">${release.publishedOn ? '<time datetime="' + release.publishedOn + '">' + release.publishedOn + '</time> UTC' : 'Release date pending'}</p>
+<p>Setup now opens on a box to paste a YouTube link. When the save finishes, choose <strong>Open it</strong> to read the transcript. No link handy? A 19-second example is one click away. The Chrome button and the AI connection come after your first save, and both are optional.</p>
+<p><strong>Long videos open in the Reader.</strong> Videos of about an hour or more opened as raw text. They now open with their screenshots, including the ones you already saved.</p>
+<p><strong>Know when captions stop early.</strong> If the captions of a video ten minutes or longer end well before the video does, Uoink says so, for example “The captions stop at 0:39 of 30:00.” It’s a warning. Your save isn’t changed.</p>
+<p><strong>Messages you can act on.</strong> With no internet, Uoink says to check your connection. A channel or search link says to open a video first. If yt-dlp or ffmpeg is missing, the message names the one you need. <code>youtube.com/live/</code> links now save as videos, and right-click Paste works in Uoink’s windows on Windows.</p>
+<p><strong>Your saves behave.</strong> Saving something you removed brings it back. Sending your Reddit saves no longer adds threads a saved post only links to. Unticking a screenshot in the popup removes that screenshot. Paired computers keep syncing after you restore an older library on one of them.</p>
+<p><strong>Safer by default.</strong> On Windows, no other program can listen on Uoink’s local address while Uoink runs. Uoink ignores a yt-dlp or ffmpeg sitting in the folder it was opened from, and reads downloaded audio and video only as media. More replies to AI apps carry the note that saved text is information, not instructions.</p>
+<p>This release makes no database changes. Restart your connected AI apps after updating. MCP still has 100 tools. Core now has 42, so Claude Desktop, ChatGPT desktop and Cursor can save articles, notes and Reddit threads, check for a saved link and watch a playlist. Search has 9 and research has 7. See the <a href="https://github.com/ryanbiddy/uoink/releases/tag/v3.22.0">full release notes</a>.</p>
+<h2>v3.21.0 · Which sources did the report miss?</h2><p class="meta"><time datetime="2026-12-15">2026-12-15</time> UTC</p>
 <p>You saved six videos. The report lists five. Open <a href="/features/check-research-coverage">Check coverage</a> in Research, choose the shelf and paste the IDs from the report. Select the missing video to read a passage. You can leave the report as it is, add a source or retry a failed save after reviewing the preview.</p>
 <p><strong>Check a quote before you publish.</strong> Paste a draft into <a href="/features/check-video-quotes">Check a script</a>. Choose <strong>Read at</strong> to see what came before and after the line. Listen to the recording when a name, number or single word could change the meaning.</p>
 <p><strong>Compare uploads at the same age.</strong> In <a href="/features/compare-youtube-channels">Compare channels</a>, save a snapshot. See which videos got at least twice the median views of similar uploads on that channel. Checking YouTube for newer counts is optional.</p>
@@ -1027,13 +1035,13 @@ claude plugin install uoink@uoink</pre>
     <h2 class="display-l" style="margin-bottom:24px">Standard stdio & HTTP <em>transports.</em></h2>
     <p class="body-l" style="margin-bottom:32px">The helper exposes ${MCP_STDIO_TOOL_COUNT} tools over stdio and ${MCP_TOOL_COUNT} over local HTTP. Capture fetches the source; optional AI calls use your own Anthropic key.</p>
 
-      <p>For Claude Desktop on Windows, download and open <a href="${WINDOWS_MCPB_GET_URL}">uoink-${VERSION_NUMBER}.mcpb</a> for one-click Claude Desktop setup. Enter your full Uoink folder path when asked. The Claude Desktop bundle starts with the 36 core tools. Restart Claude Desktop after installing it. After a Uoink update, reopen the apps listed in the dashboard.</p>
+      <p>For Claude Desktop on Windows, download and open <a href="${WINDOWS_MCPB_GET_URL}">uoink-${VERSION_NUMBER}.mcpb</a> for one-click Claude Desktop setup. Enter your full Uoink folder path when asked. The Claude Desktop bundle starts with the 42 core tools. Restart Claude Desktop after installing it. After a Uoink update, reopen the apps listed in the dashboard.</p>
       <p>Stdio works without the Uoink helper running. Start Uoink from the Start menu for the dashboard, browser button, and monitored-playlist polling.</p>
       <h3>Claude Code</h3>
       <p>Run this in PowerShell to use absolute paths. Verified with Claude Code 2.1.302:</p>
       <pre class="code-block">${escapeHtml(CLAUDE_CODE_COMMAND)}</pre>
       <h3>Cursor</h3>
-      <p>Cursor is reported to send only the first 40 tools to its agent. Set <code>UOINK_MCP_TOOLSET=core</code> in the server environment to keep the 36-tool core set and stay under that cap:</p>
+      <p>Set <code>UOINK_MCP_TOOLSET=core</code> in the server environment for the 42-tool core set. Cursor loads tool descriptions on demand. If an older Cursor stops at 40 tools, use <code>search</code> instead:</p>
       <pre class="code-block">${escapeHtml(MCP_CURSOR_CONFIG)}</pre>
       <h3>Other stdio clients and manual Claude Desktop config</h3>
       <pre class="code-block">${escapeHtml(MCP_STDIO_CONFIG)}</pre>

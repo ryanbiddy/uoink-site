@@ -23,7 +23,7 @@ const decodeEntities = text => text.replace(/&(?:amp|quot|apos|lt|gt|#x27|#39);/
 const installPageHtml = decodeEntities(fs.readFileSync(installPageFile, "utf8").replace(/<script[\s\S]*?<\/script>/g, ""));
 function walk(dir) { return fs.readdirSync(dir, {withFileTypes:true}).flatMap(entry => entry.isDirectory() ? walk(path.join(dir, entry.name)) : [path.join(dir, entry.name)]); }
 
-// Release numbers that are not known until the 3.21.0 release is published use
+// Release numbers that are not known until the 3.22.0 release is published use
 // __NAME__ placeholders (the Mac DMG size is DMG_BYTES_TBD and DMG_MB_TBD).
 // The Agent Install 30 summary is __RECEIPT30__ until that receipt lands.
 // Every other assertion runs first; the check then fails, listing each one.
@@ -35,8 +35,8 @@ if (publishedOn === null) {
 } else {
   assert(typeof publishedOn === "string" && /^\d{4}-\d{2}-\d{2}$/.test(publishedOn) &&
     Number.isFinite(Date.parse(publishedOn)) && new Date(publishedOn).toISOString().slice(0, 10) === publishedOn &&
-    publishedOn > "2026-12-13" && publishedOn <= new Date().toISOString().slice(0, 10),
-    "publishedOn must be a calendar date after 3.20.0 and no later than today");
+    publishedOn > "2026-12-15" && publishedOn <= new Date().toISOString().slice(0, 10),
+    "publishedOn must be a calendar date after 3.21.0 and no later than today");
 }
 for (const name of fs.readdirSync("content/compare").filter(name => name.endsWith(".md"))) {
   const entry = fs.readFileSync(`content/compare/${name}`, "utf8");
@@ -44,7 +44,7 @@ for (const name of fs.readdirSync("content/compare").filter(name => name.endsWit
     "Use the download page for the installer size in comparison " + name);
 }
 const sizeKnown = release.installerSizeBytes > 0;
-if (!sizeKnown) pending.push("content/release.json: installerSizeBytes is 0 (3.21.0 installer size in bytes)");
+if (!sizeKnown) pending.push("content/release.json: installerSizeBytes is 0 (3.22.0 installer size in bytes)");
 // Static copies say "about N MB". Once the size is known they must match release.json.
 const sizeMatches = text => !sizeKnown || text.includes(`about ${INSTALLER_SIZE}`);
 
@@ -88,8 +88,8 @@ for (const file of contentFiles) {
   assert(!/<!-- \/?3\.11:/.test(text), `${file}: leftover 3.11 block marker`);
   assert(!STALE_MAC.test(text), `${file}: stale Mac status`);
 }
-assert.equal(PRODUCT_STATUS.mac.available, true, "3.21.0 keeps the Mac preview");
-assert.equal(release.version, "3.21.0");
+assert.equal(PRODUCT_STATUS.mac.available, true, "3.22.0 keeps the Mac preview");
+assert.equal(release.version, "3.22.0");
 if (/^[0-9a-f]{40}$/.test(release.mcpSourceRef)) pending.push(`content/release.json: mcpSourceRef is the release commit sha; set it to v${release.version} after the tag is cut`);
 else assert.equal(release.mcpSourceRef, `v${release.version}`);
 assert(Number.isInteger(release.installerSizeBytes) && release.installerSizeBytes >= 0, "installerSizeBytes is a byte count");
@@ -177,7 +177,7 @@ assert.equal(fs.readFileSync("public/.well-known/mcp.json", "utf8"), fs.readFile
 const cursorServer = JSON.parse(MCP_CURSOR_CONFIG).mcpServers.uoink;
 assert.deepEqual(cursorServer, { ...JSON.parse(MCP_STDIO_CONFIG).mcpServers.uoink, env: { PYTHONIOENCODING: "utf-8", PYTHONUTF8: "1", UOINK_MCP_TOOLSET: "core" } });
 for (const page of [pages.mcp, pages.developers]) {
-  for (const fact of ["Claude Code", "UOINK_MCP_TOOLSET=core", "36-tool core set", "first 40 tools", "without the Uoink helper running", "claude mcp add --scope user --transport stdio uoink"]) assert(page.html.includes(fact), `${page.id}: ${fact}`);
+  for (const fact of ["Claude Code", "UOINK_MCP_TOOLSET=core", "42-tool core set", "stops at 40 tools", "without the Uoink helper running", "claude mcp add --scope user --transport stdio uoink"]) assert(page.html.includes(fact), `${page.id}: ${fact}`);
   assert(page.html.includes(AGENT_SETUP_HTML), `${page.id}: shared agent setup`);
 }
 for (const fact of ["official MCP Python SDK 2.3.0", "Claude Desktop, Claude Code, Cursor, and Codex", "2026-07-28 MCP protocol", "No action is needed", "Linux location where the client has a Linux setup", "Continue is set up by hand"]) assert(AGENT_SETUP_HTML.includes(fact), `Agent setup 3.11: ${fact}`);
@@ -264,33 +264,35 @@ assert(pages.privacy.faq.some(item => item.answer.includes("The model is never b
 assert(HOME_MOVED_CONTENT['/changelog'].includes("Local transcription can fill in with the Whisper base model that ships with Uoink") && !HOME_MOVED_CONTENT['/changelog'].includes("already-downloaded"), "changelog Living Library: bundled Whisper model");
 assert(pages.features.html.includes("Base ships with Uoink; other sizes download only when you ask."), "features: Whisper model selector");
 const versions = [...pages.changelog.html.matchAll(/<h2>v(\d+\.\d+\.\d+)/g)].map(match => match[1]);
-assert.deepEqual(versions, ["3.21.0", "3.20.0", "3.19.0", "3.18.1", "3.18.0", "3.17.0", "3.16.3", "3.16.2", "3.16.1", "3.16.0", "3.15.1", "3.15.0", "3.14.1", "3.14.0", "3.13.0", "3.12.1", "3.12.0", "3.11.2", "3.11.1", "3.11.0", "3.10.0", "3.9.3", "3.9.2", "3.9.1", "3.9.0", "3.7.0", "3.6.0", "3.5.0", "3.4.1", "3.4.0"]);
+assert.deepEqual(versions, ["3.22.0", "3.21.0", "3.20.0", "3.19.0", "3.18.1", "3.18.0", "3.17.0", "3.16.3", "3.16.2", "3.16.1", "3.16.0", "3.15.1", "3.15.0", "3.14.1", "3.14.0", "3.13.0", "3.12.1", "3.12.0", "3.11.2", "3.11.1", "3.11.0", "3.10.0", "3.9.3", "3.9.2", "3.9.1", "3.9.0", "3.7.0", "3.6.0", "3.5.0", "3.4.1", "3.4.0"]);
 assert.equal(versions[0], release.version);
 // The patch dates come from the product changelog. Preserve the undated
 // 3.9.0 entry and the five earlier published dates.
-assert.deepEqual([...pages.changelog.html.matchAll(/<time datetime="([^"]+)"/g)].map(match => match[1]), [...(publishedOn ? [publishedOn] : []), "2026-12-13", "2026-12-05", "2026-11-27", "2026-11-22", "2026-11-12", "2026-11-10", "2026-11-09", "2026-11-08", "2026-11-08", "2026-11-07", "2026-11-06", "2026-11-05", "2026-11-04", "2026-11-01", "2026-11-01", "2026-10-30", "2026-10-25", "2026-10-25", "2026-10-22", "2026-10-19", "2026-10-19", "2026-10-18", "2026-10-18", "2026-07-24", "2026-07-08", "2026-07-08", "2026-07-07", "2026-07-07"]);
+assert.deepEqual([...pages.changelog.html.matchAll(/<time datetime="([^"]+)"/g)].map(match => match[1]), [...(publishedOn ? [publishedOn] : []), "2026-12-15", "2026-12-13", "2026-12-05", "2026-11-27", "2026-11-22", "2026-11-12", "2026-11-10", "2026-11-09", "2026-11-08", "2026-11-08", "2026-11-07", "2026-11-06", "2026-11-05", "2026-11-04", "2026-11-01", "2026-11-01", "2026-10-30", "2026-10-25", "2026-10-25", "2026-10-22", "2026-10-19", "2026-10-19", "2026-10-18", "2026-10-18", "2026-07-24", "2026-07-08", "2026-07-08", "2026-07-07", "2026-07-07"]);
 const entryList = [...pages.changelog.html.matchAll(/<h2>v(\d+\.\d+\.\d+)([\s\S]*?)(?=<h2>|$)/g)];
 const entries = Object.fromEntries(entryList.map(match => [match[1], match[2]]));
 const newest = entryList[0][2];
 assert(newest.includes(publishedOn ? `<time datetime="${publishedOn}">${publishedOn}</time>` : "Release date pending"), "Newest changelog entry needs its release date");
 assert(entries["3.15.1"].includes('<time datetime="2026-11-07">'), "3.15.1 keeps its release date");
 for (const fact of ["uoink_has", "--batches", "--covered-by", "Use saved", "--under-subscribers", "Read at", "Pages agents save", "100 tools", "releases/tag/v3.20.0"]) assert(entries["3.20.0"].includes(fact), "3.20.0: " + fact);
-for (const fact of ["Check coverage", "Compare channels", "Captions only", "Shorts", "connected library", "full=true", "44 to 46", "100 tools", "releases/tag/v3.21.0"]) assert(newest.includes(fact), "3.21.0: " + fact);
+for (const fact of ["paste a YouTube link", "19-second example", "both are optional", "Long videos open in the Reader", "captions stop early", "no database changes", "100 tools", "Core now has 42", "releases/tag/v3.22.0"]) assert(newest.includes(fact), "3.22.0: " + fact);
+for (const fact of ["Check coverage", "Compare channels", "Captions only", "Shorts", "connected library", "full=true", "44 to 46", "100 tools", "releases/tag/v3.21.0"]) assert(entries["3.21.0"].includes(fact), "3.21.0: " + fact);
 for (const slug of ["check-video-quotes", "check-research-coverage", "compare-youtube-channels", "skip-sponsor-reads", "connected-library"]) {
-  assert(newest.includes(`href="/features/${slug}"`), "3.21.0 guide missing from the changelog: " + slug);
+  assert(entries["3.21.0"].includes(`href="/features/${slug}"`), "3.21.0 guide missing from the changelog: " + slug);
 }
 assert(!/npx uoink|Chrome Web Store|Add to Chrome/.test(entries["3.20.0"]), "No unverified install claims in 3.20.0");
-assert(!/npx uoink|Chrome Web Store|Add to Chrome/.test(newest), "No unverified install claims in 3.21.0");
+assert(!/npx uoink|Chrome Web Store|Add to Chrome/.test(newest), "No unverified install claims in 3.22.0");
 for (const file of ["public/llms.txt", "public/llms-full.txt"]) {
   const body = fs.readFileSync(file, "utf8");
   for (const phrase of ["--batches", "--covered-by", "Pages agents save", "--sources library", "uoink_has", "With long posts alone, FxTwitter sees", "With both switches on, every X post"]) assert(body.includes(phrase), file + " needs " + phrase);
   for (const phrase of ["uoink verify-script", "uoink coverage", "--captions-only", "--skip-sponsors", "privacy#connected-library"]) assert(body.includes(phrase), file + " needs " + phrase);
-  assert(!/download\/v3\.(?:19|20)\.0\//.test(body), file + " has an old download");
+  assert(!/download\/v3\.(?:19|20|21)\.0\//.test(body), file + " has an old download");
 }
 // 3.21.0 facts from the release notes and changelog; older entries stay independently checked.
 assert.equal(release.stdioToolCount, 100);
 assert.equal(release.httpToolCount, 100);
-assert(manifest.source.includes("@35067f1efc79e196678d9972f870be6c59eb1893:"), "3.21.0 published source commit");
+// Placeholder commit until the tag exists: the integration build of the merged pull requests.
+assert(manifest.source.includes("@e8b60b000d2ccf7b7f38229931d4d4ce9d60d427:"), "3.22.0 source commit");
 for (const fact of ["browser button", "Skip for now", "ChatGPT desktop", "Install the uoink command", "uoink queue", "--all", "X post", "99 tools", "The Claude Desktop bundle starts with the 36 core tools.", "releases/tag/v3.19.0"]) assert(entries["3.19.0"].includes(fact), "3.19.0: " + fact);
 for (const fact of ["Pin the moment", "pins the moment you were watching", "two seconds before that moment", "up to 20 pins", "<code>uoink get</code>", "two seconds before the cited line", "Save Hacker News discussions", "nested replies, each with its own link", "puts that reply first", "<strong>Save linked story</strong>", "Cleaner transcripts", "“Thanks for watching!”", "<strong>Show them</strong>", "<code>uoink tidy-transcripts --dry-run</code>", "rolling lines", "<code>uoink repair-captions VIDEO_ID --apply</code>", "keeping the original", "Follow Apple Podcasts links", "an episode link to save just that episode", "same-titled episodes keep their own audio", "<code>uoink connect claude-code --write</code>", "through the Claude CLI", "backs up your settings before saving", "Microsoft Store", "One dashboard window on Windows", "instead of starting a second one", "Writing Studio draft", "20 newest interrupted captures", "Podcast episodes open in the dashboard reader again", "<strong>Transcribe again</strong>", "revision_unavailable", "dashboard approval for new capture sites", "HTTPX2", "Moment pins come from YouTube saves", "Update now", "Download update", "SHA256SUMS.txt", "No new tools: 99 over stdio and 99 in the HTTP registry", "36 in core mode, 9 in search mode and 7 in research mode", "0040 and 0041", "Reload the extension", "reinstall the 3.18.1 bundle", "restart Desktop", "releases/tag/v3.18.1"]) assert(entries["3.18.1"].includes(fact), `3.18.1: ${fact}`);
 assert(entries["3.18.0"].includes('<time datetime="2026-11-22">'), "3.18.0 keeps its release date");
@@ -326,7 +328,7 @@ for (const fact of ["Deep research", "quote and timestamp", "Network discovery i
 for (const fact of ["Deep research", "get_transcript", "YouTube Watch Later", "X bookmarks", "Reddit saves", "Gone from the web", "Linux"]) assert(pages.home.html.includes(fact), `home 3.14.0: ${fact}`);
 for (const slug of ["deep-research", "get-transcript", "import-saves", "source-availability", "headless-linux"]) assert(features.some(feature => feature.slug === slug && feature.status === "shipped"), `3.14.0 feature: ${slug}`);
 for (const fact of ["UOINK_MCP_TOOLSET=search", "UOINK_MCP_TOOLSET=research", "Full mode has 100 tools", "36", "9", "7 total", "On Linux (headless)"]) assert(AGENT_SETUP_HTML.includes(fact), `agent setup 3.14.0: ${fact}`);
-for (const fact of ['id="linux"', "v3.21.0 --depth 1", "scripts/linux/install.sh", "ffmpeg and ffprobe", "YouTube can block cloud IPs"]) assert(installPageHtml.includes(fact), `Linux install: ${fact}`);
+for (const fact of ['id="linux"', "v3.22.0 --depth 1", "scripts/linux/install.sh", "ffmpeg and ffprobe", "YouTube can block cloud IPs"]) assert(installPageHtml.includes(fact), `Linux install: ${fact}`);
 assert(fs.readFileSync("app/sample/page.tsx", "utf8").includes("Uoink 3.13.0 and later can import a list"), "sample: list import shipped in 3.13.0");
 assert(entries["3.13.0"].includes('<time datetime="2026-11-01">'), "3.13.0 keeps its release date");
 // 3.13.0: Import a list, the import_list tool, mid-video card images and silent-update restarts. Facts from the product's CHANGELOG.md [3.13.0] and RELEASE-NOTES-3.13.0.md.
@@ -372,7 +374,7 @@ for (const file of ["public/llms.txt", "public/llms-full.txt"]) {
   for (const fact of [VERSION, `${release.stdioToolCount} tools over stdio`, `${release.httpToolCount} in the HTTP registry`, DOWNLOAD_URL, "Official MCP registry: io.github.ryanbiddy/uoink", "unsigned", "off by default", "six local research playbooks", "25-credit daily cap", "older than 90 days", "reload the extension once", "Anonymous usage counts are off by default", "SDK 2.3.0", "2026-07-28 MCP protocol", "Linux location where the client has a Linux setup", "Continue is set up by hand"]) assert(text.toLowerCase().includes(fact.toLowerCase()), `${file}: ${fact}`);
   assert(text.includes(`${PRODUCT_STATUS.mac.visible} Uoink ${VERSION} is free`), `${file}: Windows setup and Mac preview line`);
   for (const fact of ["no longer requires", "`match`", "`mode`", '"strict"', '"hybrid"', "find_mentions takes `match`", "passage_verified", "a person", "Uoink Settings", "Gemma terms", "EmbeddingGemma", "about 330 MB", "works offline after setup"]) assert(text.toLowerCase().includes(fact.toLowerCase()), `${file} smarter-search: ${fact}`);
-  for (const fact of ["Chrome (tested); other Chromium browsers such as Edge and Brave may work but are not tested", "Click the puzzle-piece Extensions icon in the toolbar and pin Uoink so the Uoink button stays visible.", CLAUDE_CODE_COMMAND, "Get-FileHash -Algorithm SHA256", "'/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART'", `${VERSION}/SHA256SUMS.txt`, '"UOINK_MCP_TOOLSET": "core"', "first 40 tools", "Choose Connect beside ChatGPT desktop in setup"]) assert(text.includes(fact), `${file}: ${fact}`);
+  for (const fact of ["Chrome (tested); other Chromium browsers such as Edge and Brave may work but are not tested", "Click the puzzle-piece Extensions icon in the toolbar and pin Uoink so the Uoink button stays visible.", CLAUDE_CODE_COMMAND, "Get-FileHash -Algorithm SHA256", "'/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART'", `${VERSION}/SHA256SUMS.txt`, '"UOINK_MCP_TOOLSET": "core"', "stops at 40 tools", "Choose Connect beside ChatGPT desktop in setup"]) assert(text.includes(fact), `${file}: ${fact}`);
   assert(!text.includes("Do not claim"), `${file}: internal writer note`);
   for (const fact of ["uoink connect --list", "48 clients and integrations", "10 of them new in 3.11.0", "uoink connect codex", "uoink connect vscode", "uoink skill install --to <dir>", "Hermes Agent", "OpenClaw", "claude plugin marketplace add ryanbiddy/uoink-agent-kit", "claude plugin install uoink@uoink", 'uoink search "working memory" --limit 5', "uoink recent --limit 10", 'uoink note "A useful thought" --title "Research note"', "Add the uoink command to PATH for AI agents checked by default", "rebuilds the local keyword search index once", "Agent Install 27", "11/11", "Claude Code 2.1.310 (haiku)", "get_schema_version", "91 full / 35 core / 91 modern", "Codex CLI was not re-tested in receipt 27", "Agent Install 30", "Uoink never downloads a model during a capture", "installed 3.11.0 build in an isolated profile", "Claude Code 2.1.308 over MCP (all 91 tools listed; a tool called)", "Codex CLI 0.153.4 over MCP (two tools called)", "skill and CLI only", "tool calls were not run end to end", "Not yet tested: Gemini CLI and pi", "https://github.com/ryanbiddy/uoink/blob/main/llms-install.md", `releases/tag/${VERSION}`]) assert(text.includes(fact), `${file}: ${fact}`);
   assert(!text.includes("38 clients"), `${file}: stale client count`);
@@ -410,8 +412,8 @@ assert.equal(llmsFullUpdated, `<!-- updated: ${publishedOn ?? "__RELEASE_DATE__"
 assert(llmsFullTitle.startsWith(`# Uoink ${VERSION_NUMBER}: `) && llmsFull.includes(`## What's new in ${VERSION_NUMBER}`), "llms-full.txt: header and what's new");
 for (const text of ["captures (including `_yoink-trash`) are in `~/Desktop/Uoink/`", "`~/Library/Logs/Uoink/`", "uninstall.sh /Applications/Uoink.app --remove", "macOS still credits Uoink's alerts to Script Editor"]) assert(llmsFull.includes(text), `llms-full.txt Mac: ${text}`);
 assert(llmsFull.includes("Agent Install 30 tested the installed 3.12.0 build in an isolated profile:") && llmsFull.indexOf("Agent Install 30") < llmsFull.indexOf("Agent Install 27 passed"), "llms-full.txt: receipt 30 ahead of the labeled 3.11.1 receipt");
-assert(llmsFull.includes("inventories are 100 and 36, as on Windows."), "Mac tool counts must match Windows");
-// Release checksums: the size and SHA-256 of each 3.21.0 download. Placeholders
+assert(llmsFull.includes("inventories are 100 and 42, as on Windows."), "Mac tool counts must match Windows");
+// Release checksums: the size and SHA-256 of each 3.22.0 download. Placeholders
 // are reported below; real values must have the right shape.
 const checksumLines = {
   exe: new RegExp(`^- Uoink-Setup-${VERSION_NUMBER.replaceAll(".", "\\.")}\\.exe: (\\S+) bytes \\(about (\\d+|__EXE_MB__) MB\\)\\. SHA-256: \`(\\S+)\`\\.\\r?$`, "m"),
@@ -432,7 +434,7 @@ if (sizeKnown) {
   assert.equal(sums.exe[2], String(Math.round(release.installerSizeBytes / 1_000_000)), "llms-full.txt: installer MB");
   if (!isPlaceholder(sums.exe[1])) assert.equal(sums.exe[1], release.installerSizeBytes.toLocaleString("en-US"), "llms-full.txt: installer bytes match content/release.json");
 }
-// 3.21.0 release numbers, from the release's SHA256SUMS.txt.
+// 3.22.0 release numbers, from the release's SHA256SUMS.txt.
 // Keep the pins separate from the displayed checksum text. Each pin
 // comes from the published file and its SHA256SUMS.txt entry.
 assert.deepEqual(Object.keys(release.downloads).sort(), Object.keys(checksumLines).sort());
@@ -454,13 +456,13 @@ for (const [key, match] of Object.entries(sums)) {
   const dmgLine = fs.readFileSync("public/llms-full.txt", "utf8").split(/\r?\n/).find(line => line.startsWith(`- Uoink-${release.version}-macos-arm64.dmg (Mac preview):`));
   assert(dmgLine, "llms-full.txt: DMG checksum line");
   const dmgBytes = dmgLine.match(/:\s*(\S+) bytes/)[1];
-  if (isPlaceholder(dmgBytes)) pending.push("content/release.json: macDmgSizeBytes (3.21.0 DMG bytes; set with the llms-full.txt DMG line)");
+  if (isPlaceholder(dmgBytes)) pending.push("content/release.json: macDmgSizeBytes (3.22.0 DMG bytes; set with the llms-full.txt DMG line)");
   else assert.equal(Number(dmgBytes.replace(/,/g, "")), release.macDmgSizeBytes, "llms-full.txt: DMG bytes match content/release.json macDmgSizeBytes");
   assert.equal(MAC_DMG_SIZE, release.macDmgSizeBytes ? `${Math.round(release.macDmgSizeBytes / 1_000_000)} MB` : "size pending");
   assert.equal(MAC_DMG_SIZE_NOTE, release.macDmgSizeBytes ? `about ${MAC_DMG_SIZE}` : "size pending");
   assert(installPageHtml.includes(MAC_DMG_SIZE_NOTE), "install: Mac card and hero show the DMG size");
 }
-assert(!/3\.(?:11\.2|12\.[01]|13\.0|14\.[01]|15\.[01]|16\.[0-3]|17\.0|18\.[01]|19\.0|20\.0)\.exe:|3\.(?:11\.2|12\.[01]|13\.0|14\.[01]|15\.[01]|16\.[0-3]|17\.0|18\.[01]|19\.0|20\.0)-macos-arm64\.dmg \(Mac preview\):/.test(llmsFull), "llms-full.txt checksums: no older release lines");
+assert(!/3\.(?:11\.2|12\.[01]|13\.0|14\.[01]|15\.[01]|16\.[0-3]|17\.0|18\.[01]|19\.0|20\.0|21\.0)\.exe:|3\.(?:11\.2|12\.[01]|13\.0|14\.[01]|15\.[01]|16\.[0-3]|17\.0|18\.[01]|19\.0|20\.0|21\.0)-macos-arm64\.dmg \(Mac preview\):/.test(llmsFull), "llms-full.txt checksums: no older release lines");
 // The tool inventory line names the commit the manifest was generated from.
 const manifestCommit = manifest.source.match(/@([0-9a-f]{40}):/)[1];
 assert(llmsFull.includes(`Source: ${VERSION}, commit ${manifestCommit}.`), `llms-full.txt: tool inventory commit should be ${manifestCommit}`);

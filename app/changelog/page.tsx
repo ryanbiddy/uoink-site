@@ -19,7 +19,7 @@ function changelogHtml() {
   html = html.slice(0, cut) + html.slice(end);
   for (const release of recent) {
     html = html.replace(`<h2>v${release.version}`, `<h2 id="${anchor(release.slug)}">v${release.version}`)
-      .replace(`<time datetime="${release.date}">${release.date}</time>`, `$& <a href="${release.route}">Open this release</a>`);
+      .replace(release.date ? `<time datetime="${release.date}">${release.date}</time>` : "Release date pending", `$& <a href="${release.route}">Open this release</a>`);
   }
   return html
     .replace(/<time datetime="([^"]+)">\1<\/time>( <a [^>]*>[^<]*<\/a>)?(?: UTC)?/g, (_, iso, link = "") => `<time datetime="${iso}">${humanDate(iso)}</time>${link}`)

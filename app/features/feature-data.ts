@@ -1728,7 +1728,7 @@ export const features: Feature[] = [
       "Navigate to features and select MCP.",
       "Click Add New MCP Server.",
       "Paste the Uoink command, args, and env from the stdio config, using absolute paths.",
-      "Set UOINK_MCP_TOOLSET=core in the server env to use the 36-tool core set under Cursor's reported 40-tool cap.",
+      "Set UOINK_MCP_TOOLSET=core in the server env to use the 42-tool core set. If an older Cursor stops at 40 tools, use search.",
       "Ask Cursor's chat panel to search your library."
     ],
     "behindScenes": "Cursor runs the bundled Python against uoink_mcp.py as a stdio subprocess. Tools such as search_library and get_library_item let the client search and read saved source material.",

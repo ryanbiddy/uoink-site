@@ -2,7 +2,7 @@ import { pageSocials, pageTitle } from "../lib/structured-data";
 import type { Metadata } from "next";
 import { PageShell } from "../components/PageShell";
 import { CANONICAL_URL, pages } from "../content/pages";
-import { MCP_TOOL_COUNT, MCP_STDIO_TOOL_COUNT } from "../content/mcp-tools";
+import { MCP_TOOL_COUNT } from "../content/mcp-tools";
 
 const page = pages.mcp;
 

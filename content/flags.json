@@ -1,7 +1,7 @@
 {
   "_comment": "Enable each install option once it is available. See scripts/check-flags.cjs for the rules.",
   "addToChrome": {
-    "verifiedVersion": "3.21.0",
+    "verifiedVersion": "3.22.0",
     "enabled": true,
     "url": "https://chromewebstore.google.com/detail/uoink/jfboebelijdejhffkiklkfpikonmkfhi"
   },

@@ -71,7 +71,8 @@ const DOWNLOAD_ICON = (
 
 function DownloadCheck({ platform }: { platform: "windows" | "mac" }) {
   const windows = platform === "windows";
-  const receipt = windows ? release.downloads.exe : release.downloads.dmg;
+  // Null until the release is published, so the type cannot come from the JSON.
+  const receipt = (windows ? release.downloads.exe : release.downloads.dmg) as { bytes: number; sha256: string } | null;
   const command = windows
     ? `(Get-FileHash -Algorithm SHA256 -LiteralPath './Uoink-Setup-${VERSION_NUMBER}.exe').Hash`
     : `shasum -a 256 './${MAC_DMG_NAME}'`;
