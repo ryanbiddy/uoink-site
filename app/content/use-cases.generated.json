@@ -1,8 +1,8 @@
 {
   "facts": {
     "opening": "Let your AI search the library and cite timestamps.",
-    "youtube": "Capture YouTube videos with transcripts, frames, and comments, and pin the moment you were watching.",
-    "podcasts": "Paste an Apple Podcasts episode link to save one episode, or add the feed to follow the show.",
+    "youtube": "Capture YouTube videos with transcripts, frames, and comments, and pin the moment you were watching. A video without captions needs audio YouTube lets Uoink download.",
+    "podcasts": "Paste an Apple Podcasts episode link to transcribe that episode. Following a show only lists new episodes until you turn on standing capture for it in Sources.",
     "storage": "Keep everything on your disk as Markdown + JSON, with a local search index.",
     "search": "Quote a passage only when passage_verified is true. Use passage.text for the words. A clip timestamp can precede the line you want.",
     "platform": "Windows 10/11, a Mac preview for Apple Silicon (macOS 15 or later), and headless Linux for agents."
@@ -31,7 +31,7 @@
     {
       "slug": "youtube-transcript-mcp-server",
       "title": "YouTube Transcript MCP for Claude, Cursor and Codex",
-      "sourceFact": "Capture YouTube videos with transcripts, frames, and comments, and pin the moment you were watching.",
+      "sourceFact": "Capture YouTube videos with transcripts, frames, and comments, and pin the moment you were watching. A video without captions needs audio YouTube lets Uoink download.",
       "description": "Connect Claude Code, Cursor or Codex to Uoink. Get one YouTube transcript with timestamps or search across the videos you’ve saved.",
       "intro": "Start with a YouTube link if you know the video. If you only remember a phrase, search the transcripts on your computer to find the video and the moment.",
       "guide": "get-transcript",
@@ -43,7 +43,7 @@
     {
       "slug": "cite-youtube-timestamps-in-claude",
       "title": "Cite YouTube timestamps in Claude",
-      "sourceFact": "Capture YouTube videos with transcripts, frames, and comments, and pin the moment you were watching.",
+      "sourceFact": "Capture YouTube videos with transcripts, frames, and comments, and pin the moment you were watching. A video without captions needs audio YouTube lets Uoink download.",
       "description": "Ask Claude to find a line in a saved YouTube transcript. Check the words against the video and cite the title, timestamp and source link.",
       "intro": "Ask Claude for the speaker’s words, the video title and a link to the clip. Open the link and listen before you put the quote in a draft.",
       "guide": "claude-desktop-integration",
@@ -55,7 +55,7 @@
     {
       "slug": "search-podcasts-with-ai",
       "title": "Search podcasts with AI",
-      "sourceFact": "Paste an Apple Podcasts episode link to save one episode, or add the feed to follow the show.",
+      "sourceFact": "Paste an Apple Podcasts episode link to transcribe that episode. Following a show only lists new episodes until you turn on standing capture for it in Sources.",
       "description": "Find a conversation in your saved podcast transcripts. Search by phrase, narrow the results to one episode and check the words against the audio.",
       "intro": "Remember a phrase but forgot which episode it came from? Search your transcribed episodes, then use the show, episode title and time to check the conversation.",
       "guide": "podcast-feeds",

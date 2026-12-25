@@ -4,19 +4,18 @@ import Image from "next/image";
 import Link from "next/link";
 import { DocRule } from "../components/Doc";
 import { PageShell } from "../components/PageShell";
-import { XSavesNotice } from "../components/XSavesNotice";
-import { X_SAVES_WORK } from "../content/known-issues";
+import { X_ARTICLE_STEPS, X_SAVES_WORK } from "../content/known-issues";
 import { CANONICAL_URL, SitePage } from "../content/pages";
 
 const page: SitePage = {
   id: "twitter",
   route: "/twitter",
   mode: "mode-light",
-  title: "Twitter Video Transcripts: Save X Videos for AI",
+  title: X_SAVES_WORK ? "Twitter Video Transcripts: Save X Videos for AI" : "Saving X Posts and Videos: Not Working Right Now",
   description: X_SAVES_WORK
-    ? "Save an X video as a transcript you can search on your computer, with the creator’s handle and a link back to the post. Uoink is free and open source."
-    : "Saving X posts and videos with Uoink isn’t working right now, because X blocked public lookups. See what still saves, including X Articles from their open tab.",
-  keywords: [
+    ? "Capture X and Twitter videos into Uoink, keep creator credit attached, and turn what you learned into grounded drafts."
+    : "Uoink can’t save X posts or videos right now, because X blocked public lookups. See how to save an X Article from its open tab, and what else still saves.",
+  keywords: !X_SAVES_WORK ? ["save x article", "uoink x saves"] : [
     "twitter video to ai",
     "x video transcript",
     "save twitter video context",
@@ -35,6 +34,64 @@ export const metadata: Metadata = {
 };
 
 export default function TwitterPage() {
+  return X_SAVES_WORK ? <SavingFromX /> : <SavingFromXIsDown />;
+}
+
+// Shown while X_SAVES_WORK is false.
+function SavingFromXIsDown() {
+  return (
+    <PageShell page={page}>
+      <section className="hero" data-screen-label="twitter / known issue">
+        <div className="container">
+          <div className="doc" data-known-issue="x-saves">
+            <span className="eyebrow">saving from X</span>
+            <h1 className="display-xl">Saving X posts and videos isn’t working right now.</h1>
+            <p className="lede">
+              X blocked the way Uoink reads public posts, so saving one stops with an error such as “X returned HTTP 403.” A fix is being tested and isn’t in the download yet.
+            </p>
+            <p className="body-l">
+              The same block stops long posts saved from an open tab, posts saved through FxTwitter, <strong>Fix cut-off X posts</strong>, imported X bookmarks, and X links your AI tries to save.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" data-screen-label="twitter / still works">
+        <div className="container">
+          <div className="doc">
+            <div className="doc-head">
+              <span className="eyebrow">what you can still do</span>
+              <h2 className="display-l">Save an X Article from its open tab.</h2>
+              <p className="lede">Articles are X’s long-form pages. The Uoink button reads the one you have open, so it doesn’t need X’s blocked lookup.</p>
+            </div>
+            <ol className="doc-list numbered">
+              {X_ARTICLE_STEPS.map((step, index) => (
+                <li key={step}>
+                  <span className="num">{`0${index + 1}`}</span>
+                  <p>{step}</p>
+                </li>
+              ))}
+            </ol>
+            <p className="body-l">
+              X posts and videos you saved earlier stay in your library, and you can still search them. Saving YouTube videos, podcasts, Reddit threads and web pages doesn’t depend on X.
+            </p>
+            <div className="ctas">
+              <Link className="btn primary large" href="/sources">
+                See what Uoink saves
+              </Link>
+              <Link className="btn ghost large" href="/install">
+                Get Uoink
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+      <TwitterJsonLd />
+    </PageShell>
+  );
+}
+
+function SavingFromX() {
   return (
     <PageShell page={page}>
       <section className="hero" data-screen-label="twitter / hero">
@@ -43,9 +100,8 @@ export default function TwitterPage() {
             <span className="eyebrow">twitter video</span>
             <h1 className="display-xl">Turn an X video into a source you can cite.</h1>
             <p className="lede">
-              Uoink is a free desktop app that keeps what you watch as searchable text on your computer. Right-click a video on X and save it. You get a transcript you can search, with a link back to the person who posted it.
+              Right-click a video on X and save it to Uoink. You get a transcript you can search, with a link back to the person who posted it.
             </p>
-            <XSavesNotice />
             <div className="ctas">
               <Link className="btn primary large" href="/install">
                 Get Uoink
@@ -177,7 +233,7 @@ function TwitterJsonLd() {
       description: page.description,
       url: `${CANONICAL_URL}/twitter`,
       isPartOf: { "@type": "WebSite", name: "Uoink", url: CANONICAL_URL },
-      about: ["Twitter video", "X video", "local corpus", "MCP", "creator credit"],
+      about: X_SAVES_WORK ? ["Twitter video", "X video", "local corpus", "MCP", "creator credit"] : ["X Articles"],
     },
     ...(!X_SAVES_WORK ? [] : [{
       "@context": "https://schema.org",

@@ -1,5 +1,5 @@
 # Uoink v3.22.0
-> Uoink is a free, open-source local library of the YouTube videos, podcasts, X posts and articles you study, saved on your own computer (Windows, plus a Mac preview), that your AI can search and cite with timestamps.
+> Uoink is a free, open-source local library of the YouTube videos, podcasts and articles you study, saved on your own computer (Windows, plus a Mac preview), that your AI can search and cite with timestamps.
 ## Who it is for and what it answers
 Uoink is a desktop app with a built-in MCP server, a command line tool and an optional Chrome button. It is for people who learn from videos and podcasts and need the exact words later: researchers, writers, creators, developers and students. It searches the sources you saved, and it is not a phone app or a hosted service. It fits when someone asks how to:
 - Save YouTube transcripts on their own computer and search across all of them, or turn videos into Markdown notes with timestamps and screenshots.
@@ -8,15 +8,15 @@ Uoink is a desktop app with a built-in MCP server, a command line tool and an op
 - Quote a talk with a link to the second it was said, or compare many long videos with a source for each claim.
 - Keep YouTube, podcasts, Reddit threads and articles together as Markdown and JSON files after a read-later app closes.
 ## Known issue: X saves
-Saving X posts and videos stops with "X returned HTTP 403" because X blocked the way Uoink reads public posts in December 2026. A fix is being tested and is not in the download yet. X Articles saved from their open tab still have their own route.
+Saving X posts and videos is not working in the current download. X blocked the way Uoink reads public posts, so saves stop with an error such as "X returned HTTP 403." This includes videos, long posts, X bookmarks and agent calls to uoink_x. A fix is being tested and is not in the download yet. X Articles use a different route: open the Article in Chrome and click "Uoink this article".
 ## What it does
-- Capture YouTube videos with transcripts, frames, and comments, and pin the moment you were watching.
+- Capture YouTube videos with transcripts, frames, and comments, and pin the moment you were watching. A video without captions needs audio YouTube lets Uoink download.
 - Deep research checks quotes and timestamps before saving your agent's report.
-- Import YouTube Watch Later, X bookmarks and Reddit saves. Gone from the web shows which saved sources have disappeared.
+- Import YouTube Watch Later and Reddit saves. Gone from the web shows which saved sources have disappeared.
 - New saves land on a shelf picked on your computer, and Tidy Uncategorized suggests moves for the rest. Rediscover brings back old saves on the Library, and Idea starters group saves that share a topic. All of it runs on your computer with no AI calls.
 - Save a whole show: a YouTube channel, playlist or podcast feed, up to 5,000 episodes, with the time and disk space shown first. Finish old saves that have no words.
 - Run headless on Linux for agents in Docker, Codespaces and sandboxes.
-- Save X posts and videos, articles, Reddit threads and Hacker News discussions. Paste an Apple Podcasts episode link to save one episode, or add the feed to follow the show.
+- Save articles, Reddit threads and Hacker News discussions. Paste an Apple Podcasts episode link to transcribe that episode. Following a show only lists new episodes until you turn on standing capture for it in Sources.
 - Keep everything on your disk as Markdown + JSON, with a local search index.
 - Let your AI search the library and cite timestamps.
 - Run six local research playbooks on your saved sources, including thesis check.
@@ -63,7 +63,7 @@ Replace %LOCALAPPDATA% in both JSON paths with your full app-data directory; res
 - Choose Connect beside ChatGPT desktop in setup. ChatGPT Classic and browser chats use copy and paste.
 ## Tools
 100 tools over stdio and 100 in the HTTP registry. Every tool is on both transports; consent gates are unchanged. Core mode has 42 tools, search mode 9 and research mode 7. Set UOINK_MCP_TOOLSET to core, search or research; full is the default.
-- Capture: video, playlists, podcasts, pages, X, Reddit, notes, and images; import_list queues a whole list of videos.
+- Capture: video, playlists, podcasts, pages, Reddit, notes, and images (uoink_x fails right now, see the known issue); import_list queues a whole list of videos.
 - Transcripts: get_transcript uses a saved copy, then captions, then local Whisper, with source and fallback details.
 - Research: the deep-research prompt and six research_* tools, plus uoink_url in research mode.
 - Search and citations: library search, clips, evidence cards, chapters, and cited range export.
@@ -86,7 +86,7 @@ Replace %LOCALAPPDATA% in both JSON paths with your full app-data directory; res
 - Podcast suggestions, the phone inbox and FxTwitter for long X posts are off by default. With long posts alone, FxTwitter sees an X post's ID, your IP address and Uoink's user agent when it fills a cut-off post, fetches an Article or repairs saved text. Get whole X threads through FxTwitter also starts off. With both switches on, every X post you save sends its ID to FxTwitter. Suggestions send a few topic words (never titles, links or transcripts) to Apple's podcast search about once a day. The phone inbox holds a link on your own relay until Uoink picks it up or 7 days pass.
 - Anonymous usage counts are off by default. If turned on in Settings, the helper sends one daily report of counts (tool calls, AI apps by a fixed name list, captures by source, searches) with a random install ID; never content, URLs, titles, paths or search text.
 - Model dependencies can send telemetry. Model downloads (including the optional English transcription models from Hugging Face), thumbnails, and release checks can also contact outside services; this website uses Vercel Web Analytics.
-- Uoink never signs in to YouTube or uses browser cookies, so private and age-gated videos can't be captured. On a YouTube bot check the capture still finishes with local Whisper and says so; after three bot checks in 15 minutes, captions pause for 30 minutes.
+- Uoink never signs in to YouTube or uses browser cookies, so private and age-gated videos can't be captured. On a YouTube bot check Uoink tries local Whisper, and a save can wait in the queue or be refused if the audio is blocked too; after three bot checks in 15 minutes, captions pause for 30 minutes.
 - The Windows installer and the Mac app include Deno, which yt-dlp uses to read YouTube's player (on a Mac it is signed with one extra permission, allow-jit; on Linux, yt-dlp uses a Deno 2.3 or newer on PATH). Deno runs that code with no file or network access, its update check is off, and its cache stays in the Uoink data folder. Uoink's yt-dlp ignores any personal yt-dlp config file, so it never picks up browser cookies from one.
 - Make a Short with Zing runs the local `zing` program only when you click the button. Zing reads kept media through the local helper; it downloads only after you click Download for that item, from the video's own site, which Uoink names first. Sibling-app capture (`uoink.capture/1`) needs the helper token and uses the same page allowlist and podcast consent.
 Full disclosures: [llms-full.txt](https://uoink.app/llms-full.txt) and [Privacy](https://uoink.app/privacy).

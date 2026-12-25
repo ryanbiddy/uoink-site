@@ -72,7 +72,7 @@ const rows: { feature: string; uoink: string; notebooklm: string }[] = [
   { feature: "Account required", uoink: "None", notebooklm: "Google account" },
   { feature: "Where sources live", uoink: "Your disk, as Markdown you own", notebooklm: "Google's servers" },
   { feature: "YouTube capture", uoink: "Transcript + screenshots + comments + metadata", notebooklm: "Transcript from a URL" },
-  { feature: "Podcasts", uoink: "RSS + local Whisper + speaker labels", notebooklm: "Audio upload" },
+  { feature: "Podcasts", uoink: "RSS + local Whisper, optional speaker labels", notebooklm: "Audio upload" },
   { feature: "Agent / MCP access", uoink: "Local MCP server + OpenAPI bridge", notebooklm: "No public MCP surface" },
   { feature: "Audio Overviews", uoink: "No", notebooklm: "Yes" },
   { feature: "Cost", uoink: "Free, open source (MIT)", notebooklm: "Free tier + paid plan" },

@@ -1,3 +1,4 @@
+import { withKnownIssues, X_SAVES_WORK } from "../content/known-issues";
 import { MCP_TOOL_COUNT, MCP_STDIO_TOOL_COUNT } from "../content/mcp-tools";
 
 export type FeatureCategory =
@@ -44,7 +45,7 @@ export type Feature = {
 export const featureCategories: { name: FeatureCategory; deck: string }[] = [
   {
     "name": "Capture",
-    "deck": "Get source material into Uoink: YouTube pages, playlists, Shorts, podcasts, Twitter video, and approved web pages."
+    "deck": `Get source material into Uoink: YouTube pages, playlists, Shorts, podcasts, ${X_SAVES_WORK ? "Twitter video" : "X Articles"}, and approved web pages.`
   },
   {
     "name": "Library",
@@ -68,7 +69,7 @@ export const featureCategories: { name: FeatureCategory; deck: string }[] = [
   }
 ];
 
-export const features: Feature[] = [
+const allFeatures: Feature[] = [
   {
     slug: "deep-research",
     title: "Deep research",
@@ -372,7 +373,7 @@ export const features: Feature[] = [
       "Read the source and language fields, plus the reason for any fallback.",
       "Use include_timestamps for timed text and next_cursor for longer transcripts."
     ],
-    behindScenes: "The saved-copy path needs no network. Caption requests use your own connection; Whisper runs locally. YouTube can block cloud IPs, and transcription helps only when the audio download works. A fallback explains why it ran instead of hiding the caption failure. When YouTube's bot check blocks captions, the capture still finishes with local Whisper and says so. Uoink never signs in to YouTube or uses browser cookies.",
+    behindScenes: "The saved-copy path needs no network. Caption requests use your own connection; Whisper runs locally. YouTube can block cloud IPs, and transcription helps only when the audio download works. A fallback explains why it ran instead of hiding the caption failure. When YouTube's bot check blocks captions, Uoink tries local Whisper. If the audio is blocked too, the save waits in the queue or is refused. Uoink never signs in to YouTube or uses browser cookies.",
     mcpTools: ["get_transcript"],
     related: ["check-video-quotes", "deep-research", "mcp-server", "headless-linux"],
     cta: "Ask your connected agent for a YouTube transcript and check its source field.",
@@ -535,7 +536,7 @@ export const features: Feature[] = [
     status: "shipped",
     summary: "New saves land on a shelf, picked on your computer. Tidy Uncategorized suggests the rest.",
     keywords: ["library shelves", "tidy uncategorized", "auto organize saves", "bookmark folders"],
-    whatItDoes: "Uoink picks a shelf for each new save from its text, quotes, author, transcript, source and the shelves you already use. Short videos with little text go to Clips. When there isn't enough to go on, a save waits in Uncategorized. Imported X bookmark folders and YouTube playlists become shelves. Tidy Uncategorized groups suggested moves by shelf and gives a reason for each. Pick a whole group or single saves, or leave them where they are. A shelf you pick stays put through a recapture, a late transcript or an index rebuild.",
+    whatItDoes: "Uoink picks a shelf for each new save from its text, quotes, author, transcript, source and the shelves you already use. Short videos with little text go to Clips. When there isn't enough to go on, a save waits in Uncategorized. Imported YouTube playlists become shelves. Tidy Uncategorized groups suggested moves by shelf and gives a reason for each. Pick a whole group or single saves, or leave them where they are. A shelf you pick stays put through a recapture, a late transcript or an index rebuild.",
     gettingStarted: [
       "Save as usual. New saves land on a shelf.",
       "Open Tidy Uncategorized to see suggested moves and the reason for each.",
@@ -914,7 +915,7 @@ export const features: Feature[] = [
     "metaTitle": "Follow podcast feeds and transcribe new episodes",
     "category": "Capture",
     "status": "shipped",
-    "summary": "Watch RSS/Atom feeds with optional auto-ingest and local WhisperX transcription.",
+    "summary": "Follow a show, then choose whether new episodes are downloaded and transcribed on your computer.",
     "description": "Follow a podcast with an RSS feed or Apple Podcasts link. Choose whether to download new episodes and transcribe them on your computer.",
     "keywords": [
       "uoink feature",
@@ -925,11 +926,11 @@ export const features: Feature[] = [
       "episodes",
       "locally"
     ],
-    "whatItDoes": "Follow a podcast RSS or Atom feed, or paste an Apple Podcasts show link to follow its feed. An Apple Podcasts episode link saves just that episode. With per-feed auto-ingest enabled, new episodes download as local MP3s and transcribe with WhisperX before entering the library.",
+    "whatItDoes": "Follow a podcast RSS or Atom feed, or paste an Apple Podcasts show link to follow its feed. An Apple Podcasts episode link saves just that episode. Following a show only lists its new episodes. When you turn on standing capture for that show, Uoink downloads new episodes and transcribes them on your computer.",
     "gettingStarted": [
-      "Add a podcast feed.",
-      "Enable Auto-ingest if you want new episodes captured.",
-      "Search the saved episodes in your library."
+      "Paste an RSS feed or an Apple Podcasts show link into Library.",
+      "In Sources, turn on standing capture for that show. Until you do, Uoink lists new episodes without their transcripts.",
+      "Search the episodes once they are transcribed."
     ],
     "behindScenes": "Feed, episode, local transcription, and episode_to_corpus tools are available over stdio.",
     "mcpTools": [
@@ -1880,6 +1881,8 @@ export const features: Feature[] = [
     }
   }
 ];
+
+export const features: Feature[] = allFeatures.map(withKnownIssues);
 
 export const featureBySlug = new Map(features.map((feature) => [feature.slug, feature]));
 

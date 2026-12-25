@@ -7,7 +7,7 @@ date: 2026-11-04
 
 # Uoink vs Readwise Reader
 
-Pick Readwise Reader if you want a polished reading app on your phone, e-reader and desktop, with sync, highlights and text-to-speech. Pick Uoink if you are on Windows or an Apple Silicon Mac (preview) and want YouTube videos, podcasts and X posts saved as files on your own disk, where your AI can search and cite them without an account.
+Pick Readwise Reader if you want a polished reading app on your phone, e-reader and desktop, with sync, highlights and text-to-speech. Pick Uoink if you are on Windows or an Apple Silicon Mac (preview) and want YouTube videos and podcasts saved as files on your own disk, where your AI can search and cite them without an account.
 
 Both tools now connect to AI assistants over MCP, so that is no longer the dividing line. The real difference is what each is built for and where the library lives. Reader is a reading app, and your library syncs through your Readwise account. Uoink is a research library for video and audio, kept on your own disk.
 
@@ -38,8 +38,8 @@ Both tools now connect to AI assistants over MCP, so that is no longer the divid
 | Account | None | Readwise account; the MCP connection signs in with it [3] |
 | Platforms | Windows 10/11, a Mac preview for Apple Silicon (macOS 15 or later), and headless Linux for agents | iOS, Android, web, Mac and Windows desktop apps, Chrome, Firefox and Safari extensions, e-ink mode [1] |
 | YouTube | Timestamped transcript, screenshots, top comments, channel context and metadata | Watch alongside a time-synced transcript; uses the creator's captions or YouTube's auto-generated ones, with an optional enhanced transcript [4] |
-| Podcasts | Watches RSS and Atom feeds; optional auto-ingest downloads new episodes and transcribes them locally with WhisperX | Share an episode from Spotify, Overcast or Apple Podcasts to save a transcript; built as "a podcast companion, rather than a full podcast player" [5] |
-| X (Twitter) | Post text and X video | Threads saved as one document, with only the original poster's tweets [5] |
+| Podcasts | Watches RSS and Atom feeds; optional auto-ingest downloads new episodes and transcribes them locally with Whisper | Share an episode from Spotify, Overcast or Apple Podcasts to save a transcript; built as "a podcast companion, rather than a full podcast player" [5] |
+| X (Twitter) | X Articles from their open tab. Saving X posts and videos [isn’t working right now](/twitter). | Threads saved as one document, with only the original poster's tweets [5] |
 | Articles and files | Web articles. PDF and EPUB import are not among its listed sources. | Web articles through the extension; uploads of PDFs, EPUBs, Markdown and OPML files [5] |
 | Reading tools | A Reader view in the dashboard. Highlighting, text-to-speech and spaced review are not among its features. | Highlighting, text-to-speech and Ghostreader AI on the Reader plan; Daily Review with Full Readwise [2] |
 | AI assistant access | Local MCP server with 100 tools over stdio, a CLI and an OpenAPI bridge. ChatGPT desktop connects with the 42 core tools. | Hosted Readwise MCP server for Claude, ChatGPT, Cursor and others, plus a CLI and an API [2][3] |

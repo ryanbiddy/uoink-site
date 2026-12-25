@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { pageSocials, pageTitle } from "../lib/structured-data";
 import Link from "next/link";
 import { PageShell } from "../components/PageShell";
-import { XSavesNotice } from "../components/XSavesNotice";
 import { CANONICAL_URL, SitePage, pages } from "../content/pages";
 import { Feature, featureCategories, features, featuresByCategory } from "./feature-data";
 import "./row-list.css";
@@ -90,7 +89,6 @@ export default function Page() {
                     <h2 className="display-l">{category.name}</h2>
                     <p className="lede">{category.deck}</p>
                   </div>
-                  {categoryFeatures.some((feature) => feature.slug === "twitter-video") && <XSavesNotice />}
                   <FeatureRows items={categoryFeatures} />
                 </section>
               );

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageShell } from "../../components/PageShell";
-import { XSavesNotice } from "../../components/XSavesNotice";
 import type { SitePage } from "../../content/pages";
 import { comparisonSlugs, getComparison } from "../comparison-data";
 import "../compare.css";
@@ -37,7 +36,6 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         <Link className="eyebrow" href="/compare">All comparisons</Link>
         <h1 className="display-xl">{article.heading}</h1>
         <p className="lede">{article.opening}</p>
-        {/\bX (?:posts|videos)/.test(article.html) && <XSavesNotice />}
         <div className="ctas"><Link className="btn primary large" href="/install">Get Uoink</Link></div>
       </div></div></section>
       <section className="section flush"><div className="container"><div className="doc comparison-prose" dangerouslySetInnerHTML={{ __html: article.html }} /></div></section>
