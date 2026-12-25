@@ -197,7 +197,7 @@
   },
   "/compare/readwise-reader": {
     "date": "2026-12-25",
-    "digest": "9eac0a4973360d5c4e35d1a6758756e0348d52d41e912ced33c62f424d94f462"
+    "digest": "89ca0f7d301cbfbc8aec89a9fc97d3abe88f85cdd21fbf5af8ffc6573e10ba0c"
   },
   "/compare/recall": {
     "date": "2026-12-25",
@@ -209,7 +209,7 @@
   },
   "/compare/youtube-transcript-mcp": {
     "date": "2026-12-25",
-    "digest": "a545dad1b9e740cc3b0132b1eca4a0e04d230cda8735e7539455e4e605511cc5"
+    "digest": "453579b6fe5733a2e9d4c0572aed568f9298af6e14d2420a82aca19c17db951e"
   },
   "/cookbook/openrouter": {
     "date": "2026-12-15",
@@ -221,7 +221,7 @@
   },
   "/developers": {
     "date": "2026-12-25",
-    "digest": "85a686fbec7640f1227ba8bdd221b85b292f75f93ab2b2239b4cec5a21ba95f9"
+    "digest": "e9606893f8f6ca0d60e84a36e3b7f8f4a8cb5ae37fad3ee051d2c215b0e6d749"
   },
   "/facts": {
     "date": "2026-12-25",
@@ -861,7 +861,7 @@
   },
   "/sources": {
     "date": "2026-12-25",
-    "digest": "c1fc8c0440726d4a142d0c6ea79b61ebe95ead821c2522d785337c0530ab204f"
+    "digest": "98cffb2c13b27a4e6b084255ff20f8b0f67db14814100f9e2d67d0f53c911cd3"
   },
   "/sources/podcasts": {
     "date": "2026-12-25",
@@ -869,7 +869,7 @@
   },
   "/sources/youtube": {
     "date": "2026-12-25",
-    "digest": "e3aec221fe59b8492c7df14e5080f5a3acd7d38e02fda9b58eacfc4094b3c5c0"
+    "digest": "66838b2cb097a5f6bfce8713e4fa5d4f78c630a91d3dea3dc15cd38406399e3e"
   },
   "/terms": {
     "date": "2026-12-23",

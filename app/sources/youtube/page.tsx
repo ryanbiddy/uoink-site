@@ -49,7 +49,7 @@ const faq: FaqItem[] = [
   {
     question: "Can Uoink capture private or age-gated videos?",
     answer:
-      "No. Uoink never signs in to YouTube and never uses browser cookies, so it can only capture videos YouTube shows to anyone. A public video can still fail: when YouTube asks for a bot check, Uoink tries local Whisper, and if the audio is blocked too, the save waits in the queue or is refused. After three bot checks in 15 minutes, Uoink stops asking YouTube for captions for 30 minutes and transcribes locally.",
+      "No. Uoink never signs in to YouTube and never uses browser cookies, so it can only capture videos YouTube shows to anyone. A public video can still fail: when YouTube asks for a bot check, a full save tries local Whisper, and if the audio is blocked too, the save waits in the queue or is refused. After three bot checks in 15 minutes, Uoink stops asking YouTube for captions for 30 minutes and transcribes locally.",
   },
   {
     question: "Do I need to install anything for YouTube's player checks?",
