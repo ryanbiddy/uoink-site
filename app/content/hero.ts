@@ -73,12 +73,12 @@ export function homeHtml(o: HomeLinks): string {
 <div class="container hm-hero-grid">
 <div class="hm-hero-copy">
 <h1 id="u-headline">Uoink that shit.</h1>
-<p class="hm-hero-line">Save a YouTube video or podcast. Weeks later, type a few words you remember and jump straight to the moment you heard them. Your library lives on your computer.</p>
+<p class="hm-hero-line">For people who learn from YouTube and podcasts. Save one, and weeks later type a few words you remember to jump straight to the moment you heard them. Your library lives on your computer.</p>
 <div class="hm-downloads desktop-only">
 <a class="btn primary with-logo" data-download="windows" href="${o.windowsUrl}">${o.windowsMark}Download for Windows</a>
 <a class="btn ghost with-logo" data-download="mac" href="${o.macUrl}">${o.macMark}Download for Mac (preview)</a>
 </div>
-<p class="hm-try">Free. No Uoink account needed. <a class="hm-link" href="/youtube-summarizer">See an example before you install</a></p>
+<p class="hm-try">Start with one YouTube link. Free, no Uoink account needed. <a class="hm-link" href="/youtube-summarizer">See an example before you install</a></p>
 <blockquote class="hm-proof">
 <p>“${quote("lesson", "verify")}”</p>
 <cite>${receipt("lesson", "verify")} Boris Cherny</cite>
@@ -89,7 +89,7 @@ ${phoneBlockHtml()}
 </div>
 <ol class="hm-flow" id="u-flow" aria-label="How Uoink works, in three steps">
 <li class="hm-step hm-step-watch">
-<p class="hm-cap"><span class="hm-num" aria-hidden="true">1</span>Save with the Chrome button</p>
+<p class="hm-cap"><span class="hm-num" aria-hidden="true">1</span>Paste a link or click Uoink</p>
 <div class="hm-win hm-watch">
 <div class="hm-video">${cover("source-lesson", "Boris Cherny on stage at YC Startup School", 640, 360, true)}<span class="hm-bar" aria-hidden="true"><i></i></span><span class="hm-video-time"><b>${time("lesson", "verify")}</b> / ${label("sources.lesson.length")}</span></div>
 <div class="hm-watch-meta">
@@ -108,7 +108,7 @@ ${readerRow("lesson", "verify")}
 </div>
 </li>
 <li class="hm-step hm-step-ask">
-<p class="hm-cap"><span class="hm-num" aria-hidden="true">3</span>Your AI quotes it, with the minute</p>
+<p class="hm-cap"><span class="hm-num" aria-hidden="true">3</span>Connect Claude and ask for the quote</p>
 <div class="hm-win hm-chat">
 <p class="hm-ask">Where did I hear that an agent should check its own work?</p>
 <div class="hm-answer"><p><span class="hm-example-label">Example answer</span> Boris Cherny said “${quote("lesson", "verify")}” in his YC talk.</p>${receipt("lesson", "verify")}</div>
