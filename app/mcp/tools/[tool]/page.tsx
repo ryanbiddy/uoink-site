@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!tool) notFound();
   const title = toolTitle(tool);
   const description = name === "uoink_x" && !X_SAVES_WORK
-    ? "Reference for uoink_x, the tool that saves an X post. It isn’t working right now, because X blocked the way Uoink reads public posts."
+    ? "Reference for uoink_x, the tool that saves an X post, which isn’t working right now because X blocked the way Uoink reads public posts."
     : toolDescription(tool);
   const url = `https://uoink.app${toolPath(tool.name)}`;
   return {

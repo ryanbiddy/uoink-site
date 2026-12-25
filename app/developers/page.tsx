@@ -53,7 +53,7 @@ export const metadata: Metadata = {
 // uoink_x stays in the tool list, so it has to say that it fails for now.
 function toolDescription(name: string, description: string) {
   return name === "uoink_x" && !X_SAVES_WORK
-    ? `${description} Not working right now: X blocked the way Uoink reads public posts.`
+    ? `${description.replace(/\.$/, "")} (it isn’t working right now, because X blocked the way Uoink reads public posts).`
     : description;
 }
 

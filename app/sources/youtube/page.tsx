@@ -49,7 +49,7 @@ const faq: FaqItem[] = [
   {
     question: "Can Uoink capture private or age-gated videos?",
     answer:
-      "No. Uoink never signs in to YouTube and never uses browser cookies, so it can only capture videos YouTube shows to anyone. A public video can still fail: when YouTube asks for a bot check, a full save tries local Whisper, and if the audio is blocked too, the save waits in the queue or is refused. After three bot checks in 15 minutes, Uoink stops asking YouTube for captions for 30 minutes and transcribes locally.",
+      "No. Uoink never signs in to YouTube and never uses browser cookies, so it can only capture videos YouTube shows to anyone. A public video can still fail: when YouTube asks for a bot check, a full save tries local Whisper, and if the audio is blocked too, the save waits in the queue or is refused. After three bot checks in 15 minutes, Uoink stops asking YouTube for captions for 30 minutes. Full saves can still try Whisper in that time, and light saves skip it. When Whisper wrote the transcript after a bot check, the save's note in Library says so.",
   },
   {
     question: "Do I need to install anything for YouTube's player checks?",
@@ -102,10 +102,10 @@ export default function Page() {
                 Save a YouTube transcript you can <em>search later.</em>
               </h1>
               <p className="lede">
-                Uoink is a free desktop app for finding something you heard on YouTube. Save a video and its words land on your own computer with a timestamp on each line, plus screenshots and comments if you want them. Search every video you saved, or ask Claude, ChatGPT or your agent.
+                Uoink is a free desktop app for finding something you heard on YouTube. Save a video and its captions land on your own computer with a timestamp on each line, plus screenshots and comments if you want them. Search every video you saved, or ask Claude, ChatGPT or your agent.
               </p>
               <p className="body-l">
-                Uoink uses the captions when YouTube has them. When it doesn’t, Uoink can transcribe the audio on your computer, if YouTube lets it download. Private and age-gated videos don’t work.
+                Uoink uses the captions when YouTube has them. When it doesn’t, a full save can transcribe the audio on your computer, if YouTube lets it download. Some videos still save without a transcript, and Uoink says so. Private and age-gated videos don’t work.
               </p>
               <div className="ctas">
                 <Link className="btn primary large" href="/install">

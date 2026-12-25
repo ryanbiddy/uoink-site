@@ -205,7 +205,7 @@
   },
   "/compare/snipd": {
     "date": "2026-12-25",
-    "digest": "bcceee875729f794150fbce3822dedebf20c635b8c850f430bb6a450e7119d6e"
+    "digest": "6bfe5f10b679756d3aeac5aec3c954aae6717849d58d9827bf1d29a92593e4a7"
   },
   "/compare/youtube-transcript-mcp": {
     "date": "2026-12-25",
@@ -221,11 +221,11 @@
   },
   "/developers": {
     "date": "2026-12-25",
-    "digest": "e9606893f8f6ca0d60e84a36e3b7f8f4a8cb5ae37fad3ee051d2c215b0e6d749"
+    "digest": "131e7badf6fc14ce1f4d18480e032407e96de77d96b9046935643694cb108052"
   },
   "/facts": {
     "date": "2026-12-25",
-    "digest": "b3eb042a6710c703e5778e9fee6beec9a46a0e66ccb90a5a7740497d9c5380f2"
+    "digest": "927457086c970e0badde4785fe4dbf318f93f855ec53635e38e61980623c17c6"
   },
   "/features": {
     "date": "2026-12-25",
@@ -297,7 +297,7 @@
   },
   "/features/get-transcript": {
     "date": "2026-12-25",
-    "digest": "bfd7d72bcbec4c0b897b238c6ccbb962370c024961b57fbac010bc458eb201ad"
+    "digest": "f4c72bea7ccef537e233c58c0af1aa6fcc63b4e3f83a191b5c13febf6e51c028"
   },
   "/features/hacker-news": {
     "date": "2026-12-23",
@@ -357,7 +357,7 @@
   },
   "/features/podcast-feeds": {
     "date": "2026-12-25",
-    "digest": "730427f3d739178dbaa73a6c4af05b7cd36116d3a7218d4d1be4a9ac5682053b"
+    "digest": "208312abac27eee04f88ecca63a158b3b0872ff0bb1c8fac09f231b2ed5c21b2"
   },
   "/features/reddit-threads": {
     "date": "2026-12-23",
@@ -833,7 +833,7 @@
   },
   "/mcp/tools/uoink_x": {
     "date": "2026-12-25",
-    "digest": "ab307c0c372e9c5ca1eef05a7da2df89151da0e318e14f1c64853696e49986a0"
+    "digest": "23684c0e23842b0a42d2c96995ed07ca152ef14d8215106a37c26cd681c668ff"
   },
   "/mcp/tools/update_user_taste": {
     "date": "2026-12-23",
@@ -861,15 +861,15 @@
   },
   "/sources": {
     "date": "2026-12-25",
-    "digest": "98cffb2c13b27a4e6b084255ff20f8b0f67db14814100f9e2d67d0f53c911cd3"
+    "digest": "ab02244ffe3055180294e24a8d98d8c60fe46cffd742aa7c8a0c0e336076969f"
   },
   "/sources/podcasts": {
     "date": "2026-12-25",
-    "digest": "9ed12f260d7cc140282d1ceb401d2673bbef783ccd8bad8be29ae93a88b28885"
+    "digest": "289805e37a36f908fa081e6f01b9ee751a685c8ccbbbd84fd254cedf6c1e0252"
   },
   "/sources/youtube": {
     "date": "2026-12-25",
-    "digest": "66838b2cb097a5f6bfce8713e4fa5d4f78c630a91d3dea3dc15cd38406399e3e"
+    "digest": "67bc916c32c80cd45d7251192ca36865c93105a19efae5f1fb3468b6c5f06763"
   },
   "/terms": {
     "date": "2026-12-23",
@@ -885,7 +885,7 @@
   },
   "/use-cases/search-podcasts-with-ai": {
     "date": "2026-12-25",
-    "digest": "eda16288f5647f7bba3c93534ba14aad76d31aab894ac6b402d6d102e750330e"
+    "digest": "7ebb7cf4512468ef93bcfb831976487e2dd103e3411f57810e902ac4a42a1ac2"
   },
   "/use-cases/youtube-transcript-mcp-server": {
     "date": "2026-12-25",
