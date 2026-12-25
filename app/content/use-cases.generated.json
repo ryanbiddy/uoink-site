@@ -2,7 +2,7 @@
   "facts": {
     "opening": "Let your AI search the library and cite timestamps.",
     "youtube": "Capture YouTube videos with transcripts, frames, and comments, and pin the moment you were watching. A video without captions needs audio YouTube lets Uoink download.",
-    "podcasts": "Paste an Apple Podcasts episode link to transcribe that episode. Following a show only lists new episodes until you turn on standing capture for it in Sources.",
+    "podcasts": "Paste an Apple Podcasts episode link to transcribe that episode, if it is among the show's latest 200. Following a show only lists episodes until you turn on standing capture for it in Sources, which starts with up to 25 recent ones.",
     "storage": "Keep everything on your disk as Markdown + JSON, with a local search index.",
     "search": "Quote a passage only when passage_verified is true. Use passage.text for the words. A clip timestamp can precede the line you want.",
     "platform": "Windows 10/11, a Mac preview for Apple Silicon (macOS 15 or later), and headless Linux for agents."
@@ -55,7 +55,7 @@
     {
       "slug": "search-podcasts-with-ai",
       "title": "Search podcasts with AI",
-      "sourceFact": "Paste an Apple Podcasts episode link to transcribe that episode. Following a show only lists new episodes until you turn on standing capture for it in Sources.",
+      "sourceFact": "Paste an Apple Podcasts episode link to transcribe that episode, if it is among the show's latest 200. Following a show only lists episodes until you turn on standing capture for it in Sources, which starts with up to 25 recent ones.",
       "description": "Find a conversation in your saved podcast transcripts. Search by phrase, narrow the results to one episode and check the words against the audio.",
       "intro": "Remember a phrase but forgot which episode it came from? Search your transcribed episodes, then use the show, episode title and time to check the conversation.",
       "guide": "podcast-feeds",

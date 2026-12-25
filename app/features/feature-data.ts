@@ -373,7 +373,7 @@ const allFeatures: Feature[] = [
       "Read the source and language fields, plus the reason for any fallback.",
       "Use include_timestamps for timed text and next_cursor for longer transcripts."
     ],
-    behindScenes: "The saved-copy path needs no network. Caption requests use your own connection; Whisper runs locally. YouTube can block cloud IPs, and transcription helps only when the audio download works. A fallback explains why it ran instead of hiding the caption failure. When YouTube's bot check blocks captions, Uoink tries local Whisper. If the audio is blocked too, the save waits in the queue or is refused. Uoink never signs in to YouTube or uses browser cookies.",
+    behindScenes: "The saved-copy path needs no network. Caption requests use your own connection; Whisper runs locally. YouTube can block cloud IPs, and transcription helps only when the audio download works. A fallback explains why it ran instead of hiding the caption failure. When YouTube's bot check blocks captions, Uoink tries local Whisper. If YouTube blocks the audio too, get_transcript returns an error that says why. Uoink never signs in to YouTube or uses browser cookies.",
     mcpTools: ["get_transcript"],
     related: ["check-video-quotes", "deep-research", "mcp-server", "headless-linux"],
     cta: "Ask your connected agent for a YouTube transcript and check its source field.",
@@ -926,10 +926,10 @@ const allFeatures: Feature[] = [
       "episodes",
       "locally"
     ],
-    "whatItDoes": "Follow a podcast RSS or Atom feed, or paste an Apple Podcasts show link to follow its feed. An Apple Podcasts episode link saves just that episode. Following a show only lists its new episodes. When you turn on standing capture for that show, Uoink downloads new episodes and transcribes them on your computer.",
+    "whatItDoes": "Follow a podcast RSS or Atom feed, or paste an Apple Podcasts show link to follow its feed. An Apple Podcasts episode link saves just that episode. The episode has to be among the show's latest 200. Following a show only lists its episodes. When you turn on standing capture for that show, Uoink downloads up to 25 recent episodes, then new ones as they come out, and transcribes them on your computer. It starts up to 10 a day for each show.",
     "gettingStarted": [
       "Paste an RSS feed or an Apple Podcasts show link into Library.",
-      "In Sources, turn on standing capture for that show. Until you do, Uoink lists new episodes without their transcripts.",
+      "In Sources, choose Turn On Standing Capture on that show, then Confirm & Enable. Uoink starts with up to 25 recent episodes. Until you turn it on, episodes are listed without transcripts.",
       "Search the episodes once they are transcribed."
     ],
     "behindScenes": "Feed, episode, local transcription, and episode_to_corpus tools are available over stdio.",

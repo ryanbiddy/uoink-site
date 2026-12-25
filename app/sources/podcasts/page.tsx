@@ -35,12 +35,12 @@ const faq = [
   {
     question: "Can I paste an Apple Podcasts link?",
     answer:
-      "Yes. Paste a show link to follow its feed, or an episode link to save just that episode. Uoink sends the show ID to Apple to find the publisher's feed. Episodes sort by release date even when a show changes its date format, and same-titled episodes keep their own audio.",
+      "Yes. Paste a show link to follow its feed, or an episode link to save just that episode. The episode has to be among the show's latest 200. Uoink sends the show ID to Apple to find the publisher's feed. Episodes sort by release date even when a show changes its date format, and same-titled episodes keep their own audio.",
   },
   {
     question: "Are podcast feeds uploaded to Uoink?",
     answer:
-      "No. Your own computer checks the feeds. It downloads and transcribes the episodes you save, or new ones once you turn on standing capture for a show.",
+      "No. Your own computer checks the feeds. It downloads and transcribes the episodes you save. If you turn on standing capture for a show, it also does up to 25 recent episodes and new ones as they come out.",
   },
   {
     question: "Can Uoink suggest podcast episodes?",
@@ -118,12 +118,12 @@ feed, episode URL, duration, publish date
               <li>
                 <span className="num">01</span>
                 <h3>Pick an episode or a show.</h3>
-                <p>Paste an Apple Podcasts episode link into Library to save that episode. To follow a show, paste its RSS feed or Apple Podcasts show link.</p>
+                <p>For one episode, paste its Apple Podcasts link into Library and press Enter. It has to be among the show’s latest 200 episodes. To follow a show, open <strong>Sources</strong>, choose <strong>Podcast RSS</strong>, paste the feed’s address and click <strong>Subscribe</strong>.</p>
               </li>
               <li>
                 <span className="num">02</span>
                 <h3>For a show, turn on transcripts.</h3>
-                <p>Following a show only lists its new episodes. In Sources, choose <strong>Turn On Standing Capture</strong> on that show and Uoink downloads and transcribes new ones. For older episodes, use <strong>Save a whole show</strong>.</p>
+                <p>Following a show only lists its episodes. To transcribe them, choose <strong>Turn On Standing Capture</strong> on that show, then <strong>Confirm &amp; Enable</strong>. Uoink starts with up to 25 recent episodes and adds new ones as they come out, up to 10 a day for each show. For the rest of the back catalog, use <strong>Save a whole show</strong>.</p>
               </li>
               <li>
                 <span className="num">03</span>

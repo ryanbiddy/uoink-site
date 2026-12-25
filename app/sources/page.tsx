@@ -68,7 +68,7 @@ const sources: {
   {
     title: "Podcasts",
     status: "shipped",
-    capture: "Paste an Apple Podcasts episode link to transcribe it on your computer, or save a show's back catalog. Following a feed only lists new episodes until you turn on standing capture.",
+    capture: "Paste an Apple Podcasts episode link to transcribe it on your computer, or save a show's back catalog. Following a feed only lists episodes until you turn on standing capture, which starts with up to 25 recent ones.",
     corpus: "Timestamped transcript, episode details and show context. Speaker labels are optional.",
     output: "Interview notes, guest research, finding a line you half remember.",
     logos: ["apple-podcasts"],

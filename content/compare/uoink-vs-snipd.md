@@ -9,7 +9,7 @@ date: 2026-11-04
 
 Pick Snipd if you listen to podcasts on your phone and want a player that saves a moment when you tap your headphones, shows the transcript as you listen and sends your snips to Notion, Obsidian or Readwise. Pick Uoink if you are on Windows or an Apple Silicon Mac (preview) and want podcast transcripts saved as files on your own disk, next to your YouTube videos and Reddit threads. Claude, Cursor and Codex can connect to either one.
 
-These are different kinds of tools, and you could use both. Snipd is where you listen. Uoink does not play podcasts. It follows a show's RSS feed, transcribes new episodes on your computer once you turn on standing capture for that show, and adds them to one library that your AI searches through a local MCP server.
+These are different kinds of tools, and you could use both. Snipd is where you listen. Uoink does not play podcasts. It follows a show's RSS feed, transcribes up to 25 recent episodes and then new ones on your computer once you turn on standing capture for that show, and adds them to one library that your AI searches through a local MCP server.
 
 ## Pick Snipd if
 
@@ -37,13 +37,13 @@ These are different kinds of tools, and you could use both. Snipd is where you l
 | What it is | A desktop app that keeps a local library of the podcasts, videos and posts you study, for your AI to search and cite | "The Podcast App for Knowledge Seekers" [1] |
 | Listening | Not a podcast player | A full player, with auto downloads and smart downloads [2] |
 | Platforms | Windows 10/11, a Mac preview for Apple Silicon (macOS 15 or later), and headless Linux for agents | iPhone and Android apps, with CarPlay, Android Auto and Apple Watch [2][4][5] |
-| How podcasts get in | Paste an Apple Podcasts episode link, or follow a show's RSS or Atom feed. New episodes are downloaded and transcribed on your computer once you turn on standing capture for that show | Listen in the app. Snipd processes "the most popular shows" itself, and Premium adds 900 minutes a month of AI processing for other episodes [2] |
+| How podcasts get in | Paste an Apple Podcasts episode link, or follow a show's RSS or Atom feed. Once you turn on standing capture for that show, up to 25 recent episodes and then new ones are downloaded and transcribed on your computer | Listen in the app. Snipd processes "the most popular shows" itself, and Premium adds 900 minutes a month of AI processing for other episodes [2] |
 | Transcripts | Saved as files and added to the searchable library | "Read along and search full episode transcripts with speaker identification," [3] and export a full transcript [8]. The free plan covers AI features for 2 episodes a week [2] |
 | Highlights | Not a feature | Snips by tapping your headphones, each with audio, transcript and summary [1] |
 | Other sources | YouTube, web articles, Reddit threads | Your own audio files and YouTube videos, on Premium [2][3] |
-| AI assistant access | Local MCP server with 100 tools over stdio, a CLI and an OpenAPI bridge. ChatGPT desktop connects with the 36 core tools. | An MCP server at mcp.snipd.com for Claude, ChatGPT, Codex, Cursor and others. It searches your snips, your shows and all public podcasts. Searches and summaries use AI credits, and full transcripts need Premium [7]. Also chat inside the app (Premium) [2] |
+| AI assistant access | Local MCP server with 100 tools over stdio, a CLI and an OpenAPI bridge. ChatGPT desktop connects with the 36 core tools. | An MCP server at mcp.snipd.com for Claude, ChatGPT, Codex, Cursor and others. It lists your snips and shows, and searches what was said across all public podcasts. Finding a show or episode by name is free. Transcript searches and summaries use AI credits, and full transcripts need Premium and credits [7]. Also chat inside the app (Premium) [2] |
 | Export | The files are already on your disk; cited range export, with chapters and speaker labels when the item has them | Snips sync to Readwise, Notion, Obsidian and Glasp, or export as Markdown for Obsidian, Bear and Logseq [2][3]. Full transcripts export too [8] |
-| Price | Free, open source (MIT) | Free plan. Premium is $6.99 a month on the annual plan, with a one-week free trial [2]. The US App Store lists $83.90 a year or $11.99 a month [4] |
+| Price | Free, open source (MIT) | Free plan. Snipd lists Premium at $6.99 a month with a one-week free trial [2]. App stores list other prices, so check yours [4] |
 
 ## Privacy and where your data lives
 
@@ -54,14 +54,14 @@ These are different kinds of tools, and you could use both. Snipd is where you l
 ## Price
 
 - **Uoink:** free and MIT-licensed. Optional AI features use your own Anthropic key, and optional paid discovery uses your own ScrapeCreators key, so those costs bill to your own accounts. [U1][U2]
-- **Snipd:** the Free plan has unlimited listening and core features, with AI features for 2 episodes a week. Premium is listed at $6.99 a month on the annual plan with a one-week free trial. The US App Store lists $83.90 a year or $11.99 a month. It adds unlimited AI features on processed episodes, chat, imports, custom prompts and 900 minutes a month of AI processing. Snipd notes that prices may vary by country. [2][4]
+- **Snipd:** the Free plan has unlimited listening and core features, with AI features for 2 episodes a week. Snipd lists Premium at $6.99 a month with a one-week free trial. It adds unlimited AI features on processed episodes, chat, imports, custom prompts and 900 minutes a month of AI processing. Snipd notes that prices may vary by country, and app stores list other prices. [2][4]
 
 ## Uoink's honest limits
 
 - **Windows 10 and 11, plus a Mac preview for Apple Silicon (macOS 15 or later).** Intel Macs are not supported, and there’s no native mobile app. Snipd lives on your phone, in your car and on your watch.
 - **Reading while you travel.** Pair your phone over Tailscale to read or copy a line. To save a passage in the browser, choose **Remember this phone**, then **Keep text offline**. To pin a moment, open Uoink on your computer. [U3]
 - **Not a player.** You listen somewhere else. Uoink has no headphone snips, no playback queue and no smart downloads.
-- **Podcasts need a feed or an Apple Podcasts link.** A show with no public feed doesn’t work. Following a show lists its new episodes. The audio and transcripts start when you turn on standing capture for it. A single Apple Podcasts episode link works on its own.
+- **Podcasts need a feed or an Apple Podcasts link.** A show with no public feed doesn’t work. Following a show lists its episodes. The audio and transcripts start when you turn on standing capture for it. A single Apple Podcasts episode link works if the episode is among the show’s latest 200.
 - **Transcription takes your computer's time.** Episodes are transcribed locally instead of on a server, so a long backlog takes a while.
 - **Rougher install.** The Windows installer is unsigned, so Windows SmartScreen may warn you (choose More info, then Run anyway). The matching Chrome button comes with the desktop app. You load it once in Developer mode.
 - **Agents must run on the same computer.** An agent has to be able to run Uoink on the computer that holds the library. Choose Connect beside ChatGPT desktop in setup. ChatGPT Classic and browser chats use copy and paste.
