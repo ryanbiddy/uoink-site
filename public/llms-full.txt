@@ -5,9 +5,9 @@
 
 Free, MIT-licensed. No account or Uoink-hosted corpus. Model dependencies can send telemetry. Made by Ryan Biddy (@replayryan), a personal side project.
 
-## Known issue in 3.21.0
+## Known issue: X saves
 
-Saving X posts and videos stops with "X returned HTTP 403" because X closed the public lookup Uoink reads in December 2026. A fix is being tested and is not in the download yet. X Articles saved from their open tab do not use that lookup.
+Saving X posts and videos stops with "X returned HTTP 403" because X blocked the way Uoink reads public posts in December 2026. A fix is being tested and is not in the download yet. X Articles saved from their open tab still have their own route.
 
 ## What's new in 3.21.0
 

@@ -13,7 +13,7 @@ import useCases from "../../content/use-cases.generated.json";
 import { EmbedMode } from "./EmbedMode";
 
 // Features that save X posts or videos, for the known-issue notice.
-const X_FEATURES = ["twitter-video", "right-click-any-link"];
+const X_FEATURES = ["twitter-video", "right-click-any-link", "import-saves"];
 
 type Props = {
   params: Promise<{ slug: string }>;

@@ -1,3 +1,4 @@
+import { XSavesNotice } from "../../../components/XSavesNotice";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -42,6 +43,7 @@ export default async function ToolPage({ params }: Props) {
           <p className="eyebrow">Uoink {toolManifest.version} / tool reference</p>
           <h1>{tool.name}</h1>
           <p className="lede" data-tool-answer>{toolAnswer(tool)}</p>
+          {tool.name === "uoink_x" && <XSavesNotice />}
         </header>
         <nav className="mcp-tool-sections" aria-label="On this page">
           <a href="#inputs">Inputs</a><a href="#outputs">Outputs</a><a href="#example">Example call</a><a href="#related">Related tools</a><a href="#clients">Clients</a>

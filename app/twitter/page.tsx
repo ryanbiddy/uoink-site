@@ -41,7 +41,7 @@ export default function TwitterPage() {
             <span className="eyebrow">twitter video</span>
             <h1 className="display-xl">Turn an X video into a source you can cite.</h1>
             <p className="lede">
-              Right-click a video on X and save it to Uoink. You get a transcript you can search, with a link back to the person who posted it.
+              Uoink is a free desktop app that keeps what you watch as searchable text on your computer. Right-click a video on X and save it. You get a transcript you can search, with a link back to the person who posted it.
             </p>
             <XSavesNotice />
             <div className="ctas">
