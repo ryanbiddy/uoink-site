@@ -62,7 +62,7 @@
     </video:video>
   </url>
   <url><loc>https://uoink.app/creators</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
-  <url><loc>https://uoink.app/developers</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
+  <url><loc>https://uoink.app/developers</loc><lastmod>2026-12-25</lastmod><priority>0.9</priority></url>
   <url><loc>https://uoink.app/facts</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://uoink.app/features</loc><lastmod>2026-12-23</lastmod><priority>0.95</priority></url>
   <url><loc>https://uoink.app/features/build-workspace</loc><lastmod>2026-12-23</lastmod><priority>0.72</priority></url>
@@ -100,7 +100,7 @@
   <url><loc>https://uoink.app/features/reddit-threads</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
   <url><loc>https://uoink.app/features/rediscover</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://uoink.app/features/resurface-for-you</loc><lastmod>2026-12-23</lastmod><priority>0.72</priority></url>
-  <url><loc>https://uoink.app/features/right-click-any-link</loc><lastmod>2026-12-23</lastmod><priority>0.72</priority></url>
+  <url><loc>https://uoink.app/features/right-click-any-link</loc><lastmod>2026-12-25</lastmod><priority>0.72</priority></url>
   <url><loc>https://uoink.app/features/save-a-whole-show</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://uoink.app/features/script-studio</loc><lastmod>2026-12-23</lastmod><priority>0.72</priority></url>
   <url><loc>https://uoink.app/features/shelves</loc><lastmod>2026-12-23</lastmod></url>
@@ -111,7 +111,7 @@
   <url><loc>https://uoink.app/features/taste-anchors</loc><lastmod>2026-12-23</lastmod><priority>0.72</priority></url>
   <url><loc>https://uoink.app/features/thesis-check</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://uoink.app/features/transcription-models</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://uoink.app/features/twitter-video</loc><lastmod>2026-12-23</lastmod><priority>0.72</priority></url>
+  <url><loc>https://uoink.app/features/twitter-video</loc><lastmod>2026-12-25</lastmod><priority>0.72</priority></url>
   <url><loc>https://uoink.app/features/universal-page-uoink</loc><lastmod>2026-12-23</lastmod><priority>0.72</priority></url>
   <url><loc>https://uoink.app/features/writing-studio</loc><lastmod>2026-12-23</lastmod><priority>0.72</priority></url>
   <url><loc>https://uoink.app/features/your-channel</loc><lastmod>2026-12-23</lastmod><priority>0.72</priority></url>
@@ -119,7 +119,7 @@
   <url><loc>https://uoink.app/get</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://uoink.app/how-it-works</loc><lastmod>2026-12-15</lastmod><priority>0.95</priority></url>
   <url><loc>https://uoink.app/install</loc><lastmod>2026-12-23</lastmod><priority>0.95</priority></url>
-  <url><loc>https://uoink.app/mcp</loc><lastmod>2026-12-23</lastmod><priority>0.85</priority></url>
+  <url><loc>https://uoink.app/mcp</loc><lastmod>2026-12-25</lastmod><priority>0.85</priority></url>
   <url><loc>https://uoink.app/mcp/tools/add_allowed_site</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://uoink.app/mcp/tools/add_monitored_playlist</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://uoink.app/mcp/tools/add_podcast_feed</loc><lastmod>2026-12-15</lastmod></url>
@@ -222,11 +222,11 @@
   <url><loc>https://uoink.app/mcp/tools/write_tweet</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://uoink.app/privacy</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
   <url><loc>https://uoink.app/sample</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://uoink.app/sources</loc><lastmod>2026-12-23</lastmod><priority>0.92</priority></url>
-  <url><loc>https://uoink.app/sources/podcasts</loc><lastmod>2026-12-23</lastmod><priority>0.86</priority></url>
-  <url><loc>https://uoink.app/sources/youtube</loc><lastmod>2026-12-13</lastmod><priority>0.92</priority></url>
+  <url><loc>https://uoink.app/sources</loc><lastmod>2026-12-25</lastmod><priority>0.92</priority></url>
+  <url><loc>https://uoink.app/sources/podcasts</loc><lastmod>2026-12-25</lastmod><priority>0.86</priority></url>
+  <url><loc>https://uoink.app/sources/youtube</loc><lastmod>2026-12-25</lastmod><priority>0.92</priority></url>
   <url><loc>https://uoink.app/terms</loc><lastmod>2026-12-23</lastmod><priority>0.5</priority></url>
-  <url><loc>https://uoink.app/twitter</loc><lastmod>2026-12-23</lastmod><priority>0.86</priority></url>
+  <url><loc>https://uoink.app/twitter</loc><lastmod>2026-12-25</lastmod><priority>0.86</priority></url>
   <url><loc>https://uoink.app/use-cases/cite-youtube-timestamps-in-claude</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://uoink.app/use-cases/search-podcasts-with-ai</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://uoink.app/use-cases/youtube-transcript-mcp-server</loc><lastmod>2026-12-15</lastmod></url>

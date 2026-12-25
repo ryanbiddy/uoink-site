@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { DocRule } from "../components/Doc";
 import { PageShell } from "../components/PageShell";
+import { XSavesNotice } from "../components/XSavesNotice";
 import { CANONICAL_URL, SitePage } from "../content/pages";
 
 const page: SitePage = {
@@ -12,7 +13,7 @@ const page: SitePage = {
   mode: "mode-light",
   title: "Twitter Video Transcripts: Save X Videos for AI",
   description:
-    "Capture X and Twitter videos into Uoink, keep creator credit attached, and turn what you learned into grounded drafts.",
+    "Save an X video as a transcript you can search on your computer, with the creator’s handle and a link back to the post. Uoink is free and open source.",
   keywords: [
     "twitter video to ai",
     "x video transcript",
@@ -42,6 +43,7 @@ export default function TwitterPage() {
             <p className="lede">
               Right-click a video on X and save it to Uoink. You get a transcript you can search, with a link back to the person who posted it.
             </p>
+            <XSavesNotice />
             <div className="ctas">
               <Link className="btn primary large" href="/install">
                 Get Uoink

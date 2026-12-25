@@ -69,7 +69,7 @@ const page: SitePage = {
   mode: "mode-dark",
   title: "YouTube Transcripts for AI: Save and Search Videos",
   description:
-    "Save any YouTube video to your own disk as a timestamped transcript, screenshots, and comments, then chat with it in Claude or ChatGPT. Free, local-first.",
+    "Save a YouTube video to your own disk as a timestamped transcript, screenshots and comments. Search every video you saved, or ask Claude or ChatGPT. Free.",
   keywords: [
     "youtube transcript for ai",
     "chat with youtube video",
@@ -99,10 +99,10 @@ export default function Page() {
             <div className="copy">
               <span className="eyebrow">sources / youtube</span>
               <h1 className="display-xl">
-                Uoink the <em>video.</em>
+                Save a YouTube transcript you can <em>search later.</em>
               </h1>
               <p className="lede">
-                Save any YouTube video to your own disk as a timestamped transcript, screenshots, and comments, then chat with it in Claude, ChatGPT, or your agent. One click. Local-first. Free.
+                Uoink is a free desktop app that saves a public YouTube video to your own computer as a timestamped transcript, screenshots and comments. Search every video you saved, or ask Claude, ChatGPT or your agent about them.
               </p>
               <div className="ctas">
                 <Link className="btn primary large" href="/install">

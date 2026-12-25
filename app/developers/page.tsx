@@ -73,7 +73,7 @@ export default function Page() {
                 Use Uoink from any <em>AI agent.</em>
               </h1>
               <p className="lede">
-                Connect over MCP, install the Uoink skill, or use the uoink command to search and cite your local library. MCP exposes {MCP_STDIO_TOOL_COUNT} tools over stdio and {MCP_TOOL_COUNT} in the HTTP registry.
+                Uoink is a free desktop app that keeps transcripts of the videos and podcasts you save on your own computer. Connect over MCP, install the Uoink skill, or use the uoink command to search and cite that library. MCP exposes {MCP_STDIO_TOOL_COUNT} tools over stdio and {MCP_TOOL_COUNT} in the HTTP registry.
               </p>
               <p>Official MCP registry: <code>io.github.ryanbiddy/uoink</code>. Clients and directories that read the registry can find Uoink.</p>
               <p>

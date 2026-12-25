@@ -9,9 +9,9 @@ const page: SitePage = {
   id: "podcasts",
   route: "/sources/podcasts",
   mode: "mode-dark",
-  title: "Podcast RSS to Local AI Corpus",
+  title: "Podcast Transcripts You Can Search on Your Computer",
   description:
-    "Use Uoink to turn podcast RSS feeds and episodes into private local corpora with Whisper transcription and speaker labels.",
+    "Turn podcast episodes into transcripts on your own computer, then search what was said across every show you saved. Free, open source, runs on local Whisper.",
   keywords: ["podcast transcription open source", "podcast to ai", "podcast diarization local", "whisper podcast workflow"],
   html: "",
 };
@@ -66,10 +66,10 @@ export default function Page() {
             <div className="copy">
               <span className="eyebrow">sources / podcasts</span>
               <h1 className="display-xl">
-                Uoink your <em>podcasts</em> too.
+                Search what was said in your <em>podcasts.</em>
               </h1>
               <p className="lede">
-                Add an RSS feed or an episode link and get the transcript on your own computer, in the same library as your videos.
+                Remember the line but not the episode? Uoink is a free desktop app that turns episodes into transcripts on your own computer. Add an RSS feed or an episode link, then search every show you saved at once.
               </p>
               <div className="ctas">
                 <Link className="btn primary large" href="/install">

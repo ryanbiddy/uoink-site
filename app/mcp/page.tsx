@@ -8,7 +8,7 @@ const page = pages.mcp;
 
 export const metadata: Metadata = {
   title: pageTitle(page.title),
-  description: `${MCP_STDIO_TOOL_COUNT} tools over stdio and ${MCP_TOOL_COUNT} in the HTTP registry. Every Uoink tool is available on both transports.`,
+  description: `Uoink’s MCP server lets an AI app search the YouTube and podcast transcripts saved on your computer. See its ${MCP_TOOL_COUNT} tools and their schemas.`,
   keywords: page.keywords,
   alternates: { canonical: page.route },
   ...pageSocials(page),

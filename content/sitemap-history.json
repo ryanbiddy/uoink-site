@@ -220,8 +220,8 @@
     "digest": "dc8f411d9874a317b035b40e77932bdb9b8645fd43e69fb22352ff7a6a622848"
   },
   "/developers": {
-    "date": "2026-12-23",
-    "digest": "702818bf04aa291793c393e60e56779bf87f2c2ca4b4985f31aaceb1f2f2a879"
+    "date": "2026-12-25",
+    "digest": "a8d37b5df7ec851dd327a06c3d713bc680d4cdafb81e0306b7ed7438098e89d9"
   },
   "/facts": {
     "date": "2026-12-15",
@@ -372,8 +372,8 @@
     "digest": "63e92de79583a4f43ac17d6d048177b967a157a29b214626a3680b49dcee6794"
   },
   "/features/right-click-any-link": {
-    "date": "2026-12-23",
-    "digest": "145113526a439b19c96e9e00f0794d3709a23a512aa65d9ab4b9f73be844f0b5"
+    "date": "2026-12-25",
+    "digest": "c002e7d5553793040b0131f5210cb9d976c35ca1a140578cc74c8ae19b4fac3a"
   },
   "/features/save-a-whole-show": {
     "date": "2026-12-23",
@@ -416,8 +416,8 @@
     "digest": "348c7e67d378e0f4e28eef9ffe3f9ceb7635066eab4572efc3a7ddbc3102386a"
   },
   "/features/twitter-video": {
-    "date": "2026-12-23",
-    "digest": "fb76129153b07034649722872eec21a4db9acfff757cfbf623e5e0aea761a0d9"
+    "date": "2026-12-25",
+    "digest": "706dab328023029d37cc2e765af3ddd9ff2c3dbe4941910155a873d3a920c37f"
   },
   "/features/universal-page-uoink": {
     "date": "2026-12-23",
@@ -448,8 +448,8 @@
     "digest": "73bae46b122cd5eacdcd8e1ecabcb01f26dbfaeb5f7767ee8b63038fb8b494ec"
   },
   "/mcp": {
-    "date": "2026-12-23",
-    "digest": "b2722149b9997a692282f351bdcd1dbf636d03d95256b1ce95bdaf3d9b691a8d"
+    "date": "2026-12-25",
+    "digest": "734def2f7f6229283c01d3201de033f102692fff2f2ae6a22231ac0f642f3d12"
   },
   "/mcp/tools/add_allowed_site": {
     "date": "2026-12-15",
@@ -860,24 +860,24 @@
     "digest": "f23c39bfbf3e36980392af1dc3d9e5e23aab822f993bd6c53083155cb20b7bfc"
   },
   "/sources": {
-    "date": "2026-12-23",
-    "digest": "cb25f792a70fa6ceb8a05d6d789bc436bc58bcd9afa8fdceee456b6cf3ea73a6"
+    "date": "2026-12-25",
+    "digest": "14c1338ac371299d03ca8176736b2dd9432431b4edfd9858ae10198613ab3203"
   },
   "/sources/podcasts": {
-    "date": "2026-12-23",
-    "digest": "7ab7b89ae2d72b95770afa7133b5bcdc912e4151aa730cc15efc51e216ba7578"
+    "date": "2026-12-25",
+    "digest": "2520da2b24b0beac11f08fd675d17f7ea2f56da70fc982e5bb85e6d10b977ec1"
   },
   "/sources/youtube": {
-    "date": "2026-12-13",
-    "digest": "e5627d8a4ed6c509a14109cdaf471247c3d593ccc4cf609507203c471613b438"
+    "date": "2026-12-25",
+    "digest": "4a26d7d1f6e19cb7b539066081c86f89497e0d253448ce24837b4694c1eb7f89"
   },
   "/terms": {
     "date": "2026-12-23",
     "digest": "3cd961b720971947e2e99169d3988e17f96105662d5c6954de1368803f2eaa4d"
   },
   "/twitter": {
-    "date": "2026-12-23",
-    "digest": "c897fcd8ff271361f6d3f6afb31ca95cb9353789c521f64eb1934becdf45e5e8"
+    "date": "2026-12-25",
+    "digest": "abe62bb89942593ad22faa508bc5fab858ea8512f1d305e86291582e582a936a"
   },
   "/use-cases/cite-youtube-timestamps-in-claude": {
     "date": "2026-12-15",

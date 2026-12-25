@@ -458,6 +458,7 @@ ${DOC_RULE}
     <article class="docs-main">
       <p class="crumb">For AI agents</p>
       <h1 class="display-l">Uoink MCP <em>manifest.</em></h1>
+      <p>Uoink is a free desktop app that saves YouTube videos, podcasts and articles as transcripts and text on your own computer. Its MCP server lets Claude, Cursor, Codex and other AI apps search that library and cite the timestamp.</p>
       <p>Agents should use this page and <a href="/mcp/manifest.json">/mcp/manifest.json</a> to discover the local server, install path, supported transports, and tool names.</p>
       <p>Official MCP registry: <code>io.github.ryanbiddy/uoink</code>. Clients and directories that read the registry can find Uoink.</p>
       <h2 id="server">Server</h2>

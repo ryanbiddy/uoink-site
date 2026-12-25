@@ -6,7 +6,7 @@ import { SiteFooter } from "../../components/SiteFooter";
 import data from "../../content/use-cases.generated.json";
 import { toolPath } from "../../content/mcp-tool-pages";
 import styles from "./use-case.module.css";
-import { breadcrumbs, JsonLd, socialImages } from "../../lib/structured-data";
+import { breadcrumbs, JsonLd, socialImages, softwareApplication } from "../../lib/structured-data";
 
 export const dynamicParams = false;
 export function generateStaticParams() { return data.pages.map(({ slug }) => ({ slug })); }
@@ -63,6 +63,7 @@ export default async function Page({ params }: Props) {
           <div className="ctas"><Link className="btn primary" href="/install">Install Uoink</Link></div>
         </section>
         <JsonLd data={breadcrumbs([["How it works", "/how-it-works"], [page.title, page.route]])} />
+        <JsonLd data={softwareApplication()} />
       </article>
     </main>
     <SiteFooter />

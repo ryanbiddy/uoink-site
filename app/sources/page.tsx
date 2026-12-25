@@ -5,6 +5,7 @@ import { PageShell } from "../components/PageShell";
 import { PlatformLogoStrip } from "../components/PlatformLogoStrip";
 import type { PlatformLogoKey } from "../components/PlatformLogoStrip";
 import { SitePage } from "../content/pages";
+import { X_SAVES_ISSUE, X_SAVES_WORK } from "../content/known-issues";
 import "../features/row-list.css";
 
 type SourceStatus = "shipped" | "in flight" | "planned";
@@ -13,9 +14,9 @@ const page: SitePage = {
   id: "features",
   route: "/sources",
   mode: "mode-light",
-  title: "Uoink Sources: Video, Podcasts, Articles, Threads",
+  title: "What Uoink Saves: YouTube, Podcasts, X, Reddit, Articles",
   description:
-    "Browse the source types Uoink captures into a local corpus: YouTube, X posts and video, podcasts, Reddit threads, and web articles.",
+    "Keep YouTube videos, podcasts, X posts, Reddit threads and web articles in one searchable library, as Markdown and JSON files on your own computer.",
   keywords: [
     "uoink sources",
     "youtube podcast article corpus",
@@ -52,6 +53,7 @@ const sources: {
     capture: "Right-click video posts, save long posts from the open tab, and save X Articles with Uoink this article.",
     corpus: "Transcript, full post text, quoted posts, post URL, author handle, media metadata, local citation.",
     output: "Credited threads, clip research, launch swipe files.",
+    limits: X_SAVES_WORK ? undefined : `${X_SAVES_ISSUE.title}. ${X_SAVES_ISSUE.body}`,
     logos: ["x"],
     href: "/twitter",
   },
@@ -125,11 +127,7 @@ export default function Page() {
               Every <em>source.</em>
             </h1>
             <p className="lede">
-              Uoink starts with video and podcasts.
-              <br />
-              Articles and threads join the same local library.
-              <br />
-              Each save keeps a link back to where it came from.
+              Uoink is a free desktop app that saves what you watch, hear and read as text files on your own computer. YouTube videos and podcasts sit next to articles and threads, and each save keeps a link back to where it came from.
             </p>
             <div className="ctas">
               <Link className="btn primary large" href="/install">
