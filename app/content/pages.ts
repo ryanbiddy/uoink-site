@@ -241,7 +241,7 @@ get_evidence_card(video_id)</pre>
   </div>
 </section>`,
   "/developers": `<section class="section"><div class="container"><div class="doc"><ul class="doc-list linked"><li><a class="doc-row" href="/developers"><h3>Developers.</h3><p>Give Claude Desktop or Cursor a local library to search and cite. Start with the stdio config or the Claude Desktop bundle.</p><span class="arr-link">Open developer docs -></span></a></li></ul></div></div></section>`,
-  "/sources": `<section class="section"><div class="container"><div class="doc"><ul class="doc-list linked"><li><a class="doc-row" href="/sources"><h3>Sources.</h3><p>Capture YouTube, X video and post text, podcasts, web articles, and Reddit threads into one local library.</p><span class="arr-link">Browse supported sources -></span></a></li></ul></div></div></section>`,
+  "/sources": `<section class="section"><div class="container"><div class="doc"><ul class="doc-list linked"><li><a class="doc-row" href="/sources"><h3>Sources.</h3><p>Capture YouTube, podcasts, web articles, and Reddit threads into one local library.</p><span class="arr-link">Browse supported sources -></span></a></li></ul></div></div></section>`,
 };
 
 const liveSummaries = Boolean(flags.tryApi.enabled && flags.tryApi.url.trim());
@@ -865,7 +865,7 @@ claude plugin install uoink@uoink</pre>
     <div style="display:flex;flex-direction:column;gap:32px">
       <div>
         <h3>1. Capture any source</h3>
-        <p>Save YouTube videos, podcasts, web articles, X video and post text, and Reddit threads. Uoink structures the transcript, frames, comments, and metadata into a clean markdown document on your disk.</p>
+        <p>Save YouTube videos, podcasts, web articles${X_SAVES_WORK ? ", X video and post text," : ""} and Reddit threads. Uoink structures the transcript, frames, comments, and metadata into a clean markdown document on your disk.</p>
       </div>
 
       <div>
@@ -949,7 +949,7 @@ claude plugin install uoink@uoink</pre>
         </div>
         <p style="font-size:14px;color:var(--parchment);margin-bottom:12px"><strong>What it captures:</strong> Video transcripts (both manual and auto-generated), descriptions, comments, and video frames (via the clipboard screenshot utility).</p>
         <p style="font-size:14px;color:var(--parchment-dim);margin-bottom:12px"><strong>How it lands:</strong> Saves directly to your local library as clean Markdown text files with timestamps and optional JSON sidecars.</p>
-        <p style="font-size:13px;color:var(--vermillion)"><strong>Limitations:</strong> Uoink never signs in to YouTube or uses browser cookies, so private and age-gated videos can't be captured. When YouTube's bot check blocks captions, the capture still finishes with local Whisper and says so. After three bot checks in 15 minutes, Uoink pauses YouTube captions for 30 minutes. HD video downloads are throttled by YouTube's rate limits. The Windows installer and the Mac app include Deno so yt-dlp can solve YouTube's player challenges; on Linux, yt-dlp uses Deno 2.3 or newer if it is on your PATH.</p>
+        <p style="font-size:13px;color:var(--vermillion)"><strong>Limitations:</strong> Uoink never signs in to YouTube or uses browser cookies, so private and age-gated videos can't be captured. When YouTube's bot check blocks captions, Uoink tries local Whisper. If the audio is blocked too, the save waits in the queue or is refused. After three bot checks in 15 minutes, Uoink pauses YouTube captions for 30 minutes. HD video downloads are throttled by YouTube's rate limits. The Windows installer and the Mac app include Deno so yt-dlp can solve YouTube's player challenges; on Linux, yt-dlp uses Deno 2.3 or newer if it is on your PATH.</p>
       </article>
 
       <article class="card" id="podcasts" style="border:1px solid var(--ink-dim);padding:24px;border-radius:6px;background:rgba(255,255,255,0.02)">
@@ -1102,7 +1102,7 @@ function toolRows(linkTools = false): string {
   return mcpTools
     .map(
       ([name, description]) =>
-        `<div class="tool-row"><div class="name">${linkTools ? `<a style="text-decoration:underline;text-underline-offset:3px" href="/mcp/tools/${escapeHtml(name)}">${escapeHtml(name)}</a>` : escapeHtml(name)}${mcpStdioToolNames.includes(name) ? "" : '<span class="args">HTTP only</span>'}</div><div class="desc">${escapeHtml(description)}${name === "uoink_x" && !X_SAVES_WORK ? ' <strong>Not working right now.</strong> X blocked the way Uoink reads public posts.' : ""}</div></div>`,
+        `<div class="tool-row"><div class="name">${linkTools ? `<a style="text-decoration:underline;text-underline-offset:3px" href="/mcp/tools/${escapeHtml(name)}">${escapeHtml(name)}</a>` : escapeHtml(name)}${mcpStdioToolNames.includes(name) ? "" : '<span class="args">HTTP only</span>'}</div><div class="desc">${escapeHtml(description)}${name === "uoink_x" && !X_SAVES_WORK ? " <strong>Not working right now.</strong> X blocked the way Uoink reads public posts." : ""}</div></div>`,
     )
     .join("");
 }

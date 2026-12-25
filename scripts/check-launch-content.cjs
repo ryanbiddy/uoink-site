@@ -208,10 +208,23 @@ for (const id of ["windows", "mac", "extension"]) assert.equal(count(installHtml
 assert(installHtml.includes("No command line needed.") && installHtml.includes("Optional: check from a terminal</summary>"), "install: no command line, optional terminal check");
 assert.equal(count(installHtml, "uoink status"), 1, "install: uoink status only in the optional check");
 assert(installHtml.indexOf("uoink status") > installHtml.indexOf("Optional: check from a terminal"), "install: uoink status sits in the optional check");
-// Supported sources match /sources: YouTube, podcasts, Reddit threads, web articles, and X only while X saves work.
+// Supported sources match /sources. X posts and videos are listed only while saving them works.
 const xSavesWork = /X_SAVES_WORK = true;/.test(fs.readFileSync("app/content/known-issues.ts", "utf8"));
+// While X saves are down, no title, description or structured data may offer them, and no HowTo may include them.
+if (!xSavesWork) {
+  const offers = /\bX (?:posts?|videos?|bookmarks|threads)\b|\bTwitter (?:videos?|posts?)\b/i;
+  const admits = /n[’']t (?:working|saving|importing|save)|not working/i;
+  const strings = value => typeof value === "string" ? [value] : value && typeof value === "object" ? Object.entries(value).filter(([key]) => !["url", "item", "sameAs", "@id"].includes(key)).flatMap(([, item]) => strings(item)) : [];
+  for (const file of fs.readdirSync("out", { recursive: true }).map(String).filter(name => name.endsWith(".html") && !/^(?:changelog|privacy)/.test(name))) {
+    const html = fs.readFileSync(`out/${file}`, "utf8");
+    const meta = [...html.matchAll(/<meta (?:name|property)="(?:og:|twitter:)?(?:title|description)" content="([^"]*)"/g)].map(match => match[1].replaceAll("&#x27;", "'"));
+    const data = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(match => strings(JSON.parse(match[1])));
+    for (const text of [...meta, ...data]) assert(!offers.test(text) || admits.test(text), `${file}: offers an X save while X_SAVES_WORK is false: ${text.slice(0, 160)}`);
+  }
+  for (const file of ["public/llms.txt", "public/llms-full.txt"]) assert(/Known issue: X saves/.test(fs.readFileSync(file, "utf8")), `${file}: names the X outage`);
+}
 assert(installHtml.includes("podcasts, Reddit threads and web articles") && installHtml.includes("X posts and videos, ") === xSavesWork && !/YouTube (?:and|or) Reddit/.test(installHtml), "install: full source list");
-assert(pages.home.html.includes("<li>YouTube, podcasts, X posts and videos, Reddit threads and web articles</li>"), "home: Save it lists every shipped source");
+assert(pages.home.html.includes(`<li>YouTube, podcasts, ${xSavesWork ? "X posts and videos, " : ""}Reddit threads and web articles</li>`), "home: Save it lists every shipped source");
 // The home hero offers both downloads: this release's Windows installer and the Mac preview DMG.
 for (const [kind, href, label] of [["windows", WINDOWS_GET_URL, "Download for Windows"], ["mac", MAC_DMG_GET_URL, "Download for Mac (preview)"]]) {
   assert(new RegExp(`<a\\b[^>]*data-download="${kind}"[^>]*href="${href.replace(/[.?*+^$()[\]{}|\\/]/g, "\\$&")}"[^>]*>[\\s\\S]*?${label.replace(/[()]/g, "\\$&")}</a>`).test(pages.home.html), `home: ${label} links to ${href}`);
@@ -324,7 +337,7 @@ assert(entries["3.14.0"].includes('<time datetime="2026-11-04">'), "3.14.0 keeps
 assert(AGENT_SETUP_HTML.includes("<h3>New in 3.14.0</h3>") && !AGENT_SETUP_HTML.includes("New in 3.15.0") && !AGENT_SETUP_HTML.includes("New in 3.15.1") && !AGENT_SETUP_HTML.includes("New in 3.16.0") && !AGENT_SETUP_HTML.includes("New in 3.16.1") && !AGENT_SETUP_HTML.includes("New in 3.16.2") && !AGENT_SETUP_HTML.includes("New in 3.16.3") && !AGENT_SETUP_HTML.includes("New in 3.17.0") && !AGENT_SETUP_HTML.includes("New in 3.18.0") && !AGENT_SETUP_HTML.includes("New in 3.18.1") && !AGENT_SETUP_HTML.includes("New in 3.19.0"), "Agent setup keeps the 3.14.0 feature history");
 for (const name of ["get_transcript", "research_start", "research_discover", "research_capture", "research_status", "research_evidence", "research_publish"]) assert(mcpStdioToolNames.includes(name), `3.14.0 tool: ${name}`);
 for (const fact of ["Deep research", "quote and timestamp", "Network discovery is off", "get_transcript", "saved copy first, then captions", "local Whisper", "Import your saves", "YouTube Watch Later", "X bookmarks", "Reddit saved posts", "Import a saves file", "have not yet been tried in a real browser", "Gone from the web", "Check if saved sources go offline", "Linux (headless)", "Docker, Codespaces", "scripts/linux/install.sh", "docker/capture.Dockerfile", "ffmpeg and ffprobe", "99 tools", "36 in core mode, 9 in search mode and 7 in research mode", "519,322,824 bytes", "unsigned", "Developer ID signed and notarized", "0033_source_availability.sql", "reinstall the 3.14.0 bundle", "does not yet capture newly discovered podcast episodes or search Reddit"]) assert(entries["3.14.0"].includes(fact), `3.14.0: ${fact}`);
-for (const fact of ["Deep research", "get_transcript", "YouTube Watch Later", "X bookmarks", "Reddit saves", "Gone from the web", "Linux"]) assert(pages.home.html.includes(fact), `home 3.14.0: ${fact}`);
+for (const fact of ["Deep research", "get_transcript", "YouTube Watch Later", ...(xSavesWork ? ["X bookmarks"] : []), "Reddit saves", "Gone from the web", "Linux"]) assert(pages.home.html.includes(fact), `home 3.14.0: ${fact}`);
 for (const slug of ["deep-research", "get-transcript", "import-saves", "source-availability", "headless-linux"]) assert(features.some(feature => feature.slug === slug && feature.status === "shipped"), `3.14.0 feature: ${slug}`);
 for (const fact of ["UOINK_MCP_TOOLSET=search", "UOINK_MCP_TOOLSET=research", "Full mode has 100 tools", "36", "9", "7 total", "On Linux (headless)"]) assert(AGENT_SETUP_HTML.includes(fact), `agent setup 3.14.0: ${fact}`);
 for (const fact of ['id="linux"', "v3.21.0 --depth 1", "scripts/linux/install.sh", "ffmpeg and ffprobe", "YouTube can block cloud IPs"]) assert(installPageHtml.includes(fact), `Linux install: ${fact}`);

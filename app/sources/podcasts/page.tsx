@@ -11,7 +11,7 @@ const page: SitePage = {
   mode: "mode-dark",
   title: "Podcast Transcripts You Can Search on Your Computer",
   description:
-    "Turn podcast episodes into transcripts on your own computer, then search what was said across every show you saved. Free, open source, runs on local Whisper.",
+    "Turn podcast episodes into transcripts on your own computer, then search what was said in every episode you saved. Free, open source, runs on local Whisper.",
   keywords: ["podcast transcription open source", "podcast to ai", "podcast diarization local", "whisper podcast workflow"],
   html: "",
 };
@@ -40,7 +40,7 @@ const faq = [
   {
     question: "Are podcast feeds uploaded to Uoink?",
     answer:
-      "No. Your own computer checks the feeds, downloads the audio, transcribes it and saves the text.",
+      "No. Your own computer checks the feeds. It downloads and transcribes the episodes you save, or new ones once you turn on standing capture for a show.",
   },
   {
     question: "Can Uoink suggest podcast episodes?",
@@ -69,7 +69,7 @@ export default function Page() {
                 Search what was said in your <em>podcasts.</em>
               </h1>
               <p className="lede">
-                Remember the line but not the episode? Uoink is a free desktop app that turns episodes into transcripts on your own computer. Add an RSS feed or an episode link, then search every show you saved at once.
+                Remember the line but not the episode? Uoink is a free desktop app that turns the episodes you pick into transcripts on your own computer, then searches all of them at once. Start with one Apple Podcasts episode link.
               </p>
               <div className="ctas">
                 <Link className="btn primary large" href="/install">
@@ -80,10 +80,6 @@ export default function Page() {
                 </Link>
               </div>
               <div className="brand-strip" aria-label="Podcast sources">
-                {/* Spotify logo source: https://newsroom.spotify.com/media-kit/; official Spotify newsroom media-kit logo, unmodified integration callout. */}
-                <span className="logo-chip brand-mark-pill logo-wide" aria-label="Spotify">
-                  <img src="/assets/brand-logos/spotify.png" alt="Spotify" width="130" height="39" loading="lazy" decoding="async" />
-                </span>
                 {/* Apple Podcasts logo source: https://tools.applemediaservices.com/apple-podcasts/identity-guidelines; official Apple Podcasts identity asset, unmodified integration callout. */}
                 <span className="logo-chip brand-mark-pill logo-mark" aria-label="Apple Podcasts">
                   <img src="/assets/brand-logos/apple-podcasts.png" alt="Apple Podcasts" width="30" height="30" loading="lazy" decoding="async" />
@@ -98,12 +94,9 @@ export default function Page() {
               </div>
               <pre className="code-block">{`# Episode title
 feed, episode URL, duration, publish date
-## Speakers
-Speaker 1 / Speaker 2 / Speaker 3
 ## Transcript
-[14:22] Speaker 2: the claim is...
-## Entities
-companies, tools, people, topics`}</pre>
+[14:22] the claim is...
+[14:31] and here is why...`}</pre>
             </figure>
           </div>
         </div>
@@ -124,18 +117,18 @@ companies, tools, people, topics`}</pre>
             <ol className="doc-list numbered">
               <li>
                 <span className="num">01</span>
-                <h3>Add a feed.</h3>
-                <p>Paste a public RSS feed or an episode link into Uoink.</p>
+                <h3>Pick an episode or a show.</h3>
+                <p>Paste an Apple Podcasts episode link into Library to save that episode. To follow a show, paste its RSS feed or Apple Podcasts show link.</p>
               </li>
               <li>
                 <span className="num">02</span>
-                <h3>Uoink transcribes it.</h3>
-                <p>Uoink downloads the audio and turns it into text on your computer with Whisper.</p>
+                <h3>For a show, turn on transcripts.</h3>
+                <p>Following a show only lists its new episodes. In Sources, choose <strong>Turn On Standing Capture</strong> on that show and Uoink downloads and transcribes new ones. For older episodes, use <strong>Save a whole show</strong>.</p>
               </li>
               <li>
                 <span className="num">03</span>
-                <h3>The transcript lands.</h3>
-                <p>The text joins your library with the episode details, any speaker labels, and the people and companies it mentions.</p>
+                <h3>Search what was said.</h3>
+                <p>Whisper turns the audio into text on your computer. It joins your library with the episode details and a timestamp for each line. Speaker labels are optional and off until you set them up.</p>
               </li>
             </ol>
           </div>

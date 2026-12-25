@@ -11,7 +11,7 @@ function extract(pattern) {
 const facts = {
   opening: extract(/^- (Let your AI search the library and cite timestamps\.)$/m),
   youtube: extract(/^- (Capture YouTube videos[^\n]+)$/m),
-  podcasts: extract(/^- Save X posts[^\n]*? (Paste an Apple Podcasts episode link[^\n]+)$/m),
+  podcasts: extract(/^- Save (?:X posts|articles)[^\n]*? (Paste an Apple Podcasts episode link[^\n]+)$/m),
   storage: extract(/^- (Keep everything on your disk[^\n]+)$/m),
   search: extract(/^- Search modes: [^\n]*? (Quote a passage only when passage_verified is true\.[^\n]+)$/m),
   // The platform line: Windows support and the Mac preview status.

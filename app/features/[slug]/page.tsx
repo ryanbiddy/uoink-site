@@ -5,15 +5,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageShell } from "../../components/PageShell";
 import { XSavesNotice } from "../../components/XSavesNotice";
+import { isXFeature } from "../../content/known-issues";
 import { getFeatureLogoKeys, PlatformLogoStrip } from "../../components/PlatformLogoStrip";
 import { CANONICAL_URL, GITHUB_URL, SitePage, VERSION } from "../../content/pages";
 import { Feature, featureBySlug, features, getRelatedFeatures } from "../feature-data";
 import { toolPath } from "../../content/mcp-tool-pages";
 import useCases from "../../content/use-cases.generated.json";
 import { EmbedMode } from "./EmbedMode";
-
-// Features that save X posts or videos, for the known-issue notice.
-const X_FEATURES = ["twitter-video", "right-click-any-link", "import-saves"];
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -72,7 +70,7 @@ export default async function FeaturePage({ params }: Props) {
               )}
               <h1 className="display-xl">{feature.title}</h1>
               <p className="lede">{feature.summary}</p>
-              {X_FEATURES.includes(feature.slug) && <XSavesNotice />}
+              {isXFeature(feature.slug) && <XSavesNotice />}
               <div className="ctas">
                 <a className="btn primary large" href={installUrl}>
                   Install Uoink
