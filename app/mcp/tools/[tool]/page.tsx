@@ -1,3 +1,5 @@
+import { XSavesNotice } from "../../../components/XSavesNotice";
+import { X_SAVES_WORK } from "../../../content/known-issues";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -16,7 +18,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const tool = toolPages.find(tool => tool.name === name);
   if (!tool) notFound();
   const title = toolTitle(tool);
-  const description = toolDescription(tool);
+  const description = name === "uoink_x" && !X_SAVES_WORK
+    ? "Reference for uoink_x, the tool that saves an X post. It isn’t working right now, because X blocked the way Uoink reads public posts."
+    : toolDescription(tool);
   const url = `https://uoink.app${toolPath(tool.name)}`;
   return {
     title: { absolute: title }, description,
@@ -42,6 +46,7 @@ export default async function ToolPage({ params }: Props) {
           <p className="eyebrow">Uoink {toolManifest.version} / tool reference</p>
           <h1>{tool.name}</h1>
           <p className="lede" data-tool-answer>{toolAnswer(tool)}</p>
+          {["uoink_x", "uoink_url", "uoink_page", "import_list"].includes(tool.name) && <XSavesNotice />}
         </header>
         <nav className="mcp-tool-sections" aria-label="On this page">
           <a href="#inputs">Inputs</a><a href="#outputs">Outputs</a><a href="#example">Example call</a><a href="#related">Related tools</a><a href="#clients">Clients</a>

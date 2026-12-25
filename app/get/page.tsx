@@ -19,7 +19,7 @@ import "./get.css";
 
 const title = "Get Uoink for Windows and Mac";
 const description =
-  "Download Uoink for Windows or Mac. Save YouTube videos, podcasts, X posts and articles. Search your library and cite a passage with Claude, Cursor or Codex.";
+  "Download Uoink for Windows or Mac. Save YouTube videos, podcasts and articles. Search your library and cite a passage with Claude, Cursor or Codex.";
 
 export const metadata: Metadata = {
   title: pageTitle(title),

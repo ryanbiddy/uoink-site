@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import { X_SAVES_WORK } from "../content/known-issues";
 import type { ReactNode } from "react";
 
 export type PlatformLogoKey =
@@ -57,7 +58,7 @@ const logoMeta: Record<PlatformLogoKey, LogoMeta> = {
 
 const featureLogos: Record<string, PlatformLogoKey[]> = {
   "in-page-button": ["youtube"],
-  "right-click-any-link": ["youtube", "x"],
+  "right-click-any-link": X_SAVES_WORK ? ["youtube", "x"] : ["youtube"],
   "keyboard-shortcut": ["youtube", "x"],
   "mobile-playlist-bridge": ["youtube"],
   "universal-page-uoink": ["web"],
