@@ -88,7 +88,7 @@ ${phoneBlockHtml()}
 </div>
 <ol class="hm-flow" id="u-flow" aria-label="How Uoink works, in three steps">
 <li class="hm-step hm-step-watch">
-<p class="hm-cap"><span class="hm-num" aria-hidden="true">1</span>Paste a link into Uoink</p>
+<p class="hm-cap"><span class="hm-num" aria-hidden="true">1</span>Paste a link or click Uoink</p>
 <div class="hm-win hm-watch">
 <div class="hm-video">${cover("source-lesson", "Boris Cherny on stage at YC Startup School", 640, 360, true)}<span class="hm-bar" aria-hidden="true"><i></i></span><span class="hm-video-time"><b>${time("lesson", "verify")}</b> / ${label("sources.lesson.length")}</span></div>
 <div class="hm-watch-meta">

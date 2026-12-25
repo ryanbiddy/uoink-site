@@ -92,7 +92,7 @@ async function checkStructure(page) {
   }
   // Hero visual: the real flow, in order, starting above the fold.
   assert.deepEqual(structure.steps.map(s => s.tag), ['LI', 'LI', 'LI'], 'Three flow steps');
-  assert.deepEqual(structure.steps.map(s => [s.number, s.caption]), [['1', 'Paste a link into Uoink'], ['2', 'Open this talk’s transcript'], ['3', 'Connect Claude and ask for the quote']]);
+  assert.deepEqual(structure.steps.map(s => [s.number, s.caption]), [['1', 'Paste a link or click Uoink'], ['2', 'Open this talk’s transcript'], ['3', 'Connect Claude and ask for the quote']]);
   assert(structure.flowTop < structure.viewport.height, 'The product flow starts above the fold');
   assert(structure.video, 'Step 1: the saved video with the Uoink button');
   assert(structure.savedRow, 'Step 2: a saved Library row');
@@ -230,8 +230,8 @@ async function checkGetLinks(page, origin) {
 async function checkAfterDownload(page, origin) {
   const dialog = page.locator('dialog.ad');
   for (const [route, os, words] of [
-    ['/', 'windows', ['More info', 'Run anyway', 'paste a YouTube link']],
-    ['/get', 'windows', ['More info', 'Run anyway', 'paste a YouTube link']],
+    ['/', 'windows', ['Windows protected your PC', 'More info', 'Run anyway', 'different warning, stop', 'paste a YouTube link']],
+    ['/get', 'windows', ['More info', 'Run anyway', 'different warning, stop', 'paste a YouTube link']],
     ['/get', 'mac', ['drag Uoink to Applications', 'Paste a YouTube link']],
   ]) {
     await page.goto(origin + route);
@@ -249,6 +249,15 @@ async function checkAfterDownload(page, origin) {
     for (const word of words) assert(text.includes(word), `${route} ${os}: ${word}`);
     assert.equal(await page.evaluate(() => document.activeElement.id), 'ad-title', `${route} ${os}: focus starts at the heading`);
     assert.equal(await dialog.evaluate(el => el.scrollWidth - el.clientWidth), 0, `${route} ${os}: no sideways scroll`);
+    const view = page.viewportSize();
+    for (const [width, height] of [[320, 700], [390, 400], [view.width, view.height]]) {
+      await page.setViewportSize({width, height});
+      const close = await dialog.locator('button').evaluate(el => {
+        const box = el.getBoundingClientRect(), frame = el.closest('dialog').getBoundingClientRect();
+        return box.top >= frame.top && box.bottom <= frame.bottom && frame.bottom <= innerHeight;
+      });
+      assert(close, `${route} ${os} at ${width}x${height}: Got it is in view`);
+    }
     await page.keyboard.press('Escape');
     assert(!await dialog.isVisible(), `${route} ${os}: Escape closes the steps`);
   }
