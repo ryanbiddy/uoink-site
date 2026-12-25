@@ -176,7 +176,7 @@ function SavingFromX() {
               <span className="eyebrow">if a save fails</span>
               <h2 className="display-m">Seeing &ldquo;X returned HTTP 403&rdquo;?</h2>
               <p className="body-l">
-                You have Uoink 3.21.0 or earlier. X closed the lookup those versions used in December 2026. <Link href="/install">Update to 3.22.0 or later</Link> and save the link again. If a post still won&rsquo;t save, it may be deleted, protected or from a suspended account.
+                You probably have Uoink 3.21.0 or earlier. X closed the lookup those versions used in December 2026. <Link href="/install">Update to 3.22.0 or later</Link> and save the link again. If a post still won&rsquo;t save, it may be deleted, protected or from a suspended account.
               </p>
             </div>
           </div>
