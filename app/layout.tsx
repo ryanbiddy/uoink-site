@@ -2,6 +2,7 @@ import { OG_IMAGE } from "./lib/structured-data";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import Script from "next/script";
+import { AfterDownload } from "./components/AfterDownload";
 import { DownloadAttribution } from "./components/DownloadAttribution";
 import { PhoneGate } from "./components/PhoneGate";
 import { VercelAnalytics } from "./components/VercelAnalytics";
@@ -63,6 +64,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <VercelAnalytics />
         <DownloadAttribution />
+        <AfterDownload />
         <PhoneGate />
         <Script src="/uoink-mark.js" strategy="afterInteractive" />
       </body>

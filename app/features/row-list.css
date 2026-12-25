@@ -9,8 +9,6 @@
 .row-list h2,
 .row-list h3 { width: 100%; }
 .row-list .row-link:hover { color: var(--rust); }
-.row-list > li:has(.row-link:focus-visible) { border-radius: var(--r-sm); outline: 2px solid var(--rust); outline-offset: 4px; }
-.row-list .row-link:focus-visible { outline: 0; }
 
 @media (max-width: 600px) {
   .features-shot { display: none; }

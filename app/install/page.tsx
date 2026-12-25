@@ -153,7 +153,7 @@ export default function Page() {
                 <h3>Windows</h3>
               </header>
               <p className="ip-card-meta">{`${PRODUCT_STATUS.mac.windowsLabel} · ${INSTALLER_SIZE_NOTE}`}</p>
-              <p className="ip-card-status">Unsigned installer. Check the SHA-256 before you open it.</p>
+              <p className="ip-card-status">Unsigned installer, so Windows may say “Windows protected your PC”. Choose More info → Run anyway. Stop if Windows shows a different warning. You can check the SHA-256 first.</p>
               <div className="ip-card-actions">
                 <a className="btn primary with-logo" href={WINDOWS_GET_URL}>{DOWNLOAD_ICON}Download for Windows</a>
                 <a className="ip-sha" href={VERSION_RELEASE_URL}>Windows installer on GitHub</a>
@@ -259,7 +259,7 @@ uoink mcp`}</pre>
                   <li>Download <a href={WINDOWS_GET_URL}>Uoink-Setup-{VERSION_NUMBER}.exe</a>. You can also find the installer and its SHA-256 on the <a href={VERSION_RELEASE_URL}>GitHub release page</a>.</li>
                   <li>The installer is unsigned. <a href="#windows-checksum">Check the file</a> before opening it. Windows SmartScreen may show a warning. Only choose <strong>More info → Run anyway</strong> if you trust the source and the file matches. Stop if Windows reports malware.</li>
                   <li>Setup opens on one screen. Press <strong>Install</strong>. To pick the install folder, the desktop shortcut or the PATH option for AI agents, tick <strong>Choose the install folder and shortcuts</strong> first.</li>
-                  <li>Open Uoink from the Start menu.</li>
+                  <li>Open Uoink from the finish screen or the Start menu. Setup starts with the Chrome button, which is optional. Choose <strong>Skip for now</strong> until you see <strong>Open dashboard</strong>, then paste a YouTube link there.</li>
                 </ol>
               </div>
             </details>
