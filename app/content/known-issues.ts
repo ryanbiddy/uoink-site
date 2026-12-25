@@ -9,5 +9,5 @@ export const X_SAVES_WORK = false;
 
 export const X_SAVES_ISSUE = {
   title: "Saving X posts and videos isn’t working right now",
-  body: "In December 2026, X blocked the way Uoink reads public posts. Saving an X post or video now stops with “X returned HTTP 403.” A fix is being tested and isn’t in the download yet. YouTube, podcasts, Reddit, web pages and X Articles saved from their open tab don’t go through X’s blocked service.",
+  body: "X blocked the way Uoink reads public posts. Saving an X post or video now stops with “X returned HTTP 403.” A fix is being tested and isn’t in the download yet. YouTube, podcasts, Reddit, web pages and X Articles saved from their open tab don’t go through X’s blocked service.",
 };

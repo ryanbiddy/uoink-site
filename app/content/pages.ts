@@ -3,6 +3,7 @@ import { AGENT_SETUP_HTML } from "./agent-setup";
 import { MCP_TOOL_COUNT, MCP_STDIO_TOOL_COUNT, mcpStdioToolNames, mcpTools } from "./mcp-tools";
 import { CLAUDE_CODE_COMMAND, MCP_CURSOR_CONFIG, MCP_STDIO_CONFIG } from "./mcp-config";
 import { GET_BASE, MAC_DMG_GET_URL, PRODUCT_STATUS } from "./product-status";
+import { X_SAVES_WORK } from "./known-issues";
 import release from "../../content/release.json";
 import flags from "../../content/flags.json";
 
@@ -1101,7 +1102,7 @@ function toolRows(linkTools = false): string {
   return mcpTools
     .map(
       ([name, description]) =>
-        `<div class="tool-row"><div class="name">${linkTools ? `<a style="text-decoration:underline;text-underline-offset:3px" href="/mcp/tools/${escapeHtml(name)}">${escapeHtml(name)}</a>` : escapeHtml(name)}${mcpStdioToolNames.includes(name) ? "" : '<span class="args">HTTP only</span>'}</div><div class="desc">${escapeHtml(description)}</div></div>`,
+        `<div class="tool-row"><div class="name">${linkTools ? `<a style="text-decoration:underline;text-underline-offset:3px" href="/mcp/tools/${escapeHtml(name)}">${escapeHtml(name)}</a>` : escapeHtml(name)}${mcpStdioToolNames.includes(name) ? "" : '<span class="args">HTTP only</span>'}</div><div class="desc">${escapeHtml(description)}${name === "uoink_x" && !X_SAVES_WORK ? ' <strong>Not working right now.</strong> X blocked the way Uoink reads public posts.' : ""}</div></div>`,
     )
     .join("");
 }

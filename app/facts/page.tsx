@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { SeoArticle } from "../components/SeoArticle";
+import { XSavesNotice } from "../components/XSavesNotice";
 import { facts, factsTitle, factsOpening, factsDescription } from "../content/seo-pages";
 import { breadcrumbs, JsonLd, LISTINGS, MCP_REGISTRY_URL, pageTitle, socialImages, softwareApplication } from "../lib/structured-data";
 
@@ -41,6 +42,7 @@ export default function FactsPage() {
       <p className="meta"><Link href="/">Uoink home</Link></p>
       <h1>Uoink facts</h1>
       <p className="standfirst">{factsOpening}</p>
+      <XSavesNotice />
       <dl>{rows.map(([label, value]) => <div key={label}><dt><strong>{label}</strong></dt><dd style={{ margin: "6px 0 24px", overflowWrap: "anywhere" }}>{value}</dd></div>)}</dl>
       <h2>How it compares</h2>
       <ul>{comparisons.map(([name, href]) => <li key={href}><Link href={href}>{name}</Link></li>)}</ul>

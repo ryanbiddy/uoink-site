@@ -16,7 +16,7 @@ const page: SitePage = {
   mode: "mode-light",
   title: "What Uoink Saves: YouTube, Podcasts, X, Reddit, Articles",
   description:
-    "Keep YouTube videos, podcasts, X posts, Reddit threads and web articles in one searchable library, as Markdown and JSON files on your own computer.",
+    "Keep YouTube videos, podcasts, Reddit threads and web articles in one searchable library, as Markdown and JSON files on your own computer.",
   keywords: [
     "uoink sources",
     "youtube podcast article corpus",

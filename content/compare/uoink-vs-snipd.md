@@ -1,7 +1,7 @@
 ---
 title: "Snipd vs Uoink for Podcast Transcripts"
 slug: "snipd"
-description: "Snipd lets you save clips as you listen on your phone. Uoink keeps podcast transcripts on disk alongside YouTube videos, X posts and Reddit threads."
+description: "Snipd lets you save clips as you listen on your phone. Uoink keeps podcast transcripts on disk alongside YouTube videos and Reddit threads."
 date: 2026-11-04
 ---
 
