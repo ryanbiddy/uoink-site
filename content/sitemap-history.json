@@ -8,8 +8,8 @@
     "digest": "5dd81f93d6ef1d40bef6bae90982cf27d3c6e0cefae047f847542b160d369b3d"
   },
   "/blog": {
-    "date": "2026-12-23",
-    "digest": "ff3af6ed7b87eddbe5aeffedca9d7045132d80910900b23a778d53c271a9c5cc"
+    "date": "2026-12-25",
+    "digest": "8373067ad716889fac6fd2023ee59b3b292ac2c6e9abad03dac2ae4722c4be2f"
   },
   "/blog/9-hook-types-every-creator-should-recognize": {
     "date": "2026-12-13",
@@ -17,7 +17,7 @@
   },
   "/blog/best-youtube-mcp-servers": {
     "date": "2026-12-25",
-    "digest": "f7219020e204abe672efc882f5a80625c2d37cc98a86b8729ba87ce3bc3ab4ec"
+    "digest": "06a47f3d8e1963a3de805bf287607c29cb9afb58676367cc22f9e32cb505a1fe"
   },
   "/blog/how-to-find-your-channels-overperformer-pattern": {
     "date": "2026-12-13",
@@ -36,8 +36,12 @@
     "digest": "ab3f97cdae21ef26d210ff572c5491c9bfded631d4478a7cb1aa471c59261668"
   },
   "/blog/rss.xml": {
-    "date": "2026-12-13",
-    "digest": "ee500eb07c245421b98489938f7b185cd42230a2b166949628ab781806d6161b"
+    "date": "2026-12-25",
+    "digest": "8463e85b08a20b6195df5cc0548fe5a64860a21533d06578caa540b70247842b"
+  },
+  "/blog/save-youtube-transcripts-on-your-computer": {
+    "date": "2026-12-25",
+    "digest": "5ef9d83c4b071ecdd0190951436cf25fb2ebab686d8ca5aef8a275ae91c49257"
   },
   "/blog/tweet-what-you-learned-from-a-youtube-video": {
     "date": "2026-12-13",
