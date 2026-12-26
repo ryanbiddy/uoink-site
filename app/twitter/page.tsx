@@ -13,7 +13,7 @@ const page: SitePage = {
   mode: "mode-light",
   title: X_SAVES_WORK ? "Save X (Twitter) Posts and Video Transcripts" : "Saving X Posts and Videos: Not Working Right Now",
   description: X_SAVES_WORK
-    ? "Save public X posts and videos on your own computer. Uoink transcribes the speech, keeps the link to the person who posted it, and lets your AI search it."
+    ? "Save public X posts and videos on your own computer. You get the words from a video as text, with the link to the person who posted it, and your AI can search it."
     : "Uoink can’t save X posts or videos right now, because X blocked public lookups. See how to save an X Article from its open tab, and what else still saves.",
   keywords: !X_SAVES_WORK ? ["save x article", "uoink x saves"] : [
     "save x posts",
@@ -99,7 +99,7 @@ function SavingFromX() {
             <span className="eyebrow">saving from X</span>
             <h1 className="display-xl">Save an X post or video as text you can search.</h1>
             <p className="lede">
-              Paste the post&rsquo;s link into Uoink. If someone speaks in the video, Uoink writes down what they said and keeps the link to their post.
+              Paste the post&rsquo;s link into Uoink. If someone speaks in the video, you get their words as text, with the link to their post.
             </p>
             <div className="ctas">
               <Link className="btn primary large" href="/install">
@@ -133,7 +133,7 @@ function SavingFromX() {
             </div>
             <ol className="doc-list numbered">
               {[
-                ["01", "Save the post", "Paste its link in the Uoink dashboard. With the Chrome extension, you can also open the post, right-click its video and choose Uoink video. Uoink transcribes the speech on your computer."],
+                ["01", "Save the post", "Paste its link in the Uoink dashboard. With the Chrome extension, you can also open the post, right-click its video and choose Uoink video. Uoink uses X’s captions when there are any, and otherwise transcribes the speech on your computer."],
                 ["02", "Keep the credit", "The author’s handle and the link to the post are saved with the text."],
                 ["03", "Write from what they said", "Start a post, thread or blog draft from the save in Writing Studio, and credit the person who said it."],
               ].map(([num, title, body]) => (
@@ -177,6 +177,9 @@ function SavingFromX() {
               <h2 className="display-m">Seeing &ldquo;X returned HTTP 403&rdquo;?</h2>
               <p className="body-l">
                 You probably have Uoink 3.21.0 or earlier. X closed the lookup those versions used in December 2026. <Link href="/install">Update to 3.22.0 or later</Link> and save the link again. If a post still won&rsquo;t save, it may be deleted, protected or from a suspended account.
+              </p>
+              <p className="body-l">
+                A post with two or more videos saves as one item with no transcript. A GIF post saves its words only. A pasted link to an X Article is refused, so open the Article in Chrome and use the Uoink button there.
               </p>
             </div>
           </div>

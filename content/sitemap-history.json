@@ -56,8 +56,8 @@
     "digest": "6753885caff0bd50c0fc420c76b5b4cca9b2611dcc245097cb24dc7611d9f105"
   },
   "/changelog": {
-    "date": "2026-12-25",
-    "digest": "6b4a3b0f7ce83cd0fdb78ae829b0c99a7f5ac49092ef3a068739bd654ceb774a"
+    "date": "2026-12-26",
+    "digest": "e6e0eecd69a20079bb91107984eadaed30f039dd6f8ce3331e34bff2c8d90c73"
   },
   "/changelog/3-10-0": {
     "date": "2026-12-23",
@@ -144,8 +144,8 @@
     "digest": "bbe4345fce50d8b613030745c4731d6a0cb2f857d4682f9316122bd691380091"
   },
   "/changelog/3-22-0": {
-    "date": "2026-12-25",
-    "digest": "74b985c172ecd33ba0e24fcf2444f8b226c8f0d03f4885ba8b6d3bfef7b8792a"
+    "date": "2026-12-26",
+    "digest": "60901e16411f759abdd2d3b0815cfc694fb8cbca38dd3ab79de41cab7a0884c8"
   },
   "/changelog/3-4-0": {
     "date": "2026-12-23",
@@ -420,8 +420,8 @@
     "digest": "348c7e67d378e0f4e28eef9ffe3f9ceb7635066eab4572efc3a7ddbc3102386a"
   },
   "/features/twitter-video": {
-    "date": "2026-12-25",
-    "digest": "d6427770762cc3153e62c55095106ae300f75d7d93f1b4a4b7af6c8e1f5c9f80"
+    "date": "2026-12-26",
+    "digest": "d238602e032950b99054c3aa12e062a982d2585e06ef34bbf3c27a11536d7bfc"
   },
   "/features/universal-page-uoink": {
     "date": "2026-12-23",
@@ -864,8 +864,8 @@
     "digest": "f23c39bfbf3e36980392af1dc3d9e5e23aab822f993bd6c53083155cb20b7bfc"
   },
   "/sources": {
-    "date": "2026-12-25",
-    "digest": "fb55e5997358ab2fbad13a1a7fe9813fd557948527c42ceaddd61ccb39f6d679"
+    "date": "2026-12-26",
+    "digest": "96065ff647d6f7903ec829561f9a66e4f8c2026c77a9944bb64e2edaf2fd1362"
   },
   "/sources/podcasts": {
     "date": "2026-12-25",
@@ -880,8 +880,8 @@
     "digest": "3cd961b720971947e2e99169d3988e17f96105662d5c6954de1368803f2eaa4d"
   },
   "/twitter": {
-    "date": "2026-12-25",
-    "digest": "df381054b1e6453c36ecd5c16c4d9a469fbe0337ab1d0aad449a12c95ed9daa2"
+    "date": "2026-12-26",
+    "digest": "e24580fe330f58a5c6ce29c1d02fb18fc1c386f65f56f6e5774f16e451526312"
   },
   "/use-cases/cite-youtube-timestamps-in-claude": {
     "date": "2026-12-25",

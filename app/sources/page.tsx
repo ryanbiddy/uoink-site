@@ -53,7 +53,7 @@ const sources: {
     capture: "Paste a post's link, right-click it in Chrome, or save an X Article with “Uoink this article.”",
     corpus: "The post's text, its author and link, and a transcript if the video has speech.",
     output: "Quotes you can credit, clip research, launch examples.",
-    limits: "Public posts, one per link. X shortens long posts. Saving from the Uoink extension with the post open can get the full text.",
+    limits: "Public posts, one per link. A post with several videos gets no transcript. X shortens long posts. Saving from the Uoink extension with the post open can get the full text.",
     logos: ["x"],
     href: "/twitter",
   } : {

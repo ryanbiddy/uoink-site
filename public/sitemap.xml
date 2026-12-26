@@ -14,7 +14,7 @@
   <url><loc>https://uoink.app/blog/uoink-any-page-crawl4ai-fork</loc><lastmod>2026-12-13</lastmod><priority>0.82</priority></url>
   <url><loc>https://uoink.app/blog/voice-dna-how-uoink-writes</loc><lastmod>2026-12-13</lastmod><priority>0.82</priority></url>
   <url><loc>https://uoink.app/blog/why-your-ai-agent-should-have-a-corpus</loc><lastmod>2026-12-13</lastmod><priority>0.82</priority></url>
-  <url><loc>https://uoink.app/changelog</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://uoink.app/changelog</loc><lastmod>2026-12-26</lastmod><priority>0.7</priority></url>
   <url><loc>https://uoink.app/changelog/3-10-0</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://uoink.app/changelog/3-11-0</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://uoink.app/changelog/3-11-1</loc><lastmod>2026-12-23</lastmod></url>
@@ -36,7 +36,7 @@
   <url><loc>https://uoink.app/changelog/3-19-0</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://uoink.app/changelog/3-20-0</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://uoink.app/changelog/3-21-0</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://uoink.app/changelog/3-22-0</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://uoink.app/changelog/3-22-0</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://uoink.app/changelog/3-4-0</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://uoink.app/changelog/3-4-1</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://uoink.app/changelog/3-5-0</loc><lastmod>2026-12-23</lastmod></url>
@@ -112,7 +112,7 @@
   <url><loc>https://uoink.app/features/taste-anchors</loc><lastmod>2026-12-23</lastmod><priority>0.72</priority></url>
   <url><loc>https://uoink.app/features/thesis-check</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://uoink.app/features/transcription-models</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://uoink.app/features/twitter-video</loc><lastmod>2026-12-25</lastmod><priority>0.72</priority></url>
+  <url><loc>https://uoink.app/features/twitter-video</loc><lastmod>2026-12-26</lastmod><priority>0.72</priority></url>
   <url><loc>https://uoink.app/features/universal-page-uoink</loc><lastmod>2026-12-23</lastmod><priority>0.72</priority></url>
   <url><loc>https://uoink.app/features/writing-studio</loc><lastmod>2026-12-23</lastmod><priority>0.72</priority></url>
   <url><loc>https://uoink.app/features/your-channel</loc><lastmod>2026-12-23</lastmod><priority>0.72</priority></url>
@@ -223,11 +223,11 @@
   <url><loc>https://uoink.app/mcp/tools/write_tweet</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://uoink.app/privacy</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
   <url><loc>https://uoink.app/sample</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://uoink.app/sources</loc><lastmod>2026-12-25</lastmod><priority>0.92</priority></url>
+  <url><loc>https://uoink.app/sources</loc><lastmod>2026-12-26</lastmod><priority>0.92</priority></url>
   <url><loc>https://uoink.app/sources/podcasts</loc><lastmod>2026-12-25</lastmod><priority>0.86</priority></url>
   <url><loc>https://uoink.app/sources/youtube</loc><lastmod>2026-12-25</lastmod><priority>0.92</priority></url>
   <url><loc>https://uoink.app/terms</loc><lastmod>2026-12-23</lastmod><priority>0.5</priority></url>
-  <url><loc>https://uoink.app/twitter</loc><lastmod>2026-12-25</lastmod><priority>0.86</priority></url>
+  <url><loc>https://uoink.app/twitter</loc><lastmod>2026-12-26</lastmod><priority>0.86</priority></url>
   <url><loc>https://uoink.app/use-cases/cite-youtube-timestamps-in-claude</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://uoink.app/use-cases/search-podcasts-with-ai</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://uoink.app/use-cases/youtube-transcript-mcp-server</loc><lastmod>2026-12-25</lastmod></url>

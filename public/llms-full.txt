@@ -7,7 +7,9 @@ Free, MIT-licensed. No account or Uoink-hosted corpus. Model dependencies can se
 
 ## What's new in 3.22.0
 
-- X posts and videos save again. X closed the public lookup Uoink used around December 18, 2026, so 3.21.0 and earlier stop with "X returned HTTP 403." Uoink now reads the post from X's embed service (publish.x.com) and gets the video with yt-dlp. By default each link saves one post, plus the post it quotes when X shows it. The save says when the rest of a thread wasn't checked or X cut the text short. A deleted, protected or suspended post returns `not_found`.
+- X posts and videos save again. X closed the public lookup Uoink used around December 18, 2026, so 3.21.0 and earlier stop with "X returned HTTP 403." Uoink now reads the post from X's embed service (publish.x.com) and gets the video with yt-dlp. By default each link saves one post, plus the post it quotes when X shows it. The save says when the rest of a thread wasn't checked or X cut the text short. A deleted, protected or suspended post returns `not_found`. The transcript comes from X's captions when there are any, and otherwise from Whisper on the computer.
+- X limits: a post with two or more videos saves as one item with no transcript, a GIF post saves its words only, and a pasted X Article link is refused (use the Uoink button on the open Article). With `keep_media` on, a video file kept from X has no sound.
+- On Windows, local transcription could wait forever in 3.21.0 and leave saves without words. It no longer does. `Transcribe saves that have no words` in Settings fills in old ones.
 - Setup opens on a box to paste a YouTube link, with a 19-second example. The Chrome button and AI connection come after the first save and are optional.
 - Videos of about an hour or more open in the Reader with their screenshots. They opened as raw text before.
 - When the captions of a video ten minutes or longer stop early, saves, search, `has` and `get_transcript` say where they stop (`caption_coverage`). The Reader window doesn't show it yet, and search and `uoink has --complete` can still call that save complete. It is a warning and changes no save.

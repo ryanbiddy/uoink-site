@@ -879,14 +879,14 @@ const allFeatures: Feature[] = [
       "twitter video transcript",
       "save x article"
     ],
-    "whatItDoes": "Save a public X post from its link, or right-click one in Chrome. If the post has a video, Uoink transcribes the speech on your computer. It doesn’t keep the video file unless you turn that on. Each save keeps the author’s handle and a link to the post. By default one link saves one post, and the save tells you when it couldn’t check the rest of a thread or when X cut the text short. For a long post, open it in Chrome, click the Uoink extension’s icon and save it from there, so Uoink can read the full text from the page. On an X Article, “Uoink this article” saves its headings, lists, quotes, links, code and images.",
+    "whatItDoes": "Save a public X post from its link, or right-click one in Chrome. If the post has a video, the transcript comes from X’s captions when there are any, and otherwise Uoink transcribes the speech on your computer. It doesn’t keep the video file unless you turn that on, and a kept file from X has no sound. Each save keeps the author’s handle and a link to the post. By default one link saves one post, and the save tells you when it couldn’t check the rest of a thread or when X cut the text short. For a long post, open it in Chrome, click the Uoink extension’s icon and save it from there, so Uoink can read the full text from the page. On an X Article, “Uoink this article” saves its headings, lists, quotes, links, code and images.",
     "gettingStarted": [
       "Install Uoink 3.22.0 or later. Earlier versions stop with “X returned HTTP 403.”",
       "Paste the post’s link in the dashboard. With the Chrome extension, you can right-click a link to the post and choose “Uoink video link,” or open the post, right-click its video and choose “Uoink video.”",
       "Open Library in Uoink to read the post and, if there was speech, the transcript.",
       "Follow the saved link when you want to credit the person who posted it."
     ],
-    "behindScenes": "X closed the public lookup Uoink used in December 2026. Uoink now reads the post from X’s own embed service and gets the video with yt-dlp. The embed holds one post and shortens long ones. Two switches in Capture settings, both off by default, let FxTwitter, a free outside service, fill in cut-off posts and look for the rest of a thread. FxTwitter then sees the post’s ID and your IP address. For some posts that quote another post, Uoink still keeps X’s shorter text and says so. Uoink can’t save deleted or protected posts.",
+    "behindScenes": "X closed the public lookup Uoink used in December 2026. Uoink now reads the post from X’s own embed service and gets the video with yt-dlp. The embed holds one post and shortens long ones. Two switches in Capture settings, both off by default, let FxTwitter, a free outside service, fill in cut-off posts and look for the rest of a thread. FxTwitter then sees the post’s ID and your IP address. For some posts that quote another post, Uoink still keeps X’s shorter text and says so. Uoink can’t save deleted or protected posts. A post with two or more videos saves as one item with no transcript, and a GIF post saves its words only.",
     "mcpTools": [
       "uoink_x",
       "uoink_url",
