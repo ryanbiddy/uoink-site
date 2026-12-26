@@ -5,11 +5,15 @@
    JavaScript, so a phone never gets a tappable installer link, even before JS runs. */
 
 .phone-block,
+.phone-note,
 .btn.phone-first { display: none; }
+/* .btn sets display, which would beat the hidden attribute. Without JavaScript this button does nothing. */
+[data-phone-share][hidden] { display: none; }
 
 /* Buttons that start a download or open the release page: gone on phones. */
 @media (hover: none) and (pointer: coarse) {
-  .phone-block { display: block; }
+  .phone-block,
+  .phone-note { display: block; }
   .btn.phone-first { display: flex; }
   .desktop-only,
   a.btn[href^="https://uoink.app/get/"],
@@ -27,7 +31,8 @@
   }
 }
 
-html.is-phone .phone-block { display: block; }
+html.is-phone .phone-block,
+html.is-phone .phone-note { display: block; }
 html.is-phone .btn.phone-first { display: flex; }
 html.is-phone .desktop-only,
 html.is-phone a.btn[href^="https://uoink.app/get/"],
@@ -66,6 +71,8 @@ html.is-phone a[href$="/releases/latest"] {
 .hm-hero-copy .phone-block-actions .btn { min-height: 44px; width: auto; }
 .hm-hero-copy .phone-block-inbox { font-size: 14px; margin-bottom: 0; }
 .phone-block-mail { align-items: center; color: var(--rust, #c2410c); display: inline-flex; font-size: 15px; font-weight: 600; min-height: 44px; text-decoration: underline; text-underline-offset: 3px; }
+/* On desktop the talk sits beside the quote. On a phone it is further down, so the quote gets a label. */
+.phone-note { color: var(--text-2, #5c4a40); font-size: 14px; line-height: 1.4; margin-bottom: 4px; }
 .phone-block-status { color: var(--text-2, #5c4a40); font-size: 14px; line-height: 1.4; margin: 10px 0 0; }
 /* Takes no room until there is a message, but stays rendered so screen readers announce it. */
 .phone-block-status:empty { margin: 0; }

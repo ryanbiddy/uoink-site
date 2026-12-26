@@ -62,7 +62,7 @@ Both tools are free, open source under the MIT license, and save Markdown to you
 
 - **Windows 10 and 11, plus a Mac preview for Apple Silicon (macOS 15 or later).** Intel Macs are not supported, and there’s no native mobile app. Web Clipper works in Safari on iPhone and iPad and in Firefox Mobile.
 - **Reading on your phone.** With Tailscale set up, you can pair a phone and search your Uoink saves in its browser. The reader lets you copy a passage. To clip a new page from mobile Safari into a vault, use Web Clipper. [2][U3]
-- **Harder install.** The Windows installer is unsigned, so Windows SmartScreen may warn you (choose More info, then Run anyway). The matching Chrome button comes with the desktop app. You load it once in Developer mode. Web Clipper installs from official stores.
+- **Harder install.** The Windows installer is unsigned, so [check its SHA-256](/install#windows-checksum) before you open it. If it matches and Windows SmartScreen warns you, choose More info, then Run anyway. If it doesn’t match, or Windows shows a different warning, stop. The matching Chrome button comes with the desktop app. You load it once in Developer mode. Web Clipper installs from official stores.
 - **One tested browser.** Chrome is tested. Other Chromium browsers such as Edge and Brave may work but are not tested. No Firefox or Safari extension is listed.
 - **Not a note-taking tool.** Highlighting is not among its features. If you live in Obsidian, Web Clipper fits that habit better.
 - **Less control over page formatting.** Web Clipper's templates, variables and site rules give finer control over how a web page is saved.

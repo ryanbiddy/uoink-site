@@ -91,7 +91,7 @@ None of the servers above describes a library of your own transcripts that you c
 - **You are on Linux with a desktop, or an Intel Mac.** Uoink's app runs on Windows 10 and 11 and on Apple Silicon Macs with macOS 15 or later. Linux works headless for agents. Intel Macs are not supported.
 - **You want channel statistics, trending videos or YouTube search.** The YouTube Data API servers above are built for that.
 - **You cannot install software.** Use a hosted server.
-- **You want a project with a crowd behind it.** Uoink is a side project by one maker, Ryan Biddy, with 2 stars on GitHub. The transcript servers above have hundreds. The Windows installer is unsigned. If SmartScreen warns you, choose More info, then Run anyway.
+- **You want a project with a crowd behind it.** Uoink is a side project by one maker, Ryan Biddy, with 2 stars on GitHub. The transcript servers above have hundreds. The Windows installer is unsigned, so [check its SHA-256](/install#windows-checksum) before you open it. If it matches and Windows SmartScreen warns you, choose More info, then Run anyway. If it doesn’t match, or Windows shows a different warning, stop.
 
 Only want the transcripts as files? See [How to save YouTube transcripts on your own computer](https://uoink.app/blog/save-youtube-transcripts-on-your-computer). There is a longer head to head at [Uoink vs YouTube transcript MCP servers](https://uoink.app/compare/youtube-transcript-mcp).
 

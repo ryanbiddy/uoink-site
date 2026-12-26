@@ -1,7 +1,7 @@
 {
   "/": {
     "date": "2026-12-26",
-    "digest": "aebe1e985a61a8617e4115e9313a1a40957675ec3d86f0af24ea291c1b33e299"
+    "digest": "e34368122b0238117d244ead32d8a8100d783fe85460a35b0e046cf7445f829a"
   },
   "/about": {
     "date": "2026-12-23",
@@ -17,7 +17,7 @@
   },
   "/blog/best-youtube-mcp-servers": {
     "date": "2026-12-26",
-    "digest": "0986aa98a387166083fe11477eec63e4d6552bca0c56dce409431439de0775f3"
+    "digest": "fb7cadf20acecd72afd62fdf6119a8e7744908364585cc008202eb1604a878ba"
   },
   "/blog/how-to-find-your-channels-overperformer-pattern": {
     "date": "2026-12-13",
@@ -196,28 +196,28 @@
     "digest": "b3d1ae28cad3720484fa45813843a046e5d8880f8b367c6f9d041d18de136a0c"
   },
   "/compare/obsidian-web-clipper": {
-    "date": "2026-12-25",
-    "digest": "3c479f3118f0b82ceec0ee9e6f8143d6b07ec3f10c5584b7c94e09b272bf7391"
+    "date": "2026-12-26",
+    "digest": "1b4077f630e0bf0fad0b490eb022fc33fd5be7326e74f61464157ff7196f43f3"
   },
   "/compare/pocket": {
-    "date": "2026-12-25",
-    "digest": "5e13a15c492c617c572d05aaf17e91460e7b48d5859cc2f7f96ca128eb2581be"
+    "date": "2026-12-26",
+    "digest": "84b24ced863766dc9fbf2e8a63c6c919f053e1264e9e8c49551da63f39285bd2"
   },
   "/compare/readwise-reader": {
-    "date": "2026-12-25",
-    "digest": "0f7adcf568d1ee9a29a8c032d5884e1901bc082609a9254b5ba743e9b2a42b5c"
+    "date": "2026-12-26",
+    "digest": "0da9bfb806e80892698004efe218c5b4c5351d9d48cb6d08941bc45a1e4cbec3"
   },
   "/compare/recall": {
-    "date": "2026-12-25",
-    "digest": "001d008e148571196f2e6d9f36c148776ef44c57fa025eacfa6294f861ac7ea2"
+    "date": "2026-12-26",
+    "digest": "965a6bc247a0abb6e80219087d8490e7599b7ee2708a098eaf28311f796fa634"
   },
   "/compare/snipd": {
-    "date": "2026-12-25",
-    "digest": "9b9d77dc82568e61056bc7129be0693d060366969b97ded38a5f9c3db1a8b171"
+    "date": "2026-12-26",
+    "digest": "e6d928e3e85b8f02df1cc97a83017349111d3d8cdb882d07e83d84f24d582d59"
   },
   "/compare/youtube-transcript-mcp": {
-    "date": "2026-12-25",
-    "digest": "c599fb0a10a44447eb8fe651dd36154fa816fade538223d68201932ef8cf4823"
+    "date": "2026-12-26",
+    "digest": "4289997f3068c97a55637c31c5fbf73b2c34f24f119af9ef02bc5fe02b10b600"
   },
   "/cookbook/openrouter": {
     "date": "2026-12-15",

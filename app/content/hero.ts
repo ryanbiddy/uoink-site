@@ -81,6 +81,7 @@ export function homeHtml(o: HomeLinks): string {
 <a class="btn primary phone-first" href="/youtube-summarizer">See an example</a>
 <p class="hm-try desktop-only">Start with one YouTube link. Free, no Uoink account needed. <a class="hm-link" href="/youtube-summarizer">See an example before you install</a></p>
 <blockquote class="hm-proof">
+<span class="phone-note">One line from a saved YC talk:</span>
 <p>“${quote("lesson", "verify")}”</p>
 <cite>${receipt("lesson", "verify")} Boris Cherny</cite>
 </blockquote>

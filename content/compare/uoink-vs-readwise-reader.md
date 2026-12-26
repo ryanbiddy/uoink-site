@@ -62,7 +62,7 @@ Both tools now connect to AI assistants over MCP, so that is no longer the divid
 
 - **Windows 10 and 11, plus a Mac preview for Apple Silicon (macOS 15 or later).** Intel Macs are not supported, and there’s no native mobile app.
 - **Reading on another device.** Reader keeps your devices in step. In Uoink, you can pair a second computer and a phone over Tailscale. The computers exchange saved text. The phone can search and read it. Media stays on the source computer. [U3]
-- **Rougher install.** The Windows installer is unsigned, so Windows SmartScreen may warn you (choose More info, then Run anyway). The matching Chrome button comes with the desktop app. You load it once in Developer mode. Chrome is the tested browser.
+- **Rougher install.** The Windows installer is unsigned, so [check its SHA-256](/install#windows-checksum) before you open it. If it matches and Windows SmartScreen warns you, choose More info, then Run anyway. If it doesn’t match, or Windows shows a different warning, stop. The matching Chrome button comes with the desktop app. You load it once in Developer mode. Chrome is the tested browser.
 - **Not a reading app.** Highlighting, text-to-speech, an e-ink mode and spaced review are not among its features. If reading is the main job, Reader is the better tool.
 - **Fewer formats.** PDFs and EPUBs are not among Uoink's listed sources.
 - **Reshelving waits for you.** Uoink picks a shelf for each new save, and Tidy Uncategorized suggests moves you approve. The Librarian only proposes changes, and applying them is off by default because its quality gate has not passed.
