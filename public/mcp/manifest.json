@@ -2,9 +2,9 @@
   "schema_version": "3.2",
   "version": "3.22.0",
   "name": "Uoink MCP Tool Manifest",
-  "description": "Local MCP tool inventory with exact registry schemas and supported transports. Both stdio and HTTP advertise flattened top-level schema variants for client compatibility; the server validates the exact registry schemas.",
+  "description": "Local MCP tool inventory with exact registry schemas and supported transports. Both stdio and HTTP advertise flattened top-level schema variants for client compatibility; the server validates the exact registry schemas. Descriptions of X saves are worded for the default, one post per link.",
   "source": "ryanbiddy/uoink@4d8e6488d5b24e84b8ace648b6f00604386bee68:uoink_mcp_tools.py",
-  "generated": "2026-12-25",
+  "generated": "2026-12-26",
   "tool_count": 100,
   "stdio_tool_count": 100,
   "tools": [
@@ -3794,7 +3794,7 @@
     },
     {
       "name": "uoink_url",
-      "description": "Capture a supported video or Hacker News item. Hacker News links save the discussion through Algolia's public API. A comment link highlights that reply. Light and full video saves need the local media runtime. New installs use detail=light for agents. Existing settings take precedence. YouTube detail=captions skips media and local transcription. Use uoink_video for a standard YouTube capture, uoink_page for webpage prose, uoink_x for X post chains or uoink_reddit_thread for Reddit comments. Generic video fallback saves metadata and available transcript text. Recapturing a source can replace its saved corpus and metadata.",
+      "description": "Capture a supported video or Hacker News item. Hacker News links save the discussion through Algolia's public API. A comment link highlights that reply. Light and full video saves need the local media runtime. New installs use detail=light for agents. Existing settings take precedence. YouTube detail=captions skips media and local transcription. Use uoink_video for a standard YouTube capture, uoink_page for webpage prose, uoink_x for X posts or uoink_reddit_thread for Reddit comments. Generic video fallback saves metadata and available transcript text. Recapturing a source can replace its saved corpus and metadata.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3909,7 +3909,7 @@
     },
     {
       "name": "uoink_x",
-      "description": "Capture an X post and its author's earlier chain as a local text corpus item. Use for post text; use uoink_url (in full mode) for an X video capture or uoink_page for general webpage prose. Requires x_text_capture_enabled and public source access. Returns the saved item ID, title, captured-tweet count and metadata; disabled capture or extraction failure returns an error. Recapturing a source can replace its saved corpus and metadata.",
+      "description": "Save an X post as local text. By default one link saves one post. Use for post text; use uoink_url (in full mode) for an X video capture or uoink_page for general webpage prose. Requires x_text_capture_enabled and public source access. Returns the saved item ID, title, captured-tweet count and metadata; disabled capture or extraction failure returns an error. Recapturing a source can replace its saved corpus and metadata.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3933,7 +3933,7 @@
     },
     {
       "name": "uoink_page",
-      "description": "Save an allowed webpage or a Hacker News discussion as local Markdown. A Hacker News item uses Algolia's public API and includes nested replies. A comment link highlights that reply in the saved story. Agents need a listed host unless the owner enables public page capture. Use uoink_url (in full mode) for videos, uoink_x for post chains or uoink_reddit_thread for comments. The helper fetches static HTML without a screenshot. Save a page that needs JavaScript from its open tab using the extension. Returns extracted content and metadata. A null video_id means the save failed. Recapturing a source can replace its saved corpus and metadata.",
+      "description": "Save an allowed webpage or a Hacker News discussion as local Markdown. A Hacker News item uses Algolia's public API and includes nested replies. A comment link highlights that reply in the saved story. Agents need a listed host unless the owner enables public page capture. Use uoink_url (in full mode) for videos, uoink_x for X posts or uoink_reddit_thread for comments. The helper fetches static HTML without a screenshot. Save a page that needs JavaScript from its open tab using the extension. Returns extracted content and metadata. A null video_id means the save failed. Recapturing a source can replace its saved corpus and metadata.",
       "inputSchema": {
         "type": "object",
         "properties": {

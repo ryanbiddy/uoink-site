@@ -79,16 +79,9 @@ export function relatedTools(name: string) {
   return toolPages.filter(tool => tool.name !== name && group.has(tool.name));
 }
 
-// The app's tool text says uoink_x saves an author's earlier posts. By default it saves one post
-// per link, so pages say that. public/mcp/manifest.json keeps the app's exact text.
-const X_WORDING: [string, string][] = [
-  ["Capture an X post and its author's earlier chain as a local text corpus item.", "Save an X post as local text. By default one link saves one post."],
-  ["uoink_x for X post chains", "uoink_x for X posts"],
-  ["uoink_x for post chains", "uoink_x for X posts"],
-];
 // Otherwise preserve source wording, removing only release prefixes and prohibited punctuation.
 export const displayText = (text: string) =>
-  X_WORDING.reduce((shown, [from, to]) => shown.replaceAll(from, to), text).replace(/\u2014/g, "; ");
+  text.replace(/\u2014/g, "; ");
 export function toolAnswer(tool: Tool) {
   const sentences = displayText(tool.description)
     .replace(/^v\d+(?:\.\d+)?(?:\s+[A-Z]\d)?(?:\s+[^:]+)?:\s*/, "")
