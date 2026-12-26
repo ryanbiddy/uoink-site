@@ -4,11 +4,13 @@
    computer" block shows instead. Desktop is untouched. The media query works without
    JavaScript, so a phone never gets a tappable installer link, even before JS runs. */
 
-.phone-block { display: none; }
+.phone-block,
+.btn.phone-first { display: none; }
 
 /* Buttons that start a download or open the release page: gone on phones. */
 @media (hover: none) and (pointer: coarse) {
   .phone-block { display: block; }
+  .btn.phone-first { display: flex; }
   .desktop-only,
   a.btn[href^="https://uoink.app/get/"],
   a.btn[href*="/releases/download"],
@@ -26,6 +28,7 @@
 }
 
 html.is-phone .phone-block { display: block; }
+html.is-phone .btn.phone-first { display: flex; }
 html.is-phone .desktop-only,
 html.is-phone a.btn[href^="https://uoink.app/get/"],
 html.is-phone a.btn[href*="/releases/download"],
@@ -57,6 +60,12 @@ html.is-phone a[href$="/releases/latest"] {
 .phone-block-inbox a { color: var(--rust, #c2410c); font-weight: 600; }
 .phone-block-actions { display: grid; gap: 10px; margin-top: 14px; }
 .phone-block-actions .btn { justify-content: center; min-height: 48px; width: 100%; }
+.hm-hero-copy .phone-block-title { font-size: 18px; text-wrap: balance; }
+.btn.phone-first { justify-content: center; margin: 22px 0 10px; max-width: 480px; min-height: 52px; width: 100%; }
+.hm-hero-copy .phone-block-actions { align-items: center; display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 12px 0; }
+.hm-hero-copy .phone-block-actions .btn { min-height: 44px; width: auto; }
+.hm-hero-copy .phone-block-inbox { font-size: 14px; margin-bottom: 0; }
+.phone-block-mail { align-items: center; color: var(--rust, #c2410c); display: inline-flex; font-size: 15px; font-weight: 600; min-height: 44px; text-decoration: underline; text-underline-offset: 3px; }
 .phone-block-status { color: var(--text-2, #5c4a40); font-size: 14px; line-height: 1.4; margin: 10px 0 0; }
 /* Takes no room until there is a message, but stays rendered so screen readers announce it. */
 .phone-block-status:empty { margin: 0; }

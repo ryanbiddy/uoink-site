@@ -1,7 +1,7 @@
 {
   "/": {
-    "date": "2026-12-25",
-    "digest": "23ac9cb9e06e2e71fc698f6b57cd4352b0ff9f580fef40526b127b0cf408b0bc"
+    "date": "2026-12-26",
+    "digest": "aebe1e985a61a8617e4115e9313a1a40957675ec3d86f0af24ea291c1b33e299"
   },
   "/about": {
     "date": "2026-12-23",
@@ -445,7 +445,7 @@
   },
   "/get": {
     "date": "2026-12-26",
-    "digest": "9d4544ae926a7a5a1e3aac0f6b6b83408a66b3654bec2257d45afa39afeb2116"
+    "digest": "e179d04adb57f4bc3a36c2a8616d6a65638820cbf115f5c11b2f4235f462e965"
   },
   "/how-it-works": {
     "date": "2026-12-25",
@@ -453,7 +453,7 @@
   },
   "/install": {
     "date": "2026-12-26",
-    "digest": "c1c07b5dd80b4760b2ab8a2ade53c915a5aebfd195497d99ffa95e7bf0c6a3cf"
+    "digest": "fddb662e343f015c092e51e5d2b02a8390d25cabc37a5c66d906abeaec0c4e1d"
   },
   "/mcp": {
     "date": "2026-12-25",
@@ -821,7 +821,7 @@
   },
   "/mcp/tools/uoink_page": {
     "date": "2026-12-26",
-    "digest": "b0c8f13fa569bf5e7e24832a2cedf9318ae0f18054d7d35b7b7407f541ed0c4f"
+    "digest": "1ec2d9515c4bb2afc704308aacfcc997f8b04f78e166f236933b0fb48084124c"
   },
   "/mcp/tools/uoink_playlist": {
     "date": "2026-12-26",
@@ -829,11 +829,11 @@
   },
   "/mcp/tools/uoink_reddit_thread": {
     "date": "2026-12-26",
-    "digest": "9768a2b7571ec3f46c23c465229f1f861bf31b4c4c54e764b3d1aebbcbff9d7a"
+    "digest": "f70a5039d33260468c08afbdcc6ba38aee2b4b2900fc998d33ef958f8a135d14"
   },
   "/mcp/tools/uoink_url": {
     "date": "2026-12-26",
-    "digest": "77935819c3d0c89d894fe14f9ee2837d4e9c99f146980e6b714977c378ad97db"
+    "digest": "00068930a1c665b1d0f1e86d76f3c24af08bb48f5943a9c4c276693df73407ba"
   },
   "/mcp/tools/uoink_video": {
     "date": "2026-12-26",
@@ -841,7 +841,7 @@
   },
   "/mcp/tools/uoink_x": {
     "date": "2026-12-26",
-    "digest": "658424a2c907255f1be51fc773c3cab52443f7392fde715272f5767178160424"
+    "digest": "c94b8fb02359556a0ca1d93b614bdfdd1e8d0ef708dd09254599f494ef8c211f"
   },
   "/mcp/tools/update_user_taste": {
     "date": "2026-12-26",

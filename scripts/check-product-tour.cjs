@@ -62,11 +62,18 @@ test("phone visitors can distinguish sharing from composing an email", () => {
   for (const file of ["index.html", "install.html", "get.html"]) {
     const html = read(file);
     const block = html.match(/<div class="phone-block"[\s\S]*?phone-block-status/)?.[0] || "";
-    assert(/data-phone-share[^>]*hidden[^>]*>Share install link/.test(block), file + " share");
-    assert(/data-phone-mail[^>]*>Email install link/.test(block), file + " email");
+    const onHome = file === "index.html";
+    assert((onHome ? /data-phone-share[^>]*hidden[^>]*>Send this to my computer/ : /data-phone-share[^>]*hidden[^>]*>Share install link/).test(block), file + " share");
+    assert((onHome ? /data-phone-mail[^>]*>Email it</ : /data-phone-mail[^>]*>Email install link/).test(block), file + " email");
     assert(block.includes("https%3A%2F%2Fuoink.app%2Finstall") && block.includes("mailto:?subject="));
     assert(!block.includes("your AI reads it there"));
   }
+});
+test("phone visitors on the home page see an example before the install link", () => {
+  const first = home.slice(home.indexOf('id="u-opening"'), home.indexOf('id="u-flow"'));
+  const example = first.search(/<a class="btn primary phone-first" href="\/youtube-summarizer">See an example</);
+  assert(example > 0 && example < first.indexOf("data-phone-block"), "example button first");
+  assert(first.includes("Uoink runs on a Windows PC or Mac"));
 });
 test("the example uses the current library word for a finished save", () => {
   const row = home.match(/class="hm-step[^"]*hm-step-save[^]*?class="hm-row-state"[^]*?<\/li>/)?.[0];

@@ -19,7 +19,7 @@
     "macos": "https://uoink.app/install#mac",
     "mcpb_bundle": "https://github.com/ryanbiddy/uoink/releases/download/v3.22.0/uoink-3.22.0.mcpb",
     "mcpb_bundle_macos": "https://github.com/ryanbiddy/uoink/releases/download/v3.22.0/uoink-3.22.0-macos.mcpb",
-    "notes": "Windows: unsigned installer, about 578 MB; no admin rights needed. Windows SmartScreen: More info → Run anyway. In setup, choose Connect beside Claude Desktop or ChatGPT desktop. For the Claude Desktop extension, open the Windows .mcpb. Mac preview (Apple Silicon, macOS 15 or later): a DMG signed with a Developer ID and notarized by Apple; the optional Claude Desktop extension uses the macOS .mcpb, and `uoink connect <client>` prints configs with the installed app's paths. Headless Linux: install from a checkout with scripts/linux/install.sh; host media capture needs ffmpeg and ffprobe. Docker, Codespaces and sandboxes can run uoink mcp.",
+    "notes": "Windows: unsigned installer, about 578 MB; no admin rights needed. Check its SHA-256 before opening it; if it matches, Windows SmartScreen: More info → Run anyway. In setup, choose Connect beside Claude Desktop or ChatGPT desktop. For the Claude Desktop extension, open the Windows .mcpb. Mac preview (Apple Silicon, macOS 15 or later): a DMG signed with a Developer ID and notarized by Apple; the optional Claude Desktop extension uses the macOS .mcpb, and `uoink connect <client>` prints configs with the installed app's paths. Headless Linux: install from a checkout with scripts/linux/install.sh; host media capture needs ffmpeg and ffprobe. Docker, Codespaces and sandboxes can run uoink mcp.",
     "linux": "https://uoink.app/install#linux"
   },
   "transports": [
