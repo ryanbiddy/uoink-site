@@ -81,9 +81,9 @@ Pick one of these if the question is about YouTube itself, such as which videos 
 
 None of the servers above describes a library of your own transcripts that you can search later. yt-dlp-mcp saves the files it downloads, kirbah can cache repeat API calls, and youtube-transcript.ai searches its own index of other people's videos. That is fine until you want to ask "which of the forty videos I watched this month said that?"
 
-**Uoink** is a desktop app for Windows, with a Mac preview for Apple Silicon, and an MCP server with 100 tools in full mode. Each video you save becomes a Markdown file and a JSON file in one library on your disk. Your AI searches that library and cites the exact timestamp. For a full save, Uoink can use Whisper on your computer when captions are missing. It also saves podcasts, Reddit threads and web articles into the same library. There is no account and no Uoink cloud. It is free and MIT licensed.
+**Uoink** is a desktop app for Windows, with a Mac preview for Apple Silicon, and an MCP server with 100 tools in full mode. Uoink keeps each saved video's details, and its transcript when there is one, as Markdown and JSON files in one library on your disk. Your AI searches that library and cites the exact timestamp. For a full save, Uoink can use Whisper on your computer when captions are missing. It also saves podcasts, Reddit threads and web articles into the same library. There is no account and no Uoink cloud. It is free and MIT licensed.
 
-**uoink-lite** is the small version from the same project. It needs uv and nothing else, fetches YouTube captions and saves each transcript on your computer, so its `search_saved` tool can find a line from a video you looked at last week. Add it to Claude Code with `claude mcp add uoink-lite -- uvx --from git+https://github.com/ryanbiddy/uoink-lite uoink-lite`
+**uoink-lite** is the small version from the same project. It needs uv and Git, fetches YouTube captions and saves each transcript on your computer, so its `search_saved` tool can find a line from a video you looked at last week. Add it to Claude Code with `claude mcp add uoink-lite -- uvx --from git+https://github.com/ryanbiddy/uoink-lite uoink-lite`
 
 ## Where Uoink is the wrong choice
 
@@ -93,7 +93,7 @@ None of the servers above describes a library of your own transcripts that you c
 - **You cannot install software.** Use a hosted server.
 - **You want a project with a crowd behind it.** Uoink is a side project by one maker, Ryan Biddy, with 2 stars on GitHub. The transcript servers above have hundreds. The Windows installer is unsigned. If SmartScreen warns you, choose More info, then Run anyway.
 
-There is a longer head to head at [Uoink vs YouTube transcript MCP servers](https://uoink.app/compare/youtube-transcript-mcp).
+Only want the transcripts as files? See [How to save YouTube transcripts on your own computer](https://uoink.app/blog/save-youtube-transcripts-on-your-computer). There is a longer head to head at [Uoink vs YouTube transcript MCP servers](https://uoink.app/compare/youtube-transcript-mcp).
 
 ## How this page was put together
 
