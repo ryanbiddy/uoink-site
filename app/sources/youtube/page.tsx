@@ -24,7 +24,7 @@ const faq: FaqItem[] = [
   {
     question: "Does the transcript include timestamps?",
     answer:
-      "Transcripts and screenshots have timestamps. Chapter navigation is available for items that have chapters; cited range export includes speaker labels, chapters, and provenance.",
+      "Transcripts and screenshots have timestamps. Chapter navigation is available for items that have chapters; cited range export includes the source, plus chapters and speaker labels when the item has them.",
   },
   {
     question: "Where do the saved videos go?",
@@ -49,7 +49,7 @@ const faq: FaqItem[] = [
   {
     question: "Can Uoink capture private or age-gated videos?",
     answer:
-      "No. Uoink never signs in to YouTube and never uses browser cookies, so it can only capture videos YouTube shows to anyone. When YouTube's bot check blocks captions, the capture still finishes with local Whisper, and the Library note and Activity row say so. After three bot checks in 15 minutes, Uoink stops asking YouTube for captions for 30 minutes and transcribes locally.",
+      "No. Uoink never signs in to YouTube and never uses browser cookies, so it can only capture videos YouTube shows to anyone. A public video can still fail: when YouTube asks for a bot check, a full save tries local Whisper, and if the audio is blocked too, the save waits in the queue or is refused. After three bot checks in 15 minutes, Uoink stops asking YouTube for captions for 30 minutes. Full saves can still try Whisper in that time, and light saves skip it. When Whisper wrote the transcript after a bot check, the save's note in Library says so.",
   },
   {
     question: "Do I need to install anything for YouTube's player checks?",
@@ -69,7 +69,7 @@ const page: SitePage = {
   mode: "mode-dark",
   title: "YouTube Transcripts for AI: Save and Search Videos",
   description:
-    "Save any YouTube video to your own disk as a timestamped transcript, screenshots, and comments, then chat with it in Claude or ChatGPT. Free, local-first.",
+    "Keep YouTube transcripts with timestamps on your own computer. Search every video you saved, or ask Claude or ChatGPT about them. Free and open source.",
   keywords: [
     "youtube transcript for ai",
     "chat with youtube video",
@@ -99,10 +99,13 @@ export default function Page() {
             <div className="copy">
               <span className="eyebrow">sources / youtube</span>
               <h1 className="display-xl">
-                Uoink the <em>video.</em>
+                Save a YouTube transcript you can <em>search later.</em>
               </h1>
               <p className="lede">
-                Save any YouTube video to your own disk as a timestamped transcript, screenshots, and comments, then chat with it in Claude, ChatGPT, or your agent. One click. Local-first. Free.
+                Uoink is a free desktop app for finding something you heard on YouTube. Save a video and its captions land on your own computer with a timestamp on each line, plus screenshots and comments if you want them. Search every video you saved, or ask Claude, ChatGPT or your agent.
+              </p>
+              <p className="body-l">
+                Uoink uses the captions when YouTube has them. When it doesn’t, a full save can transcribe the audio on your computer, if YouTube lets it download. Some videos still save without a transcript, and Uoink says so. Private and age-gated videos don’t work.
               </p>
               <div className="ctas">
                 <Link className="btn primary large" href="/install">

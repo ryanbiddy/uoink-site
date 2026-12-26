@@ -15,7 +15,7 @@ const drafts = fs.readdirSync(path.join(root, 'content/compare')).filter(file =>
 const routes = ['/compare', '/compare/notebooklm', ...drafts.map(file => '/compare/' + file.replace(/^uoink-vs-|\.md$/g, ''))];
 const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png' };
 const server = http.createServer((req, res) => {
-  let file = path.resolve(out, '.' + new URL(req.url, 'http://localhost').pathname);
+  let file = path.resolve(out, '.' + decodeURIComponent(new URL(req.url, 'http://localhost').pathname));
   if (!file.startsWith(out + path.sep)) return res.writeHead(403).end();
   if (fs.existsSync(file + '.html')) file += '.html';
   if (!fs.existsSync(file)) return res.writeHead(404).end();

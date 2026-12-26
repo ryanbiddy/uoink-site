@@ -54,7 +54,7 @@ So: keep the how short. Spell out what done means like it's someone's first day.
 
 The receipts came first. An AI agent pulled the caption files for both YouTube talks, found each line and took its time from the word-level timings in those files. Every quote from the two talks was then checked again, word for word, against the same captions. Each link opens the video at that line.
 
-That first step is the job Uoink does. It saves YouTube videos and podcasts into a local library on your own disk, and any AI you use can search it and cite the timestamp. It's free, MIT licensed and runs on Windows 10/11. Claude Code, Cursor and Codex connect over MCP. ChatGPT works by copy and paste.
+That first step is the job Uoink does. It saves YouTube videos and podcasts into a local library on your own disk, and your AI can search it and cite the timestamp. It's free, MIT licensed and runs on Windows 10/11, with a Mac preview. Claude Code, Cursor and Codex connect over MCP and search it themselves. In a browser chat like ChatGPT, you copy a transcript in.
 
 Save the talk. Keep the receipts. Uoink that shit.
 

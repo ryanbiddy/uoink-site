@@ -63,7 +63,7 @@ const featureLogos: Record<string, PlatformLogoKey[]> = {
   "mobile-playlist-bridge": ["youtube"],
   "universal-page-uoink": ["web"],
   "twitter-video": ["x"],
-  "podcast-feeds": ["apple-podcasts", "spotify"],
+  "podcast-feeds": ["apple-podcasts"],
   "youtube-shorts": ["youtube"],
   "compare-youtube-channels": ["youtube"],
   "check-video-quotes": ["uoink"],

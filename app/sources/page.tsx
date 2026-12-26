@@ -14,7 +14,7 @@ const page: SitePage = {
   id: "features",
   route: "/sources",
   mode: "mode-light",
-  title: "Uoink Sources: Video, Podcasts, Articles, Threads",
+  title: "What Uoink Saves: YouTube, Podcasts, Reddit, Articles",
   description:
     `Browse the source types Uoink captures into a local corpus: YouTube, ${X_SAVES_WORK ? "X posts and video, " : ""}podcasts, Reddit threads, and web articles.`,
   keywords: [
@@ -43,7 +43,7 @@ const sources: {
     capture: "Button, right-click, playlist queue, Shorts, and Save a whole show for a channel or playlist.",
     corpus: "Transcript, frames, comments, metadata, channel context.",
     output: "Creator research, hook study, lecture notes, agent citations.",
-    limits: "Uoink never signs in to YouTube or uses browser cookies, so private and age-gated videos can't be captured. When YouTube's bot check blocks captions, the capture still finishes with local Whisper and says so.",
+    limits: "Uoink never signs in to YouTube or uses browser cookies, so private and age-gated videos can't be captured. When YouTube's bot check blocks captions, a full save tries local Whisper. If the audio is blocked too, the save waits in the queue or is refused.",
     logos: ["youtube"],
     href: "/sources/youtube",
   },
@@ -68,10 +68,10 @@ const sources: {
   {
     title: "Podcasts",
     status: "shipped",
-    capture: "Add an RSS feed, an episode URL or an Apple Podcasts link and transcribe with local Whisper, or save a show's back catalog.",
-    corpus: "Speaker labels, transcript, episode metadata, show context, entities.",
-    output: "Interview notes, guest research, finding who said what.",
-    logos: ["apple-podcasts", "spotify"],
+    capture: "Paste an Apple Podcasts episode link to transcribe it on your computer, or save a show's back catalog. Following a feed only lists episodes until you turn on standing capture, which starts with up to 25 recent ones.",
+    corpus: "Timestamped transcript, episode details and show context. Speaker labels are optional.",
+    output: "Interview notes, guest research, finding a line you half remember.",
+    logos: ["apple-podcasts"],
     href: "/sources/podcasts",
   },
   {
@@ -130,16 +130,10 @@ export default function Page() {
           <div className="doc">
             <span className="eyebrow">sources</span>
             <h1 className="display-xl">
-              One library.
-              <br />
-              Every <em>source.</em>
+              What Uoink can <em>save.</em>
             </h1>
             <p className="lede">
-              Uoink starts with video and podcasts.
-              <br />
-              Articles and threads join the same local library.
-              <br />
-              Each save keeps a link back to where it came from.
+              Uoink is a free desktop app that saves what you watch, hear and read as text files on your own computer. YouTube videos and podcasts sit next to articles and threads, and each save keeps a link back to where it came from.
             </p>
             <div className="ctas">
               <Link className="btn primary large" href="/install">

@@ -210,6 +210,30 @@ assert.equal(count(installHtml, "uoink status"), 1, "install: uoink status only 
 assert(installHtml.indexOf("uoink status") > installHtml.indexOf("Optional: check from a terminal"), "install: uoink status sits in the optional check");
 // Supported sources match /sources. X posts and videos are listed only while saving them works.
 const xSavesWork = /X_SAVES_WORK = true;/.test(fs.readFileSync("app/content/known-issues.ts", "utf8"));
+// While X saves are down, no title, description or structured data may offer them, and no HowTo may include them.
+if (!xSavesWork) {
+  const offers = /\b(?:X|Twitter) (?:posts?|videos?|bookmarks|threads)\b|\b(?:posts?|videos?|threads) (?:from|on) (?:X|Twitter)\b|\bsav(?:e|ing) (?:a |the )?tweets?\b/i;
+  const admits = /\b(?:is|are)n[’']t (?:working|saving|importing)\b|\bcan[’']t save X posts\b|\bNot Working Right Now\b/i;
+  const decode = text => text.replaceAll("&#x27;", "'").replaceAll("&quot;", '"').replaceAll("&amp;", "&");
+  const strings = value => typeof value === "string" ? (/^https?:\/\//.test(value) ? [] : [value]) : value && typeof value === "object" ? Object.values(value).flatMap(strings) : [];
+  const howTos = value => value && typeof value === "object" ? [...(value["@type"] === "HowTo" ? [value] : []), ...Object.values(value).flatMap(howTos)] : [];
+  // Each sentence that offers an X save has to say in that same sentence that it is down.
+  const offered = html => {
+    const tags = [...html.matchAll(/<meta\b[^>]*>/g)].map(match => match[0]).filter(tag => /\b(?:name|property)="(?:og:|twitter:)?(?:title|description)"/.test(tag));
+    const data = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
+    const texts = [...html.matchAll(/<title>([^<]*)<\/title>/g)].map(match => match[1]).concat(tags.map(tag => (tag.match(/\bcontent="([^"]*)"/) || [])[1] || "")).map(decode).concat(data.flatMap(strings));
+    return [
+      ...texts.flatMap(text => text.split(/(?<=[.!?])\s+/)).filter(sentence => offers.test(sentence) && !admits.test(sentence)),
+      ...data.flatMap(howTos).flatMap(howTo => strings(howTo.step)).filter(text => offers.test(text)),
+    ];
+  };
+  const ld = value => `<script type="application/ld+json">${JSON.stringify(value)}</script>`;
+  for (const bad of ["<title>Save X posts</title>", '<meta content="Save videos from X" name="description"/>', '<meta name="description" content="Save X posts. Audio not working?"/>', ld({ "@type": "HowTo", step: [{ text: "Save a tweet" }] }), ld({ "@type": "ItemList", itemListElement: [{ item: { name: "Save X posts" } }] })]) assert(offered(bad).length, `the X outage check misses: ${bad}`);
+  for (const file of fs.readdirSync("out", { recursive: true }).map(String).filter(name => name.endsWith(".html") && !/^(?:changelog|privacy)/.test(name))) {
+    assert.deepEqual(offered(fs.readFileSync(`out/${file}`, "utf8")), [], `${file}: offers an X save while X_SAVES_WORK is false`);
+  }
+  for (const file of ["public/llms.txt", "public/llms-full.txt"]) assert(/Known issue: X saves/.test(fs.readFileSync(file, "utf8")), `${file}: names the X outage`);
+}
 assert(installHtml.includes("podcasts, Reddit threads and web articles") && installHtml.includes("X posts and videos, ") === xSavesWork && !/YouTube (?:and|or) Reddit/.test(installHtml), "install: full source list");
 assert(pages.home.html.includes(`<li>YouTube, podcasts, ${xSavesWork ? "X posts and videos, " : ""}Reddit threads and web articles</li>`), "home: Save it lists every shipped source");
 // The home hero offers both downloads: this release's Windows installer and the Mac preview DMG.

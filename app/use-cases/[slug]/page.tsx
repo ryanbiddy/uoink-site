@@ -6,7 +6,7 @@ import { SiteFooter } from "../../components/SiteFooter";
 import data from "../../content/use-cases.generated.json";
 import { toolPath } from "../../content/mcp-tool-pages";
 import styles from "./use-case.module.css";
-import { breadcrumbs, JsonLd, socialImages } from "../../lib/structured-data";
+import { breadcrumbs, JsonLd, socialImages, softwareApplication } from "../../lib/structured-data";
 
 export const dynamicParams = false;
 export function generateStaticParams() { return data.pages.map(({ slug }) => ({ slug })); }
@@ -31,7 +31,7 @@ export default async function Page({ params }: Props) {
           <Link className="arr-link" href="/how-it-works">How Uoink works</Link>
           <h1 className="display-xl">{page.title}</h1>
           <p className="lede">{page.intro}</p>
-          <p>{page.sourceFact} {data.facts.storage}</p>
+          <p>Uoink is a free desktop app that keeps searchable transcripts of what you save on your own computer. {page.sourceFact} {data.facts.storage}</p>
         </header>
         <section aria-labelledby="setup">
           <h2 id="setup">Start with a saved source</h2>
@@ -63,6 +63,7 @@ export default async function Page({ params }: Props) {
           <div className="ctas"><Link className="btn primary" href="/install">Install Uoink</Link></div>
         </section>
         <JsonLd data={breadcrumbs([["How it works", "/how-it-works"], [page.title, page.route]])} />
+        <JsonLd data={softwareApplication()} />
       </article>
     </main>
     <SiteFooter />

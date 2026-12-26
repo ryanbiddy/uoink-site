@@ -373,7 +373,7 @@ const allFeatures: Feature[] = [
       "Read the source and language fields, plus the reason for any fallback.",
       "Use include_timestamps for timed text and next_cursor for longer transcripts."
     ],
-    behindScenes: "The saved-copy path needs no network. Caption requests use your own connection; Whisper runs locally. YouTube can block cloud IPs, and transcription helps only when the audio download works. A fallback explains why it ran instead of hiding the caption failure. When YouTube's bot check blocks captions, the capture still finishes with local Whisper and says so. Uoink never signs in to YouTube or uses browser cookies.",
+    behindScenes: "The saved-copy path needs no network. Caption requests use your own connection; Whisper runs locally. YouTube can block cloud IPs, and transcription helps only when the audio download works. A fallback explains why it ran instead of hiding the caption failure. When YouTube's bot check blocks captions, Uoink tries local Whisper. If YouTube blocks the audio too, get_transcript returns an error that says why. Uoink never signs in to YouTube or uses browser cookies.",
     mcpTools: ["get_transcript"],
     related: ["check-video-quotes", "deep-research", "mcp-server", "headless-linux"],
     cta: "Ask your connected agent for a YouTube transcript and check its source field.",
@@ -915,7 +915,7 @@ const allFeatures: Feature[] = [
     "metaTitle": "Follow podcast feeds and transcribe new episodes",
     "category": "Capture",
     "status": "shipped",
-    "summary": "Watch RSS/Atom feeds with optional auto-ingest and local WhisperX transcription.",
+    "summary": "Follow a show, then choose whether new episodes are downloaded and transcribed on your computer.",
     "description": "Follow a podcast with an RSS feed or Apple Podcasts link. Choose whether to download new episodes and transcribe them on your computer.",
     "keywords": [
       "uoink feature",
@@ -926,11 +926,11 @@ const allFeatures: Feature[] = [
       "episodes",
       "locally"
     ],
-    "whatItDoes": "Follow a podcast RSS or Atom feed, or paste an Apple Podcasts show link to follow its feed. An Apple Podcasts episode link saves just that episode. With per-feed auto-ingest enabled, new episodes download as local MP3s and transcribe with WhisperX before entering the library.",
+    "whatItDoes": "Follow a podcast RSS or Atom feed, or paste an Apple Podcasts show link to follow its feed. An Apple Podcasts episode link saves just that episode. The episode has to be among the show's latest 200. Following a show only lists its episodes. When you turn on standing capture for that show, Uoink downloads up to 25 recent episodes, then new ones as they come out, and transcribes them on your computer. It starts up to 10 a day for each show.",
     "gettingStarted": [
-      "Add a podcast feed.",
-      "Enable Auto-ingest if you want new episodes captured.",
-      "Search the saved episodes in your library."
+      "Paste an RSS feed or an Apple Podcasts show link into Library.",
+      "In Sources, choose Turn On Standing Capture on that show, then Confirm & Enable. Uoink starts with up to 25 recent episodes. Until you turn it on, episodes are listed without transcripts.",
+      "Search the episodes once they are transcribed."
     ],
     "behindScenes": "Feed, episode, local transcription, and episode_to_corpus tools are available over stdio.",
     "mcpTools": [

@@ -459,6 +459,7 @@ ${DOC_RULE}
     <article class="docs-main">
       <p class="crumb">For AI agents</p>
       <h1 class="display-l">Uoink MCP <em>manifest.</em></h1>
+      <p>Uoink is a free desktop app that saves YouTube videos, podcasts and articles as transcripts and text on your own computer. Its MCP server lets Claude, Cursor, Codex and other AI apps search that library and cite the timestamp.</p>
       <p>Agents should use this page and <a href="/mcp/manifest.json">/mcp/manifest.json</a> to discover the local server, install path, supported transports, and tool names.</p>
       <p>Official MCP registry: <code>io.github.ryanbiddy/uoink</code>. Clients and directories that read the registry can find Uoink.</p>
       <h2 id="server">Server</h2>
@@ -948,7 +949,7 @@ claude plugin install uoink@uoink</pre>
         </div>
         <p style="font-size:14px;color:var(--parchment);margin-bottom:12px"><strong>What it captures:</strong> Video transcripts (both manual and auto-generated), descriptions, comments, and video frames (via the clipboard screenshot utility).</p>
         <p style="font-size:14px;color:var(--parchment-dim);margin-bottom:12px"><strong>How it lands:</strong> Saves directly to your local library as clean Markdown text files with timestamps and optional JSON sidecars.</p>
-        <p style="font-size:13px;color:var(--vermillion)"><strong>Limitations:</strong> Uoink never signs in to YouTube or uses browser cookies, so private and age-gated videos can't be captured. When YouTube's bot check blocks captions, the capture still finishes with local Whisper and says so. After three bot checks in 15 minutes, Uoink pauses YouTube captions for 30 minutes. HD video downloads are throttled by YouTube's rate limits. The Windows installer and the Mac app include Deno so yt-dlp can solve YouTube's player challenges; on Linux, yt-dlp uses Deno 2.3 or newer if it is on your PATH.</p>
+        <p style="font-size:13px;color:var(--vermillion)"><strong>Limitations:</strong> Uoink never signs in to YouTube or uses browser cookies, so private and age-gated videos can't be captured. When YouTube's bot check blocks captions, a full save tries local Whisper. If the audio is blocked too, the save waits in the queue or is refused. After three bot checks in 15 minutes, Uoink pauses YouTube captions for 30 minutes. HD video downloads are throttled by YouTube's rate limits. The Windows installer and the Mac app include Deno so yt-dlp can solve YouTube's player challenges; on Linux, yt-dlp uses Deno 2.3 or newer if it is on your PATH.</p>
       </article>
 
       <article class="card" id="podcasts" style="border:1px solid var(--ink-dim);padding:24px;border-radius:6px;background:rgba(255,255,255,0.02)">
@@ -957,7 +958,7 @@ claude plugin install uoink@uoink</pre>
           <span class="feature-status shipped" style="padding:2px 8px;font-size:10px;text-transform:uppercase;border-radius:4px;background:rgba(0,200,83,0.15);color:#00C853;border:1px solid rgba(0,200,83,0.3)">active</span>
         </div>
         <p style="font-size:14px;color:var(--parchment);margin-bottom:12px"><strong>What it captures:</strong> Audio files from public RSS podcast feeds or direct uploads, processing them through a local transcription engine.</p>
-        <p style="font-size:14px;color:var(--parchment-dim);margin-bottom:12px"><strong>How it lands:</strong> Transcribes audio into text on your machine with WhisperX. Optional speaker diarization (separating guest and host) needs your own Hugging Face token.</p>
+        <p style="font-size:14px;color:var(--parchment-dim);margin-bottom:12px"><strong>How it lands:</strong> Transcribes audio into text on your machine with Whisper. Optional speaker diarization (separating guest and host) needs your own Hugging Face token.</p>
         <p style="font-size:13px;color:var(--vermillion)"><strong>Limitations:</strong> Local audio processing requires CPU and GPU power. Transcribing a long episode can take a few minutes on standard hardware.</p>
       </article>
 

@@ -14,7 +14,7 @@ Servers such as mcp-server-youtube-transcript, mcp-youtube and mcp-youtube-trans
 ## Pick a transcript MCP server if
 
 - You want setup in one config entry. mcp-server-youtube-transcript runs through `npx`, and mcp-youtube-transcript runs through `uvx`. [1][3]
-- You are on Linux or an Intel Mac, where Uoink is not supported. These servers run through Node.js, uv or yt-dlp. [1][2][3]
+- You are on an Intel Mac, where Uoink is not supported, or on Linux and want something lighter than Uoink's headless install. These servers run through Node.js, uv or yt-dlp. [1][2][3]
 - You need one transcript for one question and do not need it again.
 - You want ad and sponsor filtering by chapter markers (mcp-server-youtube-transcript), or automatic paging through long transcripts and proxy support for rate limits (mcp-youtube-transcript). [1][3]
 - You want video analysis of what is shown on screen through TwelveLabs, with your own key (mcp-server-youtube-transcript). [1]
@@ -25,7 +25,7 @@ Servers such as mcp-server-youtube-transcript, mcp-youtube and mcp-youtube-trans
 - You want every transcript your AI reads kept in one library on your disk, searchable later with keyword search or optional local semantic search.
 - You study videos without captions. Uoink ships Whisper's base model and transcribes them on your computer from the first capture.
 - You want YouTube channels and playlists, and podcast RSS feeds, followed in the background, with new items captured once you turn automatic capture on.
-- You want timestamped citations. Search returns a quotable passage when the passage contains the match, and cited range export carries speaker labels, chapters and provenance.
+- You want timestamped citations. Search returns a quotable passage when the passage contains the match, and cited range export carries the source, plus chapters and speaker labels when the item has them.
 - You want screenshots, top comments, channel context and metadata alongside the transcript, plus Reddit threads and web articles in the same library.
 - You use Windows 10 or 11, or an Apple Silicon Mac with macOS 15 or later (preview).
 
