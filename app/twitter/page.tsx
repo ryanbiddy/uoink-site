@@ -160,7 +160,7 @@ function SavingFromX() {
                 By default, Uoink reads one public post per link from X&rsquo;s own embed service, plus the post it quotes when X shows it. That service shortens long posts and leaves out Article text, and the save tells you when something was cut or when the rest of a thread wasn&rsquo;t checked. For a long post, open the post itself in Chrome, click the Uoink extension&rsquo;s icon and save it from there. Uoink then tries to read the full text from the page. Right-clicking sends the link and doesn&rsquo;t do that. On an X Article, click <strong>Uoink this article</strong> to save its headings, lists, quotes, links, code and images.
               </p>
               <p className="body-l">
-                For pasted links, <strong>Get full long posts and Articles through FxTwitter</strong> in Capture settings is off by default. When it&apos;s on, FxTwitter, a free community service, sees the post&apos;s ID and your IP address. A second switch looks for more posts in the author&rsquo;s thread. To repair older saves, open <strong>Settings</strong>, then <strong>Library and export</strong>, find <strong>Fix cut-off X posts</strong> and press <strong>Start</strong>. For some posts that quote another post, Uoink still keeps X&rsquo;s shorter text and says so. Read more on the <Link href="/privacy">privacy page</Link>.
+                For pasted links to posts, <strong>Get full long posts and Articles through FxTwitter</strong> in Capture settings is off by default. When it&apos;s on, FxTwitter, a free community service, sees the post&apos;s ID and your IP address. A second switch looks for more posts in the author&rsquo;s thread. To repair older saves, open <strong>Settings</strong>, then <strong>Library and export</strong>, find <strong>Fix cut-off X posts</strong> and press <strong>Start</strong>. For some posts that quote another post, Uoink still keeps X&rsquo;s shorter text and says so. Read more on the <Link href="/privacy">privacy page</Link>.
               </p>
             </div>
           </div>
@@ -179,7 +179,7 @@ function SavingFromX() {
                 You probably have Uoink 3.21.0 or earlier. X closed the lookup those versions used in December 2026. <Link href="/install">Update to 3.22.0 or later</Link> and save the link again. If a post still won&rsquo;t save, it may be deleted, protected or from a suspended account.
               </p>
               <p className="body-l">
-                A post with two or more videos saves as one item with no transcript. A GIF post saves its words only. A pasted link to an X Article is refused, so open the Article in Chrome and use the Uoink button there.
+                A post with two or more videos saves as one item with no transcript. A GIF post saves its words only. A pasted link to an X Article is refused, even with FxTwitter on, so open the Article in Chrome and use the Uoink button there.
               </p>
             </div>
           </div>
