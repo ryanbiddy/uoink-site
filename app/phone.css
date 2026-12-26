@@ -61,7 +61,7 @@ html.is-phone a[href$="/releases/latest"] {
 .phone-block-actions { display: grid; gap: 10px; margin-top: 14px; }
 .phone-block-actions .btn { justify-content: center; min-height: 48px; width: 100%; }
 .hm-hero-copy .phone-block-title { font-size: 18px; text-wrap: balance; }
-.btn.phone-first { justify-content: center; margin: 22px 0 10px; max-width: 480px; min-height: 52px; width: 100%; }
+.btn.phone-first { justify-content: center; margin: 22px 0; max-width: 480px; min-height: 52px; width: 100%; }
 .hm-hero-copy .phone-block-actions { align-items: center; display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 12px 0; }
 .hm-hero-copy .phone-block-actions .btn { min-height: 44px; width: auto; }
 .hm-hero-copy .phone-block-inbox { font-size: 14px; margin-bottom: 0; }
