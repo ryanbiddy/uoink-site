@@ -165,6 +165,9 @@ release["stdioToolCount"] = len(stdio)
 release["httpToolCount"] = len(tools)
 (root / "content/release.json").write_text(json.dumps(release, indent=2) + "\n", encoding="utf-8")
 
+# The product text promises the earlier thread, which needs two switches that are off by default.
+SITE_SUMMARY = {"uoink_x": "Save an X post as local text. With thread lookup turned on, it can include more posts by the same author."}
+
 def summary(description):
     text = re.sub(r"^v\d+(?:\.\d+)?(?:\s+[A-Z]\d)?(?:\s+[^:]+)?:\s*", "", description)
     text = re.sub(r"^v\d+(?:\.\d+)?\s+[A-Z]\d\s+", "", text)
@@ -172,7 +175,7 @@ def summary(description):
     return " ".join(sentences[:2] if len(sentences[0]) < 35 else sentences[:1])
 
 today = datetime.date.today().isoformat()
-rows = [[tool["name"], summary(tool["description"])] for tool in tools]
+rows = [[tool["name"], SITE_SUMMARY.get(tool["name"]) or summary(tool["description"])] for tool in tools]
 output = f"""// Generated for Uoink {version} from ryanbiddy/uoink {ref} on {today}.
 // Source commit: {commit}
 // HTTP: TOOL_REGISTRY; stdio: registry inventory (3.9.2+) or @mcp.tool decorators.

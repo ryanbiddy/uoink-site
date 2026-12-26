@@ -53,7 +53,7 @@ const steps = [
   },
   {
     label: "Put related sources together.",
-    body: "Give the shelf a name you’ll remember. The video can sit next to a podcast and the article that sent you looking in the first place.",
+    body: "Give the shelf a name you’ll remember. The video can sit next to a podcast, an X post and the article that sent you looking in the first place.",
   },
   {
     label: "Search for a few words.",

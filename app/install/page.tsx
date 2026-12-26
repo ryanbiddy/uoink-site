@@ -72,7 +72,8 @@ const DOWNLOAD_ICON = (
 
 function DownloadCheck({ platform }: { platform: "windows" | "mac" }) {
   const windows = platform === "windows";
-  const receipt = windows ? release.downloads.exe : release.downloads.dmg;
+  // Null until the release is published, so the type cannot come from the JSON.
+  const receipt = (windows ? release.downloads.exe : release.downloads.dmg) as { bytes: number; sha256: string } | null;
   const command = windows
     ? `(Get-FileHash -Algorithm SHA256 -LiteralPath './Uoink-Setup-${VERSION_NUMBER}.exe').Hash`
     : `shasum -a 256 './${MAC_DMG_NAME}'`;
@@ -221,7 +222,7 @@ uoink mcp`}</pre>
                 </span>
               </div>
               <h3>Save a video</h3>
-              <p>Paste a YouTube link into Library. If you already have the Chrome button, click Uoink on the video instead.</p>
+              <p>Paste a YouTube link into the box that opens and choose Save it. X links go in the dashboard, after setup.</p>
             </li>
             <li className="ip-step">
               <div className="ip-art" aria-hidden="true">
@@ -258,7 +259,7 @@ uoink mcp`}</pre>
                   <li>Download <a href={WINDOWS_GET_URL}>Uoink-Setup-{VERSION_NUMBER}.exe</a>. You can also find the installer and its SHA-256 on the <a href={VERSION_RELEASE_URL}>GitHub release page</a>.</li>
                   <li>The installer is unsigned. <a href="#windows-checksum">Check the file</a> before opening it. Windows SmartScreen may show a warning. Only choose <strong>More info → Run anyway</strong> if you trust the source and the file matches. Stop if Windows reports malware.</li>
                   <li>Setup opens on one screen. Press <strong>Install</strong>. To pick the install folder, the desktop shortcut or the PATH option for AI agents, tick <strong>Choose the install folder and shortcuts</strong> first.</li>
-                  <li>Open Uoink from the finish screen or the Start menu. Setup starts with the Chrome button, which is optional. Choose <strong>Skip for now</strong> until you see <strong>Open dashboard</strong>, then paste a YouTube link there.</li>
+                  <li>Open Uoink from the finish screen or the Start menu. Paste a YouTube link when it asks for one, or choose <strong>Save a 19-second video</strong>.</li>
                 </ol>
               </div>
             </details>

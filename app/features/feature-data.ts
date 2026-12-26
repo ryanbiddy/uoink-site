@@ -45,7 +45,7 @@ export type Feature = {
 export const featureCategories: { name: FeatureCategory; deck: string }[] = [
   {
     "name": "Capture",
-    "deck": `Get source material into Uoink: YouTube pages, playlists, Shorts, podcasts, ${X_SAVES_WORK ? "Twitter video" : "X Articles"}, and approved web pages.`
+    "deck": `Get source material into Uoink: YouTube pages, playlists, Shorts, podcasts, ${X_SAVES_WORK ? "X posts and videos" : "X Articles"}, and approved web pages.`
   },
   {
     "name": "Library",
@@ -705,7 +705,7 @@ const allFeatures: Feature[] = [
     "metaTitle": "Save a YouTube or X video link with a right-click",
     "category": "Capture",
     "status": "shipped",
-    "summary": "Capture YouTube and X videos directly from link context menus.",
+    "summary": "Save a YouTube or X video from its link, without opening it.",
     "description": "Save a video from a YouTube or X link in Chrome while you keep reading. Open the Library to check which text and frames Uoink could save.",
     "keywords": [
       "uoink feature",
@@ -716,13 +716,12 @@ const allFeatures: Feature[] = [
       "videos",
       "directly"
     ],
-    "whatItDoes": "You can capture videos without opening the watch pages. Right-click any YouTube or X video link, select the capture option from your browser context menu, and the helper starts the job in the background. It extracts the transcript, comments, and frames while you continue reading your feed. The new save lands in your local library as soon as the background extraction finishes.",
+    "whatItDoes": "Right-click a link to a YouTube video or an X post and choose “Uoink video link.” Uoink saves it in the background while you keep reading, and the save shows up in your library when it finishes.",
     "gettingStarted": [
-      "Hover over any video link on YouTube or X.",
-      "Right-click the link to open the context menu.",
-      "Select Uoink this video from the menu list.",
-      "Look for the tray icon notification confirming the job started.",
-      "Open the library folder once the process completes."
+      "Find a link to a YouTube video or an X post on any page.",
+      "Right-click the link and choose “Uoink video link.”",
+      "Keep reading while Uoink saves it.",
+      "Open Library in Uoink to see which text and frames it could save."
     ],
     "behindScenes": "The extension registers context menu items via the background script. When triggered, it extracts the URL from the target link and relays it to the local helper. The helper runs the extraction asynchronously, checking your page permissions before starting. The background worker communicates status updates to the system tray so you know when the file is ready.",
     "mcpTools": [
@@ -868,39 +867,36 @@ const allFeatures: Feature[] = [
   },
   {
     "slug": "twitter-video",
-    "title": "X video transcripts",
-    "metaTitle": "Transcribe X videos and save posts and articles",
+    "title": "X posts and videos",
+    "metaTitle": "Save X posts, videos and Articles as text",
     "category": "Capture",
     "status": "shipped",
-    "summary": "Capture X video, long posts and X Articles into your local library.",
-    "description": "Save X videos, long posts and X Articles in your local library. Uoink transcribes video on your computer and links back to the original post.",
+    "summary": "Save public X posts, X Articles and transcripts of X videos to your library.",
+    "description": "Save public X posts, X Articles and transcripts of X videos on your own computer, each with a link to the original post.",
     "keywords": [
-      "uoink feature",
-      "twitter video",
-      "x video transcripts",
-      "extract",
-      "transcripts",
-      "creator",
-      "citations"
+      "save x posts",
+      "x video transcript",
+      "twitter video transcript",
+      "save x article"
     ],
-    "whatItDoes": "Extract text and metadata from videos posted on X. Right-click any tweet containing a video to send the media URL to your local helper. The helper downloads the audio stream, runs local transcription, and writes the structured markdown file. Every output includes a citation that links back to the original author and tweet so you can credit creators. Save a long post from its open tab and the extension expands “Show more”, keeping quoted posts and full links. Uoink this article saves an X Article with its headings, lists, quotes, links, code and images. For pasted links, both FxTwitter switches start off. Turn on Get full long posts and Articles through FxTwitter to fill in cut-off text. If you also turn on Get whole X threads through FxTwitter, each X post you save sends its ID to FxTwitter to look for other posts by the same author.",
+    "whatItDoes": "Save a public X post from its link, or right-click one in Chrome. If the post has a video, the transcript comes from X’s captions when there are any, and otherwise Uoink transcribes the speech on your computer. It doesn’t keep the video file unless you turn that on, and a kept file from X has no sound. Each save keeps the author’s handle and a link to the post. By default one link saves one post, and the save tells you when it couldn’t check the rest of a thread or when X cut the text short. For a long post, open it in Chrome, click the Uoink extension’s icon and save it from there, so Uoink can read the full text from the page. On an X Article, “Uoink this article” saves its headings, lists, quotes, links, code and images.",
     "gettingStarted": [
-      "Find a tweet containing a video on X.",
-      "Right-click the video player or the link.",
-      "Select Uoink video from the context menu.",
-      "Wait for the notification that transcription completed.",
-      "Open the markdown file to read the transcript and the author citation."
+      "Install Uoink 3.22.0 or later. Earlier versions stop with “X returned HTTP 403.”",
+      "Paste the post’s link in the dashboard. With the Chrome extension, you can right-click a link to the post and choose “Uoink video link,” or open the post, right-click its video and choose “Uoink video.”",
+      "Open Library in Uoink to read the post and, if there was speech, the transcript.",
+      "Follow the saved link when you want to credit the person who posted it."
     ],
-    "behindScenes": "The helper uses yt-dlp to download the audio track from the X post. It sends the audio stream to the transcription module to generate the timestamped text. The helper queries the public post metadata to retrieve the creator's handle and post URL. It formats the citation into the header of the markdown file, ensuring compliance with creator credit rules. With the FxTwitter switch on, Fix cut-off X posts in Library and export repairs older saves one post at a time, about every 3.5 seconds. FxTwitter sees the post ID and your internet address. A missing post keeps its original text.",
+    "behindScenes": "X closed the public lookup Uoink used in December 2026. Uoink now reads the post from X’s own embed service and gets the video with yt-dlp. The embed holds one post and shortens long ones. Two switches in Capture settings, both off by default, let FxTwitter, a free outside service, fill in cut-off posts and look for the rest of a thread. FxTwitter then sees the post’s ID and your IP address. For some posts that quote another post, Uoink still keeps X’s shorter text and says so. Uoink can’t save deleted or protected posts. A post with two or more videos saves as one item with no transcript, and a GIF post saves its words only.",
     "mcpTools": [
-      "uoink_page",
+      "uoink_x",
+      "uoink_url",
       "write_tweet"
     ],
     "related": [
       "right-click-any-link",
-      "in-page-button"
+      "import-saves"
     ],
-    "cta": "Capture X video transcripts directly into your local knowledge base.",
+    "cta": "Paste the link to an X post you want to keep.",
     "screenshot": {
       "title": "X video source with creator credit intact",
       "alt": "X post with a video about personal agents",
@@ -1729,7 +1725,7 @@ const allFeatures: Feature[] = [
       "Navigate to features and select MCP.",
       "Click Add New MCP Server.",
       "Paste the Uoink command, args, and env from the stdio config, using absolute paths.",
-      "Set UOINK_MCP_TOOLSET=core in the server env to use the 36-tool core set under Cursor's reported 40-tool cap.",
+      "Set UOINK_MCP_TOOLSET=core in the server env to use the 42-tool core set. If an older Cursor stops at 40 tools, use search.",
       "Ask Cursor's chat panel to search your library."
     ],
     "behindScenes": "Cursor runs the bundled Python against uoink_mcp.py as a stdio subprocess. Tools such as search_library and get_library_item let the client search and read saved source material.",

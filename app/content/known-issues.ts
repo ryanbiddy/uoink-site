@@ -3,12 +3,11 @@ import type { Feature } from "../features/feature-data";
 // Problems in the download people can get today, shown on the pages that describe
 // the broken part.
 
-// X closed the public post lookup Uoink reads (HTTP 403 for every post). The repair
-// is ryanbiddy/uoink#508. Set this to true in the pull request that puts a release
-// containing it in content/release.json, and put the X lines back in
-// public/llms.txt, public/llms-full.txt, content/compare and the two blog posts.
-// Reverting the commit that added this file does all of that.
-export const X_SAVES_WORK = false;
+// X closed the public post lookup Uoink used on 2026-12-18. 3.22.0 reads posts from
+// X's embed service instead (ryanbiddy/uoink#508). If X blocks that too, set this to
+// false and take the X lines out of public/llms.txt, public/llms-full.txt,
+// content/compare and the two blog posts.
+export const X_SAVES_WORK = true;
 
 export const X_SAVES_ISSUE = {
   title: "Saving X posts and videos isn’t working right now",

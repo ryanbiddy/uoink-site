@@ -11,16 +11,15 @@ const page: SitePage = {
   id: "twitter",
   route: "/twitter",
   mode: "mode-light",
-  title: X_SAVES_WORK ? "Twitter Video Transcripts: Save X Videos for AI" : "Saving X Posts and Videos: Not Working Right Now",
+  title: X_SAVES_WORK ? "Save X (Twitter) Posts and Video Transcripts" : "Saving X Posts and Videos: Not Working Right Now",
   description: X_SAVES_WORK
-    ? "Capture X and Twitter videos into Uoink, keep creator credit attached, and turn what you learned into grounded drafts."
+    ? "Save public X posts and videos on your own computer. You get the words from a video as text, with the link to the person who posted it, and your AI can search it."
     : "Uoink can’t save X posts or videos right now, because X blocked public lookups. See how to save an X Article from its open tab, and what else still saves.",
   keywords: !X_SAVES_WORK ? ["save x article", "uoink x saves"] : [
-    "twitter video to ai",
+    "save x posts",
     "x video transcript",
-    "save twitter video context",
-    "twitter video to claude",
-    "uoink twitter video",
+    "twitter video transcript",
+    "x returned http 403",
   ],
   html: "",
 };
@@ -97,17 +96,17 @@ function SavingFromX() {
       <section className="hero" data-screen-label="twitter / hero">
         <div className="container hero-grid">
           <div className="copy">
-            <span className="eyebrow">twitter video</span>
-            <h1 className="display-xl">Turn an X video into a source you can cite.</h1>
+            <span className="eyebrow">saving from X</span>
+            <h1 className="display-xl">Save an X post or video as text you can search.</h1>
             <p className="lede">
-              Right-click a video on X and save it to Uoink. You get a transcript you can search, with a link back to the person who posted it.
+              Paste the post&rsquo;s link into Uoink. If someone speaks in the video, you get their words as text, with the link to their post.
             </p>
             <div className="ctas">
               <Link className="btn primary large" href="/install">
                 Get Uoink
               </Link>
               <Link className="btn ghost large" href="/features/twitter-video">
-                How X videos are saved
+                What gets saved
               </Link>
             </div>
           </div>
@@ -129,13 +128,13 @@ function SavingFromX() {
           <div className="doc">
             <div className="doc-head">
               <span className="eyebrow">how it works</span>
-              <h2 className="display-l">Right-click. Save. Write with credit.</h2>
-              <p className="lede">Save the video while you’re looking at it, then come back when you’re ready to write.</p>
+              <h2 className="display-l">From a link to a quote you can credit.</h2>
+              <p className="lede">Save it while you’re looking at it, then come back when you’re ready to write.</p>
             </div>
             <ol className="doc-list numbered">
               {[
-                ["01", "Save the video", "On X, right-click the video or its link and choose Uoink video. Uoink transcribes it on your computer."],
-                ["02", "Keep the credit", "The creator’s handle and the link to the post are saved with the transcript."],
+                ["01", "Save the post", "Paste its link in the Uoink dashboard. With the Chrome extension, you can also open the post, right-click its video and choose Uoink video. Uoink uses X’s captions when there are any, and otherwise transcribes the speech on your computer."],
+                ["02", "Keep the credit", "The author’s handle and the link to the post are saved with the text."],
                 ["03", "Write from what they said", "Start a post, thread or blog draft from the save in Writing Studio, and credit the person who said it."],
               ].map(([num, title, body]) => (
                 <li key={num}>
@@ -158,10 +157,29 @@ function SavingFromX() {
               <span className="eyebrow">long posts and articles</span>
               <h2 className="display-m">Keep the whole post.</h2>
               <p className="body-l">
-                X&apos;s public endpoint cuts long posts short and leaves out Article bodies. Save a long post from its open tab and the extension expands &ldquo;Show more&rdquo;, keeping quoted posts and full links. On an X Article, click <strong>Uoink this article</strong> to save its headings, lists, quotes, links, code and images.
+                By default, Uoink reads one public post per link from X&rsquo;s own embed service, plus the post it quotes when X shows it. That service shortens long posts and leaves out Article text, and the save tells you when something was cut or when the rest of a thread wasn&rsquo;t checked. For a long post, open the post itself in Chrome, click the Uoink extension&rsquo;s icon and save it from there. Uoink then tries to read the full text from the page. Right-clicking sends the link and doesn&rsquo;t do that. On an X Article, click <strong>Uoink this article</strong> to save its headings, lists, quotes, links, code and images.
               </p>
               <p className="body-l">
-                For pasted links, <strong>Get full long posts and Articles through FxTwitter</strong> in Capture settings is off by default. When it&apos;s on, FxTwitter, a free community service, sees the post&apos;s ID and your IP address. <strong>Fix cut-off X posts</strong> in Library and export then repairs older saves, one post at a time. Read more on the <Link href="/privacy">privacy page</Link>.
+                For pasted links to posts, <strong>Get full long posts and Articles through FxTwitter</strong> in Capture settings is off by default. When it&apos;s on, FxTwitter, a free community service, sees the post&apos;s ID and your IP address. A second switch looks for more posts in the author&rsquo;s thread. To repair older saves, open <strong>Settings</strong>, then <strong>Library and export</strong>, find <strong>Fix cut-off X posts</strong> and press <strong>Start</strong>. For some posts that quote another post, Uoink still keeps X&rsquo;s shorter text and says so. Read more on the <Link href="/privacy">privacy page</Link>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <DocRule />
+
+      <section className="section" data-screen-label="twitter / 403">
+        <div className="container">
+          <div className="doc">
+            <div className="doc-head">
+              <span className="eyebrow">if a save fails</span>
+              <h2 className="display-m">Seeing &ldquo;X returned HTTP 403&rdquo;?</h2>
+              <p className="body-l">
+                You probably have Uoink 3.21.0 or earlier. X closed the lookup those versions used in December 2026. <Link href="/install">Update to 3.22.0 or later</Link> and save the link again. If a post still won&rsquo;t save, it may be deleted, protected or from a suspended account.
+              </p>
+              <p className="body-l">
+                A post with two or more videos saves as one item with no transcript. A GIF post saves its words only. A pasted link to an X Article is refused, even with FxTwitter on, so open the Article in Chrome and use the Uoink button there.
               </p>
             </div>
           </div>
@@ -175,21 +193,20 @@ function SavingFromX() {
           <div className="doc">
             <div className="doc-head">
               <span className="eyebrow">with a connected AI</span>
-              <h2 className="display-l">Let your AI save the video.</h2>
+              <h2 className="display-l">Let your AI save the post.</h2>
               <p className="body-l">
-                If your AI app is connected to Uoink over MCP, you can give it the link. It can save the video, read the transcript and write a draft that credits the creator.
+                If your AI app is connected to Uoink over MCP, you can give it the link. With the full set of tools it can save the post and its video, read the transcript and write a draft that credits the creator. The smaller core set saves the post&rsquo;s text with <code>uoink_x</code>.
               </p>
             </div>
             <pre className="code-block">
-              <code>{`uoink_page({
-  url: "https://x.com/creator/status/...",
-  mode: "video"
+              <code>{`uoink_url({
+  url: "https://x.com/creator/status/..."
 })`}</code>
             </pre>
             <pre className="code-block">
               <code>{`write_tweet({
-  source_uoink_id: "x-video-2026-05-30",
-  angle: "what technical creators should steal"
+  source_yoink_id: "the ID the save returned",
+  angle: "what technical creators can learn from this"
 })`}</code>
             </pre>
           </div>
@@ -205,7 +222,7 @@ function SavingFromX() {
               <span className="eyebrow">creator credit</span>
               <h2 className="display-m">The source stays attached.</h2>
               <p className="body-l">
-                Every video you save from X keeps the creator’s handle and the link to their post, so what you write can point back to the person who made it.
+                Every save from X keeps the author’s handle and the link to their post, so what you write can point back to the person who made it.
               </p>
             </div>
             <div className="ctas">
@@ -233,16 +250,16 @@ function TwitterJsonLd() {
       description: page.description,
       url: `${CANONICAL_URL}/twitter`,
       isPartOf: { "@type": "WebSite", name: "Uoink", url: CANONICAL_URL },
-      about: X_SAVES_WORK ? ["Twitter video", "X video", "local corpus", "MCP", "creator credit"] : ["X Articles"],
+      about: X_SAVES_WORK ? ["X posts", "X video transcripts", "X Articles"] : ["X Articles"],
     },
     ...(!X_SAVES_WORK ? [] : [{
       "@context": "https://schema.org",
       "@type": "HowTo",
-      name: "Capture a Twitter video with Uoink",
+      name: "Save an X post or video with Uoink",
       step: [
-        { "@type": "HowToStep", name: "Right-click", text: "Use the browser context menu on a Twitter or X video link." },
-        { "@type": "HowToStep", name: "Capture", text: "Uoink sends the URL to the local helper and saves a corpus." },
-        { "@type": "HowToStep", name: "Write", text: "Use Writing Studio or MCP to draft with creator credit attached." },
+        { "@type": "HowToStep", name: "Save the post", text: "Paste the post's link in the Uoink dashboard, or open the post in Chrome with the Uoink extension installed, right-click its video and choose Uoink video." },
+        { "@type": "HowToStep", name: "Read it", text: "Open Library in Uoink to read the post and the transcript of any speech." },
+        { "@type": "HowToStep", name: "Credit it", text: "Use the saved handle and link to credit the person who posted it." },
       ],
     }]),
   ];

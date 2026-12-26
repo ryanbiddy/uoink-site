@@ -163,12 +163,12 @@ export default function Page() {
             </div>
             <div className="docs-main">
               <h3>One-click Claude Desktop setup</h3>
-              <p>Download and open <a href={WINDOWS_MCPB_GET_URL}>uoink-{VERSION_NUMBER}.mcpb</a>. Claude Desktop installs it as an extension and asks for the Uoink folder. Enter the full path to <code>%LOCALAPPDATA%\Uoink</code>; Desktop does not expand that variable. The Claude Desktop bundle starts with the 36 core tools. Restart Claude Desktop after installing it. After a Uoink update, reopen the apps listed in the dashboard.</p>
+              <p>Download and open <a href={WINDOWS_MCPB_GET_URL}>uoink-{VERSION_NUMBER}.mcpb</a>. Claude Desktop installs it as an extension and asks for the Uoink folder. Enter the full path to <code>%LOCALAPPDATA%\Uoink</code>; Desktop does not expand that variable. The Claude Desktop bundle starts with the 42 core tools. Restart Claude Desktop after installing it. After a Uoink update, reopen the apps listed in the dashboard.</p>
               <h3>Claude Code</h3>
               <p>Run this in PowerShell. It expands the paths to your local install. Verified with Claude Code 2.1.302, including tool listing, saving a note, and reading recent captures.</p>
               <pre className="code-block">{CLAUDE_CODE_COMMAND}</pre>
               <h3>Cursor and other stdio clients</h3>
-              <p>Cursor is reported to send only the first 40 tools to its agent. Add <code>UOINK_MCP_TOOLSET=core</code> to the server environment to keep the 36-tool core set and stay under that cap. The Cursor config below includes it. Omit that setting for the full toolset.</p>
+              <p>Add <code>UOINK_MCP_TOOLSET=core</code> to the server environment for the 42-tool core set. Cursor loads tool descriptions on demand. If an older Cursor stops at 40 tools, use <code>search</code> instead. The Cursor config below includes it. Omit that setting for the full toolset.</p>
               <p>For manual setup, use the README JSON below. Claude Desktop does not expand <code>%LOCALAPPDATA%</code>: replace it in both paths with your full app-data directory, or copy the generated config from the extension’s Settings page. Restart the client after saving.</p>
               <p>Cline and Continue are standard-stdio compatibility paths; they were not individually smoke-tested. Choose Connect beside ChatGPT desktop in setup. ChatGPT Classic and browser chats use copy and paste.</p>
               {configs.map((config) => (

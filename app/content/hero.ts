@@ -189,7 +189,7 @@ ${line(`${label("drafts.job")} ${label("drafts.learn")}`, [["lesson", "job"], ["
 <div class="container hm-connect-row">
 <h2 id="connect-title">Connect your AI</h2>
 <ul class="hm-clients" aria-label="AI clients that connect over MCP"><li>Claude Desktop</li><li>Claude Code</li><li>Cursor</li><li>Codex</li></ul>
-<p>Connect to ${o.toolCount} MCP tools, or 36 core tools in ChatGPT desktop. In a browser chat, paste what you need.</p>
+<p>Connect to ${o.toolCount} MCP tools, or 42 core tools in ChatGPT desktop. In a browser chat, paste what you need.</p>
 <p>${o.platforms}</p>
 <p><a class="hm-link" href="/features/get-transcript"><code>get_transcript</code></a> tries your saved copy, then captions, then local Whisper. See the <a class="hm-link" href="/install#linux">Linux setup</a> for Docker and Codespaces.</p>
 <a class="hm-link" href="/developers">Set up your AI -&gt;</a>

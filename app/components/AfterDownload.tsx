@@ -17,7 +17,7 @@ const PATHS: Record<string, Os> = { "/get/windows": "windows", "/get/mac": "mac"
 // Uoink 3.21.0 opens setup on the browser button. The next desktop release opens
 // it on a box to paste a link. Turn this on in the pull request that puts that
 // release in content/release.json.
-const SETUP_STARTS_WITH_A_LINK = false;
+const SETUP_STARTS_WITH_A_LINK = true;
 
 function downloadFor(event: MouseEvent): Os | null {
   const anchor = (event.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;

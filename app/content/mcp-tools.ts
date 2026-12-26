@@ -1,5 +1,5 @@
-// Generated for Uoink 3.21.0 from ryanbiddy/uoink v3.21.0 on 2026-12-15.
-// Source commit: 35067f1efc79e196678d9972f870be6c59eb1893
+// Generated for Uoink 3.22.0 from ryanbiddy/uoink v3.22.0 on 2026-12-25.
+// Source commit: 4d8e6488d5b24e84b8ace648b6f00604386bee68
 // HTTP: TOOL_REGISTRY; stdio: registry inventory (3.9.2+) or @mcp.tool decorators.
 // Regenerate with: python scripts/sync-mcp-from-release.py <product-checkout> [--ref <git-ref>]
 
@@ -45,6 +45,12 @@ export const mcpStdioToolNames = [
   "publish_library_brief",
   "export_cited_range",
   "get_transcript",
+  "uoink_x",
+  "uoink_page",
+  "uoink_note",
+  "uoink_reddit_thread",
+  "uoink_has",
+  "add_monitored_playlist",
   "list_library_work",
   "claim_library_work",
   "submit_library_result",
@@ -60,7 +66,6 @@ export const mcpStdioToolNames = [
   "get_user_role",
   "set_user_role",
   "check_live_status",
-  "add_monitored_playlist",
   "list_monitored_playlists",
   "remove_monitored_playlist",
   "poll_monitored_playlist",
@@ -93,11 +98,7 @@ export const mcpStdioToolNames = [
   "list_style_anchors",
   "remove_style_anchor",
   "uoink_url",
-  "uoink_note",
   "uoink_image",
-  "uoink_x",
-  "uoink_page",
-  "uoink_reddit_thread",
   "import_list",
   "list_allowed_sites",
   "add_allowed_site",
@@ -107,8 +108,7 @@ export const mcpStdioToolNames = [
   "research_capture",
   "research_status",
   "research_evidence",
-  "research_publish",
-  "uoink_has"
+  "research_publish"
 ] as const;
 
 export const mcpTools = [
@@ -414,7 +414,7 @@ export const mcpTools = [
   ],
   [
     "uoink_x",
-    "Capture an X post and its author's earlier chain as a local text corpus item."
+    "Save an X post as local text. With thread lookup turned on, it can include more posts by the same author."
   ],
   [
     "uoink_page",
