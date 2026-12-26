@@ -60,7 +60,7 @@ Pocket kept your saves in an online account. When Mozilla closed it, users could
 - **Not a reading app.** Uoink has a Reader view in its dashboard, but highlighting, text-to-speech and an e-reader mode are not among its features.
 - **No Pocket importer.** Uoink does not list one. An agent connected to Uoink can capture URLs, so it can work through a list of links you kept.
 - **Reading on a phone.** Pair a phone over Tailscale to search saved text. Choose **Remember this phone**, then **Keep text offline** on a passage to read it later without a connection. To send new links to your computer, use the separate phone inbox. It needs a relay you set up yourself. [U3]
-- **Rougher install.** The Windows installer is unsigned, so Windows SmartScreen may warn you (choose More info, then Run anyway). The matching Chrome button comes with the desktop app. You load it once in Developer mode. Chrome is the tested browser.
+- **Rougher install.** The Windows installer is unsigned, so [check its SHA-256](/install#windows-checksum) before you open it. If it matches and Windows SmartScreen warns you, choose More info, then Run anyway. If it doesn’t match, or Windows shows a different warning, stop. The matching Chrome button comes with the desktop app. You load it once in Developer mode. Chrome is the tested browser.
 - **Some pasted links fail.** A pasted link that lands on a sign-in, a paywall preview or a robot check isn't saved. The row says why and offers Open page, so you can sign in and save it from your tab.
 - **A side project.** Uoink is a personal side project by one maker, Ryan Biddy.
 

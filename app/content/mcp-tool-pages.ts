@@ -79,8 +79,9 @@ export function relatedTools(name: string) {
   return toolPages.filter(tool => tool.name !== name && group.has(tool.name));
 }
 
-// Preserve source wording, removing only release prefixes and prohibited punctuation.
-export const displayText = (text: string) => text.replace(/\u2014/g, "; ");
+// Otherwise preserve source wording, removing only release prefixes and prohibited punctuation.
+export const displayText = (text: string) =>
+  text.replace(/\u2014/g, "; ");
 export function toolAnswer(tool: Tool) {
   const sentences = displayText(tool.description)
     .replace(/^v\d+(?:\.\d+)?(?:\s+[A-Z]\d)?(?:\s+[^:]+)?:\s*/, "")

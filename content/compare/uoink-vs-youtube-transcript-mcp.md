@@ -59,7 +59,7 @@ Add it to Claude Code with `claude mcp add uoink-lite -- uvx --from git+https://
 ## Uoink's honest limits
 
 - **Windows 10 and 11, plus a Mac preview for Apple Silicon (macOS 15 or later).** Linux runs headless through the CLI or MCP. Intel Macs are unsupported. The transcript servers run wherever their runtime does.
-- **A heavier install.** The Windows installer is unsigned, so Windows SmartScreen may warn you (choose More info, then Run anyway). A transcript server is one line of config.
+- **A heavier install.** The Windows installer is unsigned, so [check its SHA-256](/install#windows-checksum) before you open it. If it matches and Windows SmartScreen warns you, choose More info, then Run anyway. If it doesn’t match, or Windows shows a different warning, stop. A transcript server is one line of config.
 - **More than you may need.** If you ask about one video and move on, a transcript server or uoink-lite does that with less to set up.
 - **Agents must run on the same computer.** An agent has to be able to run Uoink on the computer that holds the library. Choose Connect beside ChatGPT desktop in setup. ChatGPT Classic and browser chats use copy and paste.
 - **Reshelving waits for you.** Uoink picks a shelf for each new save, and Tidy Uncategorized suggests moves you approve. The Librarian only proposes changes, and applying them is off by default because its quality gate has not passed.

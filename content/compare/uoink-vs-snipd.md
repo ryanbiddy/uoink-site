@@ -63,7 +63,7 @@ These are different kinds of tools, and you could use both. Snipd is where you l
 - **Not a player.** You listen somewhere else. Uoink has no headphone snips, no playback queue and no smart downloads.
 - **Podcasts need a feed or an Apple Podcasts link.** A show with no public feed doesn’t work. Following a show lists its episodes. The audio and transcripts start when you turn on standing capture for it. A single Apple Podcasts episode link works if the episode is among the show’s latest 200.
 - **Transcription takes your computer's time.** Episodes are transcribed locally instead of on a server, so a long backlog takes a while.
-- **Rougher install.** The Windows installer is unsigned, so Windows SmartScreen may warn you (choose More info, then Run anyway). The matching Chrome button comes with the desktop app. You load it once in Developer mode.
+- **Rougher install.** The Windows installer is unsigned, so [check its SHA-256](/install#windows-checksum) before you open it. If it matches and Windows SmartScreen warns you, choose More info, then Run anyway. If it doesn’t match, or Windows shows a different warning, stop. The matching Chrome button comes with the desktop app. You load it once in Developer mode.
 - **Agents must run on the same computer.** An agent has to be able to run Uoink on the computer that holds the library. Choose Connect beside ChatGPT desktop in setup. ChatGPT Classic and browser chats use copy and paste.
 - **A side project.** Uoink is a personal side project by one maker, Ryan Biddy.
 

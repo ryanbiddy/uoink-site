@@ -153,7 +153,7 @@ export default function Page() {
                 <h3>Windows</h3>
               </header>
               <p className="ip-card-meta">{`${PRODUCT_STATUS.mac.windowsLabel} · ${INSTALLER_SIZE_NOTE}`}</p>
-              <p className="ip-card-status">Unsigned installer, so Windows may say “Windows protected your PC”. Choose More info → Run anyway. Stop if Windows shows a different warning. You can check the SHA-256 first.</p>
+              <p className="ip-card-status">Unsigned installer, so check the SHA-256 before you open it. Windows may say “Windows protected your PC”. If the check matched, choose More info → Run anyway. Stop if it didn’t match or Windows shows a different warning.</p>
               <div className="ip-card-actions">
                 <a className="btn primary with-logo" href={WINDOWS_GET_URL}>{DOWNLOAD_ICON}Download for Windows</a>
                 <a className="ip-sha" href={VERSION_RELEASE_URL}>Windows installer on GitHub</a>

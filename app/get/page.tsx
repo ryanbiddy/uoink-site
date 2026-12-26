@@ -32,7 +32,8 @@ export const metadata: Metadata = {
 // The cask links the uoink command onto PATH, so `uoink connect` works right after.
 const BREW_COMMAND = "brew install --cask ryanbiddy/uoink/uoink";
 // Client ids come from uoink_connect.CLIENTS; `uoink connect --list` prints them all.
-const CONNECT_COMMAND = "uoink connect claude-code";
+// Without --write the command only prints the steps; --write adds Uoink through the Claude CLI.
+const CONNECT_COMMAND = "uoink connect claude-code --write";
 // winget: the winget-pkgs submission is not merged yet. When it lands, add a
 // "winget" row to the Windows panel with `winget install <PackageIdentifier>`
 // (use the identifier from the merged manifest) and a copy button, like the
@@ -167,7 +168,7 @@ export default function Page() {
               </p>
             </div>
             <p className="gp-note">
-              No admin rights needed. The installer is unsigned, so Windows may say “Windows protected your PC”. Click <b>More info</b>, then <b>Run anyway</b>. Stop if Windows shows a different warning. You can <a href="/install#windows-checksum">check its SHA-256</a> first.
+              No admin rights needed. The installer is unsigned, so <a href="/install#windows-checksum">check its SHA-256</a> before you open it. Windows may say “Windows protected your PC”. If the check matched, click <b>More info</b>, then <b>Run anyway</b>. Stop if it didn’t match or Windows shows a different warning.
             </p>
           </div>
 

@@ -153,6 +153,18 @@ if tuple(map(int, version.split(".")[:2])) >= (3, 21):
     assert [(tool["name"], tool["description"]) for tool in advertised] == [
         (name, descriptions[name]) for name in stdio
     ], "Released tool names, order or descriptions differ from the stdio fixture"
+# The product text promises an X author's earlier posts. By default one link saves one
+# post, so the site's copy says that. Runs after the fixture check above, which compares
+# the product's own words. Schemas are never changed. Drop a line once the app's text is fixed.
+X_WORDING = {
+    "Capture an X post and its author's earlier chain as a local text corpus item.": "Save an X post as local text. By default one link saves one post.",
+    "uoink_x for X post chains": "uoink_x for X posts",
+    "uoink_x for post chains": "uoink_x for X posts",
+}
+for tool in tools:
+    for old, new in X_WORDING.items():
+        tool["description"] = tool["description"].replace(old, new)
+
 bundle = json.loads(source(".mcpb/manifest.json"))
 bundle_mode = bundle["server"]["mcp_config"].get("env", {}).get("UOINK_MCP_TOOLSET", "full")
 bundle_names = [tool["name"] for tool in bundle["tools"]]
@@ -195,7 +207,7 @@ export type McpTool = (typeof mcpTools)[number];
 (root / "app/content/mcp-tools.ts").write_text(output, encoding="utf-8")
 manifest = {
     "schema_version": "3.2", "version": version, "name": "Uoink MCP Tool Manifest",
-    "description": "Local MCP tool inventory with exact registry schemas and supported transports. Both stdio and HTTP advertise flattened top-level schema variants for client compatibility; the server validates the exact registry schemas.",
+    "description": "Local MCP tool inventory with exact registry schemas and supported transports. Both stdio and HTTP advertise flattened top-level schema variants for client compatibility; the server validates the exact registry schemas. Descriptions of X saves are worded for the default, one post per link.",
     "source": f"ryanbiddy/uoink@{commit}:uoink_mcp_tools.py",
     "generated": today, "tool_count": len(tools), "stdio_tool_count": len(stdio),
     "tools": [{**tool, "transports": ["stdio", "http"] if tool["name"] in stdio else ["http"]} for tool in tools],

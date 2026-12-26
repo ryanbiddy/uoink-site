@@ -79,7 +79,7 @@ export function PhoneGate() {
   useEffect(() => {
     if (isPhone()) document.documentElement.classList.add("is-phone");
     document.querySelectorAll<HTMLElement>("[data-phone-share]").forEach((el) => {
-      el.textContent = typeof navigator.share === "function" ? "Share install link" : "Copy install link";
+      el.textContent = typeof navigator.share === "function" ? el.dataset.shareLabel || "Share install link" : el.dataset.copyLabel || "Copy install link";
       el.hidden = false;
     });
     if (!isPhone()) return;

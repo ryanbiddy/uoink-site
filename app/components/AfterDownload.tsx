@@ -62,8 +62,8 @@ export function AfterDownload() {
               <li><strong>Open Uoink-Setup-{VERSION_NUMBER}.exe</strong> from your downloads.</li>
               <li>
                 <strong>Get past the blue Windows box.</strong> It says “Windows protected your PC” because the
-                installer isn’t code-signed. Click <b>More info</b>, then <b>Run anyway</b>.{" "}
-                <a href="/install#windows-checksum">Check the file first</a> if you like. If Windows shows a different warning, stop.
+                installer isn’t code-signed.{" "}
+                <a href="/install#windows-checksum">Check the file</a> first. If it matches, click <b>More info</b>, then <b>Run anyway</b>. If it doesn’t match, or Windows shows a different warning, stop.
               </li>
             </>
           ) : (

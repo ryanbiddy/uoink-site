@@ -1,5 +1,5 @@
 import labels from "../../public/media/hero/labels.json";
-import { CHROME_STORE_URL, phoneBlockHtml } from "./phone";
+import { CHROME_STORE_URL, homePhoneBlockHtml } from "./phone";
 import { X_SAVES_WORK } from "./known-issues";
 
 // The homepage, product first: a hero that shows the real flow in one glance
@@ -78,12 +78,14 @@ export function homeHtml(o: HomeLinks): string {
 <a class="btn primary with-logo" data-download="windows" href="${o.windowsUrl}">${o.windowsMark}Download for Windows</a>
 <a class="btn ghost with-logo" data-download="mac" href="${o.macUrl}">${o.macMark}Download for Mac (preview)</a>
 </div>
-<p class="hm-try">Start with one YouTube link. Free, no Uoink account needed. <a class="hm-link" href="/youtube-summarizer">See an example before you install</a></p>
+<a class="btn primary phone-first" href="/youtube-summarizer">See an example</a>
+<p class="hm-try desktop-only">Start with one YouTube link. Free, no Uoink account needed. <a class="hm-link" href="/youtube-summarizer">See an example before you install</a></p>
 <blockquote class="hm-proof">
+<span class="phone-note">One line from a saved YC talk:</span>
 <p>“${quote("lesson", "verify")}”</p>
 <cite>${receipt("lesson", "verify")} Boris Cherny</cite>
 </blockquote>
-${phoneBlockHtml()}
+${homePhoneBlockHtml()}
 <p class="hm-hero-note">Windows 10 or 11 (unsigned installer) · Apple silicon Macs with macOS 15 or later · Open source (MIT)</p>
 <p class="hm-hero-note"><a class="hm-link" href="/install">Install guide →</a><span class="desktop-only"> · <a class="hm-link" href="${o.releaseUrl}">GitHub downloads</a></span></p>
 </div>
