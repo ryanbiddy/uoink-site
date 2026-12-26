@@ -1,4 +1,4 @@
-<!-- updated: __RELEASE_DATE__ / uoink v3.22.0 -->
+<!-- updated: 2026-12-26 / uoink v3.22.0 -->
 # Uoink 3.22.0: Start with your first save
 
 > Uoink is a free, open-source local library of the YouTube videos, podcasts, X posts and articles you study, saved on your own computer (Windows, plus a Mac preview), that your AI can search and cite with timestamps.
@@ -87,7 +87,7 @@ The full Uoink server exposes 100 tools over stdio and 100 in the HTTP registry.
 
 ## Install
 
-Windows 10/11, a Mac preview for Apple Silicon (macOS 15 or later), and headless Linux for agents. Unsigned Windows installer, about __EXE_MB__ MB; no admin rights needed. If Windows SmartScreen shows a warning, choose More info, then Run anyway. Installs to %LOCALAPPDATA%\Uoink. Use one copy of the button. The bundled extension matches your desktop app. If the Chrome Web Store version offers an older installer, use https://uoink.app/install for the current desktop app. Chrome (tested); other Chromium browsers such as Edge and Brave may work but are not tested. For the bundled Windows version, open chrome://extensions, enable Developer mode, click Load unpacked, and select %LOCALAPPDATA%\Uoink\extension. Click the puzzle-piece Extensions icon in the toolbar and pin Uoink so the Uoink button stays visible.
+Windows 10/11, a Mac preview for Apple Silicon (macOS 15 or later), and headless Linux for agents. Unsigned Windows installer, about 578 MB; no admin rights needed. If Windows SmartScreen shows a warning, choose More info, then Run anyway. Installs to %LOCALAPPDATA%\Uoink. Use one copy of the button. The bundled extension matches your desktop app. If the Chrome Web Store version offers an older installer, use https://uoink.app/install for the current desktop app. Chrome (tested); other Chromium browsers such as Edge and Brave may work but are not tested. For the bundled Windows version, open chrome://extensions, enable Developer mode, click Load unpacked, and select %LOCALAPPDATA%\Uoink\extension. Click the puzzle-piece Extensions icon in the toolbar and pin Uoink so the Uoink button stays visible.
 
 For the bundled version, reload the extension once after updating Uoink. If its ID changes to the pinned bkcapfidedhfcjpmjabeopfbcjcbmdmi, reapply extension preferences. Saved captures are unaffected.
 
@@ -201,7 +201,7 @@ ScrapeCreators receives the typed handle, channel ID or query only after discove
 - [Field notes](https://uoink.app/blog): articles.
 
 ## Set it up with an agent (Windows 10/11)
-Windows 10/11, a Mac preview for Apple Silicon (macOS 15 or later), and headless Linux for agents. Uoink v3.22.0 is free and MIT-licensed; the unsigned Windows installer is about __EXE_MB__ MB. No admin rights needed. Mac setup is in the "Mac preview" section above.
+Windows 10/11, a Mac preview for Apple Silicon (macOS 15 or later), and headless Linux for agents. Uoink v3.22.0 is free and MIT-licensed; the unsigned Windows installer is about 578 MB. No admin rights needed. Mac setup is in the "Mac preview" section above.
 [Agent installation steps](https://github.com/ryanbiddy/uoink/blob/main/llms-install.md): download, verify SHA-256, install, and connect.
 ### An agent can run
 1. Download [Uoink-Setup-3.22.0.exe](https://github.com/ryanbiddy/uoink/releases/download/v3.22.0/Uoink-Setup-3.22.0.exe) to `$env:TEMP\Uoink-Setup-3.22.0.exe`.
@@ -274,10 +274,10 @@ The copy includes references. An existing copy needs `--force` to overwrite. Res
 
 ## Release checksums
 
-- Uoink-Setup-3.22.0.exe: __EXE_SIZE__ bytes (about __EXE_MB__ MB). SHA-256: `__EXE_SHA__`.
-- uoink-3.22.0.mcpb: __MCPB_SIZE__ bytes. SHA-256: `__MCPB_SHA__`.
-- Uoink-3.22.0-macos-arm64.dmg (Mac preview): DMG_BYTES_TBD bytes. SHA-256: `__DMG_SHA__`.
-- uoink-3.22.0-macos.mcpb: __MACMCPB_SIZE__ bytes. SHA-256: `__MAC_MCPB_SHA__`.
+- Uoink-Setup-3.22.0.exe: 578,076,764 bytes (about 578 MB). SHA-256: `42ba2e534a519af2f358c95e519beecb6f647db918567f31306b321b5bb7cf59`.
+- uoink-3.22.0.mcpb: 129,683 bytes. SHA-256: `6148c8a86aac2567215355e74f6284f992cab009809a1a5dad43451897907867`.
+- Uoink-3.22.0-macos-arm64.dmg (Mac preview): 543,422,132 bytes. SHA-256: `8dae581edb82a9ee0cabc12d29db04a3ac54be5c8e2bced603d76dc4cade821a`.
+- uoink-3.22.0-macos.mcpb: 127,197 bytes. SHA-256: `52403f42b513cecc2130e0e2a943be03ed2ef764af433e553f68e54c133615a4`.
 
 ## Local HTTP and OpenAPI
 
@@ -302,4 +302,4 @@ Add `--audience-sample` to an export for up to 40 most liked and 20 newest saved
 
 ## Tool inventory
 
-Source: v3.22.0, commit 8b4e76b4baee59fc46a10854d764f804d9636533. The shared TOOL_REGISTRY and default stdio inventory expose 100 tools over stdio and 100 in the HTTP registry, with the 42 core tools checked against .mcpb/manifest.json. Tool names, descriptions, HTTP registry schemas, and transport labels are in https://uoink.app/mcp/manifest.json. Both HTTP and stdio advertise the same flattened top-level schema variants for client compatibility; handlers still validate the exact registry schema.
+Source: v3.22.0, commit 4d8e6488d5b24e84b8ace648b6f00604386bee68. The shared TOOL_REGISTRY and default stdio inventory expose 100 tools over stdio and 100 in the HTTP registry, with the 42 core tools checked against .mcpb/manifest.json. Tool names, descriptions, HTTP registry schemas, and transport labels are in https://uoink.app/mcp/manifest.json. Both HTTP and stdio advertise the same flattened top-level schema variants for client compatibility; handlers still validate the exact registry schema.

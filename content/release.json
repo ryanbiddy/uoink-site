@@ -1,15 +1,27 @@
 {
   "version": "3.22.0",
-  "mcpSourceRef": "8b4e76b4baee59fc46a10854d764f804d9636533",
-  "installerSizeBytes": 0,
-  "macDmgSizeBytes": 0,
+  "mcpSourceRef": "v3.22.0",
+  "installerSizeBytes": 578076764,
+  "macDmgSizeBytes": 543422132,
   "stdioToolCount": 100,
   "httpToolCount": 100,
-  "publishedOn": null,
+  "publishedOn": "2026-12-26",
   "downloads": {
-    "exe": null,
-    "mcpb": null,
-    "dmg": null,
-    "macMcpb": null
+    "exe": {
+      "bytes": 578076764,
+      "sha256": "42ba2e534a519af2f358c95e519beecb6f647db918567f31306b321b5bb7cf59"
+    },
+    "mcpb": {
+      "bytes": 129683,
+      "sha256": "6148c8a86aac2567215355e74f6284f992cab009809a1a5dad43451897907867"
+    },
+    "dmg": {
+      "bytes": 543422132,
+      "sha256": "8dae581edb82a9ee0cabc12d29db04a3ac54be5c8e2bced603d76dc4cade821a"
+    },
+    "macMcpb": {
+      "bytes": 127197,
+      "sha256": "52403f42b513cecc2130e0e2a943be03ed2ef764af433e553f68e54c133615a4"
+    }
   }
 }

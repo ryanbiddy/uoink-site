@@ -20,6 +20,16 @@ export type BlogArticle = BlogArticleMeta & {
 
 export const blogArticles: BlogArticleMeta[] = [
   {
+    slug: "save-youtube-transcripts-on-your-computer",
+    title: "How to save YouTube transcripts on your own computer so your AI can search them",
+    metaTitle: "Save YouTube Transcripts on Your Computer for AI",
+    dek: "Three free ways to keep YouTube transcripts as files on your computer: yt-dlp, a small MCP server, or a desktop app. Which one to pick, and the exact commands.",
+    publishedAt: "2026-12-25",
+    readingMinutes: 3,
+    tags: ["youtube", "transcripts", "mcp"],
+    heroTone: "agent",
+  },
+  {
     slug: "best-youtube-mcp-servers",
     title: "Best YouTube MCP servers, compared",
     metaTitle: "Best YouTube MCP Servers Compared (Dec 2026)",
